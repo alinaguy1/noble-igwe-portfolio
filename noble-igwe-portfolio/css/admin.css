@@ -1,0 +1,20 @@
+.admin-header .wordmark {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.admin-header .logo-img {
+  display: block;
+  width: 130px;
+  max-height: 48px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (max-width: 600px) {
+  .admin-header .logo-img {
+    width: 95px;
+    max-height: 40px;
+  }
+}
