@@ -1,0 +1,240 @@
+// Category showcase: each card cycles through featured pieces; clicking opens the full category.
+// Categories and pieces come from the admin dashboard; before Supabase is set up, sample cards stay visible.
+import { getClient } from './supabase-client.js';
+
+const PAGE_SIZE = 24;
+const CYCLE_MS = 3400;
+const MAX_SLIDES = 8;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let categories = [];          // [{ slug, name, blurb, fit }]
+const byCategory = {};        // slug -> pieces
+
+const view = document.querySelector('#category-view');
+const scroller = document.querySelector('#cv-scroll');
+const grid = document.querySelector('#cv-grid');
+const moreWrap = document.querySelector('#cv-more-wrap');
+const moreBtn = document.querySelector('#cv-more');
+const emptyMsg = document.querySelector('#cv-empty');
+const lightbox = document.querySelector('#lightbox');
+
+let current = null;   // slug of the open category
+let rendered = 0;
+let lbIndex = 0;
+
+const meta = slug => categories.find(c => c.slug === slug);
+const countLabel = n => `${n} ${n === 1 ? 'PIECE' : 'PIECES'}`;
+const kickerFor = slug => `CATEGORY / ${String(categories.findIndex(c => c.slug === slug) + 1).padStart(2, '0')}`;
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// ---------- Cards ----------
+function buildCard(cat, index) {
+  const card = el('button', 'cat-card');
+  card.type = 'button';
+  card.dataset.category = cat.slug;
+  card.dataset.fit = cat.fit;
+  card.setAttribute('aria-label', `Open ${cat.name} category`);
+
+  const stack = el('div', 'cat-stack');
+  stack.append(el('div', 'cat-slide is-active cat-empty', cat.name.trim().charAt(0).toUpperCase()));
+  const top = el('div', 'cat-top');
+  top.append(el('span', 'cat-num', String(index + 1).padStart(2, '0')), el('span', 'cat-now'));
+  const info = el('div', 'cat-info');
+  const text = el('div');
+  const title = el('h3', '', cat.name);
+  title.append(el('span', 'period', '.'));
+  text.append(title, el('span', 'cat-count', ''));
+  info.append(text, el('span', 'cat-go', '↗'));
+  card.append(stack, el('div', 'cat-shade'), top, info);
+  return card;
+}
+
+function setupCard(card, items) {
+  const cat = meta(card.dataset.category);
+  const count = card.querySelector('.cat-count');
+  if (!items.length) { count.textContent = 'COMING SOON'; return; }
+  count.textContent = countLabel(items.length);
+
+  const ordered = [...items.filter(i => i.featured), ...items.filter(i => !i.featured)].slice(0, MAX_SLIDES);
+  const stack = card.querySelector('.cat-stack');
+  const caption = card.querySelector('.cat-now');
+  stack.replaceChildren();
+
+  const slides = ordered.map((item, i) => {
+    const slide = el('div', 'cat-slide is-photo' + (i === 0 ? ' is-active' : ''));
+    const img = document.createElement('img');
+    img.src = item.image_url;
+    img.alt = `${item.title} — ${cat.name.toLowerCase()}`;
+    img.decoding = 'async';
+    if (i > 0) img.loading = 'lazy';
+    slide.append(img);
+    stack.append(slide);
+    return slide;
+  });
+  caption.textContent = ordered[0].title;
+
+  if (slides.length < 2 || reducedMotion) return;
+  let index = 0, paused = false;
+  card.addEventListener('mouseenter', () => { paused = true; });
+  card.addEventListener('mouseleave', () => { paused = false; });
+  const offset = categories.findIndex(c => c.slug === cat.slug) * 600;
+  setTimeout(() => setInterval(() => {
+    if (paused || document.hidden) return;
+    slides[index].classList.remove('is-active');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('is-active');
+    caption.textContent = ordered[index].title;
+  }, CYCLE_MS), offset);
+}
+
+// ---------- Category view ----------
+function makeTile(item, indexInCategory) {
+  const tile = el('button', 'cv-item');
+  tile.type = 'button';
+  tile.setAttribute('aria-label', `View ${item.title}`);
+  const img = document.createElement('img');
+  img.src = item.image_url;
+  img.alt = item.title;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  tile.append(img, el('span', 'cv-cap', item.title.toUpperCase()));
+  tile.addEventListener('click', () => openLightbox(indexInCategory));
+  return tile;
+}
+
+function renderMore() {
+  const items = byCategory[current] || [];
+  items.slice(rendered, rendered + PAGE_SIZE).forEach((item, i) => grid.append(makeTile(item, rendered + i)));
+  rendered = Math.min(items.length, rendered + PAGE_SIZE);
+  const remaining = items.length - rendered;
+  moreWrap.hidden = remaining <= 0;
+  moreBtn.firstChild.textContent = `Load more (${remaining} left) `;
+}
+
+function openCategory(slug) {
+  current = slug;
+  const cat = meta(slug);
+  const items = byCategory[slug] || [];
+  const title = document.querySelector('#cv-title');
+  title.replaceChildren(document.createTextNode(cat.name), el('span', 'period', '.'));
+  document.querySelector('#cv-kicker').textContent = kickerFor(slug);
+  document.querySelector('#cv-blurb').textContent = cat.blurb || '';
+  document.querySelector('#cv-count').textContent = countLabel(items.length);
+  grid.className = `cv-grid section-wrap is-${cat.fit}`;
+  grid.replaceChildren();
+  rendered = 0;
+  emptyMsg.hidden = items.length > 0;
+  moreWrap.hidden = true;
+  if (items.length) renderMore();
+  document.documentElement.classList.add('no-scroll');
+  view.showModal();
+  scroller.scrollTop = 0;
+}
+
+view.querySelector('.cv-back').addEventListener('click', () => view.close());
+view.addEventListener('close', () => {
+  document.documentElement.classList.remove('no-scroll');
+  lightbox.hidden = true;
+});
+moreBtn.addEventListener('click', renderMore);
+
+// ---------- Lightbox ----------
+function showLightbox() {
+  const items = byCategory[current];
+  const item = items[lbIndex];
+  const img = document.querySelector('#lb-image');
+  img.src = item.image_url;
+  img.alt = item.title;
+  document.querySelector('#lb-title').textContent = item.title;
+  document.querySelector('#lb-meta').textContent = [meta(current).name, item.client, item.year].filter(Boolean).join(' / ').toUpperCase();
+  const desc = document.querySelector('#lb-desc');
+  desc.textContent = item.description || '';
+  desc.hidden = !item.description;
+  document.querySelector('#lb-pos').textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+  lightbox.classList.toggle('is-contain', meta(current).fit === 'contain');
+}
+
+function openLightbox(index) {
+  lbIndex = index;
+  showLightbox();
+  lightbox.hidden = false;
+  lightbox.querySelector('.lb-close').focus();
+}
+
+function stepLightbox(direction) {
+  const total = byCategory[current].length;
+  lbIndex = (lbIndex + direction + total) % total;
+  showLightbox();
+}
+
+lightbox.querySelector('.lb-close').addEventListener('click', () => { lightbox.hidden = true; });
+document.querySelector('#lb-prev').addEventListener('click', () => stepLightbox(-1));
+document.querySelector('#lb-next').addEventListener('click', () => stepLightbox(1));
+lightbox.addEventListener('click', event => {
+  if (event.target === lightbox || event.target.classList.contains('lb-stage')) lightbox.hidden = true;
+});
+view.addEventListener('cancel', event => {
+  if (!lightbox.hidden) { event.preventDefault(); lightbox.hidden = true; }
+});
+view.addEventListener('keydown', event => {
+  if (lightbox.hidden) return;
+  if (event.key === 'ArrowRight') stepLightbox(1);
+  if (event.key === 'ArrowLeft') stepLightbox(-1);
+});
+let touchX = null;
+lightbox.addEventListener('touchstart', event => { touchX = event.touches[0].clientX; }, { passive: true });
+lightbox.addEventListener('touchend', event => {
+  if (touchX === null) return;
+  const dx = event.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
+  touchX = null;
+});
+
+// ---------- Start ----------
+const cardGrid = document.querySelector('#cat-grid');
+cardGrid.addEventListener('click', event => {
+  const card = event.target.closest('.cat-card');
+  if (card) openCategory(card.dataset.category);
+});
+
+const supabase = await getClient();
+let loaded = false;
+if (supabase) {
+  try {
+    const [cats, projects] = await Promise.all([
+      supabase.from('categories').select('slug,name,blurb,fit,sort_order').order('sort_order', { ascending: true }),
+      supabase.from('portfolio_projects')
+        .select('id,title,category,year,client,description,image_url,featured')
+        .eq('published', true)
+        .order('created_at', { ascending: false })
+    ]);
+    if (!cats.error && !projects.error && cats.data) {
+      categories = cats.data;
+      categories.forEach(c => { byCategory[c.slug] = []; });
+      projects.data.forEach(p => { if (byCategory[p.category]) byCategory[p.category].push(p); });
+      loaded = true;
+    }
+  } catch (error) {
+    console.info('Could not load categories. Showing sample cards.', error);
+  }
+}
+
+if (loaded) {
+  cardGrid.replaceChildren();
+  categories.forEach((cat, index) => {
+    const card = buildCard(cat, index);
+    cardGrid.append(card);
+    setupCard(card, byCategory[cat.slug]);
+  });
+  document.querySelector('#work-note').hidden = true;
+} else {
+  categories = [...cardGrid.querySelectorAll('.cat-card')].map(card => ({
+    slug: card.dataset.category, name: card.dataset.name, blurb: card.dataset.blurb, fit: card.dataset.fit
+  }));
+}
