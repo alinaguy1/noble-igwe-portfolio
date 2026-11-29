@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://nobleigwe.vercel.app/sitemap.xml

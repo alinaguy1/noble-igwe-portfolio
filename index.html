@@ -326,16 +326,11 @@
   <script type="module" src="/js/showcase.js"></script>
   <script type="module" src="/js/portfolio.js"></script>
 
-
   <script>
-    /*
-      Clean URL navigation for this single-page portfolio.
-      URL paths map to existing section IDs; no page rebuild is required.
-    */
     (() => {
       const routes = {
-        "/": "top",
-        "/home": "top",
+        "/": null,
+        "/home": null,
         "/projects": "work",
         "/collections": "shop",
         "/tutorials": "tutorials",
@@ -344,32 +339,38 @@
       };
 
       function normalisePath(path) {
-        if (path.length > 1 && path.endsWith("/")) {
-          return path.slice(0, -1);
-        }
-        return path;
+        return path.length > 1 && path.endsWith("/")
+          ? path.slice(0, -1)
+          : path;
       }
 
-      function scrollToRoute(path, smooth = true) {
-        const cleanPath = normalisePath(path);
-        const sectionId = routes[cleanPath];
-        if (!sectionId) return false;
+      function navigateToRoute(path, updateHistory = false, smooth = true) {
+        path = normalisePath(path);
+        if (!Object.prototype.hasOwnProperty.call(routes, path)) return;
 
-        const target = document.getElementById(sectionId);
-        if (!target) return false;
+        if (updateHistory && normalisePath(window.location.pathname) !== path) {
+          history.pushState({}, "", path);
+        }
 
-        target.scrollIntoView({
-          behavior: smooth ? "smooth" : "instant",
-          block: "start"
-        });
-        return true;
+        const sectionId = routes[path];
+        if (!sectionId) {
+          window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+          return;
+        }
+
+        const section = document.getElementById(sectionId);
+        if (section) {
+          section.scrollIntoView({
+            behavior: smooth ? "smooth" : "auto",
+            block: "start"
+          });
+        }
       }
 
       document.addEventListener("click", (event) => {
         const link = event.target.closest("a[data-route]");
         if (!link) return;
 
-        // Preserve normal browser behaviour for modified clicks and new tabs.
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
             (link.target && link.target !== "_self")) return;
 
@@ -377,15 +378,11 @@
         if (destination.origin !== window.location.origin) return;
 
         const path = normalisePath(destination.pathname);
-        if (!routes[path]) return;
+        if (!Object.prototype.hasOwnProperty.call(routes, path)) return;
 
         event.preventDefault();
-        if (normalisePath(window.location.pathname) !== path) {
-          history.pushState({}, "", path);
-        }
-        scrollToRoute(path, true);
+        navigateToRoute(path, true, true);
 
-        // Close the mobile navigation after selecting a route, if present.
         const menuToggle = document.querySelector(".menu-toggle");
         const mainNav = document.querySelector(".main-nav");
         if (menuToggle && mainNav) {
@@ -396,16 +393,18 @@
       });
 
       window.addEventListener("popstate", () => {
-        scrollToRoute(window.location.pathname, true);
+        navigateToRoute(window.location.pathname, false, true);
       });
 
-      window.addEventListener("DOMContentLoaded", () => {
-        const path = normalisePath(window.location.pathname);
-        if (routes[path]) {
-          // Wait briefly for the existing page scripts/layout to initialise.
-          requestAnimationFrame(() => scrollToRoute(path, false));
-        }
-      });
+      function loadCurrentRoute() {
+        navigateToRoute(window.location.pathname, false, false);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", loadCurrentRoute, { once: true });
+      } else {
+        requestAnimationFrame(loadCurrentRoute);
+      }
     })();
   </script>
 
