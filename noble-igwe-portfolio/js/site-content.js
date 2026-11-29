@@ -380,72 +380,57 @@ function renderExperience(rows) {
   }
 }
 
-// Render skills and tools from Supabase.
-function renderSkills(rows) {
+// Render skill categories with their associated tools underneath each category.
+function renderSkills(rows, toolRows = []) {
   const list = $('.capability-list');
-
   if (!list) return;
 
-  const capabilities = rows.filter(
-    row => row.kind === 'capability'
-  );
+  const capabilities = rows.filter(row => row.kind === 'capability' && row.is_visible !== false);
+  const visibleTools = toolRows.filter(row => row.is_visible !== false);
 
-  const tools = rows.filter(
-    row => row.kind === 'tool'
-  );
+  // Keep the expertise section useful even when the tools table has not yet
+  // been migrated, is empty, or its public read policy is not configured.
+  // Supabase-managed tools are merged with these starter associations.
+  const starterTools = {
+    'brand identity & logo design': ['Adobe Illustrator', 'CorelDRAW', 'Figma'],
+    'marketing & advertising': ['Adobe Photoshop', 'Adobe Illustrator', 'Canva'],
+    'social media & digital design': ['Adobe Photoshop', 'Canva', 'Figma'],
+    'typography & print design': ['Adobe InDesign', 'CorelDRAW', 'Adobe Illustrator'],
+    'web development': ['HTML', 'CSS', 'JavaScript', 'React', 'Supabase']
+  };
 
   list.replaceChildren();
 
   capabilities.forEach((row, index) => {
-    const item = makeEl(
-      'div',
-      'capability-row reveal is-visible'
-    );
-
-    item.append(
+    const item = makeEl('article', 'capability-item reveal is-visible');
+    const heading = makeEl('div', 'capability-row');
+    heading.append(
       makeEl('span', '', String(index + 1).padStart(2, '0')),
       makeEl('h3', '', row.title || ''),
       makeEl('p', '', row.description || ''),
       makeEl('b', '', '↗')
     );
+    item.append(heading);
 
+    const categoryKey = String(row.title || '').trim().toLowerCase();
+    const databaseTools = visibleTools
+      .filter(tool => String(tool.skill_category || '').trim().toLowerCase() === categoryKey)
+      .map(tool => String(tool.name || '').trim())
+      .filter(Boolean);
+    const names = [...new Set([...(starterTools[categoryKey] || []), ...databaseTools])];
+
+    if (names.length) {
+      const toolLine = makeEl('div', 'capability-tools');
+      toolLine.setAttribute('aria-label', `Tools used for ${row.title || 'this skill'}`);
+      names.forEach(name => toolLine.append(makeEl('span', 'capability-tool', name)));
+      item.append(toolLine);
+    }
     list.append(item);
   });
 
   list.hidden = capabilities.length === 0;
-
-  // Tools
-  const toolList = $('.tools-list');
-
-  if (toolList) {
-    toolList.replaceChildren();
-
-    tools.forEach(row => {
-      const item = makeEl('span');
-
-      item.append(
-        document.createTextNode((row.title || '') + ' ')
-      );
-
-      if (row.level) {
-        item.append(makeEl('i', '', row.level));
-      }
-
-      toolList.append(item);
-    });
-  }
-
-  const toolsBlock = $('.tools-block');
-
-  if (toolsBlock) {
-    toolsBlock.hidden = tools.length === 0;
-  }
-
   const section = $('#capabilities');
-
-  if (section) {
-    section.hidden = rows.length === 0;
-  }
+  if (section) section.hidden = capabilities.length === 0;
 }
 
 // Load content from Supabase.
@@ -455,7 +440,7 @@ async function loadSiteContent() {
   if (!supabase) return;
 
   try {
-    const [settings, experience, skills] = await Promise.all([
+    const [settings, experience, skills, tools] = await Promise.all([
       supabase
         .from('site_settings')
         .select('key,value'),
@@ -468,6 +453,12 @@ async function loadSiteContent() {
       supabase
         .from('skills')
         .select('*')
+        .order('sort_order', { ascending: true }),
+
+      supabase
+        .from('tools')
+        .select('name,skill_category,sort_order,is_visible')
+        .eq('is_visible', true)
         .order('sort_order', { ascending: true })
     ]);
 
@@ -491,7 +482,7 @@ async function loadSiteContent() {
     }
 
     if (!skills.error && skills.data) {
-      renderSkills(skills.data);
+      renderSkills(skills.data, tools.data || []);
     }
 
   } catch (error) {

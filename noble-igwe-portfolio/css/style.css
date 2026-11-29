@@ -376,3 +376,97 @@ html.no-scroll{overflow:hidden}
     height: 36px;
   }
 }
+
+
+/* ===== Added editorial showcase sections ===== */
+.ticker-stage[hidden]{display:none!important}
+.ticker-stage{position:relative;display:grid;gap:8px;overflow:hidden;overflow:clip;width:100%;max-width:100%;padding:18px 0 22px;margin:0 0 42px;isolation:isolate;contain:paint}
+.ticker{position:relative;display:block;width:100%;max-width:100%;left:auto;overflow:hidden;padding:15px 0;color:#fff;transform:none;z-index:1;min-height:52px}
+.ticker[hidden]{display:none!important}
+.ticker-blue{background:#0097dc}
+.ticker-red{background:#dd052c}
+.ticker-track{display:flex;width:max-content;min-width:max-content;align-items:center;will-change:transform;animation:ticker-left 38s linear infinite}
+.ticker-red .ticker-track{animation-name:ticker-right;animation-duration:42s}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+.ticker-group{display:flex;flex:0 0 auto;align-items:center;min-width:max-content}
+.ticker-item{display:inline-flex;flex:0 0 auto;align-items:center;gap:22px;padding:0 18px;white-space:nowrap;color:#fff!important;visibility:visible;opacity:1;font:800 clamp(15px,2vw,23px)/1.2 var(--display);letter-spacing:.045em;text-transform:uppercase}
+.ticker-item svg{display:block;width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@keyframes ticker-left{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes ticker-right{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.dynamic-section{padding-top:70px;padding-bottom:90px;border-top:1px solid var(--line)}
+.dynamic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dynamic-card{min-width:0;border:1px solid var(--line);background:var(--panel);transition:transform .25s,border-color .25s;overflow:hidden}
+.dynamic-card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.dynamic-card-media{aspect-ratio:16/10;background:#101010;overflow:hidden}
+.dynamic-card-media img{width:100%;height:100%;object-fit:cover;display:block}
+.dynamic-card-body{padding:22px;display:grid;gap:12px}
+.dynamic-card h3{font:700 clamp(20px,2vw,26px)/1.1 var(--display);letter-spacing:-.04em;color:#fff;margin:0}
+.dynamic-card p{font-size:12px;line-height:1.8;color:#bdbdbd;margin:0}
+.dynamic-tags{display:flex;flex-wrap:wrap;gap:7px}
+.dynamic-tags span{font:9px var(--mono);color:var(--blue);border:1px solid var(--line);padding:6px 8px}
+.dynamic-card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.dynamic-card-actions .button,.dynamic-card-actions .text-link{font-size:10px}
+.stack-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stack-card{min-height:150px;border:1px solid var(--line);background:var(--panel);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:transform .25s,border-color .25s}
+.stack-card:hover{transform:translateY(-4px);border-color:var(--blue)}
+.stack-card img{width:38px;height:38px;object-fit:contain}
+.stack-card h3{font:700 16px var(--display);margin:0;color:#fff}
+.stack-card p{font-size:11px;line-height:1.6;color:var(--muted);margin:8px 0 0}
+.content-filters{display:flex;gap:7px;flex-wrap:wrap;margin:-12px 0 24px}
+.content-filters button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 16px;font:10px var(--mono);text-transform:uppercase;cursor:pointer}
+.content-filters button.active,.content-filters button:hover{color:#fff;border-color:var(--red);background:#dd052c18}
+.dynamic-empty{grid-column:1/-1;color:var(--muted);font-size:13px;padding:24px 0}
+.site-preview-dialog{width:min(1100px,calc(100% - 24px));height:min(760px,calc(100% - 24px));max-width:none;max-height:none;border:1px solid var(--blue);background:#050505;padding:48px 12px 12px;color:#fff}
+.site-preview-dialog::backdrop{background:#000e}
+.site-preview-dialog iframe{width:100%;height:100%;border:0;background:#111}
+.preview-close{position:absolute;right:14px;top:8px;border:0;background:none;color:#fff;font-size:32px;cursor:pointer}
+.preview-close:focus-visible,.content-filters button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.preview-fallback{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center}
+.preview-fallback[hidden]{display:none}
+.site-preview-dialog iframe[hidden]{display:none}
+.footer-section-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-section-links a{font:10px var(--mono);color:#fff}
+.footer-section-links a:hover{color:var(--blue)}
+@media(max-width:800px){.dynamic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stack-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.ticker-stage{padding:14px 0 18px;margin-bottom:24px;gap:6px}.ticker{padding:12px 0;min-height:43px}.ticker-item{gap:13px;padding:0 12px;font-size:14px}.ticker-item svg{width:13px;height:13px}.dynamic-section{padding-top:52px;padding-bottom:62px}.dynamic-grid{grid-template-columns:1fr;gap:14px}.stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stack-card{min-height:125px;padding:16px}.site-preview-dialog{padding:46px 6px 6px}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none!important;transform:none!important}.dynamic-card,.stack-card{transition:none}.dynamic-card:hover,.stack-card:hover{transform:none}}
+
+.dynamic-placeholder{height:100%;display:grid;place-items:center;color:#202020;font:800 76px var(--display);letter-spacing:-.08em;background:#0b0b0b}
+
+/* Tools are displayed directly beneath the skill they belong to. */
+.capability-item{border-bottom:1px solid var(--line)}
+.capability-item .capability-row{border-bottom:0}
+.capability-tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 22px 75px}
+.capability-tool{display:inline-flex;align-items:center;border:1px solid var(--line);padding:7px 10px;color:#d8d8d8;font:9px var(--mono);letter-spacing:.03em}
+@media(max-width:600px){.capability-tools{padding:0 0 18px 37px;gap:6px}.capability-tool{font-size:8px;padding:6px 8px}}
+
+
+/* Improve contrast for the Preview button in Websites I Have Built */
+.dynamic-card-actions button.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #fff;
+  font: 10px var(--mono);
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 1;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.dynamic-card-actions button.text-link:hover {
+  background: #007bb8;
+  border-color: #007bb8;
+  color: #fff;
+}
+.dynamic-card-actions button.text-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Digital website cards now live inside the Selected Projects section. */
+.work-websites-block{margin-top:68px;padding-top:38px;border-top:1px solid var(--line)}
+.work-subheading{margin-bottom:26px}
+.work-subheading h3{font:600 clamp(30px,4vw,46px)/1 var(--display);letter-spacing:-.065em;color:#fff;margin:12px 0 0}

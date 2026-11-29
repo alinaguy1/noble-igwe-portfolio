@@ -47,3 +47,17 @@
 .admin-dialog-actions{display:flex;gap:10px;align-items:center}
 .admin-dialog-actions .button{border:0;cursor:pointer}
 @media(max-width:600px){.admin-tabs button{padding:12px 12px}.crud-row{grid-template-columns:1fr}.crud-actions{justify-content:flex-start}.site-group{padding:20px}}
+
+
+/* Expertise tool multi-select */
+.expertise-tool-picker{display:grid;gap:12px;margin-top:4px}
+.expertise-tool-help{margin:0;color:var(--muted,#888);font-size:12px;line-height:1.6}
+.expertise-tool-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:290px;overflow:auto;padding:12px;border:1px solid var(--line,#333);background:rgba(255,255,255,.02)}
+.expertise-tool-option{display:flex;align-items:center;gap:9px;min-width:0;padding:7px 8px;border:1px solid transparent;border-radius:4px;font-size:12px;cursor:pointer}
+.expertise-tool-option:hover{border-color:var(--line,#444);background:rgba(255,255,255,.04)}
+.expertise-tool-option input{width:15px;height:15px;flex:0 0 auto;accent-color:var(--blue,#5c9eff)}
+.expertise-tool-option span{overflow-wrap:anywhere}
+.expertise-tool-custom{display:flex;gap:8px;align-items:center}
+.expertise-tool-custom input{flex:1;min-width:0}
+.expertise-tool-count{margin:0;font-size:11px;color:var(--blue,#7eb0ff);font-family:var(--mono,'DM Mono',monospace)}
+@media(max-width:600px){.expertise-tool-options{grid-template-columns:1fr;max-height:250px}.expertise-tool-custom{align-items:stretch;flex-direction:column}.expertise-tool-add{width:100%}}

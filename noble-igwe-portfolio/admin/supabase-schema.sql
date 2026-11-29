@@ -5,7 +5,7 @@
 -- created in Supabase Authentication > Users. Do not enable public sign-ups.
 
 create or replace function public.is_admin() returns boolean
-language sql stable as $$ select auth.uid() = 'YOUR_ADMIN_USER_UUID'::uuid $$;
+language sql stable as $$ select auth.uid() = '50d82f65-4470-467e-8b34-09d06aa185ae'::uuid $$;
 
 -- ---------- Categories ----------
 create table if not exists public.categories (

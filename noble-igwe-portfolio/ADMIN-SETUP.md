@@ -1,32 +1,29 @@
-# Admin dashboard setup (Supabase)
+# Noble Igwe portfolio — Supabase setup
 
-The website now includes an admin dashboard at `/admin.html`. It is designed to let you upload project cover images and publish/unpublish projects. The dashboard requires a Supabase project for secure sign-in, database records and image storage.
+The site remains a static HTML/CSS/vanilla-JavaScript website. It reuses the existing Supabase client (`js/supabase-client.js`), the existing authentication flow and admin dashboard (`admin.html` + `admin/admin.js`). The public “What I Build With” section has been removed; your Skills & Expertise section remains.
 
-## One-time setup
-1. Create a project at https://supabase.com.
-2. In Authentication > Providers, keep Email enabled. Disable public sign-ups.
-3. In Authentication > Users, create your own admin user with an email and password. Confirm the user if your project requires it.
-4. Copy that user's UUID.
-5. In Storage, create a bucket named `portfolio-images` and set it to Public (public read only; writes remain protected by the policies below).
-6. Open SQL Editor and run `admin/supabase-schema.sql`, replacing `YOUR_ADMIN_USER_UUID` (it appears once, near the top) with your admin user’s UUID.
-7. Copy `supabase-config.example.js` to `supabase-config.js`. Paste your Project URL and anon/public key from Project Settings > API.
-8. Deploy the whole folder to Netlify or another static host. Do not omit `supabase-config.js`.
-9. Visit `/admin.html` and sign in.
+## Upgrade the existing Supabase project
 
-## Security notes
-- The browser uses only the Supabase anon/public key. Never paste a `service_role` key into website code.
-- Database row-level security and Storage policies restrict writes to the administrator UUID you entered in the SQL.
-- Public visitors can read only published project records and public project images.
-- Use a strong, unique admin password and keep your Supabase account secure.
+1. Open your Supabase project.
+2. Open **SQL Editor → New query**.
+3. Paste the complete contents of `admin/portfolio-upgrades.sql` and click **Run**. Run it after the existing `admin/supabase-schema.sql` setup, because it reuses the existing `public.is_admin()` function and `public.skills` table.
+4. Wait for the success message. This script is safe to re-run.
+5. In **Table Editor**, confirm these tables exist: `tools`, `websites`, `tech_stack`, `products`, and `tutorials`. Confirm `skills` has `sort_order` and `is_visible`.
+6. In **Storage → Buckets**, confirm these public buckets exist: `website-images`, `tech-icons`, `product-images`, and `tutorial-thumbnails`. The existing `portfolio-images` bucket remains in use for portfolio work and site assets.
+7. Open **Project Settings → API** and confirm `supabase-config.js` contains this project's Project URL and publishable/anon key. The uploaded codebase already has both values configured. Never put a `service_role` key in browser code.
+8. Deploy the complete updated site folder, preserving its folder structure. Visit `/admin.html`, sign in with the existing admin user, and use the new tabs.
 
-## What the admin does
-Open `/admin.html` and sign in. Five tabs:
-- **Work** – upload many images at once, edit a piece (title, category, client, year, description), publish/unpublish, feature on the category card, delete.
-- **Categories** – add, rename, reorder and delete the homepage category cards. A category can only be deleted when it is empty.
-- **Experience** – add, edit, reorder and delete your work history.
-- **Skills & tools** – manage the capability rows and the tools list with skill levels.
-- **Site content** – name, hero text, About, contact text, email, social links, browser title/description, plus your photo, logo (SVG) and CV (PDF) uploads. Put *asterisks* around words to highlight them.
+## New admin sections
 
-## Updating from an earlier version
-Run `admin/supabase-schema.sql` again in the Supabase SQL Editor. It is safe to re-run: it keeps your existing work, moves old categories to Logos/Flyers/Typography/Branding, creates the new content tables and fills them with your current site text so nothing disappears.
-Remember to replace `YOUR_ADMIN_USER_UUID` in the file before running it.
+- **Skills & tools** — manage skill categories and assign each tool to a matching skill category. Visible skill categories feed the blue ticker; visible tools feed the red ticker and appear beneath their assigned category.
+- **Websites** — add/edit/delete, reorder, upload screenshot, feature and show/hide.
+- **Products** — manage books/materials, covers, price text and purchase URLs.
+- **Tutorials** — manage external video URLs and optional thumbnails. Video files are never uploaded.
+
+All five new managers include reorder controls, visibility toggles, edit/delete, and a confirmation before deletion. Uploads go to the matching public-read buckets; database and storage writes are restricted by the existing `public.is_admin()` check.
+
+## Notes
+
+- - YouTube watch, short and youtu.be URLs, and Vimeo video URLs use an embedded modal. Other tutorial URLs open in a new tab.
+- Browsers do not expose reliable cross-origin iframe failure details to JavaScript. The website preview modal therefore includes an open-in-new-tab fallback; some blocked-frame responses may not be detectable automatically.
+- The two marquees appear after Tutorials. They read visible skills/tools from Supabase on page load. Changes appear on the next page load/refresh.

@@ -30,8 +30,11 @@
       <span></span><span></span>
     </button>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="#work">Work</a>
+      <a href="#work">Projects</a>
       <a href="about.html">About</a>
+      
+      <a href="#shop">Shop</a>
+      <a href="#tutorials">Tutorials</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
       <a class="nav-cta" href="mailto:inoblechibueze@gmail.com">Let’s talk <span>↗</span></a>
@@ -66,9 +69,11 @@
       <div class="hero-index"><span>01 / 05</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
     </section>
 
+
+
     <section class="work-section section-wrap" id="work">
       <div class="section-heading reveal">
-        <div><p class="eyebrow">BROWSE BY CATEGORY</p><h2>Work<span class="period">.</span></h2></div>
+        <div><p class="eyebrow">BROWSE BY CATEGORY</p><h2>Selected Projects<span class="period">.</span></h2></div>
         <p class="section-aside">Four disciplines.<br>Every piece, one click away.</p>
       </div>
 
@@ -98,6 +103,10 @@
           <div class="cat-info"><div><h3>Branding<span class="period">.</span></h3><span class="cat-count">SAMPLE PREVIEW</span></div><span class="cat-go">↗</span></div>
         </button>
       </div>
+      <div class="work-websites-block">
+        <div class="work-subheading"><p class="eyebrow">WEB &amp; DIGITAL</p><h3>Digital Projects<span class="period">.</span></h3></div>
+        <div class="dynamic-grid" id="websites-grid"></div>
+      </div>
       <!-- <p class="portfolio-note" id="work-note"><span>NOTE</span> The cards above show sample artwork until you upload your own. Once you do, each card cycles through that category’s featured pieces, and clicking it opens everything inside.</p> -->
     </section>
 
@@ -116,16 +125,16 @@
 
     <section class="capabilities section-wrap" id="capabilities">
       <div class="section-heading reveal">
-        <div><p class="eyebrow">WHAT I BRING TO THE TABLE</p><h2>Capabilities<span class="period">.</span></h2></div>
+        <div><p class="eyebrow">WHAT I BRING TO THE TABLE</p><h2>My Skills &amp; Expertise<span class="period">.</span></h2></div>
         <p class="section-aside">From the first idea<br>to the final detail.</p>
       </div>
       <div class="capability-list">
-        <div class="capability-row reveal"><span>01</span><h3>Brand identity &amp; logo design</h3><p>Building recognisable visual foundations for brands.</p><b>↗</b></div>
-        <div class="capability-row reveal"><span>02</span><h3>Marketing &amp; advertising</h3><p>Creating clear, compelling campaign communication.</p><b>↗</b></div>
-        <div class="capability-row reveal"><span>03</span><h3>Social media &amp; digital design</h3><p>Designing consistent visuals for digital touchpoints.</p><b>↗</b></div>
-        <div class="capability-row reveal"><span>04</span><h3>Typography &amp; print design</h3><p>Using hierarchy, layout and detail to make messages land.</p><b>↗</b></div>
+        <article class="capability-item reveal"><div class="capability-row"><span>01</span><h3>Brand identity &amp; logo design</h3><p>Building recognisable visual foundations for brands.</p><b>↗</b></div><div class="capability-tools" aria-label="Tools for Brand identity and logo design"><span class="capability-tool">Adobe Illustrator</span><span class="capability-tool">CorelDRAW</span><span class="capability-tool">Figma</span></div></article>
+        <article class="capability-item reveal"><div class="capability-row"><span>02</span><h3>Marketing &amp; advertising</h3><p>Creating clear, compelling campaign communication.</p><b>↗</b></div><div class="capability-tools" aria-label="Tools for Marketing and advertising"><span class="capability-tool">Adobe Photoshop</span><span class="capability-tool">Adobe Illustrator</span><span class="capability-tool">Canva</span></div></article>
+        <article class="capability-item reveal"><div class="capability-row"><span>03</span><h3>Social media &amp; digital design</h3><p>Designing consistent visuals for digital touchpoints.</p><b>↗</b></div><div class="capability-tools" aria-label="Tools for Social media and digital design"><span class="capability-tool">Adobe Photoshop</span><span class="capability-tool">Canva</span><span class="capability-tool">Figma</span></div></article>
+        <article class="capability-item reveal"><div class="capability-row"><span>04</span><h3>Typography &amp; print design</h3><p>Using hierarchy, layout and detail to make messages land.</p><b>↗</b></div><div class="capability-tools" aria-label="Tools for Typography and print design"><span class="capability-tool">Adobe InDesign</span><span class="capability-tool">CorelDRAW</span><span class="capability-tool">Adobe Illustrator</span></div></article>
+        <article class="capability-item reveal"><div class="capability-row"><span>05</span><h3>Web development</h3><p>Building responsive, accessible websites and interactive digital experiences.</p><b>↗</b></div><div class="capability-tools" aria-label="Tools for Web development"><span class="capability-tool">HTML</span><span class="capability-tool">CSS</span><span class="capability-tool">JavaScript</span><span class="capability-tool">React</span><span class="capability-tool">Supabase</span></div></article>
       </div>
-      <div class="tools-block reveal"><p class="eyebrow">TOOLS OF THE TRADE</p><div class="tools-list"><span>Illustrator <i>EXPERT</i></span><span>Photoshop <i>EXPERT</i></span><span>Affinity Designer <i>EXPERT</i></span><span>After Effects <i>INTERMEDIATE</i></span><span>Figma <i>INTERMEDIATE</i></span><span>Adobe XD <i>INTERMEDIATE</i></span></div></div>
     </section>
 
     <section class="experience-section" id="experience">
@@ -138,6 +147,26 @@
           <article class="experience-item reveal"><span class="experience-date">2023 – 2024</span><div><h3>11th Base Conxept</h3><p class="role">Graphic Designer</p><ul class="experience-points"><li>Designed visual assets across multiple industries.</li><li>Ensured timely delivery of high-quality designs.</li></ul></div><span class="experience-type"></span></article>
         </div>
       </div>
+    </section>
+
+
+    <section class="dynamic-section section-wrap" id="shop">
+      <div class="section-heading reveal"><div><p class="eyebrow">BOOKS & RESOURCES</p><h2>Shop<span class="period">.</span></h2></div><p class="section-aside">Useful ideas and tools<br>to move your work forward.</p></div>
+      <div class="content-filters" id="product-filters" aria-label="Filter products">
+        <button type="button" class="active" data-filter="all">All</button><button type="button" data-filter="book">Books</button><button type="button" data-filter="material">Materials</button>
+      </div>
+      <div class="dynamic-grid" id="products-grid"></div>
+    </section>
+    <section class="dynamic-section section-wrap" id="tutorials">
+      <div class="section-heading reveal"><div><p class="eyebrow">LEARN & EXPLORE</p><h2>Tutorials<span class="period">.</span></h2></div><p class="section-aside">Notes, walkthroughs<br>and creative lessons.</p></div>
+      <div class="content-filters" id="tutorial-filters" aria-label="Filter tutorials"></div>
+      <div class="dynamic-grid" id="tutorials-grid"></div>
+    </section>
+
+    <!-- Skills and tools marquees intentionally follow Tutorials. -->
+    <section class="ticker-stage" aria-label="Skills and tools" hidden>
+      <div class="ticker ticker-blue" id="skills-ticker" aria-label="Things I do" hidden><div class="ticker-track"></div></div>
+      <div class="ticker ticker-red" id="tools-ticker" aria-label="Tools I use" hidden><div class="ticker-track"></div></div>
     </section>
 
     <section class="contact-section section-wrap" id="contact">
@@ -195,7 +224,7 @@
     </div>
     <div class="footer-bottom">
       <p>DESIGNED WITH INTENTION · © <span id="year"></span> <span id="footer-name">NOBLE IGWE</span></p>
-      <a href="#top" class="back-top">BACK TO TOP ↑</a>
+      <nav class="footer-section-links" aria-label="Portfolio sections"><a href="#shop">Shop</a><a href="#tutorials">Tutorials</a></nav><a href="#top" class="back-top">BACK TO TOP ↑</a>
     </div>
   </footer>
 
@@ -223,8 +252,19 @@
     </div>
   </dialog>
 
+
+  <dialog class="site-preview-dialog" id="site-preview" aria-label="Website preview">
+    <button type="button" class="preview-close" aria-label="Close preview">×</button>
+    <div class="preview-fallback" hidden><p>This website may not allow embedded previews.</p><a class="button button-dark preview-open" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
+    <iframe title="Website preview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </dialog>
+  <dialog class="site-preview-dialog tutorial-player" id="tutorial-player" aria-label="Tutorial video">
+    <button type="button" class="preview-close" aria-label="Close video">×</button>
+    <iframe title="Tutorial video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </dialog>
   <script src="js/script.js"></script>
   <script type="module" src="js/site-content.js"></script>
+  <script type="module" src="js/showcase.js"></script>
   <script type="module" src="js/portfolio.js"></script>
 
 </body>

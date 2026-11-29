@@ -25,6 +25,20 @@ function showMessage(node, message, isError = false) {
 }
 const slugify = text => text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
+
+// A starter library shown as checkboxes when assigning tools to an expertise.
+// Existing tools saved in Supabase are also shown, including custom tool names.
+const EXPERTISE_TOOL_LIBRARY = [
+  'Adobe Photoshop', 'Adobe Illustrator', 'Adobe InDesign', 'Adobe Premiere Pro',
+  'Adobe After Effects', 'Adobe Audition', 'Adobe Express', 'Adobe Firefly',
+  'CorelDRAW', 'Canva', 'Figma', 'FigJam', 'Framer', 'Sketch', 'Blender',
+  'Cinema 4D', 'DaVinci Resolve', 'CapCut', 'Alight Motion', 'Lottie',
+  'HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS',
+  'Node.js', 'WordPress', 'Webflow', 'Supabase', 'Git', 'GitHub', 'VS Code',
+  'ChatGPT', 'Midjourney', 'DALL·E', 'Leonardo AI', 'Ideogram', 'Google Ads',
+  'Meta Ads Manager'
+];
+
 async function uploadFile(file, prefix = '') {
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
   const path = `${prefix}${crypto.randomUUID()}-${safeName}`;
@@ -32,6 +46,17 @@ async function uploadFile(file, prefix = '') {
     .upload(path, file, { cacheControl: '31536000', upsert: false, contentType: file.type });
   if (error) throw error;
   return { path, url: supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl };
+}
+
+async function uploadToBucket(file, bucket) {
+  if (!file) return '';
+  const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
+  const path = `${crypto.randomUUID()}-${safeName}`;
+  const { error } = await supabase.storage.from(bucket).upload(path, file, {
+    cacheControl: '31536000', upsert: false, contentType: file.type
+  });
+  if (error) throw error;
+  return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 }
 
 // ---------- state ----------
@@ -57,6 +82,7 @@ document.querySelectorAll('.admin-tabs button').forEach(button => {
 function makeCrud({ root, table, eyebrow, noun, fields, filter = {}, defaults = {}, summary, beforeInsert, beforeDelete, onChange }) {
   let rows = [];
   let editing = null;
+  let selectedExpertiseTools = new Set();
 
   const form = h('form', { class: 'admin-form' });
   const controls = {};
@@ -64,7 +90,43 @@ function makeCrud({ root, table, eyebrow, noun, fields, filter = {}, defaults = 
     let control;
     if (field.type === 'textarea') control = h('textarea', { rows: field.rows || 3, maxlength: field.maxlength, placeholder: field.placeholder });
     else if (field.type === 'select') control = h('select', {}, field.options.map(([value, label]) => h('option', { value, text: label })));
-    else control = h('input', { maxlength: field.maxlength, placeholder: field.placeholder });
+    else if (field.type === 'checkbox') control = h('input', { type: 'checkbox' });
+    else if (field.type === 'file') control = h('input', { type: 'file', accept: field.accept || 'image/*' });
+    else if (field.type === 'tool-picker') {
+      control = h('div', { class: 'expertise-tool-picker' });
+      const pickerList = h('div', { class: 'expertise-tool-options', role: 'group', 'aria-label': 'Select tools for this expertise' });
+      const customInput = h('input', { type: 'text', class: 'expertise-tool-custom-input', placeholder: 'Add another tool (e.g. DaVinci Resolve)', maxlength: 70 });
+      const addCustom = h('button', { type: 'button', class: 'button button-outline expertise-tool-add', text: 'Add tool' });
+      const customRow = h('div', { class: 'expertise-tool-custom' }, customInput, addCustom);
+      const selectedCount = h('p', { class: 'expertise-tool-count', text: '0 tools selected' });
+      const renderOptions = () => {
+        const names = [...new Set([...EXPERTISE_TOOL_LIBRARY, ...selectedExpertiseTools])].sort((a,b) => a.localeCompare(b));
+        pickerList.replaceChildren(...names.map(name => {
+          const checkbox = h('input', { type: 'checkbox', value: name });
+          checkbox.checked = selectedExpertiseTools.has(name);
+          checkbox.addEventListener('change', () => {
+            if (checkbox.checked) selectedExpertiseTools.add(name);
+            else selectedExpertiseTools.delete(name);
+            selectedCount.textContent = `${selectedExpertiseTools.size} tool${selectedExpertiseTools.size === 1 ? '' : 's'} selected`;
+          });
+          return h('label', { class: 'expertise-tool-option' }, checkbox, h('span', { text: name }));
+        }));
+        selectedCount.textContent = `${selectedExpertiseTools.size} tool${selectedExpertiseTools.size === 1 ? '' : 's'} selected`;
+      };
+      addCustom.addEventListener('click', () => {
+        const names = customInput.value.split(/[\n,;]/).map(value => value.trim()).filter(Boolean);
+        if (!names.length) return;
+        names.forEach(name => selectedExpertiseTools.add(name));
+        customInput.value = '';
+        renderOptions();
+      });
+      customInput.addEventListener('keydown', event => {
+        if (event.key === 'Enter') { event.preventDefault(); addCustom.click(); }
+      });
+      control.append(h('p', { class: 'expertise-tool-help', text: 'Tick every tool you use for this expertise. You can add your own tools below, then save everything together.' }), pickerList, customRow, selectedCount);
+      control.renderOptions = renderOptions;
+    }
+    else control = h('input', { type: field.type === 'url' ? 'url' : 'text', maxlength: field.maxlength, placeholder: field.placeholder });
     if (field.required) control.required = true;
     controls[field.name] = control;
     form.append(h('label', {}, field.label, field.hint ? h('span', { class: 'field-hint', text: field.hint }) : null, control));
@@ -81,18 +143,67 @@ function makeCrud({ root, table, eyebrow, noun, fields, filter = {}, defaults = 
     h('section', { class: 'admin-panel' }, h('p', { class: 'eyebrow', text: 'YOUR CONTENT' }), h('h2', { text: `Existing ${noun}s` }), list)
   ));
 
+  async function syncExpertiseTools(previousTitle, nextTitle) {
+    const selected = [...selectedExpertiseTools];
+    const categoriesToRead = [...new Set([previousTitle, nextTitle].filter(Boolean))];
+    let existing = [];
+    if (categoriesToRead.length) {
+      const { data, error } = await supabase.from('tools').select('*').in('skill_category', categoriesToRead);
+      if (error) throw error;
+      existing = data || [];
+    }
+    const selectedKeys = new Set(selected.map(name => name.trim().toLowerCase()));
+    const kept = new Set();
+    const removeIds = [];
+    for (const row of existing) {
+      const key = row.name.trim().toLowerCase();
+      if (!selectedKeys.has(key) || kept.has(key)) removeIds.push(row.id);
+      else kept.add(key);
+    }
+    if (removeIds.length) {
+      const { error } = await supabase.from('tools').delete().in('id', removeIds);
+      if (error) throw error;
+    }
+    for (const row of existing) {
+      const key = row.name.trim().toLowerCase();
+      if (selectedKeys.has(key) && kept.has(key) && !removeIds.includes(row.id) && row.skill_category !== nextTitle) {
+        const { error } = await supabase.from('tools').update({ skill_category: nextTitle }).eq('id', row.id);
+        if (error) throw error;
+      }
+    }
+    const missing = selected.filter(name => !kept.has(name.trim().toLowerCase()));
+    if (missing.length) {
+      const { error } = await supabase.from('tools').insert(missing.map((name, index) => ({
+        name, skill_category: nextTitle, sort_order: index + 1, is_visible: true
+      })));
+      if (error) throw error;
+    }
+  }
+
   function resetForm() {
     editing = null;
     form.reset();
-    fields.forEach(f => { if (f.type === 'select') controls[f.name].selectedIndex = 0; });
+    fields.forEach(f => { if (f.type === 'select') controls[f.name].selectedIndex = 0; if (f.type === 'checkbox') controls[f.name].checked = f.defaultChecked ?? false; if (f.type === 'file') controls[f.name].value = ''; });
+    if (fields.some(f => f.type === 'tool-picker')) { selectedExpertiseTools = new Set(); controls.tools.renderOptions(); }
     formTitle.textContent = `Add a ${noun}`;
     submit.textContent = `Add ${noun}`;
     cancel.hidden = true;
   }
 
-  function startEdit(row) {
+  resetForm();
+
+  async function startEdit(row) {
     editing = row;
-    fields.forEach(f => { controls[f.name].value = row[f.name] ?? ''; });
+    fields.forEach(f => { if (f.type === 'checkbox') controls[f.name].checked = Boolean(row[f.name]); else if (f.type !== 'file' && f.type !== 'tool-picker') controls[f.name].value = f.type === 'tags' ? (row[f.name] || []).join(', ') : (row[f.name] ?? ''); });
+    if (fields.some(f => f.type === 'tool-picker')) {
+      submit.disabled = true;
+      showMessage(message, 'Loading tools for this expertise…');
+      const { data, error } = await supabase.from('tools').select('name').eq('skill_category', row.title).order('sort_order', { ascending: true });
+      if (error) { submit.disabled = false; showMessage(message, `Could not load assigned tools: ${error.message}`, true); return; }
+      selectedExpertiseTools = new Set((data || []).map(tool => tool.name));
+      controls.tools.renderOptions();
+      submit.disabled = false;
+    }
     formTitle.textContent = `Edit ${noun}`;
     submit.textContent = 'Save changes';
     cancel.hidden = false;
@@ -128,10 +239,11 @@ function makeCrud({ root, table, eyebrow, noun, fields, filter = {}, defaults = 
     rows.forEach((row, index) => {
       const [title, sub] = summary(row);
       list.append(h('article', { class: 'crud-row' },
-        h('div', {}, h('strong', { text: title }), sub ? h('small', { text: sub }) : null),
+        h('div', {}, h('strong', { text: title }), sub ? h('small', { text: sub }) : null, h('small', { text: row.is_visible === false ? 'HIDDEN' : 'VISIBLE' })), 
         h('div', { class: 'crud-actions' },
           h('button', { type: 'button', text: '↑', title: 'Move up', 'aria-label': 'Move up', disabled: index === 0, onclick: () => move(index, -1) }),
           h('button', { type: 'button', text: '↓', title: 'Move down', 'aria-label': 'Move down', disabled: index === rows.length - 1, onclick: () => move(index, 1) }),
+          ...(fields.some(f => f.name === 'is_visible') ? [h('button', { type: 'button', text: row.is_visible === false ? 'Show' : 'Hide', onclick: async () => { try { must(await supabase.from(table).update({ is_visible: row.is_visible === false }).eq('id', row.id)); await load(); } catch(error) { alert(error.message); } } })] : []),
           h('button', { type: 'button', text: 'Edit', onclick: () => startEdit(row) }),
           h('button', { type: 'button', class: 'danger', text: 'Delete', onclick: async () => {
             if (!confirm(`Delete "${title}"?`)) return;
@@ -151,18 +263,33 @@ function makeCrud({ root, table, eyebrow, noun, fields, filter = {}, defaults = 
     event.preventDefault();
     submit.disabled = true;
     const values = {};
-    fields.forEach(f => { values[f.name] = controls[f.name].value.trim(); });
+    fields.forEach(f => {
+      if (f.type === 'tool-picker') return;
+      if (f.type === 'checkbox') values[f.name] = controls[f.name].checked;
+      else if (f.type === 'file') values[f.name] = editing?.[f.name] || null;
+      else if (f.type === 'tags') values[f.name] = controls[f.name].value.split(',').map(x => x.trim()).filter(Boolean);
+      else values[f.name] = controls[f.name].value.trim();
+    });
     try {
+      for (const f of fields.filter(x => x.type === 'url')) {
+        try { const parsed = new URL(values[f.name]); if (!['http:','https:'].includes(parsed.protocol)) throw new Error(); }
+        catch { throw new Error(`Please enter a valid https:// or http:// link for ${f.label}.`); }
+      }
+      for (const f of fields.filter(x => x.type === 'file')) {
+        const file = controls[f.name].files[0];
+        if (file) values[f.name] = await uploadToBucket(file, f.bucket);
+      }
+      const previousTitle = editing?.title || '';
       if (editing) {
         must(await supabase.from(table).update(values).eq('id', editing.id));
-        showMessage(message, 'Saved.');
       } else {
         const nextOrder = rows.reduce((max, r) => Math.max(max, r.sort_order || 0), 0) + 1;
-        let record = { ...defaults, ...filter, ...values, sort_order: nextOrder };
+        let record = { is_visible: true, ...defaults, ...filter, ...values, sort_order: nextOrder };
         if (beforeInsert) record = await beforeInsert(record, rows);
         must(await supabase.from(table).insert(record));
-        showMessage(message, 'Added.');
       }
+      if (fields.some(f => f.type === 'tool-picker')) await syncExpertiseTools(previousTitle, values.title);
+      showMessage(message, editing ? 'Expertise and tools saved.' : 'Expertise and tools added.');
       resetForm();
       await load();
     } catch (error) {
@@ -242,22 +369,49 @@ const capabilityCrud = makeCrud({
   filter: { kind: 'capability' },
   fields: [
     { name: 'title', label: 'Capability', required: true, maxlength: 80, placeholder: 'e.g. Motion graphics' },
-    { name: 'description', label: 'One-line description', maxlength: 140 }
+    { name: 'description', label: 'One-line description', maxlength: 140 },
+    { name: 'tools', label: 'Tools for this expertise', type: 'tool-picker' },
+    { name: 'is_visible', label: 'Show in blue ticker', type: 'checkbox', defaultChecked: true }
   ],
   summary: row => [row.title, row.description]
 });
 
-const toolCrud = makeCrud({
-  root: $('#crud-tools'),
-  table: 'skills',
-  eyebrow: 'TOOLS',
-  noun: 'tool',
-  filter: { kind: 'tool' },
+// ---------- new showcase content ----------
+const websitesCrud = makeCrud({
+  root: $('#crud-websites'), table: 'websites', eyebrow: 'WEB PROJECT', noun: 'website',
   fields: [
-    { name: 'title', label: 'Tool', required: true, maxlength: 50, placeholder: 'e.g. Illustrator' },
-    { name: 'level', label: 'Level', type: 'select', options: [['EXPERT', 'Expert'], ['ADVANCED', 'Advanced'], ['INTERMEDIATE', 'Intermediate'], ['BEGINNER', 'Beginner']] }
-  ],
-  summary: row => [row.title, row.level]
+    { name: 'title', label: 'Website title', required: true, maxlength: 100 },
+    { name: 'description', label: 'Short description', type: 'textarea', rows: 3, maxlength: 500 },
+    { name: 'url', label: 'Live website URL', type: 'url', required: true, placeholder: 'https://example.com' },
+    { name: 'image_url', label: 'Screenshot', type: 'file', bucket: 'website-images', accept: 'image/png,image/jpeg,image/webp' },
+    { name: 'tech_tags', label: 'Tech tags (comma separated)', type: 'tags', placeholder: 'HTML, CSS, JavaScript, Supabase' },
+    { name: 'is_featured', label: 'Featured website', type: 'checkbox' },
+    { name: 'is_visible', label: 'Visible on website', type: 'checkbox', defaultChecked: true }
+  ], summary: row => [row.title, row.url]
+});
+
+const productsCrud = makeCrud({
+  root: $('#crud-products'), table: 'products', eyebrow: 'SHOP PRODUCT', noun: 'product',
+  fields: [
+    { name: 'title', label: 'Product title', required: true, maxlength: 100 },
+    { name: 'description', label: 'Description', type: 'textarea', rows: 3, maxlength: 500 },
+    { name: 'cover_url', label: 'Cover image', type: 'file', bucket: 'product-images', accept: 'image/png,image/jpeg,image/webp' },
+    { name: 'product_type', label: 'Product type', type: 'select', options: [['book','Book'],['material','Material']] },
+    { name: 'price_text', label: 'Optional price text', maxlength: 40, placeholder: '₦5,000' },
+    { name: 'buy_url', label: 'Buy URL', type: 'url', required: true, placeholder: 'https://selar.com/...' },
+    { name: 'is_visible', label: 'Visible on website', type: 'checkbox', defaultChecked: true }
+  ], summary: row => [row.title, `${row.product_type || ''} · ${row.price_text || 'No price'}`]
+});
+const tutorialsCrud = makeCrud({
+  root: $('#crud-tutorials'), table: 'tutorials', eyebrow: 'TUTORIAL LINK', noun: 'tutorial',
+  fields: [
+    { name: 'title', label: 'Tutorial title', required: true, maxlength: 100 },
+    { name: 'description', label: 'Description', type: 'textarea', rows: 3, maxlength: 500 },
+    { name: 'video_url', label: 'Video URL', type: 'url', required: true, placeholder: 'https://youtube.com/watch?v=...' },
+    { name: 'thumbnail_url', label: 'Optional thumbnail image', type: 'file', bucket: 'tutorial-thumbnails', accept: 'image/png,image/jpeg,image/webp' },
+    { name: 'category', label: 'Category / tag', maxlength: 60, placeholder: 'Branding, Photoshop, Web design...' },
+    { name: 'is_visible', label: 'Visible on website', type: 'checkbox', defaultChecked: true }
+  ], summary: row => [row.title, row.category || row.video_url]
 });
 
 // ---------- work (pieces) ----------
@@ -527,7 +681,7 @@ $('#site-form').addEventListener('submit', async event => {
 // ---------- sign in / out ----------
 async function loadAll() {
   await categoryCrud.load();
-  await Promise.all([refreshProjects(), experienceCrud.load(), capabilityCrud.load(), toolCrud.load(), loadSite()]);
+  await Promise.all([refreshProjects(), experienceCrud.load(), capabilityCrud.load(), websitesCrud.load(), productsCrud.load(), tutorialsCrud.load(), loadSite()]);
   await categoryCrud.load(); // refresh piece counts now that projects are loaded
 }
 
