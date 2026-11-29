@@ -470,3 +470,11 @@ html.no-scroll{overflow:hidden}
 .work-websites-block{margin-top:68px;padding-top:38px;border-top:1px solid var(--line)}
 .work-subheading{margin-bottom:26px}
 .work-subheading h3{font:600 clamp(30px,4vw,46px)/1 var(--display);letter-spacing:-.065em;color:#fff;margin:12px 0 0}
+
+#work,
+#shop,
+#tutorials,
+#experience,
+#contact {
+  scroll-margin-top: 100px;
+}
