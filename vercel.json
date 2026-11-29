@@ -1,30 +1,31 @@
+
 {
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
     {
       "source": "/home",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/projects",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/collections",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/tutorials",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/experience",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/contact",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }
