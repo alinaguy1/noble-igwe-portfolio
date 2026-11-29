@@ -326,87 +326,113 @@
   <script type="module" src="/js/showcase.js"></script>
   <script type="module" src="/js/portfolio.js"></script>
 
-  <script>
-    (() => {
-      const routes = {
-        "/": null,
-        "/home": null,
-        "/projects": "work",
-        "/collections": "shop",
-        "/tutorials": "tutorials",
-        "/experience": "experience",
-        "/contact": "contact"
-      };
+ 
+<script>
+(() => {
+  const routes = {
+    "/": null,
+    "/home": null,
+    "/projects": "work",
+    "/collections": "shop",
+    "/tutorials": "tutorials",
+    "/experience": "experience",
+    "/contact": "contact"
+  };
 
-      function normalisePath(path) {
-        return path.length > 1 && path.endsWith("/")
-          ? path.slice(0, -1)
-          : path;
-      }
+  function normalisePath(path) {
+    return path.length > 1 && path.endsWith("/")
+      ? path.slice(0, -1)
+      : path;
+  }
 
-      function navigateToRoute(path, updateHistory = false, smooth = true) {
-        path = normalisePath(path);
-        if (!Object.prototype.hasOwnProperty.call(routes, path)) return;
+  function scrollToRoute(path, updateHistory = false) {
+    path = normalisePath(path);
 
-        if (updateHistory && normalisePath(window.location.pathname) !== path) {
-          history.pushState({}, "", path);
-        }
+    if (!(path in routes)) return;
 
-        const sectionId = routes[path];
-        if (!sectionId) {
-          window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
-          return;
-        }
+    if (updateHistory) {
+      history.pushState({}, "", path);
+    }
 
-        const section = document.getElementById(sectionId);
-        if (section) {
-          section.scrollIntoView({
-            behavior: smooth ? "smooth" : "auto",
-            block: "start"
-          });
-        }
-      }
+    const sectionId = routes[path];
 
-      document.addEventListener("click", (event) => {
-        const link = event.target.closest("a[data-route]");
-        if (!link) return;
-
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
-            (link.target && link.target !== "_self")) return;
-
-        const destination = new URL(link.href, window.location.origin);
-        if (destination.origin !== window.location.origin) return;
-
-        const path = normalisePath(destination.pathname);
-        if (!Object.prototype.hasOwnProperty.call(routes, path)) return;
-
-        event.preventDefault();
-        navigateToRoute(path, true, true);
-
-        const menuToggle = document.querySelector(".menu-toggle");
-        const mainNav = document.querySelector(".main-nav");
-        if (menuToggle && mainNav) {
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.setAttribute("aria-label", "Open navigation");
-          mainNav.classList.remove("is-open", "open", "active");
-        }
+    if (!sectionId) {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
       });
+      return;
+    }
 
-      window.addEventListener("popstate", () => {
-        navigateToRoute(window.location.pathname, false, true);
+    const section = document.getElementById(sectionId);
+
+    if (section) {
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
       });
+    }
+  }
 
-      function loadCurrentRoute() {
-        navigateToRoute(window.location.pathname, false, false);
-      }
+  // Handle navigation clicks within the homepage
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[data-route]");
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", loadCurrentRoute, { once: true });
-      } else {
-        requestAnimationFrame(loadCurrentRoute);
-      }
-    })();
-  </script>
+    if (!link) return;
+
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      (link.target && link.target !== "_self")
+    ) return;
+
+    const destination = new URL(link.href, location.origin);
+
+    if (destination.origin !== location.origin) return;
+
+    const path = normalisePath(destination.pathname);
+
+    if (!(path in routes)) return;
+
+    event.preventDefault();
+
+    scrollToRoute(path, true);
+
+    // Close mobile navigation
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      mainNav.classList.remove("is-open", "open", "active");
+    }
+  });
+
+  // Handle browser back and forward buttons
+  window.addEventListener("popstate", () => {
+    scrollToRoute(location.pathname);
+  });
+
+  // Handle direct visits and navigation from other pages
+  function initialiseRoute() {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        scrollToRoute(location.pathname);
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialiseRoute);
+  } else {
+    initialiseRoute();
+  }
+})();
+</script>
+
 
 </body>
 </html>
