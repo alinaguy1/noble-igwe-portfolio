@@ -327,111 +327,127 @@
   <script type="module" src="/js/portfolio.js"></script>
 
  
-<script>
-(() => {
-  const routes = {
-    "/": null,
-    "/home": null,
-    "/projects": "work",
-    "/collections": "shop",
-    "/tutorials": "tutorials",
-    "/experience": "experience",
-    "/contact": "contact"
-  };
 
-  function normalisePath(path) {
-    return path.length > 1 && path.endsWith("/")
-      ? path.slice(0, -1)
-      : path;
-  }
+  <script>
+  (() => {
+    const routes = {
+      "/": null,
+      "/home": null,
+      "/projects": "work",
+      "/collections": "shop",
+      "/tutorials": "tutorials",
+      "/experience": "experience",
+      "/contact": "contact"
+    };
 
-  function scrollToRoute(path, updateHistory = false) {
-    path = normalisePath(path);
+    const normalise = path =>
+      path.length > 1 && path.endsWith("/")
+        ? path.slice(0, -1)
+        : path;
 
-    if (!(path in routes)) return;
+    function scrollToSection(path, smooth = false) {
+      path = normalise(path);
 
-    if (updateHistory) {
-      history.pushState({}, "", path);
-    }
+      if (!(path in routes)) return;
 
-    const sectionId = routes[path];
+      const sectionId = routes[path];
 
-    if (!sectionId) {
+      if (!sectionId) {
+        window.scrollTo({
+          top: 0,
+          behavior: smooth ? "smooth" : "instant"
+        });
+        return;
+      }
+
+      const section = document.getElementById(sectionId);
+
+      if (!section) {
+        console.warn("Section not found:", sectionId);
+        return;
+      }
+
+      const header = document.querySelector(".site-header");
+      const headerHeight = header ? header.offsetHeight : 0;
+
+      const position =
+        section.getBoundingClientRect().top +
+        window.scrollY -
+        headerHeight -
+        20;
+
       window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-      return;
-    }
-
-    const section = document.getElementById(sectionId);
-
-    if (section) {
-      section.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+        top: Math.max(0, position),
+        behavior: smooth ? "smooth" : "instant"
       });
     }
-  }
 
-  // Handle navigation clicks within the homepage
-  document.addEventListener("click", event => {
-    const link = event.target.closest("a[data-route]");
+    // Handle navigation clicks on the homepage
+    document.addEventListener("click", event => {
+      const link = event.target.closest("a");
 
-    if (!link) return;
+      if (!link) return;
 
-    if (
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      (link.target && link.target !== "_self")
-    ) return;
+      if (
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        (link.target && link.target !== "_self")
+      ) return;
 
-    const destination = new URL(link.href, location.origin);
+      const url = new URL(link.href, window.location.origin);
 
-    if (destination.origin !== location.origin) return;
+      if (url.origin !== window.location.origin) return;
 
-    const path = normalisePath(destination.pathname);
+      const path = normalise(url.pathname);
 
-    if (!(path in routes)) return;
+      if (!(path in routes)) return;
 
-    event.preventDefault();
+      event.preventDefault();
 
-    scrollToRoute(path, true);
+      if (normalise(location.pathname) !== path) {
+        history.pushState({}, "", path);
+      }
 
-    // Close mobile navigation
-    const menuToggle = document.querySelector(".menu-toggle");
-    const mainNav = document.querySelector(".main-nav");
+      scrollToSection(path, true);
 
-    if (menuToggle && mainNav) {
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation");
-      mainNav.classList.remove("is-open", "open", "active");
-    }
-  });
+      const menuToggle = document.querySelector(".menu-toggle");
+      const mainNav = document.querySelector(".main-nav");
 
-  // Handle browser back and forward buttons
-  window.addEventListener("popstate", () => {
-    scrollToRoute(location.pathname);
-  });
-
-  // Handle direct visits and navigation from other pages
-  function initialiseRoute() {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        scrollToRoute(location.pathname);
-      });
+      if (menuToggle && mainNav) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        mainNav.classList.remove("is-open", "open", "active");
+      }
     });
-  }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialiseRoute);
-  } else {
-    initialiseRoute();
-  }
-})();
-</script>
+    // Browser back and forward
+    window.addEventListener("popstate", () => {
+      scrollToSection(location.pathname, true);
+    });
+
+    // Handle direct visits and navigation from about.html
+    function initialiseRoute() {
+      const path = normalise(location.pathname);
+
+      if (!(path in routes)) return;
+
+      // Repeat after page resources and layout have settled.
+      scrollToSection(path, false);
+
+      setTimeout(() => scrollToSection(path, false), 300);
+      setTimeout(() => scrollToSection(path, false), 900);
+    }
+
+    if (document.readyState === "complete") {
+      initialiseRoute();
+    } else {
+      window.addEventListener("load", initialiseRoute, { once: true });
+    }
+  })();
+  </script>
+
 
 
 </body>
