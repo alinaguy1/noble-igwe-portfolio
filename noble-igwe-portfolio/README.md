@@ -22,3 +22,7 @@ You can deploy this static site on GitHub Pages or Netlify:
 - Netlify: drag the extracted project folder into Netlify Drop, or connect a Git repository.
 
 No build step or package installation is required.
+
+
+## Portfolio upgrades
+See `ADMIN-SETUP.md` and run `admin/portfolio-upgrades.sql` in your existing Supabase project before deploying the upgraded files. This adds the skills/tools marquees, website showcase, shop products and tutorial links without replacing the existing dashboard or Supabase client.

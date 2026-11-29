@@ -138,6 +138,9 @@
           Skills &amp; tools
         </button>
 
+        <button type="button" data-tab="websites">Websites</button>
+        <button type="button" data-tab="products">Products</button>
+        <button type="button" data-tab="tutorials">Tutorials</button>
         <button type="button" data-tab="site">
           Site content
         </button>
@@ -328,16 +331,17 @@
 
         <p class="admin-muted admin-intro">
           “Capabilities” are the numbered rows under
-          “What I bring to the table”.
-          “Tools” are the software list with a skill level.
+          “What I bring to the table”. Select all tools for each expertise in its editor and save them together. Tools remain linked to that expertise and appear beneath it on your website.
         </p>
 
         <div id="crud-capabilities"></div>
 
-        <div id="crud-tools"></div>
-
       </section>
 
+
+      <section class="admin-tab" id="tab-websites" hidden><p class="admin-muted admin-intro">Add live websites, screenshots, tech tags and featured status.</p><div id="crud-websites"></div></section>
+      <section class="admin-tab" id="tab-products" hidden><p class="admin-muted admin-intro">Manage books, templates and other resources available to buy.</p><div id="crud-products"></div></section>
+      <section class="admin-tab" id="tab-tutorials" hidden><p class="admin-muted admin-intro">Paste a video link. YouTube and Vimeo links open in an embedded player; other links open in a new tab.</p><div id="crud-tutorials"></div></section>
 
       <!-- SITE CONTENT -->
       <section class="admin-tab" id="tab-site" hidden>
