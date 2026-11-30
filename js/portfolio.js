@@ -233,6 +233,17 @@ if (loaded) {
     setupCard(card, byCategory[cat.slug]);
   });
   document.querySelector('#work-note').hidden = true;
+
+  // Allow search results to deep-link to the exact project inside its category.
+  const requestedProject = new URLSearchParams(location.search).get('project');
+  if (requestedProject) {
+    const category = categories.find(cat => (byCategory[cat.slug] || []).some(project => String(project.id) === requestedProject));
+    if (category) {
+      const projectIndex = byCategory[category.slug].findIndex(project => String(project.id) === requestedProject);
+      openCategory(category.slug);
+      if (projectIndex >= 0) openLightbox(projectIndex);
+    }
+  }
 } else {
   categories = [...cardGrid.querySelectorAll('.cat-card')].map(card => ({
     slug: card.dataset.category, name: card.dataset.name, blurb: card.dataset.blurb, fit: card.dataset.fit

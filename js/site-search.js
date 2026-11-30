@@ -66,7 +66,7 @@ if (header) {
       const pattern = `%${safe}%`;
       const [contentResult, projectResult] = await Promise.all([
         db.from('content_items').select('title,slug,excerpt,body,content_type').eq('status', 'published').or(`title.ilike.${pattern},excerpt.ilike.${pattern},body.ilike.${pattern}`).limit(20),
-        db.from('portfolio_projects').select('title,description,category').eq('published', true).or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`).limit(20)
+        db.from('portfolio_projects').select('id,title,description,category').eq('published', true).or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`).limit(20)
       ]);
       if (currentRequest !== requestId) return;
 
@@ -74,11 +74,11 @@ if (header) {
       if (!contentResult.error) {
         (contentResult.data || []).forEach(item => {
           const prefix = ({ journal: 'journal', resource: 'resources', collection: 'resources', service: 'services' })[item.content_type] || 'journal';
-          links.push({ title: item.title, description: item.excerpt || item.body, url: `/${prefix}/${encodeURIComponent(item.slug || '')}` });
+          if (item.slug) links.push({ title: item.title, description: item.excerpt || item.body, url: `/${prefix}/${encodeURIComponent(item.slug)}${item.content_type === 'collection' ? '?type=collection' : ''}` });
         });
       }
       if (!projectResult.error) {
-        (projectResult.data || []).forEach(item => links.push({ title: item.title, description: item.description || item.category, url: '/#work' }));
+        (projectResult.data || []).forEach(item => links.push({ title: item.title, description: item.description || item.category, url: `/?project=${encodeURIComponent(item.id)}#work` }));
       }
 
       results.replaceChildren();
