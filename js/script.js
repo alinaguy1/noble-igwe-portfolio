@@ -72,7 +72,7 @@ document.querySelectorAll('[data-placeholder-link]').forEach(link => {
   if (!nav) return;
 
   const links = [...nav.querySelectorAll('a[href]')];
-  const cleanPath = value => value.replace(/\\/$/, '') || '/';
+  const cleanPath = value => value.replace(/\/$/, '') || '/';
   const currentPath = cleanPath(window.location.pathname);
   const isHome = currentPath === '/';
 
