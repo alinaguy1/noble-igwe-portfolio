@@ -604,3 +604,26 @@ html.no-scroll{overflow:hidden}
 
 .work-empty-state{margin:28px 0 10px;padding:28px 0;border-top:1px solid var(--line);color:#888;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .work-empty-state[hidden]{display:none}
+
+
+/* Compact editorial carousel in the space beside the homepage about statement. */
+.about-label{min-width:0}
+.about-carousel{position:relative;width:100%;min-height:330px;max-width:330px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#101010,#070707);isolation:isolate}
+.about-carousel::before{content:"";position:absolute;width:230px;height:230px;right:-105px;top:-105px;border:1px solid rgba(0,151,220,.28);border-radius:50%;box-shadow:0 0 0 24px rgba(0,151,220,.025),0 0 0 48px rgba(0,151,220,.02);pointer-events:none}
+.about-carousel-track{position:relative;min-height:280px}
+.about-slide{position:absolute;inset:0;padding:23px 22px 20px;display:flex;flex-direction:column;align-items:flex-start;opacity:0;transform:translateX(18px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+.about-slide.is-active{position:relative;opacity:1;transform:translateX(0);pointer-events:auto}
+.about-slide-index,.about-slide-kicker,.about-carousel-status{font:9px var(--mono);letter-spacing:.12em;color:#8d8d8d}
+.about-slide-mark{display:block;margin:30px 0 22px;color:var(--blue);font:italic 500 76px/.85 var(--serif);letter-spacing:-.1em}
+.about-slide-mark.mark-layout{font:500 78px/.8 var(--display);color:var(--red)}
+.about-slide-mark.mark-type{font:500 70px/.8 var(--display);letter-spacing:-.12em}
+.about-slide-kicker{margin:0 0 10px;color:var(--red)}
+.about-slide h3{margin:0;font:600 clamp(26px,3vw,38px)/.98 var(--display);letter-spacing:-.065em;color:#fff}
+.about-slide h3 em{font:italic 400 1em var(--serif);color:var(--blue)}
+.about-slide-line{width:46px;height:2px;margin-top:23px;background:var(--red)}
+.about-carousel-controls{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line)}
+.about-carousel-controls>div{display:flex;gap:7px}
+.about-carousel-controls button{width:32px;height:30px;border:1px solid var(--line);background:transparent;color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+.about-carousel-controls button:hover,.about-carousel-controls button:focus-visible{background:var(--blue);border-color:var(--blue);outline:none}
+@media(max-width:800px){.about-carousel{max-width:none;min-height:270px}.about-carousel-track{min-height:220px}.about-slide{padding:20px}.about-slide-mark{margin:18px 0 16px}}
+@media(prefers-reduced-motion:reduce){.about-slide,.about-carousel-controls button{transition:none!important}}
