@@ -18,14 +18,6 @@
       "destination": "/index.html"
     },
     {
-      "source": "/journal",
-      "destination": "/listing.html?type=journal"
-    },
-    {
-      "source": "/resources",
-      "destination": "/listing.html?type=resources"
-    },
-    {
       "source": "/collections",
       "destination": "/listing.html?type=resources"
     },
