@@ -113,7 +113,10 @@ function makeTile(item, indexInCategory) {
   img.loading = 'lazy';
   img.decoding = 'async';
   tile.append(img, el('span', 'cv-cap', item.title.toUpperCase()));
-  tile.addEventListener('click', () => openProjectFolder(indexInCategory));
+  tile.addEventListener('click', () => {
+    if (item.display_mode === 'folder') openProjectFolder(indexInCategory);
+    else openLightbox(indexInCategory);
+  });
   return tile;
 }
 
@@ -377,7 +380,7 @@ if (supabase) {
     const [cats, projects] = await Promise.all([
       supabase.from('categories').select('slug,name,blurb,fit,sort_order').order('sort_order', { ascending: true }),
       supabase.from('portfolio_projects')
-        .select('id,title,category,year,client,description,image_url,featured,role,tools,project_url,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome')
+        .select('id,title,category,year,client,description,image_url,featured,role,tools,project_url,display_mode,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome')
         .eq('published', true)
         .order('created_at', { ascending: false })
     ]);
@@ -430,7 +433,9 @@ if (loaded) {
           if (!view.open) {
             try { view.showModal(); } catch (_) { view.setAttribute('open', ''); }
           }
-          openLightbox(projectIndex);
+          const requested = byCategory[category.slug][projectIndex];
+          if (requested.display_mode === 'folder') openProjectFolder(projectIndex);
+          else openLightbox(projectIndex);
         });
       }
     } else {
