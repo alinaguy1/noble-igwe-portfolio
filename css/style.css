@@ -478,3 +478,15 @@ html.no-scroll{overflow:hidden}
 #contact {
   scroll-margin-top: 100px;
 }
+/* Link to the dedicated, curated work index. */
+.selected-work-link{display:flex;justify-content:flex-end;margin:28px 0 0}
+.selected-work-link .text-link{display:inline-flex;align-items:center;gap:10px}
+
+/* About page proof points */
+.about-stats-section{background:var(--panel);border-block:1px solid var(--line);padding:clamp(38px,6vw,76px) 0}
+.about-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.about-stat{display:flex;flex-direction:column;gap:10px;padding:8px 0}
+.about-stat-number{display:flex;align-items:baseline;gap:3px;font:800 clamp(48px,7vw,88px)/.95 var(--display);letter-spacing:-.075em;color:#fff;font-variant-numeric:tabular-nums}
+.about-stat-number span{font:500 .48em var(--serif);color:var(--blue);letter-spacing:-.03em}
+.about-stat-label{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#bdbdbd}
+@media(max-width:600px){.about-stats-grid{grid-template-columns:1fr;gap:22px}.about-stat{border-bottom:1px solid var(--line);padding-bottom:20px}.about-stat:last-child{border-bottom:0;padding-bottom:0}.about-stat-number{font-size:62px}}
