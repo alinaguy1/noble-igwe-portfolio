@@ -1,4 +1,3 @@
-
 {
   "cleanUrls": true,
   "trailingSlash": false,
@@ -8,12 +7,44 @@
       "destination": "/"
     },
     {
-      "source": "/projects",
-      "destination": "/"
+      "source": "/journal",
+      "destination": "/listing.html"
+    },
+    {
+      "source": "/resources",
+      "destination": "/listing.html"
     },
     {
       "source": "/collections",
-      "destination": "/"
+      "destination": "/listing.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/listing.html"
+    },
+    {
+      "source": "/journal/:slug",
+      "destination": "/entry.html"
+    },
+    {
+      "source": "/resources/:slug",
+      "destination": "/entry.html"
+    },
+    {
+      "source": "/collections/:slug",
+      "destination": "/entry.html"
+    },
+    {
+      "source": "/services/:slug",
+      "destination": "/entry.html"
+    },
+    {
+      "source": "/work/:slug",
+      "destination": "/project.html?slug=:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://otrapjdbivjeiztfpzxr.supabase.co/functions/v1/sitemap"
     },
     {
       "source": "/tutorials",

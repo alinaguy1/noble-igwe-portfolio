@@ -17,6 +17,7 @@
   <!-- Main and admin styles -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="admin/admin.css">
+<link rel="stylesheet" href="/css/platform.css">
 </head>
 
 <body class="admin-body">
@@ -28,15 +29,8 @@
 
       <!-- Same logo used on index.html -->
       <a class="wordmark" href="index.html" aria-label="Noble Igwe home">
-        <span class="wm-text">NI<span>.</span></span>
-        <img
-          class="logo-img"
-          src="assets/images/logo.svg"
-          alt=""
-          hidden
-          onload="this.hidden=false;this.previousElementSibling.hidden=true"
-        >
-      </a>
+      <span class="wm-text" hidden>NI<span>.</span></span><img class="logo-img" src="/assets/images/logo.svg" alt="Noble Igwe logo" onerror="this.hidden=true;this.previousElementSibling.hidden=false">
+    </a>
 
       <div>
         PRIVATE ADMIN AREA
@@ -122,6 +116,7 @@
       <!-- DASHBOARD NAVIGATION -->
       <nav class="admin-tabs" aria-label="Dashboard sections">
 
+        <button type="button" data-tab="overview">Overview</button>
         <button type="button" class="active" data-tab="work">
           Work
         </button>
@@ -141,12 +136,18 @@
         <button type="button" data-tab="websites">Websites</button>
         <button type="button" data-tab="products">Products</button>
         <button type="button" data-tab="tutorials">Tutorials</button>
+        <button type="button" data-tab="content">Content library</button>
+        <button type="button" data-tab="inquiries">Inquiries</button>
+        <button type="button" data-tab="feedback">Feedback</button>
+        <button type="button" data-tab="analytics">Analytics</button>
         <button type="button" data-tab="site">
           Site content
         </button>
 
       </nav>
 
+
+      <section class="admin-tab platform-admin" id="tab-overview" hidden><p class="admin-muted admin-intro">A quick view of your published content and incoming messages.</p><div id="platform-overview"></div></section>
 
       <!-- WORK -->
       <section class="admin-tab" id="tab-work">
@@ -223,6 +224,11 @@
 
 
               <label>
+                Display order
+                <input id="project-sort-order" type="number" value="0">
+              </label>
+
+              <label>
                 Short description
                 <textarea
                   id="project-description"
@@ -232,6 +238,56 @@
                 ></textarea>
               </label>
 
+
+              <label>
+                My role (optional)
+                <input id="project-role" maxlength="120" placeholder="e.g. Brand identity and art direction">
+              </label>
+
+              <label>
+                Tools and technologies (comma-separated)
+                <input id="project-tools" maxlength="300" placeholder="e.g. Illustrator, Photoshop, Figma">
+              </label>
+
+              <label>
+                Project URL (optional)
+                <input id="project-url" type="url" placeholder="https://...">
+              </label>
+
+              <label>
+                Case study overview (optional)
+                <textarea id="project-overview" rows="3" maxlength="2000" placeholder="Background and project objectives"></textarea>
+              </label>
+
+              <label>
+                Creative challenge
+                <textarea id="project-challenge" rows="3" maxlength="2000"></textarea>
+              </label>
+
+              <label>
+                Creative approach
+                <textarea id="project-approach" rows="3" maxlength="2000"></textarea>
+              </label>
+
+              <label>
+                Design process
+                <textarea id="project-process" rows="3" maxlength="3000"></textarea>
+              </label>
+
+              <label>
+                Final outcome
+                <textarea id="project-outcome" rows="3" maxlength="2000"></textarea>
+              </label>
+
+              <label class="admin-check">
+                <input id="project-selected" type="checkbox">
+                Include in Selected Projects
+              </label>
+
+              <label class="admin-check">
+                <input id="project-case-study" type="checkbox">
+                Publish a detailed case study
+              </label>
 
               <label>
                 Images — select as many as you like
@@ -343,6 +399,14 @@
       <section class="admin-tab" id="tab-products" hidden><p class="admin-muted admin-intro">Manage books, templates and other resources available to buy.</p><div id="crud-products"></div></section>
       <section class="admin-tab" id="tab-tutorials" hidden><p class="admin-muted admin-intro">Paste a video link. YouTube and Vimeo links open in an embedded player; other links open in a new tab.</p><div id="crud-tutorials"></div></section>
 
+      <section class="admin-tab platform-admin" id="tab-content" hidden>
+        <p class="admin-muted admin-intro">Manage Journal entries, Resources, Collections, Services, Testimonials, Milestones and Currently Exploring items from one place.</p>
+        <div id="platform-content-manager"></div>
+      </section>
+      <section class="admin-tab platform-admin" id="tab-inquiries" hidden><p class="admin-muted admin-intro">Project enquiries submitted by visitors. Contact details are visible only to the administrator.</p><div id="platform-inquiries"></div></section>
+      <section class="admin-tab platform-admin" id="tab-feedback" hidden><p class="admin-muted admin-intro">Review public feedback before it appears on the website.</p><div id="platform-feedback"></div></section>
+      <section class="admin-tab platform-admin" id="tab-analytics" hidden><p class="admin-muted admin-intro">Privacy-conscious, first-party events recorded by the website. Counts reflect tracked events only.</p><div id="platform-analytics"></div></section>
+
       <!-- SITE CONTENT -->
       <section class="admin-tab" id="tab-site" hidden>
 
@@ -352,6 +416,7 @@
           where a hint says so.
         </p>
 
+        <div class="admin-panel platform-admin" style="margin-bottom:20px"><label>Private project inquiry notification email<input id="private-inquiry-email" type="email" placeholder="you@example.com"></label><button type="button" id="save-private-inquiry-email">Save private notification email</button><p id="private-email-status" class="platform-status" role="status"></p></div>
         <form id="site-form" class="admin-form site-form">
 
           <div id="site-fields"></div>
@@ -414,11 +479,24 @@
       </label>
 
 
+      <label>Display order<input name="sort_order" type="number" value="0"></label>
+
       <label>
         Short description
         <textarea name="description" rows="4" maxlength="600"></textarea>
       </label>
 
+      <label>Replace cover image (optional)<input name="cover_file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <label>My role<input name="role" maxlength="120"></label>
+      <label>Tools and technologies (comma-separated)<input name="tools" maxlength="300"></label>
+      <label>Project URL<input name="project_url" type="url"></label>
+      <label>Case study overview<textarea name="case_study_overview" rows="3" maxlength="2000"></textarea></label>
+      <label>Creative challenge<textarea name="case_study_challenge" rows="3" maxlength="2000"></textarea></label>
+      <label>Creative approach<textarea name="case_study_approach" rows="3" maxlength="2000"></textarea></label>
+      <label>Design process<textarea name="case_study_process" rows="3" maxlength="3000"></textarea></label>
+      <label>Final outcome<textarea name="case_study_outcome" rows="3" maxlength="2000"></textarea></label>
+      <label class="admin-check"><input name="is_selected" type="checkbox"> Include in Selected Projects</label>
+      <label class="admin-check"><input name="case_study_enabled" type="checkbox"> Publish detailed case study</label>
 
       <div class="admin-dialog-actions">
 
@@ -443,5 +521,6 @@
   <!-- ADMIN JAVASCRIPT -->
   <script type="module" src="admin/admin.js"></script>
 
+<script type="module" src="/js/admin-platform.js"></script>
 </body>
 </html>

@@ -61,6 +61,7 @@
     }
   }
   </script>
+<link rel="stylesheet" href="/css/platform.css">
 </head>
 
 <body>
@@ -70,9 +71,7 @@
   <header class="site-header" id="top">
 
     <a class="wordmark" href="/" aria-label="Noble Igwe home">
-      <span class="wm-text">NI<span>.</span></span>
-      <img class="logo-img" src="/assets/images/logo.svg" alt="" hidden
-        onload="this.hidden=false;this.previousElementSibling.hidden=true">
+      <span class="wm-text" hidden>NI<span>.</span></span><img class="logo-img" src="/assets/images/logo.svg" alt="Noble Igwe logo" onerror="this.hidden=true;this.previousElementSibling.hidden=false">
     </a>
 
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
@@ -84,8 +83,8 @@
       <a href="/about" class="is-current">About</a>
       <a href="/">Home</a>
       <a href="/projects">Projects</a>
-      <a href="/collections">Collections</a>
-      <a href="/tutorials">Tutorials</a>
+      <a href="/collections">Library</a>
+      <a href="/about#experience">Experience</a>
       <a href="/contact" class="nav-cta">Contact <span>↗</span></a>
     </nav>
 
@@ -170,15 +169,32 @@
 
   </main>
 
+  <section class="about-stats-section" aria-label="Professional highlights">
+    <div class="section-wrap about-stats-grid">
+      <article class="about-stat">
+        <strong class="about-stat-number" data-about-counter="about_stat_projects" data-target="200" aria-label="200 plus">0<span>+</span></strong>
+        <span class="about-stat-label">Projects completed</span>
+      </article>
+      <article class="about-stat">
+        <strong class="about-stat-number" data-about-counter="about_stat_clients" data-target="50" aria-label="50 plus">0<span>+</span></strong>
+        <span class="about-stat-label">Satisfied clients</span>
+      </article>
+      <article class="about-stat">
+        <strong class="about-stat-number" data-about-counter="about_stat_years" data-target="5" aria-label="5 plus">0<span>+</span></strong>
+        <span class="about-stat-label">Years of experience</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="experience-section" id="experience"><div class="section-wrap experience-inner"><div class="section-heading"><div><p class="eyebrow">WHERE I’VE MADE AN IMPACT</p><h2>Experience<span class="period">.</span></h2></div><p class="section-aside">Creative work shaped<br>by real-world needs.</p></div><div class="experience-list"></div></div></section>
+  <section class="platform-page" id="about-milestones"><p class="eyebrow">MILESTONES &amp; MOMENTS</p><h2 class="platform-title">A few things<br><em>along the way.</em></h2><div id="about-milestone-grid" class="platform-grid"></div></section>
   <footer class="site-footer section-wrap">
 
     <div class="footer-top">
 
       <a class="wordmark" href="/">
-        <span class="wm-text">NI<span>.</span></span>
-        <img class="logo-img" src="/assets/images/logo.svg" alt="" hidden
-          onload="this.hidden=false;this.previousElementSibling.hidden=true">
-      </a>
+      <span class="wm-text" hidden>NI<span>.</span></span><img class="logo-img" src="/assets/images/logo.svg" alt="Noble Igwe logo" onerror="this.hidden=true;this.previousElementSibling.hidden=false">
+    </a>
 
       <nav class="footer-links" aria-label="Social media links">
 
@@ -236,5 +252,6 @@
   <script src="/js/script.js"></script>
   <script type="module" src="/js/site-content.js"></script>
 
+<script type="module" src="/js/about-platform.js"></script><script type="module" src="/js/analytics.js"></script><script type="module" src="/js/site-search.js"></script>
 </body>
 </html>

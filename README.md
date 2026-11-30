@@ -1,28 +1,32 @@
-# Noble Igwe Portfolio
+# Noble Igwe — Personal Creative Platform
 
-A responsive editorial-minimalist portfolio built with HTML, CSS and vanilla JavaScript.
+A responsive, editorial-style personal website built on the existing HTML, CSS and vanilla JavaScript architecture with Supabase for content, authentication and storage. The existing visual identity, portfolio records, categories, admin authentication and clean URL approach are retained.
 
-## Run locally
-1. Extract the ZIP file.
-2. Open `index.html` in a browser. For best results, use a local development server such as VS Code Live Server.
+## Project contents
 
-## Before publishing — important personalisation checklist
-- The four category cards show sample artwork until you upload real work through `/admin.html` (see ADMIN-SETUP.md).
-- Add your photo as `assets/images/noble-igwe.jpg` and your logo as `assets/images/logo.svg`.
-- Confirm your professional experience titles, dates and descriptions.
-- Replace `hello@nobleigwe.com` with your preferred public email if needed.
-- Replace the LinkedIn, Instagram and WhatsApp placeholder links with your actual profile/contact URLs.
-- Add your CV PDF to `assets/documents/` and add a visible download link in the navigation or contact section.
-- Add a real form service (such as Formspree or Netlify Forms) if you want an on-page contact form. The current contact CTA opens the visitor's email app.
-- Update the page title, meta description and Open Graph details if your positioning changes.
+- `index.html`, `about.html`, `projects.html`: public portfolio pages.
+- `listing.html`, `entry.html`, `project.html`: reusable clean-URL templates for dynamic content and project details.
+- `admin.html`: central content and website management dashboard.
+- `admin/full-platform.sql`: consolidated additive migration for selected projects, case studies, content library, inquiries, moderation, analytics, private admin settings and storage policies.
+- `supabase/functions/`: inquiry email notification and dynamic sitemap functions.
+- `PLATFORM-SETUP.md`: complete deployment, database, storage and function setup instructions.
 
-## Free hosting
-You can deploy this static site on GitHub Pages or Netlify:
-- GitHub Pages: create a repository, upload the project files, then enable Pages in repository settings.
-- Netlify: drag the extracted project folder into Netlify Drop, or connect a Git repository.
+## Setup and deployment
 
-No build step or package installation is required.
+1. Preserve a backup of your current site and database.
+2. Confirm `supabase-config.js` contains the correct Supabase project URL and publishable/anon key. Never put a service-role key in browser code.
+3. In Supabase SQL Editor, run the existing `admin/supabase-schema.sql` if the original schema has not already been installed.
+4. Run `admin/portfolio-upgrades.sql` if the existing skills/tools, website, product and tutorial upgrades have not already been installed.
+5. Run the consolidated `admin/full-platform.sql` migration.
+6. Deploy the two Supabase Edge Functions and configure Resend secrets as described in `PLATFORM-SETUP.md`.
+7. Deploy the entire project folder to the existing Vercel project.
 
+No React/Next.js migration or frontend build step is required. Dynamic pages use clean URLs configured in `vercel.json`.
 
-## Portfolio upgrades
-See `ADMIN-SETUP.md` and run `admin/portfolio-upgrades.sql` in your existing Supabase project before deploying the upgraded files. This adds the skills/tools marquees, website showcase, shop products and tutorial links without replacing the existing dashboard or Supabase client.
+## Local preview
+
+Use a local development server (for example, VS Code Live Server) rather than opening HTML files directly. Supabase modules require an HTTP origin.
+
+## Before going live
+
+Verify the administrator UUID in `public.is_admin()`, confirm the existing `portfolio-images` bucket, run the SQL migration, deploy Edge Functions, configure the private notification recipient and Resend, then test admin CRUD, forms, routes and storage on mobile and desktop. See `PLATFORM-SETUP.md` for the full checklist and known external configuration requirements.

@@ -27,3 +27,13 @@ All five new managers include reorder controls, visibility toggles, edit/delete,
 - - YouTube watch, short and youtu.be URLs, and Vimeo video URLs use an embedded modal. Other tutorial URLs open in a new tab.
 - Browsers do not expose reliable cross-origin iframe failure details to JavaScript. The website preview modal therefore includes an open-in-new-tab fallback; some blocked-frame responses may not be detectable automatically.
 - The two marquees appear after Tutorials. They read visible skills/tools from Supabase on page load. Changes appear on the next page load/refresh.
+
+## Selected Projects and Case Studies
+
+The Work manager supports a separate **Include in Selected Projects** flag, project role, tools, project URL, display order, cover-image replacement, multiple gallery images and optional case-study sections (overview, challenge, approach, process and outcome). Use the project controls to publish, feature and select projects.
+
+Individual project URLs use `/work/<slug>`. Vercel rewrites these clean URLs to the reusable `project.html` detail template. The `/projects` route resolves to the Selected Projects page. Case-study content is optional; when the case-study switch is off, the page shows the project summary and metadata only.
+
+## Complete platform additions
+
+For the consolidated content platform (Journal, Resources, Collections, Services, testimonials, milestones, visitor feedback, project inquiries, analytics, private notification settings, galleries and clean dynamic routes), follow `PLATFORM-SETUP.md` and run `admin/full-platform.sql` after the existing schema and portfolio-upgrades scripts. The consolidated migration includes the selected-project and case-study columns; no additional project migration is needed.
