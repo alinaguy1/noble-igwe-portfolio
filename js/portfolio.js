@@ -32,7 +32,7 @@ let rendered = 0;
 let lbIndex = 0;
 
 const meta = slug => categories.find(c => c.slug === slug);
-const countLabel = n => `${n} ${n === 1 ? 'PIECE' : 'PIECES'}`;
+const countLabel = n => `${n} ${n === 1 ? 'PROJECT' : 'PROJECTS'}`;
 const kickerFor = slug => `CATEGORY / ${String(categories.findIndex(c => c.slug === slug) + 1).padStart(2, '0')}`;
 
 function el(tag, className, text) {
@@ -164,6 +164,7 @@ async function openProjectFolder(index) {
   const project = (byCategory[current] || [])[index];
   if (!project) return;
   document.querySelector('#project-folder-title').textContent = project.title;
+  document.querySelector('#project-folder-back').textContent = `← Back to ${meta(current)?.name || 'Work'}`;
   document.querySelector('#project-folder-meta').textContent = [meta(current)?.name, project.client, project.year].filter(Boolean).join(' / ').toUpperCase();
   document.querySelector('#project-folder-description').textContent = project.description || '';
   folderGroups.replaceChildren(el('p','project-folder-loading','Loading project contents…'));
@@ -171,6 +172,22 @@ async function openProjectFolder(index) {
   const {data: groups,error} = await supabase.from('portfolio_asset_groups').select('id,title,sort_order').eq('project_id',project.id).order('sort_order').order('created_at');
   if (error) { folderGroups.replaceChildren(el('p','project-folder-empty','Project contents could not be loaded. Please try again later.')); return; }
   folderGroups.replaceChildren();
+  if (project.case_study_enabled) {
+    const caseStudy = el('section','project-folder-case-study');
+    caseStudy.append(el('p','eyebrow','PROJECT STORY'),el('h3','','Behind the project'));
+    const story = [
+      ['OVERVIEW',project.case_study_overview],['THE CHALLENGE',project.case_study_challenge],
+      ['THE APPROACH',project.case_study_approach],['DESIGN PROCESS',project.case_study_process],
+      ['THE OUTCOME',project.case_study_outcome]
+    ];
+    story.filter(([,value])=>value && String(value).trim()).forEach(([label,value])=>{
+      const block=el('div','project-folder-story-block');
+      block.append(el('p','eyebrow',label),el('p','',String(value).trim()));
+      caseStudy.append(block);
+    });
+    if(project.role || project.tools) caseStudy.append(el('p','project-folder-role',[project.role,project.tools].filter(Boolean).join(' · ')));
+    if(caseStudy.children.length>2) folderGroups.append(caseStudy);
+  }
   if (!groups.length) {
     const legacy = [project.image_url,...(project.gallery_urls || [])].filter(Boolean);
     const section = el('section','project-folder-group');
