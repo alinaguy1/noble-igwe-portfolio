@@ -366,6 +366,71 @@ lightbox.addEventListener('touchend', event => {
   touchX = null;
 });
 
+
+function setupFeaturedOrbit() {
+  const orbit = document.querySelector('#featured-orbit');
+  if (!orbit) return;
+  const ring = orbit.querySelector('.featured-orbit-ring');
+  const title = orbit.querySelector('.featured-orbit-title');
+  const category = orbit.querySelector('.featured-orbit-category');
+  const status = orbit.querySelector('.featured-orbit-status');
+  const count = orbit.querySelector('.featured-orbit-count');
+  const previous = orbit.querySelector('.featured-orbit-prev');
+  const next = orbit.querySelector('.featured-orbit-next');
+  const featured = categories.flatMap(cat => (byCategory[cat.slug] || [])
+    .filter(project => project.featured && project.image_url)
+    .map(project => ({...project, categoryName: cat.name, categorySlug: cat.slug})));
+  if (!featured.length) {
+    orbit.classList.add('is-empty');
+    count.textContent = '0 FEATURED';
+    previous.disabled = next.disabled = true;
+    return;
+  }
+  orbit.classList.remove('is-empty');
+  count.textContent = String(featured.length).padStart(2, '0') + ' FEATURED';
+  const cards = featured.map((project, index) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'featured-orbit-card';
+    card.setAttribute('aria-label', 'View ' + project.title + ' in ' + project.categoryName);
+    const img = document.createElement('img');
+    img.src = project.image_url;
+    img.alt = project.title;
+    img.loading = index > 2 ? 'lazy' : 'eager';
+    img.decoding = 'async';
+    card.append(img);
+    card.addEventListener('click', () => openCategory(project.categorySlug));
+    ring.append(card);
+    return card;
+  });
+  let active = 0, timer = null;
+  const stepAngle = 360 / cards.length;
+  const radius = Math.min(155, Math.max(105, 155 - cards.length * 2));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cards.forEach((card, i) => {
+    card.style.transform = 'rotateY(' + (i * stepAngle) + 'deg) translateZ(' + radius + 'px) rotateY(' + (-i * stepAngle) + 'deg)';
+  });
+  function show(index) {
+    active = (index + cards.length) % cards.length;
+    ring.style.transform = 'rotateY(' + (-active * stepAngle) + 'deg)';
+    cards.forEach((card, i) => card.classList.toggle('is-front', i === active));
+    title.textContent = featured[active].title;
+    category.textContent = featured[active].categoryName.toUpperCase();
+    status.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
+  }
+  function stop(){ if(timer) window.clearInterval(timer); timer=null; }
+  function start(){ stop(); if(!reduceMotion && cards.length>1 && !document.hidden) timer=window.setInterval(()=>show(active+1),4200); }
+  previous.addEventListener('click',()=>{show(active-1);start();});
+  next.addEventListener('click',()=>{show(active+1);start();});
+  orbit.addEventListener('mouseenter',stop);
+  orbit.addEventListener('mouseleave',start);
+  orbit.addEventListener('focusin',stop);
+  orbit.addEventListener('focusout',event=>{if(!orbit.contains(event.relatedTarget))start();});
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  show(0);
+  start();
+}
+
 // ---------- Start ----------
 const cardGrid = document.querySelector('#cat-grid');
 cardGrid.addEventListener('click', event => {
@@ -396,6 +461,7 @@ if (supabase) {
 }
 
 if (loaded) {
+  setupFeaturedOrbit();
   cardGrid.replaceChildren();
   // Hide categories that do not yet contain published work. This prevents
   // decorative/demo artwork from appearing as a substitute for real projects.
