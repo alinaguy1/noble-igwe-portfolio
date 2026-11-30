@@ -80,7 +80,7 @@ if (header) {
         });
       }
       if (!projectResult.error) {
-        (projectResult.data || []).forEach(item => links.push({ title: item.title, description: item.description || item.category, url: `/?project=${encodeURIComponent(item.id)}#work` }));
+        (projectResult.data || []).forEach(item => links.push({ title: item.title, description: item.description || item.category, url: `/work?project=${encodeURIComponent(item.id)}` }));
       }
       if (!productResult.error) {
         (productResult.data || []).forEach(item => links.push({
