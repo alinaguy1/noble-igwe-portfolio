@@ -408,7 +408,7 @@
       // Project search links carry ?project=<id>; let the browser navigate so
       // portfolio.js can read the ID and open that exact project in the viewer.
       if (url.searchParams.has("project")) return;
-      if (!(path in routes) && !targetHash) return;
+      if (!(path in routes)) return;
 
       event.preventDefault();
 
