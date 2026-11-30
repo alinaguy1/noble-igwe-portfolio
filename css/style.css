@@ -593,3 +593,11 @@ html.no-scroll{overflow:hidden}
 @media(max-width:700px){.project-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.project-folder-header{padding:24px 20px}.project-folder-groups{padding:24px 18px}.project-folder-group{margin-bottom:40px}}
 @media(max-width:420px){.project-folder-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.project-folder-asset img{transition:none}}
+
+.project-folder-case-study{margin:0 0 56px;padding:30px;border:1px solid var(--line);background:linear-gradient(140deg,rgba(0,151,220,.08),rgba(255,255,255,.015))}
+.project-folder-case-study>h3{margin:8px 0 24px;font:600 clamp(25px,4vw,38px)/1.1 var(--display);letter-spacing:-.05em}
+.project-folder-story-block{max-width:780px;padding:18px 0;border-top:1px solid var(--line)}
+.project-folder-story-block .eyebrow{margin:0 0 9px;color:var(--blue)}
+.project-folder-story-block>p:last-child{margin:0;color:#ccc;font-size:13px;line-height:1.85;white-space:pre-line}
+.project-folder-role{margin:18px 0 0;color:#aaa;font:10px var(--mono);line-height:1.7}
+@media(max-width:600px){.project-folder-case-study{padding:20px}}
