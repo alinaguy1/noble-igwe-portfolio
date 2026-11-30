@@ -68,6 +68,7 @@ const workspace = $('#workspace');
 function setSignedIn(isSignedIn) {
   loginPanel.hidden = isSignedIn;
   workspace.hidden = !isSignedIn;
+  window.dispatchEvent(new CustomEvent('admin-auth-ready', { detail: { signedIn: isSignedIn } }));
 }
 
 // ---------- tabs ----------
@@ -421,7 +422,7 @@ const projectMessage = $('#project-message');
 const categoryName = slug => categories.find(c => c.slug === slug)?.name || slug;
 
 async function refreshProjects() {
-  const { data, error } = await supabase.from('portfolio_projects').select('*').order('created_at', { ascending: false });
+  const { data, error } = await supabase.from('portfolio_projects').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false });
   if (error) { projectList.textContent = `Could not load work: ${error.message}`; return; }
   projects = data;
   $('#total-count').textContent = data.length;
@@ -446,11 +447,12 @@ function renderProjects() {
       h('img', { src: project.image_url, alt: '', loading: 'lazy' }),
       h('div', {},
         h('strong', { text: project.title }),
-        h('small', { text: `${categoryName(project.category).toUpperCase()} · ${project.published ? 'PUBLISHED' : 'DRAFT'}${project.featured ? ' · FEATURED' : ''}` })),
+        h('small', { text: `${categoryName(project.category).toUpperCase()} · ${project.published ? 'PUBLISHED' : 'DRAFT'}${project.featured ? ' · FEATURED' : ''}${project.is_selected ? ' · SELECTED' : ''}${project.case_study_enabled ? ' · CASE STUDY' : ''}` })),
       h('div', { class: 'admin-actions' },
         h('button', { type: 'button', text: 'Edit', onclick: () => openEdit(project) }),
         h('button', { type: 'button', text: project.published ? 'Unpublish' : 'Publish', onclick: toggle(project, { published: !project.published }) }),
         h('button', { type: 'button', text: project.featured ? 'Unfeature' : 'Feature', onclick: toggle(project, { featured: !project.featured }) }),
+        h('button', { type: 'button', text: project.is_selected ? 'Remove from Selected' : 'Select project', onclick: toggle(project, { is_selected: !project.is_selected }) }),
         h('button', { type: 'button', text: 'Delete', onclick: async () => {
           if (!confirm(`Delete "${project.title}" permanently?`)) return;
           const { error } = await supabase.from('portfolio_projects').delete().eq('id', project.id);
@@ -476,6 +478,10 @@ function openEdit(project) {
   editForm.elements.year.value = project.year ?? '';
   editForm.elements.client.value = project.client || '';
   editForm.elements.description.value = project.description || '';
+  editForm.elements.sort_order.value = project.sort_order ?? 0;
+  for (const key of ['role','tools','project_url','case_study_overview','case_study_challenge','case_study_approach','case_study_process','case_study_outcome']) editForm.elements[key].value = project[key] || '';
+  editForm.elements.is_selected.checked = Boolean(project.is_selected);
+  editForm.elements.case_study_enabled.checked = Boolean(project.case_study_enabled);
   showMessage(editMessage, '');
   editDialog.showModal();
 }
@@ -487,10 +493,38 @@ editForm.addEventListener('submit', async event => {
     category: editForm.elements.category.value,
     year: Number(editForm.elements.year.value) || null,
     client: editForm.elements.client.value.trim(),
-    description: editForm.elements.description.value.trim()
+    description: editForm.elements.description.value.trim(),
+    sort_order: Number(editForm.elements.sort_order.value) || 0,
+    role: editForm.elements.role.value.trim(),
+    tools: editForm.elements.tools.value.trim(),
+    project_url: editForm.elements.project_url.value.trim(),
+    case_study_overview: editForm.elements.case_study_overview.value.trim(),
+    case_study_challenge: editForm.elements.case_study_challenge.value.trim(),
+    case_study_approach: editForm.elements.case_study_approach.value.trim(),
+    case_study_process: editForm.elements.case_study_process.value.trim(),
+    case_study_outcome: editForm.elements.case_study_outcome.value.trim(),
+    is_selected: editForm.elements.is_selected.checked,
+    case_study_enabled: editForm.elements.case_study_enabled.checked,
+    slug: `${slugify(editForm.elements.title.value.trim())}-${editingProject.id}`
   };
+  const coverFile = editForm.elements.cover_file?.files?.[0];
+  if (coverFile) {
+    if (!['image/jpeg','image/png','image/webp'].includes(coverFile.type) || coverFile.size > 5*1024*1024) return showMessage(editMessage, 'Cover image must be JPG, PNG or WebP under 5 MB.', true);
+    const replacement = await uploadFile(coverFile);
+    patch.image_url = replacement.url; patch.image_path = replacement.path;
+  }
+  const galleryFiles = [...(editForm.elements.gallery_files?.files || [])];
+  if (galleryFiles.length) {
+    const uploadedUrls = [];
+    for (const file of galleryFiles) {
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 5*1024*1024) return showMessage(editMessage, `${file.name}: use JPG, PNG or WebP under 5 MB.`, true);
+      const uploaded = await uploadFile(file, 'gallery/'); uploadedUrls.push(uploaded.url);
+    }
+    patch.gallery_urls = [...(editingProject.gallery_urls || []), ...uploadedUrls];
+  }
   const { error } = await supabase.from('portfolio_projects').update(patch).eq('id', editingProject.id);
   if (error) return showMessage(editMessage, error.message, true);
+  if (coverFile && editingProject.image_path) await supabase.storage.from(BUCKET).remove([editingProject.image_path]);
   editDialog.close();
   refreshProjects();
 });
@@ -509,35 +543,54 @@ projectForm.addEventListener('submit', async event => {
     year: Number($('#project-year').value) || new Date().getFullYear(),
     client: $('#project-client').value.trim(),
     description: $('#project-description').value.trim(),
+    sort_order: Number($('#project-sort-order').value) || 0,
     published: $('#project-published').checked,
-    featured: $('#project-featured').checked
+    featured: $('#project-featured').checked,
+    is_selected: $('#project-selected').checked,
+    role: $('#project-role').value.trim(),
+    tools: $('#project-tools').value.trim(),
+    project_url: $('#project-url').value.trim(),
+    case_study_enabled: $('#project-case-study').checked,
+    case_study_overview: $('#project-overview').value.trim(),
+    case_study_challenge: $('#project-challenge').value.trim(),
+    case_study_approach: $('#project-approach').value.trim(),
+    case_study_process: $('#project-process').value.trim(),
+    case_study_outcome: $('#project-outcome').value.trim()
   };
 
   submit.disabled = true;
   const failures = [];
-  let done = 0;
+  const uploadedFiles = [];
   for (const [index, file] of files.entries()) {
-    showMessage(projectMessage, `Uploading ${index + 1} of ${files.length}…`);
+    showMessage(projectMessage, `Uploading image ${index + 1} of ${files.length}…`);
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { failures.push(`${file.name}: not a JPG, PNG or WebP`); continue; }
     if (file.size > 5 * 1024 * 1024) { failures.push(`${file.name}: larger than 5 MB`); continue; }
-    let uploaded;
-    try { uploaded = await uploadFile(file); } catch (error) { failures.push(`${file.name}: ${error.message}`); continue; }
-    const fileTitle = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
-    const title = files.length === 1 ? (baseTitle || fileTitle) : (baseTitle ? `${baseTitle} ${index + 1}` : fileTitle);
-    const { error } = await supabase.from('portfolio_projects').insert({ ...shared, title, image_url: uploaded.url, image_path: uploaded.path });
+    try { uploadedFiles.push({ file, uploaded: await uploadFile(file, index ? 'gallery/' : '') }); }
+    catch (error) { failures.push(`${file.name}: ${error.message}`); }
+  }
+  let done = 0;
+  if (uploadedFiles.length) {
+    const first = uploadedFiles[0];
+    const title = baseTitle || first.file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+    const gallery_urls = uploadedFiles.slice(1).map(x => x.uploaded.url);
+    const { error } = await supabase.from('portfolio_projects').insert({
+      ...shared, title, slug: `${slugify(title)}-${Date.now()}`,
+      image_url: first.uploaded.url, image_path: first.uploaded.path, gallery_urls
+    });
     if (error) {
-      await supabase.storage.from(BUCKET).remove([uploaded.path]);
-      failures.push(`${file.name}: ${error.message}`);
-      continue;
-    }
-    done += 1;
+      await supabase.storage.from(BUCKET).remove(uploadedFiles.map(x => x.uploaded.path));
+      failures.push(error.message);
+    } else done = 1;
   }
 
   const keepCategory = shared.category;
   projectForm.reset();
   $('#project-category').value = keepCategory;
   $('#project-published').checked = true;
-  const summary = `${done} of ${files.length} uploaded.`;
+  $('#project-featured').checked = false;
+  $('#project-selected').checked = false;
+  $('#project-case-study').checked = false;
+  const summary = done ? `Project saved with ${uploadedFiles.length} image(s).` : `No project was saved.`;
   showMessage(projectMessage, failures.length ? `${summary} Problems: ${failures.join('; ')}` : summary, failures.length > 0);
   submit.disabled = false;
   await refreshProjects();
@@ -548,7 +601,7 @@ const SITE_GROUPS = [
   { title: 'Hero (top of the page)', fields: [
     { key: 'site_name', label: 'Your name', hint: 'Shown large in the hero, in the footer and as your initials when no logo is set.' },
     { key: 'hero_greeting', label: 'Greeting above your name', hint: 'e.g. Hey, I’m. Leave empty to hide it.' },
-    { key: 'availability', label: 'Availability line', hint: 'Small line at the very top. Leave empty to hide it.' },
+    { key: 'availability', label: 'Availability status', type: 'select', options: [['AVAILABLE FOR SELECT PROJECTS','Available for projects'],['OPEN TO OPPORTUNITIES','Open to opportunities'],['CURRENTLY UNAVAILABLE','Currently unavailable'],['','Hidden']], hint: 'Controls the availability message shown on your homepage.' },
     { key: 'hero_label', label: 'Top-right label', hint: 'e.g. PORTFOLIO / 2026. Leave empty to hide it.' },
     { key: 'hero_roles', label: 'Rotating roles (one per line)', type: 'textarea', rows: 9, hint: 'These change one after another under your name, switching between blue and red.' },
     { key: 'hero_tagline', label: 'Tagline', hint: 'Put *asterisks* around a word to highlight it in red.' },
@@ -560,11 +613,22 @@ const SITE_GROUPS = [
     { key: 'about_text_2', label: 'Second paragraph (optional)', type: 'textarea', rows: 3, hint: 'Leave empty to show only the first paragraph.' }
   ] },
   { title: 'About page', fields: [
+    { key: 'about_stat_projects', label: 'Projects completed (+)', type: 'number', default: '200', min: '0', step: '1', hint: 'The number displayed in the About page statistics.' },
+    { key: 'about_stat_clients', label: 'Satisfied clients (+)', type: 'number', default: '50', min: '0', step: '1', hint: 'The number displayed in the About page statistics.' },
+    { key: 'about_stat_years', label: 'Years of experience (+)', type: 'number', default: '5', min: '0', step: '1', hint: 'The number displayed in the About page statistics.' },
     { key: 'about_page_heading', label: 'Heading', type: 'textarea', rows: 2, hint: 'A new line makes a line break. *Asterisks* highlight in blue.' },
     { key: 'about_page_text', label: 'Your story', type: 'textarea', rows: 12, hint: 'Leave a blank line between paragraphs.' },
     { key: 'signature_style', label: 'Signature colour', type: 'select', options: [['', 'My signature is already white / light'], ['invert', 'My signature is dark — turn it white']] }
   ], files: [
     { key: 'signature_url', label: 'Signature (SVG)', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Shown under your story on the About page. Your photo (below) is used there too.' }
+  ] },
+  { title: 'Homepage sections', fields: [
+    { key: 'homepage_show_featured_work', label: 'Show Featured Work', type: 'checkbox' },
+    { key: 'homepage_show_journal', label: 'Show Journal preview', type: 'checkbox' },
+    { key: 'homepage_show_services', label: 'Show Creative Services preview', type: 'checkbox' },
+    { key: 'homepage_show_resources', label: 'Show Resources preview', type: 'checkbox' },
+    { key: 'homepage_show_exploring', label: 'Show Currently Exploring', type: 'checkbox' },
+    { key: 'homepage_show_testimonials', label: 'Show Featured Testimonials', type: 'checkbox' }
   ] },
   { title: 'Contact', fields: [
     { key: 'contact_heading', label: 'Big heading', type: 'textarea', rows: 2, hint: 'A new line makes a line break. *Asterisks* highlight in blue. The full stop is added for you.' },
@@ -603,7 +667,8 @@ function buildSiteForm() {
     (group.fields || []).forEach(field => {
       const control = field.type === 'textarea' ? h('textarea', { rows: field.rows || 3 })
         : field.type === 'select' ? h('select', {}, field.options.map(([value, label]) => h('option', { value, text: label })))
-        : h('input');
+        : field.type === 'checkbox' ? h('input', { type: 'checkbox' })
+        : h('input', { type: field.type === 'number' ? 'number' : 'text', min: field.min, max: field.max, step: field.step });
       siteInputs[field.key] = control;
       box.append(h('label', {}, field.label, field.hint ? h('span', { class: 'field-hint', text: field.hint }) : null, control));
     });
@@ -640,7 +705,7 @@ async function loadSite() {
   if (error) { showMessage($('#site-message'), `Could not load site content: ${error.message}. Have you run the latest supabase-schema.sql?`, true); return; }
   data.forEach(row => { siteValues[row.key] = row.value ?? ''; });
   SITE_GROUPS.forEach(group => {
-    (group.fields || []).forEach(field => { siteInputs[field.key].value = siteValues[field.key] ?? ''; });
+    (group.fields || []).forEach(field => { if(field.type==='checkbox') siteInputs[field.key].checked = siteValues[field.key] !== 'false'; else siteInputs[field.key].value = siteValues[field.key] ?? field.default ?? ''; });
     (group.files || []).forEach(field => renderFile(field));
   });
 }
@@ -666,7 +731,7 @@ $('#site-form').addEventListener('submit', async event => {
     }
     const rows = [];
     SITE_GROUPS.forEach(group => {
-      (group.fields || []).forEach(field => rows.push({ key: field.key, value: siteInputs[field.key].value.trim() }));
+      (group.fields || []).forEach(field => rows.push({ key: field.key, value: field.type==='checkbox' ? String(siteInputs[field.key].checked) : (siteInputs[field.key].value.trim() || field.default || '') }));
       (group.files || []).forEach(field => rows.push({ key: field.key, value: siteValues[field.key] || '' }));
     });
     must(await supabase.from('site_settings').upsert(rows, { onConflict: 'key' }));
