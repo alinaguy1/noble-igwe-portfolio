@@ -177,7 +177,7 @@ alter table public.portfolio_projects add column if not exists sort_order intege
 -- Reusable folders and grouped assets inside every portfolio project.
 create table if not exists public.portfolio_asset_groups (
   id uuid primary key default gen_random_uuid(),
-  project_id uuid not null references public.portfolio_projects(id) on delete cascade,
+  project_id bigint not null references public.portfolio_projects(id) on delete cascade,
   title text not null,
   sort_order integer not null default 0,
   created_at timestamptz not null default now()
