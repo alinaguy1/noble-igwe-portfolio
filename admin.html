@@ -180,7 +180,7 @@
 
               <label>
                 Project / brand name
-                <small class="admin-muted">This becomes the folder visitors open, e.g. ASAP.</small>
+                <small class="admin-muted">The name visitors see on this work item.</small>
 
                 <input
                   id="project-title"
@@ -220,6 +220,15 @@
                 >
               </label>
 
+
+              <label>
+                How should this project open?
+                <select id="project-display-mode">
+                  <option value="image">Normal image — open the artwork directly</option>
+                  <option value="folder">Folder — open grouped project contents</option>
+                </select>
+                <small class="admin-muted">Choose Folder for projects such as ASAP that contain several groups of assets. Choose Normal image for individual logos, flyers and posters.</small>
+              </label>
 
               <label>
                 Display order
@@ -477,6 +486,13 @@
       </label>
 
 
+      <label>How should this project open?
+        <select name="display_mode">
+          <option value="image">Normal image — open the artwork directly</option>
+          <option value="folder">Folder — open grouped project contents</option>
+        </select>
+        <small class="admin-muted">Use Folder for a project with grouped contents; use Normal image for an individual piece.</small>
+      </label>
       <label>Display order<input name="sort_order" type="number" value="0"></label>
 
       <label>
