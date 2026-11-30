@@ -558,7 +558,7 @@ function renderProjects() {
         h('small', { text: `${categoryName(project.category).toUpperCase()} · ${project.published ? 'PUBLISHED' : 'DRAFT'}${project.featured ? ' · FEATURED' : ''}${project.is_selected ? ' · SELECTED' : ''}${project.case_study_enabled ? ' · CASE STUDY' : ''}` })),
       h('div', { class: 'admin-actions' },
         h('button', { type: 'button', text: 'Edit', onclick: () => openEdit(project) }),
-        h('button', { type: 'button', text: 'Manage contents', onclick: () => openProjectAssets(project) }),
+        ...(project.display_mode === 'folder' ? [h('button', { type: 'button', text: 'Manage folder', onclick: () => openProjectAssets(project) })] : []),
         h('button', { type: 'button', text: project.published ? 'Unpublish' : 'Publish', onclick: toggle(project, { published: !project.published }) }),
         h('button', { type: 'button', text: project.featured ? 'Unfeature' : 'Feature', onclick: toggle(project, { featured: !project.featured }) }),
         h('button', { type: 'button', text: project.is_selected ? 'Remove from Selected' : 'Select project', onclick: toggle(project, { is_selected: !project.is_selected }) }),
@@ -588,6 +588,7 @@ function openEdit(project) {
   editForm.elements.client.value = project.client || '';
   editForm.elements.description.value = project.description || '';
   editForm.elements.sort_order.value = project.sort_order ?? 0;
+  editForm.elements.display_mode.value = project.display_mode || 'image';
   for (const key of ['role','tools','project_url','case_study_overview','case_study_challenge','case_study_approach','case_study_process','case_study_outcome']) editForm.elements[key].value = project[key] || '';
   editForm.elements.is_selected.checked = Boolean(project.is_selected);
   editForm.elements.case_study_enabled.checked = Boolean(project.case_study_enabled);
@@ -604,6 +605,7 @@ editForm.addEventListener('submit', async event => {
     client: editForm.elements.client.value.trim(),
     description: editForm.elements.description.value.trim(),
     sort_order: Number(editForm.elements.sort_order.value) || 0,
+    display_mode: editForm.elements.display_mode.value || 'image',
     role: editForm.elements.role.value.trim(),
     tools: editForm.elements.tools.value.trim(),
     project_url: editForm.elements.project_url.value.trim(),
@@ -653,6 +655,7 @@ projectForm.addEventListener('submit', async event => {
     client: $('#project-client').value.trim(),
     description: $('#project-description').value.trim(),
     sort_order: Number($('#project-sort-order').value) || 0,
+    display_mode: $('#project-display-mode').value || 'image',
     published: $('#project-published').checked,
     featured: $('#project-featured').checked,
     is_selected: $('#project-selected').checked,
