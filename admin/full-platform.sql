@@ -173,3 +173,41 @@ drop trigger if exists content_items_updated_at on public.content_items;
 create trigger content_items_updated_at before update on public.content_items for each row execute function public.set_content_item_updated_at();
 
 alter table public.portfolio_projects add column if not exists sort_order integer not null default 0;
+
+-- Reusable folders and grouped assets inside every portfolio project.
+create table if not exists public.portfolio_asset_groups (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.portfolio_projects(id) on delete cascade,
+  title text not null,
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+create index if not exists portfolio_asset_groups_project_idx on public.portfolio_asset_groups(project_id, sort_order, created_at);
+create table if not exists public.portfolio_assets (
+  id uuid primary key default gen_random_uuid(),
+  group_id uuid not null references public.portfolio_asset_groups(id) on delete cascade,
+  title text not null default '',
+  image_url text not null,
+  image_path text not null default '',
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+create index if not exists portfolio_assets_group_idx on public.portfolio_assets(group_id, sort_order, created_at);
+alter table public.portfolio_asset_groups enable row level security;
+alter table public.portfolio_assets enable row level security;
+drop policy if exists portfolio_asset_groups_public_read on public.portfolio_asset_groups;
+create policy portfolio_asset_groups_public_read on public.portfolio_asset_groups for select to anon, authenticated
+using (exists (select 1 from public.portfolio_projects p where p.id=project_id and p.published=true));
+drop policy if exists portfolio_asset_groups_admin_all on public.portfolio_asset_groups;
+create policy portfolio_asset_groups_admin_all on public.portfolio_asset_groups for all to authenticated
+using (public.is_admin()) with check (public.is_admin());
+drop policy if exists portfolio_assets_public_read on public.portfolio_assets;
+create policy portfolio_assets_public_read on public.portfolio_assets for select to anon, authenticated
+using (exists (
+  select 1 from public.portfolio_asset_groups g
+  join public.portfolio_projects p on p.id=g.project_id
+  where g.id=group_id and p.published=true
+));
+drop policy if exists portfolio_assets_admin_all on public.portfolio_assets;
+create policy portfolio_assets_admin_all on public.portfolio_assets for all to authenticated
+using (public.is_admin()) with check (public.is_admin());
