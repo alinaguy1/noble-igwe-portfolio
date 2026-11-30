@@ -61,3 +61,22 @@
 .expertise-tool-custom input{flex:1;min-width:0}
 .expertise-tool-count{margin:0;font-size:11px;color:var(--blue,#7eb0ff);font-family:var(--mono,'DM Mono',monospace)}
 @media(max-width:600px){.expertise-tool-options{grid-template-columns:1fr;max-height:250px}.expertise-tool-custom{align-items:stretch;flex-direction:column}.expertise-tool-add{width:100%}}
+
+
+/* Admin project folder manager */
+.project-assets-dialog{width:min(900px,calc(100% - 24px));max-width:none;max-height:90vh;overflow:auto}
+.project-assets-dialog>.admin-form{padding:clamp(20px,4vw,38px)}
+.project-asset-groups{display:grid;gap:24px;margin-top:28px}
+.project-asset-admin-group{padding:18px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.project-asset-group-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.project-asset-group-heading strong{font-size:16px}
+.project-asset-group-heading button,.project-asset-admin-card button{border:1px solid var(--line);background:transparent;color:#ddd;padding:7px 10px;font:9px var(--mono);cursor:pointer}
+.project-asset-group-heading button:hover,.project-asset-admin-card button:hover{border-color:var(--red);color:var(--red)}
+.project-asset-admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.project-asset-admin-card{min-width:0;background:#101010}
+.project-asset-admin-card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#080808;display:block}
+.project-asset-admin-card>div{display:grid;gap:8px;padding:10px}
+.project-asset-admin-card small{overflow-wrap:anywhere;color:#bbb}
+.project-asset-add{display:inline-flex;flex-direction:column;gap:8px;margin-top:16px;color:var(--blue);font:10px var(--mono);cursor:pointer}
+.project-asset-add input{max-width:100%;color:#bbb}
+@media(max-width:560px){.project-asset-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-asset-group-heading{align-items:flex-start;flex-direction:column}}
