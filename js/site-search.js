@@ -64,9 +64,11 @@ if (header) {
     try {
       const db = await getClient();
       const pattern = `%${safe}%`;
-      const [contentResult, projectResult] = await Promise.all([
+      const [contentResult, projectResult, productResult, tutorialResult] = await Promise.all([
         db.from('content_items').select('title,slug,excerpt,body,content_type').eq('status', 'published').or(`title.ilike.${pattern},excerpt.ilike.${pattern},body.ilike.${pattern}`).limit(20),
-        db.from('portfolio_projects').select('id,title,description,category').eq('published', true).or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`).limit(20)
+        db.from('portfolio_projects').select('id,title,description,category').eq('published', true).or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`).limit(20),
+        db.from('products').select('id,title,description,product_type,price_text').eq('is_visible', true).or(`title.ilike.${pattern},description.ilike.${pattern},product_type.ilike.${pattern}`).limit(20),
+        db.from('tutorials').select('id,title,description,category').eq('is_visible', true).or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`).limit(20)
       ]);
       if (currentRequest !== requestId) return;
 
@@ -80,10 +82,24 @@ if (header) {
       if (!projectResult.error) {
         (projectResult.data || []).forEach(item => links.push({ title: item.title, description: item.description || item.category, url: `/?project=${encodeURIComponent(item.id)}#work` }));
       }
+      if (!productResult.error) {
+        (productResult.data || []).forEach(item => links.push({
+          title: item.title,
+          description: [item.product_type, item.price_text, item.description].filter(Boolean).join(' · '),
+          url: `/resources#library-product-${encodeURIComponent(item.id)}`
+        }));
+      }
+      if (!tutorialResult.error) {
+        (tutorialResult.data || []).forEach(item => links.push({
+          title: item.title,
+          description: [item.category || 'Tutorial', item.description].filter(Boolean).join(' · '),
+          url: `/resources#library-tutorial-${encodeURIComponent(item.id)}`
+        }));
+      }
 
       results.replaceChildren();
       if (!links.length) {
-        results.textContent = contentResult.error && projectResult.error
+        results.textContent = contentResult.error && projectResult.error && productResult.error && tutorialResult.error
           ? 'Search is temporarily unavailable. Please try again shortly.'
           : 'No matching results. Try another keyword.';
         return;
