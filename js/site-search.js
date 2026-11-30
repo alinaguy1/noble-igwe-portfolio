@@ -1,2 +1,98 @@
 import { getClient } from './supabase-client.js';
-const db=await getClient();const header=document.querySelector('.main-nav');if(!header)return;let trigger=header.querySelector('[data-site-search]');if(!trigger){trigger=document.createElement('button');trigger.type='button';trigger.className='site-search-trigger';trigger.textContent='SEARCH ↗';trigger.setAttribute('aria-label','Search website');trigger.dataset.siteSearch='';header.append(trigger);}const dialog=document.createElement('dialog');dialog.className='platform-search-dialog';dialog.innerHTML='<form method="dialog" class="platform-search-head"><label for="platform-search-input">Search the website</label><button aria-label="Close search">×</button></form><input id="platform-search-input" type="search" placeholder="Search projects, writing and resources…"><div id="platform-search-results" aria-live="polite"></div>';document.body.append(dialog);const input=dialog.querySelector('input'),results=dialog.querySelector('#platform-search-results');trigger.addEventListener('click',()=>{dialog.showModal();input.focus();});let timer;input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(run,220);});async function run(){const q=input.value.trim();results.replaceChildren();if(q.length<2)return;const safe=q.replace(/[%_,()]/g,' ').replace(/[^a-z0-9\s-]/gi,' ').trim().replace(/\s+/g,' ');if(safe.length<2)return;const pattern=`%${safe}%`;const [content,projects,products,tutorials]=await Promise.all([db.from('content_items').select('title,slug,excerpt,body,content_type').eq('status','published').or(`title.ilike.${pattern},excerpt.ilike.${pattern},body.ilike.${pattern}`).limit(10),db.from('portfolio_projects').select('title,slug,description').eq('published',true).or(`title.ilike.${pattern},description.ilike.${pattern}`).limit(10),db.from('products').select('title,description,buy_url').eq('is_visible',true).or(`title.ilike.${pattern},description.ilike.${pattern}`).limit(8),db.from('tutorials').select('title,description,video_url').eq('is_visible',true).or(`title.ilike.${pattern},description.ilike.${pattern}`).limit(8)]);const links=[];if(!content.error)(content.data||[]).forEach(x=>{const prefix=({journal:'journal',resource:'resources',collection:'resources',service:'services'}[x.content_type]||'journal');links.push({title:x.title,desc:x.excerpt||x.body,url:`/${prefix}/${encodeURIComponent(x.slug)}`});});if(!projects.error)(projects.data||[]).forEach(x=>links.push({title:x.title,desc:x.description,url:`/work/${encodeURIComponent(x.slug)}`}));if(!products.error)(products.data||[]).forEach(x=>links.push({title:x.title,desc:x.description,url:x.buy_url||'/resources',external:!!x.buy_url}));if(!tutorials.error)(tutorials.data||[]).forEach(x=>links.push({title:x.title,desc:x.description,url:x.video_url,external:true}));if(content.error&&projects.error&&products.error&&tutorials.error){results.textContent='Search is temporarily unavailable. Please try again later.';return;}if(!links.length){results.textContent='No matching results. Try another keyword.';return;}links.forEach(x=>{const a=document.createElement('a');a.href=x.url;if(x.external){a.target='_blank';a.rel='noopener noreferrer';}const h=document.createElement('strong');h.textContent=x.title;const p=document.createElement('p');p.textContent=x.desc||'';a.append(h,p);a.addEventListener('click',()=>dialog.close());results.append(a);});}
+
+// Keep the search control responsive even if Supabase is temporarily unavailable.
+const header = document.querySelector('.main-nav');
+if (header) {
+  let trigger = header.querySelector('[data-site-search]');
+  if (!trigger) {
+    trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'site-search-trigger';
+    trigger.textContent = 'SEARCH ↗';
+    trigger.setAttribute('aria-label', 'Search website');
+    trigger.dataset.siteSearch = '';
+    header.append(trigger);
+  }
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'platform-search-dialog';
+  dialog.innerHTML = '<form method="dialog" class="platform-search-head"><label for="platform-search-input">Search the website</label><button type="submit" aria-label="Close search">×</button></form><input id="platform-search-input" type="search" placeholder="Search work, journal and library…" autocomplete="off"><div id="platform-search-results" aria-live="polite"></div>';
+  document.body.append(dialog);
+
+  const input = dialog.querySelector('input');
+  const results = dialog.querySelector('#platform-search-results');
+  let timer;
+  let requestId = 0;
+
+  trigger.addEventListener('click', () => {
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    input.focus();
+  });
+
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(runSearch, 180);
+  });
+
+  function addResult(item) {
+    const a = document.createElement('a');
+    a.href = item.url;
+    if (item.external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    const title = document.createElement('strong');
+    title.textContent = item.title;
+    const description = document.createElement('p');
+    description.textContent = item.description || '';
+    a.append(title, description);
+    a.addEventListener('click', () => dialog.close?.());
+    results.append(a);
+  }
+
+  async function runSearch() {
+    const q = input.value.trim();
+    const currentRequest = ++requestId;
+    results.replaceChildren();
+    if (q.length < 2) {
+      results.textContent = 'Type at least two characters to search.';
+      return;
+    }
+
+    const safe = q.replace(/[%,_(),]/g, ' ').replace(/[^a-z0-9\s-]/gi, ' ').trim().replace(/\s+/g, ' ');
+    if (safe.length < 2) return;
+    results.textContent = 'Searching…';
+
+    try {
+      const db = await getClient();
+      const pattern = `%${safe}%`;
+      const [contentResult, projectResult] = await Promise.all([
+        db.from('content_items').select('title,slug,excerpt,body,content_type').eq('status', 'published').or(`title.ilike.${pattern},excerpt.ilike.${pattern},body.ilike.${pattern}`).limit(20),
+        db.from('portfolio_projects').select('title,description,category').eq('published', true).or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`).limit(20)
+      ]);
+      if (currentRequest !== requestId) return;
+
+      const links = [];
+      if (!contentResult.error) {
+        (contentResult.data || []).forEach(item => {
+          const prefix = ({ journal: 'journal', resource: 'resources', collection: 'resources', service: 'services' })[item.content_type] || 'journal';
+          links.push({ title: item.title, description: item.excerpt || item.body, url: `/${prefix}/${encodeURIComponent(item.slug || '')}` });
+        });
+      }
+      if (!projectResult.error) {
+        (projectResult.data || []).forEach(item => links.push({ title: item.title, description: item.description || item.category, url: '/#work' }));
+      }
+
+      results.replaceChildren();
+      if (!links.length) {
+        results.textContent = contentResult.error && projectResult.error
+          ? 'Search is temporarily unavailable. Please try again shortly.'
+          : 'No matching results. Try another keyword.';
+        return;
+      }
+      links.forEach(addResult);
+    } catch (error) {
+      if (currentRequest !== requestId) return;
+      results.textContent = 'Search is temporarily unavailable. Please try again shortly.';
+      console.error('Website search failed:', error);
+    }
+  }
+}
