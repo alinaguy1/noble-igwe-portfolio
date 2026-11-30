@@ -504,3 +504,22 @@ html.no-scroll{overflow:hidden}
 .main-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--red,#dd052c);transform:scaleX(0);transform-origin:left center;transition:transform .22s ease}
 .main-nav a:hover::after,.main-nav a:focus-visible::after,.main-nav a.is-active::after,.main-nav a.is-current::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){.main-nav a::after{transition:none}}
+
+
+/* Scroll reveals: gentle stagger for groups and full reduced-motion support. */
+.js .platform-grid > .reveal:nth-child(2),
+.js .dynamic-grid > .reveal:nth-child(2),
+.js .capability-list > .reveal:nth-child(2),
+.js .experience-list > .reveal:nth-child(2){transition-delay:.08s}
+.js .platform-grid > .reveal:nth-child(3),
+.js .dynamic-grid > .reveal:nth-child(3),
+.js .capability-list > .reveal:nth-child(3),
+.js .experience-list > .reveal:nth-child(3){transition-delay:.14s}
+.js .platform-grid > .reveal:nth-child(4),
+.js .dynamic-grid > .reveal:nth-child(4),
+.js .capability-list > .reveal:nth-child(4),
+.js .experience-list > .reveal:nth-child(4){transition-delay:.2s}
+@media(prefers-reduced-motion:reduce){
+  .js .reveal,
+  .js .reveal.is-visible{opacity:1;transform:none;transition:none!important}
+}
