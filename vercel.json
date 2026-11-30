@@ -1,6 +1,13 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/experience",
+      "destination": "/#experience",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/home",
@@ -12,19 +19,19 @@
     },
     {
       "source": "/journal",
-      "destination": "/listing.html"
+      "destination": "/listing.html?type=journal"
     },
     {
       "source": "/resources",
-      "destination": "/listing.html"
+      "destination": "/listing.html?type=resources"
     },
     {
       "source": "/collections",
-      "destination": "/listing.html"
+      "destination": "/listing.html?type=resources"
     },
     {
       "source": "/services",
-      "destination": "/listing.html"
+      "destination": "/listing.html?type=services"
     },
     {
       "source": "/journal/:slug",
@@ -48,10 +55,6 @@
     },
     {
       "source": "/tutorials",
-      "destination": "/"
-    },
-    {
-      "source": "/experience",
       "destination": "/"
     },
     {
