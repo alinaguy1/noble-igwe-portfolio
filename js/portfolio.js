@@ -383,6 +383,7 @@ if (supabase) {
       supabase.from('portfolio_projects')
         .select('id,title,category,year,client,description,image_url,featured,role,tools,project_url,display_mode,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome')
         .eq('published', true)
+        .order('sort_order', { ascending: true })
         .order('created_at', { ascending: false })
     ]);
     if (!cats.error && !projects.error && cats.data) {
