@@ -234,14 +234,32 @@ if (loaded) {
   });
   document.querySelector('#work-note').hidden = true;
 
-  // Allow search results to deep-link to the exact project inside its category.
+  // Open the exact project requested by a website search result.
+  // The /work route rewrites to this page while keeping its clean URL.
   const requestedProject = new URLSearchParams(location.search).get('project');
   if (requestedProject) {
-    const category = categories.find(cat => (byCategory[cat.slug] || []).some(project => String(project.id) === requestedProject));
+    const requestedId = String(requestedProject).trim();
+    const category = categories.find(cat =>
+      (byCategory[cat.slug] || []).some(project => String(project.id).trim() === requestedId)
+    );
+
     if (category) {
-      const projectIndex = byCategory[category.slug].findIndex(project => String(project.id) === requestedProject);
-      openCategory(category.slug);
-      if (projectIndex >= 0) openLightbox(projectIndex);
+      const projectIndex = byCategory[category.slug].findIndex(
+        project => String(project.id).trim() === requestedId
+      );
+
+      if (projectIndex >= 0) {
+        openCategory(category.slug);
+        // Wait one frame so the category dialog is open before showing its viewer.
+        requestAnimationFrame(() => {
+          if (!view.open) {
+            try { view.showModal(); } catch (_) { view.setAttribute('open', ''); }
+          }
+          openLightbox(projectIndex);
+        });
+      }
+    } else {
+      console.warn('The requested portfolio project was not found in the published categories:', requestedId);
     }
   }
 } else {
