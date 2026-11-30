@@ -130,12 +130,18 @@ document.querySelectorAll('[data-placeholder-link]').forEach(link => {
       (header ? header.offsetHeight : 0) +
       window.innerHeight * 0.28;
 
-    // Keep the most recently reached navigation section active until the
-    // next tracked section enters the activation point.
+    // Highlight a navigation item only while its matching section is
+    // currently under the activation line. Clear the navigation between
+    // tracked sections instead of leaving the last item active.
     let activeItem = null;
     sectionLinks.forEach(item => {
-      const sectionTop = item.section.getBoundingClientRect().top + window.scrollY;
-      if (sectionTop <= activationLine) activeItem = item;
+      const rect = item.section.getBoundingClientRect();
+      const sectionTop = rect.top + window.scrollY;
+      const sectionBottom = sectionTop + rect.height;
+
+      if (sectionTop <= activationLine && sectionBottom > activationLine) {
+        activeItem = item;
+      }
     });
 
     if (activeItem) activate(activeItem);
