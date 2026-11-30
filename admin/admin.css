@@ -80,3 +80,7 @@
 .project-asset-add{display:inline-flex;flex-direction:column;gap:8px;margin-top:16px;color:var(--blue);font:10px var(--mono);cursor:pointer}
 .project-asset-add input{max-width:100%;color:#bbb}
 @media(max-width:560px){.project-asset-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-asset-group-heading{align-items:flex-start;flex-direction:column}}
+
+.project-asset-group-actions,.project-asset-card-actions{display:flex;flex-wrap:wrap;gap:6px}
+.project-asset-group-actions button:disabled,.project-asset-card-actions button:disabled{opacity:.3;cursor:not-allowed}
+.project-asset-card-actions button{padding:6px 8px}
