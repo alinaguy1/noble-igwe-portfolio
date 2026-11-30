@@ -409,10 +409,7 @@ if (loaded) {
   });
   const emptyState = document.querySelector('#work-empty-state');
   if (emptyState) emptyState.hidden = categories.length > 0;
-  const websitesBlock = document.querySelector('#work-websites-block');
-  if (websitesBlock) websitesBlock.hidden = true;
-
-  // Open the exact project requested by a website search result.
+// Open the exact project requested by a website search result.
   // Search links return to the homepage and request this exact project.
   const requestedProject = new URLSearchParams(location.search).get('project');
   if (requestedProject) {
@@ -453,6 +450,4 @@ if (loaded) {
     emptyState.hidden = false;
     emptyState.textContent = 'Your published projects will appear here.';
   }
-  const websitesBlock = document.querySelector('#work-websites-block');
-  if (websitesBlock) websitesBlock.hidden = true;
 }
