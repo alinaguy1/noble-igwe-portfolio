@@ -66,71 +66,95 @@ document.querySelectorAll('[data-placeholder-link]').forEach(link => {
 });
 
 
-// Active navigation: underline the current page and the homepage section in view.
+// Active navigation: keep page links active and track homepage sections while scrolling.
 (() => {
-  const nav = document.querySelector('.main-nav');
-  if (!nav) return;
+  const mainNav = document.querySelector('.main-nav');
+  if (!mainNav) return;
 
-  const links = [...nav.querySelectorAll('a[href]')];
-  const cleanPath = value => value.replace(/\/$/, '') || '/';
+  const links = [...mainNav.querySelectorAll('a[href]')];
+  const cleanPath = value => value.replace(/\\/$/, '') || '/';
   const currentPath = cleanPath(window.location.pathname);
-  const isHome = currentPath === '/';
 
+  // Preserve active states for standalone pages and nested content pages.
   links.forEach(link => {
     const url = new URL(link.href, window.location.origin);
     const path = cleanPath(url.pathname);
-    let current = false;
+    const current =
+      path === currentPath ||
+      (currentPath.startsWith('/journal/') && path === '/journal') ||
+      ((currentPath.startsWith('/resources/') || currentPath.startsWith('/collections/')) && path === '/resources') ||
+      (currentPath.startsWith('/services/') && path === '/services');
 
-    if (isHome) {
-      current = path === '/' && !url.hash;
-    } else if (path === currentPath) {
-      current = true;
-    } else if (currentPath.startsWith('/journal/') && path === '/journal') {
-      current = true;
-    } else if ((currentPath.startsWith('/resources/') || currentPath.startsWith('/collections/')) && path === '/resources') {
-      current = true;
-    } else if (currentPath.startsWith('/services/') && path === '/services') {
-      current = true;
-    }
-
-    if (current) {
+    if (current && !url.hash) {
       link.classList.add('is-active');
       link.setAttribute('aria-current', 'page');
     }
   });
 
-  if (!isHome || !('IntersectionObserver' in window)) return;
+  // Clean URLs map to sections on the homepage. This also works when the
+  // homepage is served through /work, /experience, or /contact rewrites.
+  const routeSections = {
+    '/work': 'work',
+    '/experience': 'experience',
+    '/contact': 'contact'
+  };
 
-  const sectionLinks = links.filter(link => {
+  const sectionLinks = links.map(link => {
     const url = new URL(link.href, window.location.origin);
-    return cleanPath(url.pathname) === '/' && url.hash;
-  });
-  const sections = sectionLinks
-    .map(link => ({ link, section: document.querySelector(decodeURIComponent(new URL(link.href).hash)) }))
-    .filter(item => item.section);
+    const path = cleanPath(url.pathname);
+    const sectionId = url.hash
+      ? decodeURIComponent(url.hash.slice(1))
+      : routeSections[path];
 
-  if (!sections.length) return;
+    return sectionId
+      ? { link, section: document.getElementById(sectionId) }
+      : null;
+  }).filter(item => item && item.section);
 
-  const activate = link => {
+  if (!sectionLinks.length) return;
+
+  const activate = activeItem => {
     sectionLinks.forEach(item => {
-      const active = item === link;
-      item.classList.toggle('is-active', active);
-      if (active) item.setAttribute('aria-current', 'location');
-      else item.removeAttribute('aria-current');
+      const active = item === activeItem;
+      item.link.classList.toggle('is-active', active);
+      if (active) item.link.setAttribute('aria-current', 'location');
+      else item.link.removeAttribute('aria-current');
     });
   };
 
-  const observer = new IntersectionObserver(entries => {
-    const visible = entries
-      .filter(entry => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-    const match = sections.find(item => item.section === visible.target);
-    if (match) activate(match.link);
-  }, { rootMargin: '-22% 0px -58% 0px', threshold: [0, 0.1, 0.25, 0.5] });
+  let ticking = false;
+  const updateActiveSection = () => {
+    ticking = false;
+    const header = document.querySelector('.site-header');
+    const activationLine = window.scrollY +
+      (header ? header.offsetHeight : 0) +
+      window.innerHeight * 0.28;
 
-  sections.forEach(item => observer.observe(item.section));
+    // Keep the most recently reached navigation section active until the
+    // next tracked section enters the activation point.
+    let activeItem = null;
+    sectionLinks.forEach(item => {
+      const sectionTop = item.section.getBoundingClientRect().top + window.scrollY;
+      if (sectionTop <= activationLine) activeItem = item;
+    });
 
-  const hashMatch = sections.find(item => item.link.hash === window.location.hash);
-  if (hashMatch) activate(hashMatch.link);
+    if (activeItem) activate(activeItem);
+    else sectionLinks.forEach(item => {
+      item.link.classList.remove('is-active');
+      item.link.removeAttribute('aria-current');
+    });
+  };
+
+  const requestUpdate = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateActiveSection);
+  };
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('load', requestUpdate, { once: true });
+  window.addEventListener('popstate', requestUpdate);
+  window.addEventListener('hashchange', requestUpdate);
+  requestUpdate();
 })();
