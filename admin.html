@@ -518,6 +518,9 @@
   </dialog>
 
 
+
+  <dialog class="admin-dialog project-assets-dialog" id="project-assets-dialog"><div class="admin-form"><p class="eyebrow">PROJECT FOLDER</p><h2 id="project-assets-heading">Manage project contents</h2><p class="admin-muted">Create named groups such as Logo Mark, Logo Variations, Flyers and Brand Applications. Upload multiple images into each group.</p><form id="asset-group-form" class="admin-form"><label>New group name<input id="asset-group-title" maxlength="80" required placeholder="e.g. Logo Mark"></label><label>Images for this group<input id="asset-group-files" type="file" accept="image/png,image/jpeg,image/webp" multiple required></label><p class="upload-hint">JPG, PNG or WebP, under 5 MB each.</p><button class="button button-dark" type="submit" id="asset-group-save">Create group and upload images ↑</button><p class="form-message" id="asset-group-message" role="status"></p></form><div id="project-asset-groups" class="project-asset-groups"></div><div class="admin-dialog-actions"><button type="button" class="admin-logout" id="project-assets-close">Close</button></div></div></dialog>
+
   <!-- ADMIN JAVASCRIPT -->
   <script type="module" src="admin/admin.js"></script>
 
