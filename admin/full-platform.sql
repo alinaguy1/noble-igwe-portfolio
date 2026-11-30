@@ -211,3 +211,14 @@ using (exists (
 drop policy if exists portfolio_assets_admin_all on public.portfolio_assets;
 create policy portfolio_assets_admin_all on public.portfolio_assets for all to authenticated
 using (public.is_admin()) with check (public.is_admin());
+
+ 
+-- Let each portfolio project choose between a normal image and a grouped folder.
+alter table public.portfolio_projects
+  add column if not exists display_mode text not null default 'image';
+
+alter table public.portfolio_projects
+  drop constraint if exists portfolio_projects_display_mode_check;
+alter table public.portfolio_projects
+  add constraint portfolio_projects_display_mode_check
+  check (display_mode in ('image', 'folder'));
