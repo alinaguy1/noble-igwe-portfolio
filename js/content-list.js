@@ -48,7 +48,9 @@ function action(parent, href, label) {
   const a = el('a', 'library-action', label); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; parent.append(a);
 }
 function libraryCard(x) {
-  const card = el('article', 'platform-card library-card');
+  const card = el('article', `platform-card library-card${x.is_tutorial ? ' library-tutorial-card' : ''}`);
+  if (x.is_product) card.id = `library-product-${x.id}`;
+  if (x.is_tutorial) card.id = `library-tutorial-${x.id}`;
   const label = x.displayCategory || libraryLabel(x);
   if (x.is_tutorial) {
     const id = ytId(x.external_url);
@@ -56,7 +58,18 @@ function libraryCard(x) {
       const poster = el('div', 'library-video-poster');
       const img = el('img'); img.src = x.image_url || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; img.alt = `Play tutorial: ${x.title}`; img.loading = 'lazy';
       const play = el('button', 'library-play-button', '▶'); play.type = 'button'; play.setAttribute('aria-label', `Play ${x.title}`);
-      play.addEventListener('click', () => { const frame = el('iframe', 'library-video-frame'); frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`; frame.title = x.title; frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'; frame.allowFullscreen = true; frame.loading = 'lazy'; poster.replaceWith(frame); });
+      const startVideo = () => {
+        if (!poster.isConnected) return;
+        const frame = el('iframe', 'library-video-frame');
+        frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+        frame.title = x.title;
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.allowFullscreen = true;
+        frame.loading = 'lazy';
+        poster.replaceWith(frame);
+      };
+      play.addEventListener('click', startVideo);
+      poster.addEventListener('click', startVideo);
       poster.append(img, play); card.append(poster);
     } else if (x.image_url) { const img = el('img'); img.src = x.image_url; img.alt = x.title; img.loading = 'lazy'; card.append(img); }
   } else if (x.image_url) { const img = el('img'); img.src = x.image_url; img.alt = x.title || 'Library item'; img.loading = 'lazy'; card.append(img); }
@@ -111,6 +124,36 @@ try {
   category.replaceChildren(el('option', '', 'All categories')); category.options[0].value = '';
   [...new Set(items.map(x => isLibrary ? x.displayCategory : x.category).filter(Boolean))].sort().forEach(v => { const o = el('option', '', v); o.value = v; category.append(o); });
   render();
+  if (isLibrary) {
+    const openFromHash = () => {
+      let hashId = '';
+      try {
+        hashId = decodeURIComponent(location.hash.slice(1));
+      } catch (_) {
+        return;
+      }
+      if (!hashId.startsWith('library-product-') && !hashId.startsWith('library-tutorial-')) return;
+
+      search.value = '';
+      category.value = '';
+      render();
+
+      const target = document.getElementById(hashId);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (target.classList.contains('library-tutorial-card')) {
+        target.querySelector('.library-video-poster')?.click();
+      }
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    };
+
+    requestAnimationFrame(openFromHash);
+    if (!window.__libraryHashChangeBound) {
+      window.addEventListener('hashchange', openFromHash);
+      window.__libraryHashChangeBound = true;
+    }
+  }
 } catch (error) { grid.textContent = 'This section is temporarily unavailable. Please try again later.'; console.error(error); }
 search.addEventListener('input', render);
 category.addEventListener('change', render);
