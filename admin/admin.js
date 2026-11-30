@@ -550,13 +550,32 @@ function renderProjects() {
     const { error } = await supabase.from('portfolio_projects').update(patch).eq('id', project.id);
     if (error) alert(error.message); else refreshProjects();
   };
+  const moveProject = async (project, direction) => {
+    const categoryProjects = shown.filter(item => item.category === project.category);
+    const index = categoryProjects.findIndex(item => item.id === project.id);
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= categoryProjects.length) return;
+    [categoryProjects[index], categoryProjects[target]] = [categoryProjects[target], categoryProjects[index]];
+    try {
+      for (const [position, item] of categoryProjects.entries()) {
+        const { error } = await supabase.from('portfolio_projects')
+          .update({ sort_order: position + 1 }).eq('id', item.id);
+        if (error) throw error;
+      }
+      await refreshProjects();
+    } catch (error) { alert('Could not reorder work: ' + error.message); }
+  };
   shown.forEach(project => {
+    const categoryProjects = shown.filter(item => item.category === project.category);
+    const categoryIndex = categoryProjects.findIndex(item => item.id === project.id);
     projectList.append(h('article', { class: 'admin-project' },
       h('img', { src: project.image_url, alt: '', loading: 'lazy' }),
       h('div', {},
         h('strong', { text: project.title }),
         h('small', { text: `${categoryName(project.category).toUpperCase()} · ${project.published ? 'PUBLISHED' : 'DRAFT'}${project.featured ? ' · FEATURED' : ''}${project.is_selected ? ' · SELECTED' : ''}${project.case_study_enabled ? ' · CASE STUDY' : ''}` })),
       h('div', { class: 'admin-actions' },
+        h('button', { type: 'button', text: '↑', title: 'Move up in this category', 'aria-label': 'Move up in this category', disabled: categoryIndex === 0, onclick: () => moveProject(project, -1) }),
+        h('button', { type: 'button', text: '↓', title: 'Move down in this category', 'aria-label': 'Move down in this category', disabled: categoryIndex === categoryProjects.length - 1, onclick: () => moveProject(project, 1) }),
         h('button', { type: 'button', text: 'Edit', onclick: () => openEdit(project) }),
         ...(project.display_mode === 'folder' ? [h('button', { type: 'button', text: 'Manage folder', onclick: () => openProjectAssets(project) })] : []),
         h('button', { type: 'button', text: project.published ? 'Unpublish' : 'Publish', onclick: toggle(project, { published: !project.published }) }),
