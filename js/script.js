@@ -25,25 +25,74 @@ if (menuToggle && nav) {
   });
 }
 
-// Reveal elements as they enter the viewport
-if ('IntersectionObserver' in window) {
+// Reveal content as it enters the viewport. Dynamically loaded cards are
+// observed too, so Supabase content receives the same motion as static content.
+(() => {
+  const revealSelectors = [
+    '.hero-index',
+    '.work-websites-block',
+    '.work-subheading',
+    '.platform-home-teasers .section-heading',
+    '.platform-home-teasers .platform-grid',
+    '.platform-panel',
+    '.footer-top',
+    '.footer-bottom',
+    '.dynamic-grid > *',
+    '.platform-grid > *'
+  ].join(',');
+
+  const prepareReveal = root => {
+    if (root.nodeType !== 1) return;
+    if (root.matches(revealSelectors)) root.classList.add('reveal');
+    root.querySelectorAll?.(revealSelectors).forEach(element => {
+      element.classList.add('reveal');
+    });
+  };
+
+  prepareReveal(document.body);
+
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(element => {
+      element.classList.add('is-visible');
+    });
+    return;
+  }
+
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
     });
-  }, { threshold: 0.12 });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -6% 0px'
+  });
 
-  document.querySelectorAll('.reveal').forEach(element => {
-    revealObserver.observe(element);
+  const observeReveals = root => {
+    if (root.nodeType !== 1) return;
+    if (root.matches('.reveal') && !root.classList.contains('is-visible')) {
+      revealObserver.observe(root);
+    }
+    root.querySelectorAll?.('.reveal:not(.is-visible)').forEach(element => {
+      revealObserver.observe(element);
+    });
+  };
+
+  observeReveals(document.body);
+
+  const contentObserver = new MutationObserver(mutations => {
+    mutations.forEach(mutation => {
+      mutation.addedNodes.forEach(node => {
+        if (node.nodeType !== 1) return;
+        prepareReveal(node);
+        observeReveals(node);
+      });
+    });
   });
-} else {
-  document.querySelectorAll('.reveal').forEach(element => {
-    element.classList.add('is-visible');
-  });
-}
+
+  contentObserver.observe(document.body, { childList: true, subtree: true });
+})();
 
 // Keep copyright year current
 const year = document.querySelector('#year');
