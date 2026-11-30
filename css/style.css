@@ -601,3 +601,6 @@ html.no-scroll{overflow:hidden}
 .project-folder-story-block>p:last-child{margin:0;color:#ccc;font-size:13px;line-height:1.85;white-space:pre-line}
 .project-folder-role{margin:18px 0 0;color:#aaa;font:10px var(--mono);line-height:1.7}
 @media(max-width:600px){.project-folder-case-study{padding:20px}}
+
+.work-empty-state{margin:28px 0 10px;padding:28px 0;border-top:1px solid var(--line);color:#888;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.work-empty-state[hidden]{display:none}
