@@ -421,6 +421,79 @@ const projectForm = $('#project-form');
 const projectMessage = $('#project-message');
 const categoryName = slug => categories.find(c => c.slug === slug)?.name || slug;
 
+const assetDialog = $('#project-assets-dialog');
+const assetGroupsList = $('#project-asset-groups');
+const assetGroupForm = $('#asset-group-form');
+const assetGroupMessage = $('#asset-group-message');
+let assetProject = null;
+async function loadProjectAssetGroups() {
+  assetGroupsList.replaceChildren();
+  const { data: groups, error } = await supabase.from('portfolio_asset_groups').select('*').eq('project_id', assetProject.id).order('sort_order').order('created_at');
+  if (error) { assetGroupsList.textContent = error.message; return; }
+  if (!groups.length) assetGroupsList.append(h('p',{class:'admin-muted',text:'No groups yet. Add your first group above.'}));
+  for (const group of groups) {
+    const { data: assets, error: assetError } = await supabase.from('portfolio_assets').select('*').eq('group_id',group.id).order('sort_order').order('created_at');
+    const heading = h('div',{class:'project-asset-group-heading'},h('strong',{text:group.title}),h('button',{type:'button',text:'Delete group',onclick:async()=>{
+      if(!confirm('Delete this group and all its images?')) return;
+      const {error}=await supabase.from('portfolio_asset_groups').delete().eq('id',group.id);
+      if(error) alert(error.message); else loadProjectAssetGroups();
+    }}));
+    const cards = h('div',{class:'project-asset-admin-grid'});
+    if(assetError) cards.textContent=assetError.message;
+    (assets||[]).forEach(asset=>cards.append(h('article',{class:'project-asset-admin-card'},
+      h('img',{src:asset.image_url,alt:asset.title||group.title}),
+      h('div',{},h('small',{text:asset.title||'Untitled image'}),h('button',{type:'button',text:'Remove image',onclick:async()=>{
+        if(!confirm('Remove this image?')) return;
+        const {error}=await supabase.from('portfolio_assets').delete().eq('id',asset.id);
+        if(error) alert(error.message); else { if(asset.image_path) await supabase.storage.from(BUCKET).remove([asset.image_path]); loadProjectAssetGroups(); }
+      }}))
+    )));
+    const addMore = h('label',{class:'project-asset-add'},'Add more images',h('input',{type:'file',accept:'image/png,image/jpeg,image/webp',multiple:true,onchange:async event=>{
+      const files=[...event.target.files]; if(!files.length)return;
+      event.target.disabled=true;
+      try{
+        for(const file of files){
+          if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024) throw new Error(file.name+' must be JPG, PNG or WebP under 5 MB.');
+          const uploaded=await uploadFile(file,'project-assets/');
+          const {error}=await supabase.from('portfolio_assets').insert({group_id:group.id,title:file.name.replace(/\.[^.]+$/,''),image_url:uploaded.url,image_path:uploaded.path,sort_order:(assets||[]).length});
+          if(error){await supabase.storage.from(BUCKET).remove([uploaded.path]);throw error;}
+        }
+        loadProjectAssetGroups();
+      }catch(error){alert(error.message);}finally{event.target.disabled=false;event.target.value='';}
+    }}));
+    assetGroupsList.append(h('section',{class:'project-asset-admin-group'},heading,cards,addMore));
+  }
+}
+function openProjectAssets(project) {
+  assetProject=project;
+  $('#project-assets-heading').textContent='Manage: '+project.title;
+  assetGroupForm.reset(); showMessage(assetGroupMessage,'');
+  loadProjectAssetGroups(); assetDialog.showModal();
+}
+$('#project-assets-close').addEventListener('click',()=>assetDialog.close());
+assetGroupForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const title=$('#asset-group-title').value.trim(), files=[...$('#asset-group-files').files], button=$('#asset-group-save');
+  if(!files.length)return showMessage(assetGroupMessage,'Choose at least one image.',true);
+  button.disabled=true;
+  try{
+    const {data:existing,error:readError}=await supabase.from('portfolio_asset_groups').select('id').eq('project_id',assetProject.id);
+    if(readError)throw readError;
+    const {data:group,error}=await supabase.from('portfolio_asset_groups').insert({project_id:assetProject.id,title,sort_order:existing.length}).select().single();
+    if(error)throw error;
+    for(const [index,file] of files.entries()){
+      showMessage(assetGroupMessage,'Uploading '+(index+1)+' of '+files.length+'…');
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)throw new Error(file.name+' must be JPG, PNG or WebP under 5 MB.');
+      const uploaded=await uploadFile(file,'project-assets/');
+      const {error:insertError}=await supabase.from('portfolio_assets').insert({group_id:group.id,title:file.name.replace(/\.[^.]+$/,''),image_url:uploaded.url,image_path:uploaded.path,sort_order:index});
+      if(insertError){await supabase.storage.from(BUCKET).remove([uploaded.path]);throw insertError;}
+    }
+    assetGroupForm.reset();showMessage(assetGroupMessage,'Group and images saved.');await loadProjectAssetGroups();
+  }catch(error){showMessage(assetGroupMessage,error.message,true);}
+  button.disabled=false;
+});
+
+
 async function refreshProjects() {
   const { data, error } = await supabase.from('portfolio_projects').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false });
   if (error) { projectList.textContent = `Could not load work: ${error.message}`; return; }
@@ -450,6 +523,7 @@ function renderProjects() {
         h('small', { text: `${categoryName(project.category).toUpperCase()} · ${project.published ? 'PUBLISHED' : 'DRAFT'}${project.featured ? ' · FEATURED' : ''}${project.is_selected ? ' · SELECTED' : ''}${project.case_study_enabled ? ' · CASE STUDY' : ''}` })),
       h('div', { class: 'admin-actions' },
         h('button', { type: 'button', text: 'Edit', onclick: () => openEdit(project) }),
+        h('button', { type: 'button', text: 'Manage contents', onclick: () => openProjectAssets(project) }),
         h('button', { type: 'button', text: project.published ? 'Unpublish' : 'Publish', onclick: toggle(project, { published: !project.published }) }),
         h('button', { type: 'button', text: project.featured ? 'Unfeature' : 'Feature', onclick: toggle(project, { featured: !project.featured }) }),
         h('button', { type: 'button', text: project.is_selected ? 'Remove from Selected' : 'Select project', onclick: toggle(project, { is_selected: !project.is_selected }) }),
