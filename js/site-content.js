@@ -49,6 +49,13 @@ function setText(selector, settings, key) {
 
   const value = String(settings[key] ?? '');
 
+  if (selector === '#platform-availability') {
+    const label = element.querySelector('.availability-label');
+    if (label) label.textContent = value || 'AVAILABLE FOR SELECT PROJECTS';
+    else element.textContent = value;
+    element.hidden = !value.trim();
+    return;
+  }
   element.textContent = value;
   element.hidden = !value.trim();
 }
@@ -130,6 +137,39 @@ function applyName(name) {
   }
 }
 
+function animateAboutCounters() {
+  const counters = $$('[data-about-counter]');
+  if (!counters.length) return;
+  const run = counter => {
+    if (counter.dataset.counted === 'true') return;
+    counter.dataset.counted = 'true';
+    const target = Math.max(0, Number.parseInt(counter.dataset.target || '0', 10) || 0);
+    const suffix = document.createElement('span');
+    suffix.textContent = '+';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || target === 0) {
+      counter.replaceChildren(document.createTextNode(String(target)), suffix);
+      return;
+    }
+    const duration = 1500;
+    const start = performance.now();
+    const tick = now => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      counter.replaceChildren(document.createTextNode(String(Math.round(target * eased))), suffix);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if (!('IntersectionObserver' in window)) { counters.forEach(run); return; }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { run(entry.target); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.35 });
+  counters.forEach(counter => observer.observe(counter));
+}
+
 function applySettings(s) {
   const isHome = Boolean($('#hero-name'));
 
@@ -154,6 +194,7 @@ function applySettings(s) {
   // Homepage hero
   setText('#hero-greeting', s, 'hero_greeting');
   setText('#hero-availability', s, 'availability');
+  setText('#platform-availability', s, 'availability');
   setText('#hero-label', s, 'hero_label');
 
   if (has(s, 'hero_roles') && s.hero_roles.trim()) {
@@ -208,6 +249,20 @@ function applySettings(s) {
         pageText.append(p);
       });
   }
+
+  // About page statistics: values are managed from Admin > Site content.
+  const statDefaults = { about_stat_projects: 200, about_stat_clients: 50, about_stat_years: 5 };
+  $$('[data-about-counter]').forEach(counter => {
+    const key = counter.dataset.aboutCounter;
+    const raw = has(s, key) ? s[key] : statDefaults[key];
+    const target = Math.max(0, Number.parseInt(raw, 10) || 0);
+    counter.dataset.target = String(target);
+    counter.setAttribute('aria-label', `${target}+`);
+    const suffix = document.createElement('span');
+    suffix.textContent = '+';
+    counter.replaceChildren(document.createTextNode('0'), suffix);
+  });
+  animateAboutCounters();
 
   // Signature
   const signature = $('#signature');
@@ -425,8 +480,23 @@ function renderSkills(rows, toolRows = []) {
       names.forEach(name => toolLine.append(makeEl('span', 'capability-tool', name)));
       item.append(toolLine);
     }
+    if (index >= 5) item.hidden = true;
     list.append(item);
   });
+
+  if (capabilities.length > 5) {
+    let expanded = false;
+    const toggle = makeEl('button', 'skills-expand-toggle', 'See More');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      expanded = !expanded;
+      [...list.querySelectorAll('.capability-item')].forEach((item, index) => { if (index >= 5) item.hidden = !expanded; });
+      toggle.textContent = expanded ? 'See Less' : 'See More';
+      toggle.setAttribute('aria-expanded', String(expanded));
+    });
+    list.after(toggle);
+  }
 
   list.hidden = capabilities.length === 0;
   const section = $('#capabilities');
@@ -437,7 +507,7 @@ function renderSkills(rows, toolRows = []) {
 async function loadSiteContent() {
   const supabase = await getClient();
 
-  if (!supabase) return;
+  if (!supabase) { applySettings({}); return; }
 
   try {
     const [settings, experience, skills, tools] = await Promise.all([
@@ -466,16 +536,10 @@ async function loadSiteContent() {
       throw settings.error;
     }
 
-    if (settings.data?.length) {
-      const savedSettings = Object.fromEntries(
-        settings.data.map(row => [
-          row.key,
-          row.value ?? ''
-        ])
-      );
-
-      applySettings(savedSettings);
-    }
+    const savedSettings = Object.fromEntries(
+      (settings.data || []).map(row => [row.key, row.value ?? ''])
+    );
+    applySettings(savedSettings);
 
     if (!experience.error && experience.data) {
       renderExperience(experience.data);
@@ -490,6 +554,7 @@ async function loadSiteContent() {
       'Could not load saved site content. Showing built-in content.',
       error
     );
+    applySettings({});
   }
 }
 
