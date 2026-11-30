@@ -1,21 +1,19 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [
+  "redirects": [],
+  "rewrites": [
     {
       "source": "/experience",
-      "destination": "/#experience",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
+      "destination": "/"
+    },
     {
       "source": "/home",
       "destination": "/"
     },
     {
       "source": "/work",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/projects",
