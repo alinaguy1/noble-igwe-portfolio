@@ -33,8 +33,12 @@
 .library-type-label{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:6px 9px;border:1px solid rgba(127,127,127,.42);font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#777)}
 .library-card h2{margin:0}
 .library-card .library-card-description{margin:0}
-.library-price{font:600 1rem 'DM Mono',monospace;color:inherit!important}
+.library-purchase-row{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;margin-top:5px}
+.library-purchase-row .library-action{margin:0;background:#dd052c;border:1px solid #dd052c;color:#fff!important;transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.library-purchase-row .library-action:hover,.library-purchase-row .library-action:focus-visible{background:#b90425;border-color:#b90425;transform:translateY(-2px);box-shadow:0 5px 16px rgba(221,5,44,.22);outline:2px solid #dd052c;outline-offset:3px}
+.library-price-box{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 14px;border:1px solid #0097dc;color:#fff;font:600 11px 'DM Mono',monospace;letter-spacing:.04em;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.library-price-box:hover{background:rgba(0,151,220,.12);border-color:#35baff;box-shadow:0 0 14px rgba(0,151,220,.16)}
 .library-action{display:inline-flex;align-items:center;justify-content:center;width:max-content;max-width:100%;margin-top:5px;padding:11px 15px;background:#171717;color:#fff!important;text-decoration:none;font:600 10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid #171717;cursor:pointer}
 .library-action:hover,.library-action:focus-visible{background:var(--accent,#e34b43);border-color:var(--accent,#e34b43);outline:2px solid currentColor;outline-offset:3px}
 .library-action-secondary{background:transparent;color:inherit!important;border-color:rgba(127,127,127,.45)}
-@media(max-width:560px){.library-action{min-height:42px}}
+@media(max-width:560px){.library-action{min-height:42px}.library-purchase-row .library-action,.library-price-box{min-height:42px}}
