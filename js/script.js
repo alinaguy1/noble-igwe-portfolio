@@ -72,7 +72,7 @@ document.querySelectorAll('[data-placeholder-link]').forEach(link => {
   if (!mainNav) return;
 
   const links = [...mainNav.querySelectorAll('a[href]')];
-  const cleanPath = value => value.replace(/\\/$/, '') || '/';
+  const cleanPath = value => value.endsWith('/') ? (value.slice(0, -1) || '/') : value;
   const currentPath = cleanPath(window.location.pathname);
 
   // Preserve active states for standalone pages and nested content pages.
