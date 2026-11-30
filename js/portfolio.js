@@ -232,10 +232,11 @@ if (loaded) {
     cardGrid.append(card);
     setupCard(card, byCategory[cat.slug]);
   });
-  document.querySelector('#work-note').hidden = true;
+  const workNote = document.querySelector('#work-note');
+  if (workNote) workNote.hidden = true;
 
   // Open the exact project requested by a website search result.
-  // The /work route rewrites to this page while keeping its clean URL.
+  // Search links return to the homepage and request this exact project.
   const requestedProject = new URLSearchParams(location.search).get('project');
   if (requestedProject) {
     const requestedId = String(requestedProject).trim();
