@@ -495,3 +495,10 @@ html.no-scroll{overflow:hidden}
 .about-stat-number span{font:500 .48em var(--serif);color:var(--blue);letter-spacing:-.03em}
 .about-stat-label{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#bdbdbd}
 @media(max-width:600px){.about-stats-grid{grid-template-columns:1fr;gap:22px}.about-stat{border-bottom:1px solid var(--line);padding-bottom:20px}.about-stat:last-child{border-bottom:0;padding-bottom:0}.about-stat-number{font-size:62px}}
+
+
+/* Red underline for the current page and the homepage section in view. */
+.main-nav a{position:relative}
+.main-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--red,#dd052c);transform:scaleX(0);transform-origin:left center;transition:transform .22s ease}
+.main-nav a:hover::after,.main-nav a:focus-visible::after,.main-nav a.is-active::after,.main-nav a.is-current::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.main-nav a::after{transition:none}}
