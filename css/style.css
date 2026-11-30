@@ -119,14 +119,14 @@ body,button,a{cursor:default}a,button{color:inherit}a{cursor:pointer;text-decora
 .portfolio-note span{font:9px var(--mono);color:var(--red);margin-right:10px}
 
 /* About */
-.about-section{background:var(--panel);border-block:1px solid var(--line);padding:96px 0}
+.about-section{background:var(--panel);border-block:1px solid var(--line);padding:68px 0}
 .about-inner{display:block}
 .about-copy{max-width:1120px;margin:0 auto}
 .vertical-note{writing-mode:vertical-rl;transform:rotate(180deg);font:8px var(--mono);letter-spacing:1.3px;color:var(--red)}
-.about-copy h2{font:500 clamp(43px,6.1vw,78px)/1.08 var(--display);letter-spacing:-.075em;max-width:1050px;margin:0 0 32px;color:#fff}
+.about-copy h2{font:500 clamp(34px,4.4vw,60px)/1.12 var(--display);letter-spacing:-.065em;max-width:none;width:100%;margin:0 0 24px;color:#fff}
 .about-columns{display:grid;grid-template-columns:minmax(0,820px);gap:0;max-width:820px}
 .about-columns p{font-size:13px;line-height:1.9;color:#c4c4c4;margin:0}
-.about-link{display:inline-block;margin-top:43px}
+.about-link{display:inline-block;margin-top:24px}
 
 /* Capabilities */
 .capabilities{padding-top:130px;padding-bottom:130px}
