@@ -113,7 +113,7 @@ function makeTile(item, indexInCategory) {
   img.loading = 'lazy';
   img.decoding = 'async';
   tile.append(img, el('span', 'cv-cap', item.title.toUpperCase()));
-  tile.addEventListener('click', () => openLightbox(indexInCategory));
+  tile.addEventListener('click', () => openProjectFolder(indexInCategory));
   return tile;
 }
 
@@ -153,6 +153,55 @@ view.addEventListener('close', () => {
   lightbox.hidden = true;
 });
 moreBtn.addEventListener('click', renderMore);
+
+
+const folderDialog = document.querySelector('#project-folder-dialog');
+const folderGroups = document.querySelector('#project-folder-groups');
+const folderPreview = document.querySelector('#folder-image-preview');
+const folderPreviewImage = document.querySelector('#folder-preview-img');
+const folderPreviewCaption = document.querySelector('#folder-preview-caption');
+async function openProjectFolder(index) {
+  const project = (byCategory[current] || [])[index];
+  if (!project) return;
+  document.querySelector('#project-folder-title').textContent = project.title;
+  document.querySelector('#project-folder-meta').textContent = [meta(current)?.name, project.client, project.year].filter(Boolean).join(' / ').toUpperCase();
+  document.querySelector('#project-folder-description').textContent = project.description || '';
+  folderGroups.replaceChildren(el('p','project-folder-loading','Loading project contents…'));
+  folderDialog.showModal();
+  const {data: groups,error} = await supabase.from('portfolio_asset_groups').select('id,title,sort_order').eq('project_id',project.id).order('sort_order').order('created_at');
+  if (error) { folderGroups.replaceChildren(el('p','project-folder-empty','Project contents could not be loaded. Please try again later.')); return; }
+  folderGroups.replaceChildren();
+  if (!groups.length) {
+    const legacy = [project.image_url,...(project.gallery_urls || [])].filter(Boolean);
+    const section = el('section','project-folder-group');
+    section.append(el('p','eyebrow','PROJECT GALLERY'),el('h3','','Project gallery'));
+    const grid = el('div','project-folder-grid');
+    legacy.forEach((url,i)=>grid.append(makeFolderAsset(url, i===0 ? project.title : 'Project image '+(i+1))));
+    section.append(grid); folderGroups.append(section);
+  } else {
+    for (const group of groups) {
+      const {data: assets,error:assetError}=await supabase.from('portfolio_assets').select('id,title,image_url').eq('group_id',group.id).order('sort_order').order('created_at');
+      const section=el('section','project-folder-group');
+      section.append(el('p','eyebrow','PROJECT ASSETS'),el('h3','',group.title));
+      if(assetError) section.append(el('p','project-folder-empty','Images could not be loaded.'));
+      else if(!assets.length) section.append(el('p','project-folder-empty','No images in this group yet.'));
+      else { const grid=el('div','project-folder-grid'); assets.forEach(asset=>grid.append(makeFolderAsset(asset.image_url,asset.title||group.title))); section.append(grid); }
+      folderGroups.append(section);
+    }
+  }
+  if (!folderGroups.children.length) folderGroups.append(el('p','project-folder-empty','No project assets have been added yet.'));
+}
+function makeFolderAsset(url, title) {
+  const button=el('button','project-folder-asset');
+  button.type='button'; button.setAttribute('aria-label','View '+title);
+  const image=document.createElement('img'); image.src=url; image.alt=title; image.loading='lazy'; image.decoding='async';
+  button.append(image,el('span','',title));
+  button.addEventListener('click',()=>{folderPreviewImage.src=url;folderPreviewImage.alt=title;folderPreviewCaption.textContent=title;folderPreview.showModal();});
+  return button;
+}
+document.querySelector('#project-folder-back').addEventListener('click',()=>folderDialog.close());
+document.querySelector('#folder-image-close').addEventListener('click',()=>folderPreview.close());
+folderPreview.addEventListener('click',event=>{if(event.target===folderPreview)folderPreview.close();});
 
 // ---------- Lightbox ----------
 function hideCaseStudy(immediate = true) {
