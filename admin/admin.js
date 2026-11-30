@@ -433,20 +433,55 @@ async function loadProjectAssetGroups() {
   if (!groups.length) assetGroupsList.append(h('p',{class:'admin-muted',text:'No groups yet. Add your first group above.'}));
   for (const group of groups) {
     const { data: assets, error: assetError } = await supabase.from('portfolio_assets').select('*').eq('group_id',group.id).order('sort_order').order('created_at');
-    const heading = h('div',{class:'project-asset-group-heading'},h('strong',{text:group.title}),h('button',{type:'button',text:'Delete group',onclick:async()=>{
-      if(!confirm('Delete this group and all its images?')) return;
-      const {error}=await supabase.from('portfolio_asset_groups').delete().eq('id',group.id);
-      if(error) alert(error.message); else loadProjectAssetGroups();
-    }}));
+    const groupIndex = groups.findIndex(item=>item.id===group.id);
+    const heading = h('div',{class:'project-asset-group-heading'},
+      h('strong',{text:group.title}),
+      h('div',{class:'project-asset-group-actions'},
+        h('button',{type:'button',text:'Rename',onclick:async()=>{
+          const title=prompt('Group name',group.title); if(!title||!title.trim())return;
+          const {error}=await supabase.from('portfolio_asset_groups').update({title:title.trim()}).eq('id',group.id);
+          if(error)alert(error.message);else loadProjectAssetGroups();
+        }}),
+        h('button',{type:'button',text:'↑',title:'Move group up',disabled:groupIndex===0,onclick:async()=>{
+          const other=groups[groupIndex-1];
+          const {error}=await supabase.from('portfolio_asset_groups').update({sort_order:other.sort_order??groupIndex}).eq('id',group.id);
+          if(error)alert(error.message);else{await supabase.from('portfolio_asset_groups').update({sort_order:group.sort_order??groupIndex-1}).eq('id',other.id);loadProjectAssetGroups();}
+        }}),
+        h('button',{type:'button',text:'↓',title:'Move group down',disabled:groupIndex===groups.length-1,onclick:async()=>{
+          const other=groups[groupIndex+1];
+          const {error}=await supabase.from('portfolio_asset_groups').update({sort_order:other.sort_order??groupIndex+1}).eq('id',group.id);
+          if(error)alert(error.message);else{await supabase.from('portfolio_asset_groups').update({sort_order:group.sort_order??groupIndex}).eq('id',other.id);loadProjectAssetGroups();}
+        }}),
+        h('button',{type:'button',text:'Delete group',onclick:async()=>{
+          if(!confirm('Delete this group and all its images?')) return;
+          const {error}=await supabase.from('portfolio_asset_groups').delete().eq('id',group.id);
+          if(error) alert(error.message); else loadProjectAssetGroups();
+        }})
+      )
+    );
     const cards = h('div',{class:'project-asset-admin-grid'});
     if(assetError) cards.textContent=assetError.message;
-    (assets||[]).forEach(asset=>cards.append(h('article',{class:'project-asset-admin-card'},
+    (assets||[]).forEach((asset,assetIndex)=>cards.append(h('article',{class:'project-asset-admin-card'},
       h('img',{src:asset.image_url,alt:asset.title||group.title}),
-      h('div',{},h('small',{text:asset.title||'Untitled image'}),h('button',{type:'button',text:'Remove image',onclick:async()=>{
-        if(!confirm('Remove this image?')) return;
-        const {error}=await supabase.from('portfolio_assets').delete().eq('id',asset.id);
-        if(error) alert(error.message); else { if(asset.image_path) await supabase.storage.from(BUCKET).remove([asset.image_path]); loadProjectAssetGroups(); }
-      }}))
+      h('div',{},h('small',{text:asset.title||'Untitled image'}),
+        h('div',{class:'project-asset-card-actions'},
+          h('button',{type:'button',text:'↑',title:'Move image up',disabled:assetIndex===0,onclick:async()=>{
+            const other=assets[assetIndex-1];
+            const {error}=await supabase.from('portfolio_assets').update({sort_order:other.sort_order??assetIndex}).eq('id',asset.id);
+            if(error)alert(error.message);else{await supabase.from('portfolio_assets').update({sort_order:asset.sort_order??assetIndex-1}).eq('id',other.id);loadProjectAssetGroups();}
+          }}),
+          h('button',{type:'button',text:'↓',title:'Move image down',disabled:assetIndex===assets.length-1,onclick:async()=>{
+            const other=assets[assetIndex+1];
+            const {error}=await supabase.from('portfolio_assets').update({sort_order:other.sort_order??assetIndex+1}).eq('id',asset.id);
+            if(error)alert(error.message);else{await supabase.from('portfolio_assets').update({sort_order:asset.sort_order??assetIndex}).eq('id',other.id);loadProjectAssetGroups();}
+          }}),
+          h('button',{type:'button',text:'Remove image',onclick:async()=>{
+            if(!confirm('Remove this image?')) return;
+            const {error}=await supabase.from('portfolio_assets').delete().eq('id',asset.id);
+            if(error) alert(error.message); else { if(asset.image_path) await supabase.storage.from(BUCKET).remove([asset.image_path]); loadProjectAssetGroups(); }
+          }})
+        )
+      )
     )));
     const addMore = h('label',{class:'project-asset-add'},'Add more images',h('input',{type:'file',accept:'image/png,image/jpeg,image/webp',multiple:true,onchange:async event=>{
       const files=[...event.target.files]; if(!files.length)return;
