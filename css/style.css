@@ -565,7 +565,7 @@ html.no-scroll{overflow:hidden}
 
 /* Project folders and their grouped brand assets. */
 .cat-card .cat-info .cat-count{display:flex;align-items:center;gap:8px}
-.cat-card .cat-info .cat-count::after{content:"OPEN FOLDER ↗";font:9px var(--mono);letter-spacing:.08em;color:var(--blue)}
+
 .project-folder-dialog{width:min(1180px,calc(100% - 28px));max-width:none;max-height:min(92vh,1000px);padding:0;border:1px solid var(--line);background:#070707;color:#fff}
 .project-folder-dialog::backdrop{background:rgba(0,0,0,.84);backdrop-filter:blur(12px)}
 .project-folder-header{position:relative;padding:clamp(28px,6vw,72px);border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 90% 0,rgba(0,151,220,.13),transparent 48%)}
