@@ -7,6 +7,10 @@
       "destination": "/"
     },
     {
+      "source": "/projects",
+      "destination": "/index.html"
+    },
+    {
       "source": "/journal",
       "destination": "/listing.html"
     },
@@ -37,10 +41,6 @@
     {
       "source": "/services/:slug",
       "destination": "/entry.html"
-    },
-    {
-      "source": "/work/:slug",
-      "destination": "/project.html?slug=:slug"
     },
     {
       "source": "/sitemap.xml",
