@@ -213,3 +213,45 @@ document.querySelectorAll('[data-placeholder-link]').forEach(link => {
   window.addEventListener('hashchange', requestUpdate);
   requestUpdate();
 })();
+
+
+// Homepage about carousel: manual controls plus gentle autoplay.
+(() => {
+  const carousel = document.querySelector('#about-carousel');
+  if (!carousel) return;
+  const slides = [...carousel.querySelectorAll('.about-slide')];
+  const status = carousel.querySelector('.about-carousel-status');
+  const previous = carousel.querySelector('.about-carousel-prev');
+  const next = carousel.querySelector('.about-carousel-next');
+  if (slides.length < 2 || !previous || !next || !status) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active = 0;
+  let timer = null;
+
+  const show = index => {
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === active);
+      slide.setAttribute('aria-hidden', i === active ? 'false' : 'true');
+    });
+    status.textContent = String(active + 1).padStart(2, '0') + ' — ' + String(slides.length).padStart(2, '0');
+  };
+  const stop = () => { if (timer) window.clearInterval(timer); timer = null; };
+  const start = () => {
+    stop();
+    if (!reduceMotion && !document.hidden) timer = window.setInterval(() => show(active + 1), 4800);
+  };
+
+  previous.addEventListener('click', () => { show(active - 1); start(); });
+  next.addEventListener('click', () => { show(active + 1); start(); });
+  carousel.addEventListener('mouseenter', stop);
+  carousel.addEventListener('mouseleave', start);
+  carousel.addEventListener('focusin', stop);
+  carousel.addEventListener('focusout', event => {
+    if (!carousel.contains(event.relatedTarget)) start();
+  });
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  show(0);
+  start();
+})();
