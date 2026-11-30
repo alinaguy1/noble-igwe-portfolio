@@ -49,13 +49,6 @@ function setText(selector, settings, key) {
 
   const value = String(settings[key] ?? '');
 
-  if (selector === '#platform-availability') {
-    const label = element.querySelector('.availability-label');
-    if (label) label.textContent = value || 'AVAILABLE FOR SELECT PROJECTS';
-    else element.textContent = value;
-    element.hidden = !value.trim();
-    return;
-  }
   element.textContent = value;
   element.hidden = !value.trim();
 }
