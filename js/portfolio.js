@@ -140,6 +140,7 @@ function openCategory(slug) {
 view.querySelector('.cv-back').addEventListener('click', () => view.close());
 view.addEventListener('close', () => {
   document.documentElement.classList.remove('no-scroll');
+  view.classList.remove('is-search-direct');
   lightbox.hidden = true;
 });
 moreBtn.addEventListener('click', renderMore);
@@ -173,7 +174,10 @@ function stepLightbox(direction) {
   showLightbox();
 }
 
-lightbox.querySelector('.lb-close').addEventListener('click', () => { lightbox.hidden = true; });
+lightbox.querySelector('.lb-close').addEventListener('click', () => {
+  if (view.classList.contains('is-search-direct')) view.close();
+  else lightbox.hidden = true;
+});
 document.querySelector('#lb-prev').addEventListener('click', () => stepLightbox(-1));
 document.querySelector('#lb-next').addEventListener('click', () => stepLightbox(1));
 lightbox.addEventListener('click', event => {
@@ -251,7 +255,9 @@ if (loaded) {
 
       if (projectIndex >= 0) {
         openCategory(category.slug);
-        // Wait one frame so the category dialog is open before showing its viewer.
+        // Search opens only the requested project, without showing the
+        // category grid or neighbouring projects first.
+        view.classList.add('is-search-direct');
         requestAnimationFrame(() => {
           if (!view.open) {
             try { view.showModal(); } catch (_) { view.setAttribute('open', ''); }
