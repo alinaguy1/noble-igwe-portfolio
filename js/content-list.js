@@ -76,13 +76,20 @@ function libraryCard(x) {
   const meta = el('div', 'platform-card-meta');
   meta.append(el('span', 'library-type-label', label), el('h2', '', x.title || 'Untitled'));
   const summary = el('p', 'library-card-description', x.excerpt || String(x.body || '').slice(0, 160)); if (summary.textContent) meta.append(summary);
-  if (x.price_text) meta.append(el('p', 'library-price', x.price_text));
   if (x.is_tutorial) meta.append(el('span', 'library-action library-action-secondary', 'Watch Tutorial'));
   else {
     const href = x.external_url || x.download_url;
-    const text = label === 'Book' || label === 'Paid Asset' ? 'Buy Now' : label === 'Free Asset' ? 'Get Now' : 'Open Resource';
-    if (href) action(meta, href, text);
-    else if (!x.is_product && x.slug) { const a = el('a', 'library-action', 'View Resource'); a.href = (route[x.content_type] || '/resources/') + encodeURIComponent(x.slug); meta.append(a); }
+    const isPaid = (label === 'Book' || label === 'Paid Asset') && Boolean(x.price_text);
+    if (isPaid) {
+      const purchaseRow = el('div', 'library-purchase-row');
+      if (href) action(purchaseRow, href, 'Get Now');
+      purchaseRow.append(el('span', 'library-price-box', x.price_text));
+      meta.append(purchaseRow);
+    } else {
+      const text = label === 'Free Asset' ? 'Get Now' : 'Open Resource';
+      if (href) action(meta, href, text);
+      else if (!x.is_product && x.slug) { const a = el('a', 'library-action', 'View Resource'); a.href = (route[x.content_type] || '/resources/') + encodeURIComponent(x.slug); meta.append(a); }
+    }
   }
   card.append(meta); return card;
 }
