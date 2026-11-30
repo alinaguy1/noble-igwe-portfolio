@@ -19,24 +19,3 @@
 .featured-category-nav a:hover,.featured-category-nav a:focus-visible{border-color:var(--accent,#e34b43);color:var(--accent,#e34b43)}
 .featured-category-nav .featured-all-link{margin-left:auto;color:var(--accent,#e34b43)}
 @media(max-width:600px){.featured-category-nav{gap:8px 15px}.featured-category-nav>span{width:100%}.featured-category-nav .featured-all-link{margin-left:0}}
-
-/* Homepage featured projects and availability indicator */
-#featured-work { padding-top: 76px; padding-bottom: 76px; }
-#featured-work .section-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:30px; }
-#featured-work .section-heading h2 { margin:8px 0 0; }
-#home-featured-projects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px 22px; }
-.home-featured-card { min-width:0; }
-.home-featured-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#151515; }
-.home-featured-card .platform-card-meta { padding:15px 0; }
-.home-featured-card h2 { margin:8px 0; color:#fff; }
-.home-featured-card p { color:#bdbdbd; }
-.featured-category-nav { display:flex; align-items:center; flex-wrap:wrap; gap:14px 22px; margin-top:34px; padding-top:20px; border-top:1px solid rgba(255,255,255,.15); font:11px 'DM Mono',monospace; }
-.featured-category-nav > span { color:#888; letter-spacing:.1em; }
-.featured-category-nav a { color:#ddd; text-decoration:none; }
-.featured-category-nav a:hover { color:#0097dc; }
-.availability-status { display:flex; align-items:center; gap:10px; margin:22px 0 0; color:#f4f4f4; font:10px 'DM Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
-.availability-dot { width:8px; height:8px; flex:0 0 8px; border-radius:50%; background:#0097dc; box-shadow:0 0 0 3px rgba(0,151,220,.14),0 0 12px 3px rgba(0,151,220,.65); animation:availability-pulse 1.8s ease-in-out infinite; }
-@keyframes availability-pulse { 0%,100% { box-shadow:0 0 0 3px rgba(0,151,220,.13),0 0 9px 2px rgba(0,151,220,.5); } 50% { box-shadow:0 0 0 5px rgba(0,151,220,.08),0 0 17px 5px rgba(0,151,220,.8); } }
-@media(max-width:800px) { #home-featured-projects { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(max-width:600px) { #home-featured-projects { grid-template-columns:1fr; } #featured-work { padding-top:55px; padding-bottom:55px; } #featured-work .section-heading { align-items:flex-start; flex-direction:column; } .availability-status { margin-top:18px; } }
-@media(prefers-reduced-motion:reduce) { .availability-dot { animation:none; } }

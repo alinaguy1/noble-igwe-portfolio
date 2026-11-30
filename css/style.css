@@ -36,6 +36,11 @@ body,button,a{cursor:default}a,button{color:inherit}a{cursor:pointer;text-decora
 .hero-bottom{display:flex;flex-direction:column;gap:30px;margin-top:38px}
 .hero-intro{font-size:15px;line-height:1.75;color:var(--muted);max-width:480px;margin:0}
 .hero-actions{display:flex;align-items:center;gap:27px;flex-wrap:wrap}
+.availability-status{display:flex;align-items:center;gap:10px;margin:0;font:10px var(--mono);letter-spacing:1.15px;color:#cfcfcf}
+.availability-dot{position:relative;display:inline-block;flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 7px var(--blue),0 0 15px rgba(0,151,220,.7)}
+.availability-dot::after{content:"";position:absolute;inset:-4px;border:1px solid rgba(0,151,220,.45);border-radius:50%;animation:availability-pulse 2s ease-out infinite}
+@keyframes availability-pulse{0%{transform:scale(.7);opacity:.85}100%{transform:scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.availability-dot::after{animation:none}}
 .button{display:inline-flex;align-items:center;gap:38px;padding:17px 20px;font-size:11px;font-weight:600;transition:transform .25s,background .25s}
 .button:hover{transform:translateY(-3px)}
 .button-dark{background:var(--red);color:#fff}
