@@ -1,5 +1,5 @@
 // Category showcase: each card cycles through featured pieces; clicking opens the full category.
-// Categories and pieces come from the admin dashboard; before Supabase is set up, sample cards stay visible.
+// Only published projects from the admin dashboard are shown; no sample artwork is used.
 import { getClient } from './supabase-client.js';
 
 const PAGE_SIZE = 24;
@@ -388,19 +388,24 @@ if (supabase) {
       loaded = true;
     }
   } catch (error) {
-    console.info('Could not load categories. Showing sample cards.', error);
+    console.warn('Could not load published portfolio projects.', error);
   }
 }
 
 if (loaded) {
   cardGrid.replaceChildren();
+  // Hide categories that do not yet contain published work. This prevents
+  // decorative/demo artwork from appearing as a substitute for real projects.
+  categories = categories.filter(cat => (byCategory[cat.slug] || []).length > 0);
   categories.forEach((cat, index) => {
     const card = buildCard(cat, index);
     cardGrid.append(card);
     setupCard(card, byCategory[cat.slug]);
   });
-  const workNote = document.querySelector('#work-note');
-  if (workNote) workNote.hidden = true;
+  const emptyState = document.querySelector('#work-empty-state');
+  if (emptyState) emptyState.hidden = categories.length > 0;
+  const websitesBlock = document.querySelector('#work-websites-block');
+  if (websitesBlock) websitesBlock.hidden = true;
 
   // Open the exact project requested by a website search result.
   // Search links return to the homepage and request this exact project.
@@ -433,7 +438,14 @@ if (loaded) {
     }
   }
 } else {
-  categories = [...cardGrid.querySelectorAll('.cat-card')].map(card => ({
-    slug: card.dataset.category, name: card.dataset.name, blurb: card.dataset.blurb, fit: card.dataset.fit
-  }));
+  // Keep the Work area clean when Supabase is unavailable: never fall back
+  // to invented sample thumbnails or hardcoded demo categories.
+  cardGrid.replaceChildren();
+  const emptyState = document.querySelector('#work-empty-state');
+  if (emptyState) {
+    emptyState.hidden = false;
+    emptyState.textContent = 'Your published projects will appear here.';
+  }
+  const websitesBlock = document.querySelector('#work-websites-block');
+  if (websitesBlock) websitesBlock.hidden = true;
 }
