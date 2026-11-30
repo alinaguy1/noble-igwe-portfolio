@@ -17,6 +17,15 @@ const moreWrap = document.querySelector('#cv-more-wrap');
 const moreBtn = document.querySelector('#cv-more');
 const emptyMsg = document.querySelector('#cv-empty');
 const lightbox = document.querySelector('#lightbox');
+const caseStudyButton = document.querySelector('#lb-case-study');
+const caseStudyOverlay = document.querySelector('#case-study-overlay');
+const caseStudyPanel = caseStudyOverlay.querySelector('.case-study-panel');
+const caseStudyClose = document.querySelector('#case-study-close');
+const caseStudyTitle = document.querySelector('#case-study-title');
+const caseStudyMeta = document.querySelector('#case-study-meta');
+const caseStudyTags = document.querySelector('#case-study-tags');
+const caseStudyContent = document.querySelector('#case-study-content');
+const caseStudyFooter = document.querySelector('#case-study-footer');
 
 let current = null;   // slug of the open category
 let rendered = 0;
@@ -146,7 +155,79 @@ view.addEventListener('close', () => {
 moreBtn.addEventListener('click', renderMore);
 
 // ---------- Lightbox ----------
+function hideCaseStudy(immediate = true) {
+  caseStudyButton.setAttribute('aria-expanded', 'false');
+  caseStudyOverlay.classList.remove('is-open');
+  if (immediate) caseStudyOverlay.hidden = true;
+  else window.setTimeout(() => {
+    if (!caseStudyOverlay.classList.contains('is-open')) caseStudyOverlay.hidden = true;
+  }, 240);
+}
+
+function addCaseStudySection(label, value) {
+  if (!value || !String(value).trim()) return;
+  const section = el('section', 'case-study-section');
+  section.append(el('p', 'eyebrow', label), el('p', 'case-study-copy', String(value).trim()));
+  caseStudyContent.append(section);
+}
+
+function renderCaseStudy(item) {
+  caseStudyTitle.textContent = item.title || 'Project case study';
+  caseStudyMeta.textContent = [meta(current)?.name, item.client, item.year, 'CASE STUDY'].filter(Boolean).join(' / ').toUpperCase();
+  caseStudyTags.replaceChildren();
+  caseStudyContent.replaceChildren();
+  caseStudyFooter.replaceChildren();
+
+  if (item.role) caseStudyTags.append(el('span', 'case-study-tag', item.role));
+  if (item.tools) item.tools.split(',').map(tool => tool.trim()).filter(Boolean)
+    .forEach(tool => caseStudyTags.append(el('span', 'case-study-tag', tool)));
+
+  addCaseStudySection('OVERVIEW', item.case_study_overview);
+  addCaseStudySection('THE CHALLENGE', item.case_study_challenge);
+  addCaseStudySection('THE APPROACH', item.case_study_approach);
+  addCaseStudySection('DESIGN PROCESS', item.case_study_process);
+  addCaseStudySection('THE OUTCOME', item.case_study_outcome);
+
+  if (item.project_url) {
+    try {
+      const url = new URL(item.project_url);
+      if (url.protocol === 'https:' || url.protocol === 'http:') {
+        const link = el('a', 'case-study-link', 'View live project ↗');
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        caseStudyFooter.append(link);
+      }
+    } catch (_) { /* Ignore an invalid optional project URL. */ }
+  }
+}
+
+function openCaseStudy() {
+  const item = (byCategory[current] || [])[lbIndex];
+  if (!item || !item.case_study_enabled) return;
+  renderCaseStudy(item);
+  caseStudyOverlay.hidden = false;
+  caseStudyButton.setAttribute('aria-expanded', 'true');
+  requestAnimationFrame(() => {
+    caseStudyOverlay.classList.add('is-open');
+    caseStudyPanel.focus();
+  });
+}
+
+caseStudyButton.addEventListener('click', openCaseStudy);
+caseStudyClose.addEventListener('click', () => {
+  hideCaseStudy(false);
+  caseStudyButton.focus();
+});
+caseStudyOverlay.addEventListener('click', event => {
+  if (event.target === caseStudyOverlay) {
+    hideCaseStudy(false);
+    caseStudyButton.focus();
+  }
+});
+
 function showLightbox() {
+  hideCaseStudy(true);
   const items = byCategory[current];
   const item = items[lbIndex];
   const img = document.querySelector('#lb-image');
@@ -157,6 +238,7 @@ function showLightbox() {
   const desc = document.querySelector('#lb-desc');
   desc.textContent = item.description || '';
   desc.hidden = !item.description;
+  caseStudyButton.hidden = !item.case_study_enabled;
   document.querySelector('#lb-pos').textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
   lightbox.classList.toggle('is-contain', meta(current).fit === 'contain');
 }
@@ -175,6 +257,7 @@ function stepLightbox(direction) {
 }
 
 lightbox.querySelector('.lb-close').addEventListener('click', () => {
+  hideCaseStudy(true);
   if (view.classList.contains('is-search-direct')) view.close();
   else lightbox.hidden = true;
 });
@@ -184,9 +267,23 @@ lightbox.addEventListener('click', event => {
   if (event.target === lightbox || event.target.classList.contains('lb-stage')) lightbox.hidden = true;
 });
 view.addEventListener('cancel', event => {
+  if (!caseStudyOverlay.hidden) {
+    event.preventDefault();
+    hideCaseStudy(false);
+    caseStudyButton.focus();
+    return;
+  }
   if (!lightbox.hidden) { event.preventDefault(); lightbox.hidden = true; }
 });
 view.addEventListener('keydown', event => {
+  if (!caseStudyOverlay.hidden) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      hideCaseStudy(false);
+      caseStudyButton.focus();
+    }
+    return;
+  }
   if (lightbox.hidden) return;
   if (event.key === 'ArrowRight') stepLightbox(1);
   if (event.key === 'ArrowLeft') stepLightbox(-1);
@@ -214,7 +311,7 @@ if (supabase) {
     const [cats, projects] = await Promise.all([
       supabase.from('categories').select('slug,name,blurb,fit,sort_order').order('sort_order', { ascending: true }),
       supabase.from('portfolio_projects')
-        .select('id,title,category,year,client,description,image_url,featured')
+        .select('id,title,category,year,client,description,image_url,featured,role,tools,project_url,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome')
         .eq('published', true)
         .order('created_at', { ascending: false })
     ]);
