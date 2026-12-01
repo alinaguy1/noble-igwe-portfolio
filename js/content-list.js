@@ -42,7 +42,12 @@ document.querySelector('#listing-intro').textContent = pageCopy.intro;
 if (isLibrary) {
   const footerText = document.querySelector('.site-footer p');
   const footerLink = document.querySelector('.site-footer .back-top');
-  if (footerText && pageCopy.footerText) footerText.textContent = pageCopy.footerText;
+  if (footerText && pageCopy.footerText) {
+    const year = document.createElement('span');
+    year.id = 'year';
+    year.textContent = String(new Date().getFullYear());
+    footerText.replaceChildren(document.createTextNode(pageCopy.footerText.trim() + ' '), year);
+  }
   if (footerLink && pageCopy.footerLink) footerLink.textContent = pageCopy.footerLink;
 }
 const desc = document.querySelector('meta[name="description"]'); if (desc) desc.content = pageCopy.intro;
