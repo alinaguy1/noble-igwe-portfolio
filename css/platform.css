@@ -484,3 +484,28 @@ body:has(.about-page) .main-nav .site-search-trigger:focus-visible {
 
 /* Brand punctuation is consistently red on every page. */
 .period,body[class*="page-"] .period,body[class*="page-"] .platform-title .period{color:#dd052c!important;-webkit-text-fill-color:#dd052c!important}
+
+
+/* Search navigation hover: make the outline control visibly respond in brand red. */
+.site-header .main-nav .site-search-trigger:hover,
+.site-header .main-nav .site-search-trigger:focus-visible,
+body:has(.about-page) .site-header .main-nav .site-search-trigger:hover,
+body:has(.about-page) .site-header .main-nav .site-search-trigger:focus-visible {
+  background: #dd052c !important;
+  background-color: #dd052c !important;
+  border-color: #dd052c !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  outline: 2px solid #dd052c !important;
+  outline-offset: 3px;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 18px rgba(221, 5, 44, .22) !important;
+}
+
+/* Final safeguard for punctuation against late-loaded page settings. */
+html body .period,
+html body[class*="page-"] .period,
+html body .platform-title .period {
+  color: #dd052c !important;
+  -webkit-text-fill-color: #dd052c !important;
+}
