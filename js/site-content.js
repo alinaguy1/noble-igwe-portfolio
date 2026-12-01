@@ -167,8 +167,23 @@ function applySettings(s) {
   const navLabels = {'/':s.nav_home,'/about':s.nav_about,'/work':s.nav_work,'/resources':s.nav_library,'/experience':s.nav_experience,'/contact':s.nav_contact};
   Object.entries(navLabels).forEach(([href,label]) => {
     if (!String(label || '').trim()) return;
-    $('a').filter(link => { try { const url=new URL(link.href,location.origin); return url.origin===location.origin && url.pathname.replace(/\\/$/,'')===href.replace(/\\/$/,'') && !url.hash; } catch (_) { return false;; } }).forEach(link => {
-      const arrow=link.querySelector('span'); if(arrow){const value=arrow.textContent;link.textContent=label.trim()+' ';const next=document.createElement('span');next.textContent=value;link.append(next);} else link.textContent=label.trim();
+    $$('.main-nav a').filter(link => {
+      try {
+        const url = new URL(link.href, location.origin);
+        const path = url.pathname.replace(/\\/$/, '');
+        return url.origin === location.origin &&
+          ((path === href.replace(/\\/$/, '') && !url.hash) ||
+           (href === '/contact' && url.hash === '#contact'));
+      } catch (_) { return false; }
+    }).forEach(link => {
+      const arrow = link.querySelector('span');
+      if (arrow) {
+        const value = arrow.textContent;
+        link.textContent = label.trim() + ' ';
+        const next = document.createElement('span');
+        next.textContent = value;
+        link.append(next);
+      } else link.textContent = label.trim();
     });
   });
   if ($('#listing-kicker') && has(s,'library_kicker')) $('#listing-kicker').textContent=s.library_kicker;
