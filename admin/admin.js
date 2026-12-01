@@ -760,7 +760,6 @@ const SITE_GROUPS = [
   ] },
   { title: 'Homepage sections', fields: [
     { key: 'homepage_show_featured_work', label: 'Show Featured Work', type: 'checkbox' },
-    { key: 'homepage_show_journal', label: 'Show Journal preview', type: 'checkbox' },
     { key: 'homepage_show_services', label: 'Show Creative Services preview', type: 'checkbox' },
     { key: 'homepage_show_resources', label: 'Show Resources preview', type: 'checkbox' },
     { key: 'homepage_show_exploring', label: 'Show Currently Exploring', type: 'checkbox' },
