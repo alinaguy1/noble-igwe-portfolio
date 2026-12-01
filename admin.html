@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#000000">
 
@@ -15,9 +16,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Main and admin styles -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="admin/admin.css">
-<link rel="stylesheet" href="/css/platform.css">
+  <link rel="stylesheet" href="css/style.css?v=20261201-dark">
+  <link rel="stylesheet" href="admin/admin.css?v=20261201-dark">
+<link rel="stylesheet" href="/css/platform.css?v=20261201-dark">
 </head>
 
 <body class="admin-body">
@@ -536,7 +537,7 @@
   <dialog class="admin-dialog project-assets-dialog" id="project-assets-dialog"><div class="admin-form"><p class="eyebrow">PROJECT FOLDER</p><h2 id="project-assets-heading">Manage project contents</h2><p class="admin-muted">Create named groups such as Logo Mark, Logo Variations, Flyers and Brand Applications. Upload multiple images into each group.</p><form id="asset-group-form" class="admin-form"><label>New group name<input id="asset-group-title" maxlength="80" required placeholder="e.g. Logo Mark"></label><label>Images for this group<input id="asset-group-files" type="file" accept="image/png,image/jpeg,image/webp" multiple required></label><p class="upload-hint">JPG, PNG or WebP, under 5 MB each.</p><button class="button button-dark" type="submit" id="asset-group-save">Create group and upload images ↑</button><p class="form-message" id="asset-group-message" role="status"></p></form><div id="project-asset-groups" class="project-asset-groups"></div><div class="admin-dialog-actions"><button type="button" class="admin-logout" id="project-assets-close">Close</button></div></div></dialog>
 
   <!-- ADMIN JAVASCRIPT -->
-  <script type="module" src="admin/admin.js"></script>
+  <script type="module" src="admin/admin.js?v=20261201-dark"></script>
 
 <script type="module" src="/js/admin-platform.js"></script>
 </body>
