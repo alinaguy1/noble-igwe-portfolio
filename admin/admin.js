@@ -732,11 +732,9 @@ const SITE_GROUPS = [
   { title: 'Hero (top of the page)', fields: [
     { key: 'site_name', label: 'Your name', hint: 'Shown large in the hero, in the footer and as your initials when no logo is set.' },
     { key: 'hero_greeting', label: 'Greeting above your name', hint: 'e.g. Hey, I’m. Leave empty to hide it.' },
-    { key: 'availability', label: 'Availability status', type: 'select', options: [['AVAILABLE FOR SELECT PROJECTS','Available for projects'],['OPEN TO OPPORTUNITIES','Open to opportunities'],['CURRENTLY UNAVAILABLE','Currently unavailable'],['','Hidden']], hint: 'Controls the availability message shown on your homepage.' },
     { key: 'hero_label', label: 'Top-right label', hint: 'e.g. PORTFOLIO / 2026. Leave empty to hide it.' },
     { key: 'hero_roles', label: 'Rotating roles (one per line)', type: 'textarea', rows: 9, hint: 'These change one after another under your name, switching between blue and red.' },
     { key: 'hero_tagline', label: 'Tagline', hint: 'Put *asterisks* around a word to highlight it in red.' },
-    { key: 'hero_intro_label', label: 'Intro label', default: 'A LITTLE ABOUT MY PRACTICE', hint: 'Small label above your introduction.' },
     { key: 'hero_intro', label: 'Intro paragraph', type: 'textarea', rows: 3 }
   ] },
   { title: 'Personal status area', fields: [
@@ -836,10 +834,20 @@ function renderFile(field) {
   remove.hidden = !url || Boolean(pending);
 }
 
+function updateAdminLogo(settings = siteValues) {
+  const dark = String(settings.logo_url || '').trim();
+  const light = String(settings.light_logo_url || '').trim();
+  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+  const url = prefersLight ? (light || dark) : (dark || light);
+  const logo = document.querySelector('.admin-header .logo-img');
+  if (logo && url) { logo.hidden = false; logo.src = url; logo.alt = 'Noble Igwe logo'; logo.onerror = () => { logo.hidden = true; }; }
+}
+
 async function loadSite() {
   const { data, error } = await supabase.from('site_settings').select('key,value');
   if (error) { showMessage($('#site-message'), `Could not load site content: ${error.message}. Have you run the latest supabase-schema.sql?`, true); return; }
   data.forEach(row => { siteValues[row.key] = row.value ?? ''; });
+  updateAdminLogo(siteValues);
   SITE_GROUPS.forEach(group => {
     (group.fields || []).forEach(field => { if(field.type==='checkbox') siteInputs[field.key].checked = siteValues[field.key] !== 'false'; else siteInputs[field.key].value = siteValues[field.key] ?? field.default ?? ''; });
     (group.files || []).forEach(field => renderFile(field));
@@ -872,6 +880,7 @@ $('#site-form').addEventListener('submit', async event => {
     });
     must(await supabase.from('site_settings').upsert(rows, { onConflict: 'key' }));
     SITE_GROUPS.forEach(group => (group.files || []).forEach(field => renderFile(field)));
+    updateAdminLogo(siteValues);
     showMessage(message, 'Saved. Refresh your website to see the changes.');
   } catch (error) {
     showMessage(message, error.message, true);
@@ -906,6 +915,7 @@ $('#logout-button').addEventListener('click', async () => {
 });
 
 buildSiteForm();
+window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => updateAdminLogo());
 const { data: { session } } = await supabase.auth.getSession();
 if (session) { setSignedIn(true); await loadAll(); } else { setSignedIn(false); }
 supabase.auth.onAuthStateChange((_event, sessionNow) => {
