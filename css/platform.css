@@ -91,23 +91,14 @@
 .platform-form button:focus-visible{outline:2px solid var(--blue,#0097dc);outline-offset:3px}
 .platform-status{color:var(--ink,#f5f5f5);line-height:1.55}
 .platform-feedback-item{border-left-color:var(--red,#dd052c)}
-@media(prefers-color-scheme:dark){
+
   .platform-panel{background:#101010;border-color:#383838}
   .platform-form input,.platform-form textarea,.platform-form select{background:#080808;border-color:#484848;color:#f5f5f5}
   .platform-form select option{background:#101010;color:#f5f5f5}
   .platform-form label{color:#ededed}
   .platform-form button{background:#dd052c;border-color:#dd052c;color:#fff}
-}
-@media(prefers-color-scheme:light){
-  .platform-panel{background:#fff;border-color:#d5d5cf;color:#171717;box-shadow:0 12px 34px rgba(25,25,20,.06)}
-  .platform-panel h2,.platform-form label{color:#171717}
-  .platform-form input,.platform-form textarea,.platform-form select{
-    background:#f8f8f5;border-color:#c8c8c1;color:#171717;
-  }
-  .platform-form input::placeholder,.platform-form textarea::placeholder{color:#666660}
-  .platform-form select option{background:#fff;color:#171717}
-  .platform-status{color:#44443f}
-}
+
+
 @media(max-width:600px){
   .platform-forms{gap:16px;margin:46px 0}
   .platform-panel{padding:22px 18px}
@@ -131,15 +122,7 @@
 .platform-panel{background:var(--panel);border-color:var(--line);color:var(--ink)}
 .platform-form input,.platform-form textarea,.platform-form select,.platform-admin input,.platform-admin textarea,.platform-admin select{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .platform-form input::placeholder,.platform-form textarea::placeholder{color:var(--muted);opacity:1}
-@media(prefers-color-scheme:light){
-.platform-page,.platform-entry{color:#171717}
-.platform-title,.platform-card h2,.platform-panel h2{color:#171717}
-.platform-card{background:#fff;border-color:#d5d5cf}
-.platform-kicker,.platform-card small,.platform-intro,.platform-card p{color:#62625d}
-.platform-controls input,.platform-controls select,.platform-form input,.platform-form textarea,.platform-form select,.platform-admin input,.platform-admin textarea,.platform-admin select{background:#fff;color:#171717;border-color:#c7c7c0}
-.platform-card .library-price-box{background:#f1f1ed;color:#171717;border-color:#d5d5cf}
-.platform-panel{background:#fff;border-color:#d5d5cf;color:#171717}
-}
+
 /* Library pages: align typography, surfaces and theme contrast with the portfolio. */
 .platform-page{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:clamp(64px,9vw,112px) 0;min-height:70vh}
 .platform-kicker{color:var(--blue);font:500 10px var(--mono);letter-spacing:1.5px}
@@ -154,13 +137,7 @@
 .platform-grid p,.platform-grid small{color:var(--muted)}
 .platform-grid a{color:var(--blue)}
 .platform-empty{color:var(--muted)}
-@media(prefers-color-scheme:light){
- .platform-page{color:#171717}
- .platform-title,.platform-grid h2,.platform-grid h3,.platform-grid strong{color:#171717}
- .platform-intro,.platform-grid p,.platform-grid small,.platform-empty{color:#62625d}
- .platform-controls input,.platform-controls select{background:#fff;color:#171717;border-color:#c9c9c2}
- .platform-grid>*{background:#fff;border-color:#deded8}
-}
+
 @media(max-width:640px){.platform-page{width:calc(100% - 36px);padding:56px 0}.platform-title{font-size:44px}.platform-intro{font-size:14px}}
 
 
@@ -189,14 +166,7 @@
 .library-card .library-action-secondary:hover,.library-card .library-action-secondary:focus-visible{background:var(--blue);border-color:var(--blue);color:#fff!important}
 .library-play-button{backdrop-filter:blur(8px)}
 .platform-empty{grid-column:1/-1;padding:34px 0;border-top:1px solid var(--line);font:11px var(--mono);letter-spacing:.04em}
-@media(prefers-color-scheme:light){
- .platform-grid>.library-card{background:#fff;border-color:#deded8}
- .platform-grid>.library-card:hover{border-color:#0097dc;box-shadow:0 14px 34px rgba(25,25,20,.07)}
- .library-card h2{color:#171717}
- .library-card .library-card-description{color:#62625d}
- .library-type-label{color:#007eb8;border-color:#d5d5cf}
- .library-card .library-price-box{background:#f1f1ed;color:#171717;border-color:#d5d5cf}
-}
+
 @media(max-width:640px){
  .platform-controls{margin:26px 0 24px;padding:14px 0 16px}
  .platform-controls input,.platform-controls select{width:100%;max-width:none;flex-basis:100%}
@@ -222,12 +192,7 @@
 .library-page .library-card .library-price-box{background:var(--panel-2);color:var(--ink);border-color:var(--line)}
 .library-page .library-card .library-action-secondary{color:var(--ink)!important}
 .library-page .site-footer{color:var(--muted)}
-@media(prefers-color-scheme:light){
- .library-page .platform-title,.library-page .library-card h2{color:var(--ink)}
- .library-page .platform-intro,.library-page .library-card .library-card-description{color:var(--muted)}
- .library-page .library-card{background:var(--panel);border-color:var(--line)}
- .library-page .platform-controls input,.library-page .platform-controls select{background:var(--panel);color:var(--ink);border-color:var(--line)}
-}
+
 
 /* Final Library theme alignment: use the exact shared portfolio palette. */
 .library-page,
@@ -287,11 +252,7 @@
   background:transparent;
   border-color:var(--line);
 }
-@media(prefers-color-scheme:light) {
-  .library-page .site-header {
-    background:rgba(247,247,245,.9);
-  }
-}
+
 
 
 
@@ -391,16 +352,7 @@ body[class*="page-"] select {
   background-color: var(--panel) !important;
   border: 1px solid var(--line) !important;
 }
-@media (prefers-color-scheme: light) {
-  .library-page .platform-intro,
-  .library-page .library-card-description,
-  .library-page .platform-empty,
-  .library-page .site-footer,
-  .library-page .site-footer p,
-  .library-page .back-top { color: #55565b !important; }
-  .library-page .platform-kicker,
-  .library-page .library-type-label { color: #006b9e !important; }
-}
+
 @media (prefers-color-scheme: dark) {
   .library-page .platform-intro,
   .library-page .library-card-description,
