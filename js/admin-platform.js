@@ -1,5 +1,5 @@
 import { getClient } from './supabase-client.js';
-const db=await getClient();const $=s=>document.querySelector(s);const types=[['journal','Journal'],['resource','Resource'],['collection','Collection'],['service','Creative service'],['testimonial','Testimonial'],['milestone','Milestone'],['exploring','Currently exploring']];
+const db=await getClient();const $=s=>document.querySelector(s);const types=[['journal','Journal'],['resource','Resource'],['collection','Collection'],['service','Creative service'],['testimonial','Testimonial'],['milestone','Milestone / achievement'],['exploring','Currently exploring'],['experiment','Creative experiment']];
 const esc=s=>String(s??'');const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function el(tag,attrs={},...children){const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='text')n.textContent=v;else if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)n.setAttribute(k,v===true?'':v);});children.flat().filter(Boolean).forEach(c=>n.append(c));return n;}
 const typeSelect=()=>el('select',{},...types.map(([v,l])=>el('option',{value:v,text:l})));
