@@ -411,3 +411,26 @@ body[class*="page-"] select {
   .library-page .platform-kicker,
   .library-page .library-type-label { color: #43baf0 !important; }
 }
+
+/* The Library's Watch Tutorial control must stay readable in both themes.
+   It is a label-style control, so do not let per-page button palette settings
+   turn its foreground and background into the same colour. */
+.library-page .library-card .library-action-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 12px 15px;
+  background: #171717 !important;
+  border: 1px solid #171717 !important;
+  color: #fff !important;
+  opacity: 1;
+}
+.library-page .library-card .library-action-secondary:hover,
+.library-page .library-card .library-action-secondary:focus-visible {
+  background: #006b9e !important;
+  border-color: #006b9e !important;
+  color: #fff !important;
+  outline: 2px solid #006b9e;
+  outline-offset: 3px;
+}
