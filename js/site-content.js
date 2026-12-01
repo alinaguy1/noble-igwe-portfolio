@@ -219,7 +219,7 @@ function animateAboutCounters() {
 
 function applySettings(s) {
   // Give each route its own editable visual settings, including background artwork.
-  const route = (location.pathname.replace(/\\/$/, '') || '/');
+  const route = (location.pathname.replace(/\/$/, '') || '/');
   const pageKey = route === '/' ? 'home' : route === '/about' ? 'about' :
     (route === '/work' || route === '/collections') ? 'work' :
     (route === '/resources' || route.startsWith('/resources/')) ? 'library' :
@@ -242,7 +242,7 @@ function applySettings(s) {
   // The nav order is editable in the Site Content tab. Unknown/duplicate keys are ignored.
   const nav = $('.main-nav');
   if (nav) {
-    const order = String(s.nav_order || '').split(/[\\n,]+/).map(v => v.trim().toLowerCase()).filter(Boolean);
+    const order = String(s.nav_order || '').split(/[,\r\n]+/).map(v => v.trim().toLowerCase()).filter(Boolean);
     const paths = { home: '/', about: '/about', work: '/work', library: '/resources', experience: '/experience', contact: '/contact' };
     const links = [...nav.querySelectorAll('a')];
     const keyFor = link => {
@@ -250,7 +250,7 @@ function applySettings(s) {
         const u = new URL(link.href, location.origin);
         if (u.origin !== location.origin) return '';
         if (u.pathname === '/' && u.hash === '#contact') return 'contact';
-        return Object.keys(paths).find(k => paths[k] === u.pathname.replace(/\\/$/, '') || (k === 'home' && u.pathname === '/')) || '';
+        return Object.keys(paths).find(k => paths[k] === u.pathname.replace(/\/$/, '') || (k === 'home' && u.pathname === '/')) || '';
       } catch (_) { return ''; }
     };
     const byKey = new Map();
@@ -267,9 +267,9 @@ function applySettings(s) {
     $$('.main-nav a').filter(link => {
       try {
         const url = new URL(link.href, location.origin);
-        const path = url.pathname.replace(/\\/$/, '');
+        const path = url.pathname.replace(/\/$/, '');
         return url.origin === location.origin &&
-          ((path === href.replace(/\\/$/, '') && !url.hash) ||
+          ((path === href.replace(/\/$/, '') && !url.hash) ||
            (href === '/contact' && url.hash === '#contact'));
       } catch (_) { return false; }
     }).forEach(link => {
