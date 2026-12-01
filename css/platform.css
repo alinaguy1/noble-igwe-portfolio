@@ -42,3 +42,75 @@
 .library-action:hover,.library-action:focus-visible{background:var(--accent,#e34b43);border-color:var(--accent,#e34b43);outline:2px solid currentColor;outline-offset:3px}
 .library-action-secondary{background:transparent;color:inherit!important;border-color:rgba(127,127,127,.45)}
 @media(max-width:560px){.library-action{min-height:42px}.library-purchase-row .library-action,.library-price-box{min-height:42px}}
+
+
+/* Homepage enquiry and feedback forms: deliberate surfaces and strong field contrast. */
+.platform-forms{color:var(--ink,#f5f5f5)}
+.platform-panel{
+  border:1px solid var(--line,#333);
+  background:var(--panel,#111);
+  color:var(--ink,#f5f5f5);
+  box-shadow:0 12px 36px rgba(0,0,0,.08);
+}
+.platform-panel h2{color:var(--ink,#f5f5f5);letter-spacing:-.035em}
+.platform-form label{color:var(--ink,#f5f5f5);font-weight:600}
+.platform-form input,
+.platform-form textarea,
+.platform-form select{
+  width:100%;
+  min-height:48px;
+  border:1px solid var(--line,#555);
+  border-radius:2px;
+  background:var(--bg,#080808);
+  color:var(--ink,#f5f5f5);
+  caret-color:var(--blue,#0097dc);
+  outline:none;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.platform-form textarea{min-height:132px;line-height:1.6}
+.platform-form input::placeholder,
+.platform-form textarea::placeholder{color:var(--muted,#999);opacity:1}
+.platform-form input:focus,
+.platform-form textarea:focus,
+.platform-form select:focus{
+  border-color:var(--blue,#0097dc);
+  box-shadow:0 0 0 3px rgba(0,151,220,.15);
+}
+.platform-form select option{background:var(--panel,#111);color:var(--ink,#f5f5f5)}
+.platform-form button{
+  width:fit-content;
+  max-width:100%;
+  min-height:48px;
+  padding:14px 20px;
+  background:var(--red,#dd052c);
+  border:1px solid var(--red,#dd052c);
+  color:#fff;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.platform-form button:hover{background:#b90425;border-color:#b90425;transform:translateY(-1px)}
+.platform-form button:focus-visible{outline:2px solid var(--blue,#0097dc);outline-offset:3px}
+.platform-status{color:var(--ink,#f5f5f5);line-height:1.55}
+.platform-feedback-item{border-left-color:var(--red,#dd052c)}
+@media(prefers-color-scheme:dark){
+  .platform-panel{background:#101010;border-color:#383838}
+  .platform-form input,.platform-form textarea,.platform-form select{background:#080808;border-color:#484848;color:#f5f5f5}
+  .platform-form select option{background:#101010;color:#f5f5f5}
+  .platform-form label{color:#ededed}
+  .platform-form button{background:#dd052c;border-color:#dd052c;color:#fff}
+}
+@media(prefers-color-scheme:light){
+  .platform-panel{background:#fff;border-color:#d5d5cf;color:#171717;box-shadow:0 12px 34px rgba(25,25,20,.06)}
+  .platform-panel h2,.platform-form label{color:#171717}
+  .platform-form input,.platform-form textarea,.platform-form select{
+    background:#f8f8f5;border-color:#c8c8c1;color:#171717;
+  }
+  .platform-form input::placeholder,.platform-form textarea::placeholder{color:#666660}
+  .platform-form select option{background:#fff;color:#171717}
+  .platform-status{color:#44443f}
+}
+@media(max-width:600px){
+  .platform-forms{gap:16px;margin:46px 0}
+  .platform-panel{padding:22px 18px}
+  .platform-panel h2{font-size:1.5rem}
+  .platform-form button{width:100%;justify-content:center}
+}
