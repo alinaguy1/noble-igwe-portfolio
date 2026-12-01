@@ -509,3 +509,44 @@ html body .platform-title .period {
   color: #dd052c !important;
   -webkit-text-fill-color: #dd052c !important;
 }
+
+
+/* FINAL HOMEPAGE CTA COLOUR LOCK.
+   These three homepage actions must remain brand red after page settings load. */
+html body.page-home .hero-actions > a.button.button-dark,
+html body.page-home .dynamic-card-actions > button.text-link,
+html body.page-home .hero-actions > a.text-link {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body.page-home .hero-actions > a.button.button-dark,
+html body.page-home .dynamic-card-actions > button.text-link {
+  background: #dd052c !important;
+  background-color: #dd052c !important;
+  border: 1px solid #dd052c !important;
+  box-shadow: none !important;
+}
+html body.page-home .hero-actions > a.button.button-dark:hover,
+html body.page-home .hero-actions > a.button.button-dark:focus-visible,
+html body.page-home .dynamic-card-actions > button.text-link:hover,
+html body.page-home .dynamic-card-actions > button.text-link:focus-visible {
+  background: #b90425 !important;
+  background-color: #b90425 !important;
+  border-color: #b90425 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body.page-home .hero-actions > a.text-link {
+  border-bottom: 1px solid #dd052c !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body.page-home .hero-actions > a.text-link > span {
+  color: #dd052c !important;
+  -webkit-text-fill-color: #dd052c !important;
+}
+html body.page-home .hero-actions > a.text-link:hover,
+html body.page-home .hero-actions > a.text-link:hover > span {
+  color: #dd052c !important;
+  -webkit-text-fill-color: #dd052c !important;
+}
