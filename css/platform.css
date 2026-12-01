@@ -205,3 +205,26 @@
  .library-card h2{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){.platform-grid>.library-card{transition:none}.platform-grid>.library-card:hover{transform:none}}
+
+
+/* Library contrast and theme consistency. */
+.library-page{background:var(--bg);color:var(--ink)}
+.library-page .platform-title{color:var(--ink)}
+.library-page .platform-title em{color:var(--blue)}
+.library-page .platform-kicker{color:var(--blue)}
+.library-page .platform-intro{color:var(--muted)}
+.library-page .platform-controls{border-color:var(--line)}
+.library-page .platform-controls input,.library-page .platform-controls select{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.library-page .platform-controls input::placeholder{color:var(--muted);opacity:1}
+.library-page .library-card{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.library-page .library-card h2{color:var(--ink)}
+.library-page .library-card .library-card-description{color:var(--muted)}
+.library-page .library-card .library-price-box{background:var(--panel-2);color:var(--ink);border-color:var(--line)}
+.library-page .library-card .library-action-secondary{color:var(--ink)!important}
+.library-page .site-footer{color:var(--muted)}
+@media(prefers-color-scheme:light){
+ .library-page .platform-title,.library-page .library-card h2{color:var(--ink)}
+ .library-page .platform-intro,.library-page .library-card .library-card-description{color:var(--muted)}
+ .library-page .library-card{background:var(--panel);border-color:var(--line)}
+ .library-page .platform-controls input,.library-page .platform-controls select{background:var(--panel);color:var(--ink);border-color:var(--line)}
+}
