@@ -1,59 +1,6 @@
 
 // Applies text, images, links, experience and skills saved in the admin dashboard (Supabase).
 
-/**
- * In light appearance, invert only near-neutral (black/white/grey) signature
- * pixels. Chromatic pixels are left untouched. The source image is cached so
- * switching appearance never compounds the effect.
- */
-function applySelectiveSignatureNegative(img, source, invertNeutral) {
-  if (!img || !source) return;
-  if (invertNeutral && img.dataset.signatureProcessed === source) return;
-  img.dataset.signatureSource = source;
-  img.crossOrigin = 'anonymous';
-  const render = () => {
-    if (img.dataset.signatureSource !== source) return;
-    if (!invertNeutral) {
-      delete img.dataset.signatureProcessed;
-      if (img.src !== source) img.src = source;
-      return;
-    }
-    try {
-      const canvas = document.createElement('canvas');
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      const context = canvas.getContext('2d', { willReadFrequently: true });
-      context.drawImage(img, 0, 0);
-      const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-      const data = pixels.data;
-      for (let i = 0; i < data.length; i += 4) {
-        if (data[i + 3] === 0) continue;
-        const max = Math.max(data[i], data[i + 1], data[i + 2]);
-        const min = Math.min(data[i], data[i + 1], data[i + 2]);
-        // Treat only genuinely black/white/grey pixels as monochrome.
-        if (max - min <= 18) {
-          data[i] = 255 - data[i];
-          data[i + 1] = 255 - data[i + 1];
-          data[i + 2] = 255 - data[i + 2];
-        }
-      }
-      context.putImageData(pixels, 0, 0);
-      img.dataset.signatureProcessed = source;
-      img.src = canvas.toDataURL('image/png');
-    } catch (error) {
-      // A host that blocks cross-origin canvas access keeps the original art.
-      console.info('Selective signature negative unavailable for this image.', error);
-      img.src = source;
-    }
-  };
-  if (img.complete && img.naturalWidth) render();
-  else {
-    img.addEventListener('load', render, { once: true });
-    if (img.getAttribute('src') !== source) img.src = source;
-  }
-}
-
-
 // Works on every page: anything a page doesn't have is simply skipped.
 // If Supabase is not configured, the built-in HTML content stays unchanged.
 
@@ -299,13 +246,9 @@ function applySettings(s) {
   if ($('#listing-kicker') && has(s,'library_kicker')) $('#listing-kicker').textContent=s.library_kicker;
   if ($('#listing-title') && has(s,'library_title')) $('#listing-title').textContent=s.library_title;
   if ($('#listing-intro') && has(s,'library_intro')) $('#listing-intro').textContent=s.library_intro;
-  const root=document.documentElement, light=window.matchMedia('(prefers-color-scheme: light)').matches;
-  const applyPalette=useLight=>{
-    const pairs=[['--blue',s.palette_blue],['--red',s.palette_red],['--bg',useLight?s.palette_light_bg:s.palette_dark_bg],['--panel',useLight?s.palette_light_panel:s.palette_dark_panel],['--ink',useLight?s.palette_light_text:s.palette_dark_text]];
-    pairs.forEach(([property,value])=>{if(/^#[0-9a-f]{6}$/i.test(String(value||'')))root.style.setProperty(property,value);});
-  };
-  applyPalette(light);
-  if(!window.__portfolioPaletteListenerAdded){window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',event=>applyPalette(event.matches));window.__portfolioPaletteListenerAdded=true;}
+  const root=document.documentElement;
+  const palette=[['--blue',s.palette_blue],['--red',s.palette_red],['--bg',s.palette_dark_bg],['--panel',s.palette_dark_panel],['--ink',s.palette_dark_text]];
+  palette.forEach(([property,value])=>{if(/^#[0-9a-f]{6}$/i.test(String(value||'')))root.style.setProperty(property,value);});
   const isHome = Boolean($('#hero-name'));
 
   // Site name
@@ -397,33 +340,14 @@ function applySettings(s) {
   });
   animateAboutCounters();
 
-  // Switch between separately uploaded signature artwork for each device theme.
+  // Use one signature asset on the site's permanent dark theme.
   const signature = $('#signature');
-  const updateSignatureForAppearance = () => {
-    if (!signature) return;
-    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-    const darkSignature = String(s.signature_url || '').trim();
-    const lightSignature = String(s.light_signature_url || '').trim() || '/assets/images/signature-light.svg';
-    const chosenSignature = prefersLight ? lightSignature : (darkSignature || '/assets/images/signature.svg');
-    if (chosenSignature) {
-      signature.hidden = false;
-      signature.classList.remove('is-dark');
-      if (prefersLight && chosenSignature === lightSignature) {
-        signature.dataset.signatureSource = chosenSignature;
-        signature.src = chosenSignature;
-      } else {
-        applySelectiveSignatureNegative(signature, chosenSignature, false);
-      }
-    } else {
-      signature.hidden = true;
-    }
+  const signatureUrl = String(s.signature_url || '').trim() || '/assets/images/signature.svg';
+  if (signature) {
+    signature.hidden = !signatureUrl;
+    if (signatureUrl) signature.src = signatureUrl;
     const fallback = $('.signature-fallback');
-    if (fallback) fallback.hidden = Boolean(chosenSignature);
-  };
-  updateSignatureForAppearance();
-  if (!window.__portfolioSignatureAppearanceListenerAdded) {
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', updateSignatureForAppearance);
-    window.__portfolioSignatureAppearanceListenerAdded = true;
+    if (fallback) fallback.hidden = Boolean(signatureUrl);
   }
 
   // Contact
@@ -500,53 +424,23 @@ function applySettings(s) {
     });
   }
 
-  // Select the uploaded logo variant for the visitor's current device theme.
-  // Use querySelectorAll (the $ helper returns only one element), and recover
-  // correctly when the HTML's initial image request failed before this module ran.
-  const darkLogo = String(s.logo_url || '').trim() || '/assets/images/logo.svg';
-  const lightLogo = String(s.light_logo_url || '').trim() || '/assets/images/logo-light.svg';
-  const appearance = window.matchMedia('(prefers-color-scheme: light)');
-  const updateLogoForAppearance = () => {
-    const localLogo = appearance.matches ? '/assets/images/logo-light.svg' : '/assets/images/logo.svg';
-    const chosenLogo = appearance.matches ? lightLogo : darkLogo;
-
-    document.querySelectorAll('.logo-img').forEach(img => {
-      const fallback = img.previousElementSibling;
-      img.alt = `${String(s.site_name || 'Noble Igwe')} logo`;
-      img.hidden = false;
-      if (fallback) fallback.hidden = true;
-
-      img.onerror = () => {
-        // Try the matching bundled SVG once if an admin-uploaded logo fails.
-        if (chosenLogo !== localLogo && img.dataset.localFallback !== 'true') {
-          img.dataset.localFallback = 'true';
-          img.src = localLogo;
-          return;
-        }
-        img.hidden = true;
-        if (fallback) fallback.hidden = false;
-      };
-
-      img.onload = () => {
-        img.hidden = false;
-        img.dataset.localFallback = 'false';
-        if (fallback) fallback.hidden = true;
-      };
-
-      // A broken image may already have fired the HTML onerror handler before
-      // this module attaches its handlers. Retry it instead of hiding its fallback.
-      const failedBeforeHandler = img.complete && img.naturalWidth === 0;
-      if (img.getAttribute('src') !== chosenLogo || failedBeforeHandler || img.hidden) {
-        img.dataset.localFallback = 'false';
-        img.src = chosenLogo;
+  // Use one uploaded logo asset on the site's permanent dark theme.
+  const logoUrl = String(s.logo_url || '').trim() || '/assets/images/logo.svg';
+  document.querySelectorAll('.logo-img').forEach(img => {
+    const fallback = img.previousElementSibling;
+    img.alt = String(s.site_name || 'Noble Igwe') + ' logo';
+    img.hidden = false;
+    if (fallback) fallback.hidden = true;
+    img.onerror = () => {
+      if (logoUrl !== '/assets/images/logo.svg' && img.dataset.localFallback !== 'true') {
+        img.dataset.localFallback = 'true'; img.src = '/assets/images/logo.svg'; return;
       }
-    });
-  };
-  updateLogoForAppearance();
-  if (!window.__portfolioLogoAppearanceListenerAdded) {
-    appearance.addEventListener?.('change', updateLogoForAppearance);
-    window.__portfolioLogoAppearanceListenerAdded = true;
-  }
+      img.hidden = true; if (fallback) fallback.hidden = false;
+    };
+    img.onload = () => { img.hidden = false; img.dataset.localFallback = 'false'; if (fallback) fallback.hidden = true; };
+    const failedBeforeHandler = img.complete && img.naturalWidth === 0;
+    if (img.getAttribute('src') !== logoUrl || failedBeforeHandler || img.hidden) img.src = logoUrl;
+  });
 }
 
 // Creates HTML elements safely.
