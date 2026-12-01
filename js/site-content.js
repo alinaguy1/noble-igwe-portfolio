@@ -5,7 +5,7 @@
 // If Supabase is not configured, the built-in HTML content stays unchanged.
 
 import { getClient } from './supabase-client.js';
-import { setRoles } from './roles.js?v=20261201-role-rotation-fix';
+import { setRoles } from './roles.js?v=20261201-role-rotation-syntax-fix';
 
 const $ = selector => document.querySelector(selector);
 const $ = selector => [...document.querySelectorAll(selector)];
