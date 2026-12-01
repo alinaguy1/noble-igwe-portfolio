@@ -770,9 +770,14 @@ html.no-scroll{overflow:hidden}
 
 /* Homepage punctuation: keep every decorative period in Noble's brand red. */
 body:not([class*="page-"]) .period,
+body.page-home .period,
+body[class*="page-"] .period,
 body:not([class*="page-"]) .hero h1 .period,
+body.page-home .hero h1 .period,
 body:not([class*="page-"]) .section-heading .period,
-body:not([class*="page-"]) .contact-section .period {
+body.page-home .section-heading .period,
+body:not([class*="page-"]) .contact-section .period,
+body.page-home .contact-section .period {
   color: #dd052c !important;
   -webkit-text-fill-color: #dd052c !important;
 }
