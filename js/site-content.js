@@ -8,7 +8,24 @@ import { getClient } from './supabase-client.js';
 import { setRoles } from './roles.js';
 
 const $ = selector => document.querySelector(selector);
-const $$ = selector => [...document.querySelectorAll(selector)];
+const $ = selector => [...document.querySelectorAll(selector)];
+
+const lockBrandPeriod = element => {
+  if (!element || element.nodeType !== 1) return;
+  const apply = period => {
+    period.style.setProperty('color', '#dd052c', 'important');
+    period.style.setProperty('-webkit-text-fill-color', '#dd052c', 'important');
+  };
+  if (element.matches('.period')) apply(element);
+  element.querySelectorAll('.period').forEach(apply);
+};
+
+// Supabase content can replace headings after initial paint. Keep every
+// existing or newly-created decorative period in the fixed brand red.
+lockBrandPeriod(document);
+new MutationObserver(records => {
+  records.forEach(record => record.addedNodes.forEach(lockBrandPeriod));
+}).observe(document.documentElement, { childList: true, subtree: true });
 
 const has = (settings, key) =>
   Object.prototype.hasOwnProperty.call(settings, key);
