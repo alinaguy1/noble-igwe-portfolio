@@ -34,7 +34,7 @@ function start() {
   if (roles.length > 1) timer = setInterval(step, HOLD_MS + FADE_MS);
 }
 
-export function setRoles(list) {
+function setRoles(list) {
   if (!word) return;
   const cleaned = list.flatMap(role => String(role).split(/[,;|]+/)).map(role => role.trim()).filter(Boolean);
   // A single saved line (or a legacy comma-separated value) must not freeze the rotator.
@@ -46,4 +46,5 @@ export function setRoles(list) {
   start();
 }
 
-if (word) { show(0); start(); }
+// Start independently of Supabase so a failed remote dependency cannot block rotation.
+if (word) { show(0); start(); window.setHeroRoles = setRoles; }
