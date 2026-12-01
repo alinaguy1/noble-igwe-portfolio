@@ -82,6 +82,8 @@ function applyName(name) {
     const dot = document.createElement('span');
     dot.className = 'period';
     dot.textContent = '.';
+    dot.style.color = '#dd052c';
+    dot.style.webkitTextFillColor = '#dd052c';
 
     h1.append(
       firstName,
@@ -97,7 +99,10 @@ function applyName(name) {
     node.replaceChildren(document.createTextNode(mark));
 
     const period = document.createElement('span');
+    period.className = 'period';
     period.textContent = '.';
+    period.style.color = '#dd052c';
+    period.style.webkitTextFillColor = '#dd052c';
 
     node.append(period);
   });
@@ -251,7 +256,11 @@ function applySettings(s) {
   if ($('#listing-title') && has(s,'library_title')) $('#listing-title').textContent=s.library_title;
   if ($('#listing-intro') && has(s,'library_intro')) $('#listing-intro').textContent=s.library_intro;
   const root=document.documentElement;
-  const palette=[['--blue',s.palette_blue],['--red',s.palette_red],['--bg',s.palette_dark_bg],['--panel',s.palette_dark_panel],['--ink',s.palette_dark_text]];
+  // Red is a fixed brand colour. Older dashboard settings sometimes saved
+  // the blue accent into palette_red; do not let that recolour red punctuation.
+  const configuredRed = String(s.palette_red || '').toLowerCase();
+  const brandRed = configuredRed === '#0097dc' ? '#dd052c' : (s.palette_red || '#dd052c');
+  const palette=[['--blue',s.palette_blue],['--red',brandRed],['--bg',s.palette_dark_bg],['--panel',s.palette_dark_panel],['--ink',s.palette_dark_text]];
   palette.forEach(([property,value])=>{if(/^#[0-9a-f]{6}$/i.test(String(value||'')))root.style.setProperty(property,value);});
   const isHome = Boolean($('#hero-name'));
 
@@ -363,6 +372,8 @@ function applySettings(s) {
     const dot = document.createElement('span');
     dot.className = 'period';
     dot.textContent = '.';
+    dot.style.color = '#dd052c';
+    dot.style.webkitTextFillColor = '#dd052c';
 
     contactHeading.append(dot);
   }
