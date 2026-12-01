@@ -550,3 +550,44 @@ html body.page-home .hero-actions > a.text-link:hover > span {
   color: #dd052c !important;
   -webkit-text-fill-color: #dd052c !important;
 }
+
+
+/* Brand CTA enforcement: do not depend on the Supabase page class or saved palette.
+   Primary buttons stay red; the hero conversation link keeps its text-link treatment. */
+html body a.button.button-dark,
+html body button.button.button-dark,
+html body .dynamic-card-actions > button.text-link {
+  background: #dd052c !important;
+  background-color: #dd052c !important;
+  border-color: #dd052c !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body a.button.button-dark:hover,
+html body a.button.button-dark:focus-visible,
+html body button.button.button-dark:hover,
+html body button.button.button-dark:focus-visible,
+html body .dynamic-card-actions > button.text-link:hover,
+html body .dynamic-card-actions > button.text-link:focus-visible {
+  background: #b90425 !important;
+  background-color: #b90425 !important;
+  border-color: #b90425 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body .hero-actions > a.text-link {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #dd052c !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body .hero-actions > a.text-link > span {
+  color: #dd052c !important;
+  -webkit-text-fill-color: #dd052c !important;
+}
+html body .hero-actions > a.text-link:hover,
+html body .hero-actions > a.text-link:hover > span {
+  color: #dd052c !important;
+  -webkit-text-fill-color: #dd052c !important;
+}
