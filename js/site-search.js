@@ -65,7 +65,7 @@ if (header) {
       const db = await getClient();
       const pattern = `%${safe}%`;
       const [contentResult, projectResult, productResult, tutorialResult] = await Promise.all([
-        db.from('content_items').select('title,slug,excerpt,body,content_type').eq('status', 'published').or(`title.ilike.${pattern},excerpt.ilike.${pattern},body.ilike.${pattern}`).limit(20),
+        db.from('content_items').select('title,slug,excerpt,body,content_type').eq('status', 'published').neq('content_type', 'journal').or(`title.ilike.${pattern},excerpt.ilike.${pattern},body.ilike.${pattern}`).limit(20),
         db.from('portfolio_projects').select('id,title,description,category').eq('published', true).or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`).limit(20),
         db.from('products').select('id,title,description,product_type,price_text').eq('is_visible', true).or(`title.ilike.${pattern},description.ilike.${pattern},product_type.ilike.${pattern}`).limit(20),
         db.from('tutorials').select('id,title,description,category').eq('is_visible', true).or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`).limit(20)
@@ -75,8 +75,8 @@ if (header) {
       const links = [];
       if (!contentResult.error) {
         (contentResult.data || []).forEach(item => {
-          const prefix = ({ journal: 'journal', resource: 'resources', collection: 'resources', service: 'services' })[item.content_type] || 'journal';
-          if (item.slug) links.push({ title: item.title, description: item.excerpt || item.body, url: `/${prefix}/${encodeURIComponent(item.slug)}${item.content_type === 'collection' ? '?type=collection' : ''}` });
+          const prefix = ({ resource: 'resources', collection: 'resources', service: 'services' })[item.content_type];
+          if (prefix && item.slug) links.push({ title: item.title, description: item.excerpt || item.body, url: `/${prefix}/${encodeURIComponent(item.slug)}${item.content_type === 'collection' ? '?type=collection' : ''}` });
         });
       }
       if (!projectResult.error) {
