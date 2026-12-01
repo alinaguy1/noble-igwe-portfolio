@@ -325,3 +325,14 @@ body[class*="page-"] { background-repeat: no-repeat; background-position: center
 @media (prefers-reduced-motion: no-preference) {
   body[class*="page-"] { background-attachment: fixed; }
 }
+
+/* Consistent black outline for every site search field, including modal searches. */
+input[type="search"] {
+  border: 1px solid #000 !important;
+  box-shadow: inset 0 0 0 1px #000;
+  border-radius: 2px;
+}
+input[type="search"]:focus {
+  outline: 2px solid var(--blue, #0097dc);
+  outline-offset: 2px;
+}
