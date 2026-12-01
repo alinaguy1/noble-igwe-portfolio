@@ -444,3 +444,48 @@ body:has(.about-page) .main-nav .nav-cta{order:5}
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
+
+
+/* Search popup: white surface with dark, high-contrast controls and text. */
+.platform-search-dialog{
+  background:#fff!important;
+  color:#171717!important;
+  border:1px solid #d5d5d5!important;
+  color-scheme:light!important;
+  box-shadow:0 24px 90px rgba(0,0,0,.35)!important;
+}
+.platform-search-head,.platform-search-dialog .platform-search-head label{
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+}
+.platform-search-dialog .platform-search-head button{
+  background:#f2f2f2!important;
+  border:1px solid #ccc!important;
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+}
+.platform-search-dialog .platform-search-head button:hover,
+.platform-search-dialog .platform-search-head button:focus-visible{
+  background:#dd052c!important;
+  border-color:#dd052c!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.platform-search-dialog>input[type=search]{
+  background:#fff!important;
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+  border:1px solid #171717!important;
+  box-shadow:inset 0 0 0 1px #171717!important;
+  color-scheme:light!important;
+}
+.platform-search-dialog>input[type=search]::placeholder{color:#666!important}
+.platform-search-dialog #platform-search-results>a{
+  background:#f7f7f7!important;
+  border-bottom:1px solid #ddd!important;
+  color:#171717!important;
+}
+.platform-search-dialog #platform-search-results strong{color:#171717!important}
+.platform-search-dialog #platform-search-results p{color:#555!important}
+.platform-search-dialog #platform-search-results>a:hover,
+.platform-search-dialog #platform-search-results>a:focus-visible{background:#eee!important}
