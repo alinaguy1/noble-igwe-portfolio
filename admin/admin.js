@@ -757,12 +757,9 @@ const SITE_GROUPS = [
   { title: 'Website colour palette', fields: [
     { key: 'palette_blue', label: 'Primary accent (blue)', type: 'color', default: '#0097dc', hint: 'Used for links, highlights and focus states.' },
     { key: 'palette_red', label: 'Secondary accent (red)', type: 'color', default: '#dd052c', hint: 'Used for emphasis and primary actions.' },
-    { key: 'palette_dark_bg', label: 'Dark mode background', type: 'color', default: '#000000' },
-    { key: 'palette_dark_panel', label: 'Dark mode card / panel', type: 'color', default: '#0b0b0b' },
-    { key: 'palette_dark_text', label: 'Dark mode text', type: 'color', default: '#ffffff' },
-    { key: 'palette_light_bg', label: 'Light mode background', type: 'color', default: '#f7f7f5' },
-    { key: 'palette_light_panel', label: 'Light mode card / panel', type: 'color', default: '#ffffff' },
-    { key: 'palette_light_text', label: 'Light mode text', type: 'color', default: '#171717' }
+    { key: 'palette_dark_bg', label: 'Website background', type: 'color', default: '#000000' },
+    { key: 'palette_dark_panel', label: 'Cards / panels background', type: 'color', default: '#0b0b0b' },
+    { key: 'palette_dark_text', label: 'Main text colour', type: 'color', default: '#ffffff' }
   ] },
   { title: 'Personal status area', fields: [
     { key: 'current_focus', label: 'Currently working on', hint: 'A short update about your current project or focus. Leave empty to hide.' },
@@ -808,7 +805,7 @@ const SITE_GROUPS = [
     { key: 'page_description', label: 'Page description', type: 'textarea', rows: 2 }
   ] },
   { title: 'Homepage page appearance', fields: [
-    { key: 'page_home_custom_palette', label: 'Enable custom colours for this page', type: 'checkbox', default: false, hint: 'Turn this on to use the colours below instead of the automatic dark / light theme palette.' },
+    { key: 'page_home_custom_palette', label: 'Enable custom colours for this page', type: 'checkbox', default: false, hint: 'Turn this on to use the colours below as this page’s custom palette.' },
     { key: 'page_home_bg', label: 'Background colour', type: 'color', default: '#000000' },
     { key: 'page_home_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_home_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
@@ -911,7 +908,7 @@ const SITE_GROUPS = [
   ] },
   { title: 'Photo, logo & CV', files: [
     { key: 'photo_url', label: 'Your photo', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, hint: 'Portrait, about 4:5, works best.' },
-    { key: 'logo_url', label: 'Dark-mode logo', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Use your white/light logo for the dark website theme.' },
+    { key: 'logo_url', label: 'Website logo', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Use your white/light logo for the dark website theme.' },
     { key: 'light_logo_url', label: 'Light-mode logo', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Upload a dark logo variant that will be used when a visitor’s device is in light mode.' },
     { key: 'cv_url', label: 'CV (PDF)', accept: 'application/pdf', types: ['application/pdf'], maxMb: 10, hint: 'Adds a “Download CV” link in the contact section.' }
   ] }
@@ -989,25 +986,18 @@ function renderFile(field) {
 }
 
 function updateAdminLogo(settings = siteValues) {
-  const dark = String(settings.logo_url || '').trim() || '/assets/images/logo.svg';
-  const light = String(settings.light_logo_url || '').trim() || '/assets/images/logo-light.svg';
-  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-  const url = prefersLight ? light : dark;
+  const url = String(settings.logo_url || '').trim() || '/assets/images/logo.svg';
   const logo = document.querySelector('.admin-header .logo-img');
-  if (logo) {
-    const fallback = logo.previousElementSibling;
-    logo.hidden = false;
-    logo.alt = 'Noble Igwe logo';
-    logo.onerror = () => {
-      const local = prefersLight ? '/assets/images/logo-light.svg' : '/assets/images/logo.svg';
-      if (logo.getAttribute('src') !== local) { logo.src = local; return; }
-      logo.hidden = true;
-      if (fallback) fallback.hidden = false;
-    };
-    logo.onload = () => { if (fallback) fallback.hidden = true; };
-    if (logo.getAttribute('src') !== url) logo.src = url;
-    else { logo.hidden = false; if (fallback) fallback.hidden = true; }
-  }
+  if (!logo) return;
+  const fallback = logo.previousElementSibling;
+  logo.hidden = false; logo.alt = 'Noble Igwe logo';
+  logo.onerror = () => {
+    if (url !== '/assets/images/logo.svg' && logo.getAttribute('src') !== '/assets/images/logo.svg') { logo.src = '/assets/images/logo.svg'; return; }
+    logo.hidden = true; if (fallback) fallback.hidden = false;
+  };
+  logo.onload = () => { logo.hidden = false; if (fallback) fallback.hidden = true; };
+  if (logo.getAttribute('src') !== url) logo.src = url;
+  else { logo.hidden = false; if (fallback) fallback.hidden = true; }
 }
 
 async function loadSite() {
@@ -1082,7 +1072,6 @@ $('#logout-button').addEventListener('click', async () => {
 });
 
 buildSiteForm();
-window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => updateAdminLogo());
 const { data: { session } } = await supabase.auth.getSession();
 if (session) { setSignedIn(true); await loadAll(); } else { setSignedIn(false); }
 supabase.auth.onAuthStateChange((_event, sessionNow) => {
