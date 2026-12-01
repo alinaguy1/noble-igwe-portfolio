@@ -825,3 +825,5 @@ html.no-scroll{overflow:hidden}
 .about-stats-section{background:#eeeeeb;border-color:#d5d5cf}
 .about-page .portrait-frame{background:#e5e5e1;border-color:#d5d5cf}
 }
+/* Remove the former availability indicator if old markup or cached content remains. */
+.availability-status,.availability-dot,#hero-availability,#platform-availability{display:none!important}
