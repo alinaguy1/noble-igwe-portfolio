@@ -752,7 +752,7 @@ const SITE_GROUPS = [
     { key: 'nav_library', label: 'Navigation: Library' },
     { key: 'nav_experience', label: 'Navigation: Experience' },
     { key: 'nav_contact', label: 'Navigation: Contact' },
-    { key: 'nav_order', label: 'Navigation order (one item per line)', type: 'textarea', rows: 6, hint: 'Use these keys in the order you want: home, about, work, library, experience, contact. Leave blank to use the current page order.' }
+    { key: 'nav_order', label: 'Navigation order', type: 'nav-order', default: 'home\\nabout\\nwork\\nlibrary\\nexperience\\ncontact', hint: 'Use the arrows to move links into the order visitors should see.' }
   ] },
   { title: 'Website colour palette', fields: [
     { key: 'palette_blue', label: 'Primary accent (blue)', type: 'color', default: '#0097dc', hint: 'Used for links, highlights and focus states.' },
@@ -928,7 +928,31 @@ function buildSiteForm() {
   SITE_GROUPS.forEach(group => {
     const box = h('section', { class: 'site-group' }, h('h2', { text: group.title }));
     (group.fields || []).forEach(field => {
-      const control = field.type === 'textarea' ? h('textarea', { rows: field.rows || 3 })
+      const control = field.type === 'nav-order' ? (() => {
+          const wrapper = h('div', { class: 'nav-order-editor' });
+          const defaults = ['home', 'about', 'work', 'library', 'experience', 'contact'];
+          let order = [...defaults];
+          const render = () => wrapper.replaceChildren(...order.map((key, index) =>
+            h('div', { class: 'nav-order-row' },
+              h('strong', { text: key.charAt(0).toUpperCase() + key.slice(1) }),
+              h('span', { class: 'nav-order-controls' },
+                h('button', { type: 'button', text: '↑', title: 'Move up', disabled: index === 0, onclick: () => { [order[index - 1], order[index]] = [order[index], order[index - 1]]; render(); } }),
+                h('button', { type: 'button', text: '↓', title: 'Move down', disabled: index === order.length - 1, onclick: () => { [order[index + 1], order[index]] = [order[index], order[index + 1]]; render(); } })
+              )
+            )
+          ));
+          Object.defineProperty(wrapper, 'value', {
+            get: () => order.join('\\n'),
+            set: value => {
+              const chosen = String(value || '').split(/[\\r\\n,]+/).map(v => v.trim().toLowerCase()).filter(v => defaults.includes(v));
+              order = [...new Set(chosen), ...defaults.filter(key => !chosen.includes(key))];
+              render();
+            }
+          });
+          render();
+          return wrapper;
+        })()
+        : field.type === 'textarea' ? h('textarea', { rows: field.rows || 3 })
         : field.type === 'color' ? h('input', { type: 'color', class: 'site-colour-input' })
         : field.type === 'select' ? h('select', {}, field.options.map(([value, label]) => h('option', { value, text: label })))
         : field.type === 'checkbox' ? h('input', { type: 'checkbox' })
