@@ -434,3 +434,12 @@ body[class*="page-"] select {
   outline: 2px solid #006b9e;
   outline-offset: 3px;
 }
+
+/* Keep Library header and tutorial labels readable after every page palette rule. */
+.library-page .site-header{background:#000!important;color:#fff!important;border-bottom-color:#292929!important}
+.library-page .site-header .wordmark,.library-page .site-header .main-nav>a,.library-page .site-header .main-nav>a:not(.nav-cta),.library-page .site-header .main-nav>a.is-current,.library-page .site-header .main-nav>a.is-active{color:#fff!important}
+.library-page .site-header .main-nav>a:hover,.library-page .site-header .main-nav>a:focus-visible{color:#43baf0!important}
+.library-page .site-header .menu-toggle span{background:#fff!important}
+.library-page .library-tutorial-card span.library-action-secondary{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;min-height:42px!important;padding:12px 16px!important;background:#171717!important;background-color:#171717!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #171717!important;opacity:1!important}
+.library-page .library-tutorial-card span.library-action-secondary:hover,.library-page .library-tutorial-card span.library-action-secondary:focus-visible{background:#006b9e!important;background-color:#006b9e!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#006b9e!important;outline:2px solid #006b9e!important;outline-offset:3px!important}
+@media(max-width:600px){.library-page .site-header .main-nav{background:#000!important;border-bottom-color:#292929!important}.library-page .site-header .main-nav>a{color:#fff!important}}
