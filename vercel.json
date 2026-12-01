@@ -1,7 +1,18 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [],
+  "redirects": [
+    {
+      "source": "/journal",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/journal/:slug",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/experience",
@@ -30,10 +41,6 @@
     {
       "source": "/services",
       "destination": "/listing.html?type=services"
-    },
-    {
-      "source": "/journal/:slug",
-      "destination": "/entry.html"
     },
     {
       "source": "/resources/:slug",
