@@ -11,6 +11,5 @@ create policy "Public can view library and theme settings"
     'library_footer_text','library_footer_link',
     'nav_home','nav_about','nav_work','nav_library','nav_experience','nav_contact',
     'palette_blue','palette_red',
-    'palette_dark_bg','palette_dark_panel','palette_dark_text',
-    'palette_light_bg','palette_light_panel','palette_light_text'
+    'palette_dark_bg','palette_dark_panel','palette_dark_text'
   ));
