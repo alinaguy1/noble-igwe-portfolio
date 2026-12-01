@@ -13,14 +13,19 @@ const isLibrary = type === 'resources' || type === 'collections';
 let pageCopy = cfg;
 if (isLibrary) {
   try {
-    const { data, error } = await db.from('site_settings').select('key,value').in('key', ['library_kicker','library_title','library_intro']);
+    const { data, error } = await db.from('site_settings').select('key,value').in('key', ['library_kicker','library_title','library_intro','library_search_placeholder','library_category_label','library_empty_message','library_footer_text','library_footer_link']);
     if (!error) {
       const saved = Object.fromEntries((data || []).map(row => [row.key, row.value || '']));
       pageCopy = {
         ...cfg,
         kicker: saved.library_kicker || cfg.kicker,
         title: saved.library_title || cfg.title,
-        intro: saved.library_intro || cfg.intro
+        intro: saved.library_intro || cfg.intro,
+        searchPlaceholder: saved.library_search_placeholder || 'Search this collection…',
+        categoryLabel: saved.library_category_label || 'All categories',
+        emptyMessage: saved.library_empty_message || 'Nothing here matches your search yet.',
+        footerText: saved.library_footer_text || '',
+        footerLink: saved.library_footer_link || 'BACK HOME ↑'
       };
     }
   } catch (_) {}
@@ -34,6 +39,13 @@ const setMeta = (selector, attr, value) => {
 document.querySelector('#listing-title').textContent = pageCopy.title;
 document.querySelector('#listing-kicker').textContent = pageCopy.kicker;
 document.querySelector('#listing-intro').textContent = pageCopy.intro;
+if (isLibrary) {
+  search.placeholder = pageCopy.searchPlaceholder || 'Search this collection…';
+  const footerText = document.querySelector('.site-footer p');
+  const footerLink = document.querySelector('.site-footer .back-top');
+  if (footerText && pageCopy.footerText) footerText.textContent = pageCopy.footerText;
+  if (footerLink && pageCopy.footerLink) footerLink.textContent = pageCopy.footerLink;
+}
 const desc = document.querySelector('meta[name="description"]'); if (desc) desc.content = pageCopy.intro;
 const grid = document.querySelector('#listing-grid');
 const search = document.querySelector('#listing-search');
@@ -124,7 +136,7 @@ function render() {
   const q = search.value.trim().toLowerCase(), selected = category.value;
   const list = items.filter(x => (!selected || (isLibrary ? x.displayCategory : x.category) === selected) && `${x.title || ''} ${x.excerpt || ''} ${x.body || ''} ${x.displayCategory || ''}`.toLowerCase().includes(q));
   grid.replaceChildren();
-  if (!list.length) { grid.append(el('p', 'platform-empty', 'Nothing here matches your search yet.')); return; }
+  if (!list.length) { grid.append(el('p', 'platform-empty', pageCopy.emptyMessage || 'Nothing here matches your search yet.')); return; }
   list.forEach(x => grid.append(isLibrary ? libraryCard(x) : standardCard(x)));
 }
 try {
@@ -143,7 +155,7 @@ try {
     const { data, error } = await db.from('content_items').select('*').eq('content_type', type === 'services' ? 'service' : 'journal').eq('status', 'published').order('featured', { ascending: false }).order('sort_order').order('created_at', { ascending: false });
     if (error) throw error; items = data || [];
   }
-  category.replaceChildren(el('option', '', 'All categories')); category.options[0].value = '';
+  category.replaceChildren(el('option', '', pageCopy.categoryLabel || 'All categories')); category.options[0].value = '';
   [...new Set(items.map(x => isLibrary ? x.displayCategory : x.category).filter(Boolean))].sort().forEach(v => { const o = el('option', '', v); o.value = v; category.append(o); });
   render();
   if (isLibrary) {
