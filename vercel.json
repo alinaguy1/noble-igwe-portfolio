@@ -16,6 +16,10 @@
       "destination": "/"
     },
     {
+      "source": "/case-study/:id",
+      "destination": "/case-study.html?id=:id"
+    },
+    {
       "source": "/projects",
       "destination": "/index.html"
     },
