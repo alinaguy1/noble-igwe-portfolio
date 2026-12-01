@@ -140,3 +140,25 @@
 .platform-card .library-price-box{background:#f1f1ed;color:#171717;border-color:#d5d5cf}
 .platform-panel{background:#fff;border-color:#d5d5cf;color:#171717}
 }
+/* Library pages: align typography, surfaces and theme contrast with the portfolio. */
+.platform-page{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:clamp(64px,9vw,112px) 0;min-height:70vh}
+.platform-kicker{color:var(--blue);font:500 10px var(--mono);letter-spacing:1.5px}
+.platform-title{color:var(--ink);font:600 clamp(42px,7vw,76px)/1.02 var(--display);letter-spacing:-.065em;margin:18px 0}
+.platform-intro{max-width:650px;color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:36px}
+.platform-controls input,.platform-controls select{min-height:48px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:12px 15px;font:13px var(--sans);border-radius:0}
+.platform-controls input::placeholder{color:var(--muted)}
+.platform-controls input:focus,.platform-controls select:focus{outline:2px solid var(--blue);outline-offset:2px}
+.platform-grid{gap:20px}
+.platform-grid>*{background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.platform-grid h2,.platform-grid h3,.platform-grid strong{color:var(--ink)}
+.platform-grid p,.platform-grid small{color:var(--muted)}
+.platform-grid a{color:var(--blue)}
+.platform-empty{color:var(--muted)}
+@media(prefers-color-scheme:light){
+ .platform-page{color:#171717}
+ .platform-title,.platform-grid h2,.platform-grid h3,.platform-grid strong{color:#171717}
+ .platform-intro,.platform-grid p,.platform-grid small,.platform-empty{color:#62625d}
+ .platform-controls input,.platform-controls select{background:#fff;color:#171717;border-color:#c9c9c2}
+ .platform-grid>*{background:#fff;border-color:#deded8}
+}
+@media(max-width:640px){.platform-page{width:calc(100% - 36px);padding:56px 0}.platform-title{font-size:44px}.platform-intro{font-size:14px}}
