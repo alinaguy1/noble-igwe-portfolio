@@ -353,7 +353,7 @@ body[class*="page-"] select {
   border: 1px solid var(--line) !important;
 }
 
-@media (prefers-color-scheme: dark) {
+
   .library-page .platform-intro,
   .library-page .library-card-description,
   .library-page .platform-empty,
@@ -362,9 +362,9 @@ body[class*="page-"] select {
   .library-page .back-top { color: #c4c4c4 !important; }
   .library-page .platform-kicker,
   .library-page .library-type-label { color: #43baf0 !important; }
-}
 
-/* The Library's Watch Tutorial control must stay readable in both themes.
+
+/* The Library's Watch Tutorial control must stay readable.
    It is a label-style control, so do not let per-page button palette settings
    turn its foreground and background into the same colour. */
 .library-page .library-card .library-action-secondary {
