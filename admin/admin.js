@@ -737,6 +737,27 @@ const SITE_GROUPS = [
     { key: 'hero_tagline', label: 'Tagline', hint: 'Put *asterisks* around a word to highlight it in red.' },
     { key: 'hero_intro', label: 'Intro paragraph', type: 'textarea', rows: 3 }
   ] },
+  { title: 'Library page & navigation', fields: [
+    { key: 'library_kicker', label: 'Library eyebrow / small heading', hint: 'Small uppercase text above the Library title.' },
+    { key: 'library_title', label: 'Library page title' },
+    { key: 'library_intro', label: 'Library introduction', type: 'textarea', rows: 3 },
+    { key: 'nav_home', label: 'Navigation: Home' },
+    { key: 'nav_about', label: 'Navigation: About' },
+    { key: 'nav_work', label: 'Navigation: Work' },
+    { key: 'nav_library', label: 'Navigation: Library' },
+    { key: 'nav_experience', label: 'Navigation: Experience' },
+    { key: 'nav_contact', label: 'Navigation: Contact' }
+  ] },
+  { title: 'Website colour palette', fields: [
+    { key: 'palette_blue', label: 'Primary accent (blue)', type: 'color', default: '#0097dc', hint: 'Used for links, highlights and focus states.' },
+    { key: 'palette_red', label: 'Secondary accent (red)', type: 'color', default: '#dd052c', hint: 'Used for emphasis and primary actions.' },
+    { key: 'palette_dark_bg', label: 'Dark mode background', type: 'color', default: '#000000' },
+    { key: 'palette_dark_panel', label: 'Dark mode card / panel', type: 'color', default: '#0b0b0b' },
+    { key: 'palette_dark_text', label: 'Dark mode text', type: 'color', default: '#ffffff' },
+    { key: 'palette_light_bg', label: 'Light mode background', type: 'color', default: '#f7f7f5' },
+    { key: 'palette_light_panel', label: 'Light mode card / panel', type: 'color', default: '#ffffff' },
+    { key: 'palette_light_text', label: 'Light mode text', type: 'color', default: '#171717' }
+  ] },
   { title: 'Personal status area', fields: [
     { key: 'current_focus', label: 'Currently working on', hint: 'A short update about your current project or focus. Leave empty to hide.' },
     { key: 'currently_learning', label: 'Currently exploring', hint: 'A skill, tool or creative subject you are exploring. Leave empty to hide.' }
@@ -800,6 +821,7 @@ function buildSiteForm() {
     const box = h('section', { class: 'site-group' }, h('h2', { text: group.title }));
     (group.fields || []).forEach(field => {
       const control = field.type === 'textarea' ? h('textarea', { rows: field.rows || 3 })
+        : field.type === 'color' ? h('input', { type: 'color', class: 'site-colour-input' })
         : field.type === 'select' ? h('select', {}, field.options.map(([value, label]) => h('option', { value, text: label })))
         : field.type === 'checkbox' ? h('input', { type: 'checkbox' })
         : h('input', { type: field.type === 'number' ? 'number' : 'text', min: field.min, max: field.max, step: field.step });
