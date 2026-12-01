@@ -36,9 +36,9 @@ function start() {
 
 export function setRoles(list) {
   if (!word) return;
-  const cleaned = list.map(role => role.trim()).filter(Boolean);
-  if (!cleaned.length) { wrap.hidden = true; clearInterval(timer); return; }
-  roles = cleaned;
+  const cleaned = list.flatMap(role => String(role).split(/[,;|]+/)).map(role => role.trim()).filter(Boolean);
+  // A single saved line (or a legacy comma-separated value) must not freeze the rotator.
+  roles = cleaned.length > 1 ? cleaned : [...DEFAULT_ROLES];
   wrap.hidden = false;
   wrap.setAttribute('aria-label', roles.join(', '));
   index = 0;
