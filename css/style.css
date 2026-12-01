@@ -830,3 +830,10 @@ html.no-scroll{overflow:hidden}
 
 /* Signature contrast is handled pixel-by-pixel in site-content.js. */
 .signature-img{filter:none!important}
+
+/* Header is intentionally black with white navigation in both OS themes. */
+.site-header{background:#000!important;color:#fff!important;border-bottom-color:#292929!important}
+.site-header .wordmark,.site-header .wordmark .wm-text,.site-header .main-nav>a,.site-header .main-nav>a:not(.nav-cta),.site-header .main-nav>a.is-current,.site-header .main-nav>a.is-active{color:#fff!important}
+.site-header .main-nav>a:hover,.site-header .main-nav>a:focus-visible{color:#43baf0!important}
+.site-header .menu-toggle span{background:#fff!important}
+@media(max-width:600px){.site-header .main-nav{background:#000!important;border-bottom-color:#292929!important}.site-header .main-nav>a{color:#fff!important}}
