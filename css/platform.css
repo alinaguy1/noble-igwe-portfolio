@@ -114,3 +114,29 @@
   .platform-panel h2{font-size:1.5rem}
   .platform-form button{width:100%;justify-content:center}
 }
+
+/* Library surfaces and controls: readable in both device themes */
+.platform-page{color:var(--ink)}
+.platform-kicker,.platform-card small{color:var(--muted)}
+.platform-title,.platform-card h2{color:var(--ink)}
+.platform-intro,.platform-card p{color:var(--muted)}
+.platform-controls input,.platform-controls select{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.platform-controls input::placeholder{color:var(--muted);opacity:1}
+.platform-card{background:var(--panel);border:1px solid var(--line)}
+.platform-card .platform-card-meta{padding:18px}
+.platform-card h2{line-height:1.2}
+.platform-card .library-action{border-color:var(--blue);background:var(--blue);color:#fff}
+.platform-card .library-price-box{background:var(--panel-2);border:1px solid var(--line);color:var(--ink)}
+.platform-empty{color:var(--muted)}
+.platform-panel{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.platform-form input,.platform-form textarea,.platform-form select,.platform-admin input,.platform-admin textarea,.platform-admin select{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.platform-form input::placeholder,.platform-form textarea::placeholder{color:var(--muted);opacity:1}
+@media(prefers-color-scheme:light){
+.platform-page,.platform-entry{color:#171717}
+.platform-title,.platform-card h2,.platform-panel h2{color:#171717}
+.platform-card{background:#fff;border-color:#d5d5cf}
+.platform-kicker,.platform-card small,.platform-intro,.platform-card p{color:#62625d}
+.platform-controls input,.platform-controls select,.platform-form input,.platform-form textarea,.platform-form select,.platform-admin input,.platform-admin textarea,.platform-admin select{background:#fff;color:#171717;border-color:#c7c7c0}
+.platform-card .library-price-box{background:#f1f1ed;color:#171717;border-color:#d5d5cf}
+.platform-panel{background:#fff;border-color:#d5d5cf;color:#171717}
+}
