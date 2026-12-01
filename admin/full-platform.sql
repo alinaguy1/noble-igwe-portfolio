@@ -33,7 +33,7 @@ create index if not exists portfolio_projects_selected_published_idx
 
 create table if not exists public.content_items (
   id uuid primary key default gen_random_uuid(),
-  content_type text not null check (content_type in ('journal','resource','collection','service','testimonial','milestone','exploring')),
+  content_type text not null check (content_type in ('journal','resource','collection','service','testimonial','milestone','exploring','experiment')),
   title text not null,
   slug text not null,
   excerpt text not null default '',
