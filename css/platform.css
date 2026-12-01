@@ -418,3 +418,29 @@ body:has(.about-page) .main-nav .nav-cta{order:5}
 .platform-search-dialog #platform-search-results p{margin:6px 0 0;color:#bdbdbd!important;font-size:12px;line-height:1.6}
 .platform-search-dialog #platform-search-results:empty{display:none}
 @media(max-width:600px){body:has(.about-page) .main-nav .site-search-trigger{order:4}body:has(.about-page) .main-nav .nav-cta{order:5}.platform-search-dialog{width:calc(100vw - 28px);max-width:none;padding:20px}}
+
+
+/* Force the search title and close (X) control to remain white. */
+.platform-search-dialog .platform-search-head,
+.platform-search-dialog .platform-search-head label,
+.platform-search-dialog .platform-search-head button{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  opacity:1!important;
+}
+.platform-search-dialog .platform-search-head label{
+  display:block!important;
+  visibility:visible!important;
+  font-weight:700!important;
+}
+.platform-search-dialog .platform-search-head button{
+  background:#151515!important;
+  border:1px solid #555!important;
+}
+.platform-search-dialog .platform-search-head button:hover,
+.platform-search-dialog .platform-search-head button:focus-visible{
+  background:#dd052c!important;
+  border-color:#dd052c!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
