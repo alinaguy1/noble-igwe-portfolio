@@ -545,3 +545,30 @@ body:has(.about-page) .main-nav .nav-cta{order:5}
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
+
+
+/* Final override: keep Search transparent on every page, including About's more-specific nav rules. */
+.site-header .main-nav .site-search-trigger,
+body:has(.about-page) .main-nav .site-search-trigger{
+  background-color:transparent!important;
+  background-image:none!important;
+  border:1px solid #fff!important;
+  outline:0!important;
+  box-shadow:none!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.site-header .main-nav .site-search-trigger:hover,
+.site-header .main-nav .site-search-trigger:focus,
+.site-header .main-nav .site-search-trigger:focus-visible,
+body:has(.about-page) .main-nav .site-search-trigger:hover,
+body:has(.about-page) .main-nav .site-search-trigger:focus,
+body:has(.about-page) .main-nav .site-search-trigger:focus-visible{
+  background-color:transparent!important;
+  background-image:none!important;
+  border:1px solid #fff!important;
+  outline:0!important;
+  box-shadow:none!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
