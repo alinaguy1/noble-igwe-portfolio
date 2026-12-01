@@ -755,3 +755,14 @@ html.no-scroll{overflow:hidden}
 .site-header .main-nav>a:hover,.site-header .main-nav>a:focus-visible{color:#43baf0!important}
 .site-header .menu-toggle span{background:#fff!important}
 @media(max-width:600px){.site-header .main-nav{background:#000!important;border-bottom-color:#292929!important}.site-header .main-nav>a{color:#fff!important}}
+
+
+/* Keep red primary actions red on hover; blue remains a supporting highlight. */
+.cat-card:hover .cat-go,
+.case-study-link:hover,
+.home-extra-link:hover,
+.home-extra-link:focus-visible {
+  background-color: var(--red) !important;
+  border-color: var(--red) !important;
+  color: #fff;
+}
