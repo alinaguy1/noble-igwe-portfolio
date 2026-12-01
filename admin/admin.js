@@ -777,8 +777,7 @@ const SITE_GROUPS = [
     { key: 'about_page_heading', label: 'Heading', type: 'textarea', rows: 2, hint: 'A new line makes a line break. *Asterisks* highlight in blue.' },
     { key: 'about_page_text', label: 'Your story', type: 'textarea', rows: 12, hint: 'Leave a blank line between paragraphs.' },
   ], files: [
-    { key: 'signature_url', label: 'Dark-mode signature', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Used on dark backgrounds. Upload a white or light version.' },
-    { key: 'light_signature_url', label: 'Light-mode signature', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Used on light backgrounds. Upload a dark version of your signature.' }
+    { key: 'signature_url', label: 'Website signature', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Used on dark backgrounds. Upload a white or light version.' },
   ] },
   { title: 'Homepage sections', fields: [
     { key: 'homepage_show_featured_work', label: 'Show Featured Work', type: 'checkbox' },
@@ -908,8 +907,7 @@ const SITE_GROUPS = [
   ] },
   { title: 'Photo, logo & CV', files: [
     { key: 'photo_url', label: 'Your photo', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, hint: 'Portrait, about 4:5, works best.' },
-    { key: 'logo_url', label: 'Website logo', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Use your white/light logo for the dark website theme.' },
-    { key: 'light_logo_url', label: 'Light-mode logo', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Upload a dark logo variant that will be used when a visitor’s device is in light mode.' },
+    { key: 'logo_url', label: 'Website logo', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Use the logo displayed throughout the website.' },
     { key: 'cv_url', label: 'CV (PDF)', accept: 'application/pdf', types: ['application/pdf'], maxMb: 10, hint: 'Adds a “Download CV” link in the contact section.' }
   ] }
 ];
