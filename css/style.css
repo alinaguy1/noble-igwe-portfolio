@@ -686,53 +686,7 @@ html.no-scroll{overflow:hidden}
 
 
 /* Respect the visitor's operating-system appearance preference. */
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --bg: #f7f7f5;
-    --panel: #eeeeeb;
-    --panel-2: #e5e5e1;
-    --ink: #171717;
-    --muted: #666660;
-    --line: #d5d5cf;
-  }
-  html,body { background:var(--bg); color:var(--ink); }
-  .site-header { background:rgba(247,247,245,.9); }
-  .wordmark,.hero h1,.hero h1 .name-part,.hero-tagline,.hero-portrait figcaption span,
-  .section-heading h2,.filter-button.active,.project-meta h3,.about-copy h2,
-  .capability-row h3,.tools-list span,.experience-item h3,.contact-section h2,
-  .contact-details>a,.text-link,.project-dialog,.project-dialog h2,.dialog-close,
-  .cat-card,.cv-intro h2,.lb-close,.lb-text h3 { color:var(--ink); }
-  .main-nav>a:not(.nav-cta),.hero-topline,.availability-status { color:#454540; }
-  .filter-button { color:#777770; }
-  .filter-button:hover { color:var(--ink); }
-  .about-columns p,.experience-item div>p:last-child,.experience-points,
-  .case-study-intro,.case-study-story-block>p:last-child,.process-copy>p,
-  .process-steps p { color:#55554f; }
-  .capability-row:hover { background:#e9e9e5; }
-  .site-header,.about-section,.experience-section { border-color:var(--line); }
-  .about-section,.experience-section { background:var(--panel); }
-  .project-dialog { background:#fff; box-shadow:0 20px 90px #0002; }
-  .project-dialog::backdrop { background:#17171766; }
-  .category-view { background:var(--bg); color:var(--ink); }
-  .cv-header { background:rgba(247,247,245,.94); }
-  .lightbox { background:rgba(247,247,245,.97); }
-  .lb-text { color:var(--ink); }
-  .project-dialog>p:not(.eyebrow) { color:#55554f; }
-  .project-dialog .dialog-reminder { color:var(--muted)!important; }
-  .project-art .art-brand,.project-art .art-logo { color:#fff; }
-  .project-art .art-print { color:#000; }
-  .cat-shade { background:linear-gradient(to top,#000 6%,#000000b3 45%,transparent); }
-  .personal-status-grid { background:#fff; }
-  .personal-status-value { color:#171717; }
-  .status-learning .personal-status-value { color:var(--blue); }
-  .status-availability .personal-status-value { color:var(--red); }
-  .home-extra-card h2 { color:var(--ink); }
-  .hero-intro-label { color:var(--blue); }
-  .case-study-cover,.case-study-gallery figure { background:var(--panel-2); }
-  .case-study-cover img { background:var(--panel-2); }
-  .process-rail span { background:var(--bg); color:var(--ink); }
-}
+
 
 
 /* Contrast and readability refinements for both device appearance modes. */
@@ -755,28 +709,7 @@ html.no-scroll{overflow:hidden}
 .work-filter.is-active{color:#fff;background:rgba(221,5,44,.18);border-color:var(--red)}
 .work-filter[hidden],.work-filters[hidden]{display:none!important}
 
-@media(prefers-color-scheme:light){
-  .hero-greeting,
-  .hero h1 .name-part,
-  .hero h1 .name-part:first-child,
-  .hero-tagline{color:#171717}
-  .hero-tagline b{color:var(--red)}
-  .hero-portrait figcaption,
-  .hero-index,
-  .section-aside{color:#55554f}
-  .hero-portrait figcaption span{color:#171717}
-  .work-filter{color:#4f4f49;border-color:#c8c8c1;background:#fff}
-  .work-filter:hover,
-  .work-filter.is-active{color:#fff;border-color:var(--red);background:var(--red)}
-  .capability-tool{
-    color:#292925;
-    border-color:#c9c9c2;
-    background:#fff;
-  }
-  .capability-row p{color:#55554f}
-  .capability-row>span{color:#55554f}
-  .capability-row>b{color:var(--blue)}
-}
+
 @media(max-width:600px){
   .capability-tools{padding-top:2px}
   .capability-tool{font-size:9px;padding:7px 9px;min-height:30px}
@@ -800,17 +733,7 @@ html.no-scroll{overflow:hidden}
   .dynamic-card p{color:#c4c4c4}
   .dynamic-card-actions .text-link{color:#f4f4f4}
 }
-@media(prefers-color-scheme:light){
-  .work-subheading h3{color:#171717}
-  .dynamic-card{background:#fff;border-color:#d5d5cf}
-  .dynamic-card h3{color:#171717}
-  .dynamic-card p{color:#55554f}
-  .dynamic-tags span{color:#006fa5;border-color:#c9dce5;background:#f2f9fc}
-  .dynamic-card-actions .text-link{color:#171717}
-  .dynamic-card-actions .text-link:hover{color:#006fa5}
-  .dynamic-card-actions button.text-link{background:#007eb8;border-color:#007eb8;color:#fff}
-  .dynamic-card-actions button.text-link:hover{background:#006b9d;border-color:#006b9d;color:#fff}
-}
+
 
 /* About page text and surfaces follow the visitor's device theme */
 .about-page-copy h1,.about-portrait figcaption span,.signature-fallback{color:var(--ink)}
@@ -819,12 +742,7 @@ html.no-scroll{overflow:hidden}
 .about-stats-section{background:var(--panel)}
 .about-stat-number{color:var(--ink)}
 .about-stat-label{color:var(--muted)}
-@media(prefers-color-scheme:light){
-.about-page-copy h1,.about-portrait figcaption span,.signature-fallback,.about-page-text p:first-child::first-line,.about-stat-number{color:#171717}
-.about-page-text p,.about-stat-label{color:#555550}
-.about-stats-section{background:#eeeeeb;border-color:#d5d5cf}
-.about-page .portrait-frame{background:#e5e5e1;border-color:#d5d5cf}
-}
+
 /* Remove the former availability indicator if old markup or cached content remains. */
 .availability-status,.availability-dot,#hero-availability,#platform-availability{display:none!important}
 
