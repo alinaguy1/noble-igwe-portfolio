@@ -147,3 +147,9 @@
 .admin-form input.site-colour-input::-webkit-color-swatch{border:1px solid var(--line);border-radius:1px}
 .admin-form input.site-colour-input::-moz-color-swatch{border:1px solid var(--line);border-radius:1px}
 .site-group .field-hint{display:block;line-height:1.55}
+
+.nav-order-editor{display:grid;gap:7px;margin-top:8px}
+.nav-order-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid var(--line,#333);background:var(--panel,#111)}
+.nav-order-controls{display:flex;gap:6px}
+.nav-order-controls button{min-width:34px;padding:6px 10px;border:1px solid var(--line,#555);background:transparent;color:inherit;cursor:pointer}
+.nav-order-controls button:disabled{opacity:.35;cursor:not-allowed}
