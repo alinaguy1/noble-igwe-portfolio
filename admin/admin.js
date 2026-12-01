@@ -785,7 +785,8 @@ const SITE_GROUPS = [
   ] },
   { title: 'Photo, logo & CV', files: [
     { key: 'photo_url', label: 'Your photo', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, hint: 'Portrait, about 4:5, works best.' },
-    { key: 'logo_url', label: 'Logo (SVG recommended)', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Use a white or light version — the site is black.' },
+    { key: 'logo_url', label: 'Dark-mode logo', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Use your white/light logo for the dark website theme.' },
+    { key: 'light_logo_url', label: 'Light-mode logo', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Upload a dark logo variant that will be used when a visitor’s device is in light mode.' },
     { key: 'cv_url', label: 'CV (PDF)', accept: 'application/pdf', types: ['application/pdf'], maxMb: 10, hint: 'Adds a “Download CV” link in the contact section.' }
   ] }
 ];
