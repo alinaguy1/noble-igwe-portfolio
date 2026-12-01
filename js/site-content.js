@@ -181,7 +181,11 @@ function applySettings(s) {
     header: s['page_' + pageKey + '_header'],
     muted: s['page_' + pageKey + '_muted'],
     border: s['page_' + pageKey + '_border'],
-    buttonBg: s['page_' + pageKey + '_button_bg'],
+    // Older saved page palettes used blue as the default button fill.
+    // Keep the blue highlight palette, but restore red for primary action buttons.
+    buttonBg: String(s['page_' + pageKey + '_button_bg'] || '').toLowerCase() === '#0097dc'
+      ? '#dd052c'
+      : s['page_' + pageKey + '_button_bg'],
     buttonText: s['page_' + pageKey + '_button_text'],
     inputBg: s['page_' + pageKey + '_input_bg'],
     inputText: s['page_' + pageKey + '_input_text']
