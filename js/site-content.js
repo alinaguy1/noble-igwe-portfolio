@@ -218,6 +218,49 @@ function animateAboutCounters() {
 }
 
 function applySettings(s) {
+  // Give each route its own editable visual settings, including background artwork.
+  const route = (location.pathname.replace(/\\/$/, '') || '/');
+  const pageKey = route === '/' ? 'home' : route === '/about' ? 'about' :
+    (route === '/work' || route === '/collections') ? 'work' :
+    (route === '/resources' || route.startsWith('/resources/')) ? 'library' :
+    route === '/experience' ? 'experience' : route === '/contact' ? 'contact' : 'home';
+  document.body.classList.add('page-' + pageKey);
+  const pageSettings = {
+    bg: s['page_' + pageKey + '_bg'],
+    text: s['page_' + pageKey + '_text'],
+    heading: s['page_' + pageKey + '_heading'],
+    panel: s['page_' + pageKey + '_panel'],
+    accent: s['page_' + pageKey + '_accent']
+  };
+  Object.entries(pageSettings).forEach(([name,value]) => {
+    if (/^#[0-9a-f]{6}$/i.test(String(value || ''))) document.body.style.setProperty('--page-' + name, value);
+  });
+  const pageImage = String(s['page_' + pageKey + '_background_image'] || '').trim();
+  if (pageImage) document.body.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.24)), url("' + pageImage.replace(/["\\\\]/g, '') + '")';
+  else document.body.style.backgroundImage = '';
+
+  // The nav order is editable in the Site Content tab. Unknown/duplicate keys are ignored.
+  const nav = $('.main-nav');
+  if (nav) {
+    const order = String(s.nav_order || '').split(/[\\n,]+/).map(v => v.trim().toLowerCase()).filter(Boolean);
+    const paths = { home: '/', about: '/about', work: '/work', library: '/resources', experience: '/experience', contact: '/contact' };
+    const links = [...nav.querySelectorAll('a')];
+    const keyFor = link => {
+      try {
+        const u = new URL(link.href, location.origin);
+        if (u.origin !== location.origin) return '';
+        if (u.pathname === '/' && u.hash === '#contact') return 'contact';
+        return Object.keys(paths).find(k => paths[k] === u.pathname.replace(/\\/$/, '') || (k === 'home' && u.pathname === '/')) || '';
+      } catch (_) { return ''; }
+    };
+    const byKey = new Map();
+    links.forEach(link => { const key = keyFor(link); if (key && !byKey.has(key)) byKey.set(key, link); });
+    const sorted = [...new Set(order)].filter(k => paths[k] && byKey.has(k));
+    if (sorted.length) {
+      const ordered = [...sorted.map(k => byKey.get(k)), ...links.filter(link => !sorted.includes(keyFor(link)))];
+      ordered.forEach(link => nav.append(link));
+    }
+  }
   const navLabels = {'/':s.nav_home,'/about':s.nav_about,'/work':s.nav_work,'/resources':s.nav_library,'/experience':s.nav_experience,'/contact':s.nav_contact};
   Object.entries(navLabels).forEach(([href,label]) => {
     if (!String(label || '').trim()) return;
