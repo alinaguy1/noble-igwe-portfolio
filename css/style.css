@@ -728,14 +728,14 @@ html.no-scroll{overflow:hidden}
 .dynamic-card-actions .text-link:hover{color:var(--blue)}
 .dynamic-card-actions button.text-link{color:#fff}
 .dynamic-card-actions button.text-link:hover{color:#fff}
-@media(prefers-color-scheme:dark){
+
   .work-subheading h3,.dynamic-card h3{color:#f7f7f5}
   .dynamic-card p{color:#c4c4c4}
   .dynamic-card-actions .text-link{color:#f4f4f4}
-}
 
 
-/* About page text and surfaces follow the visitor's device theme */
+
+/* About page text and surfaces use the permanent dark theme */
 .about-page-copy h1,.about-portrait figcaption span,.signature-fallback{color:var(--ink)}
 .about-page-text p{color:var(--muted)}
 .about-page-text p:first-child::first-line{color:var(--ink)}
