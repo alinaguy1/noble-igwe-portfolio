@@ -347,12 +347,17 @@ function applySettings(s) {
     if (!signature) return;
     const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
     const darkSignature = String(s.signature_url || '').trim();
-    const lightSignature = String(s.light_signature_url || '').trim();
-    const chosenSignature = prefersLight ? (lightSignature || darkSignature) : (darkSignature || lightSignature);
+    const lightSignature = '/assets/images/signature-light.svg';
+    const chosenSignature = prefersLight ? lightSignature : (darkSignature || lightSignature);
     if (chosenSignature) {
       signature.hidden = false;
       signature.classList.remove('is-dark');
-      applySelectiveSignatureNegative(signature, chosenSignature, prefersLight);
+      if (prefersLight && chosenSignature === lightSignature) {
+        signature.dataset.signatureSource = chosenSignature;
+        signature.src = chosenSignature;
+      } else {
+        applySelectiveSignatureNegative(signature, chosenSignature, false);
+      }
     } else {
       signature.hidden = true;
     }
@@ -441,7 +446,7 @@ function applySettings(s) {
 
   // Select the uploaded logo variant for the visitor's current device theme.
   const darkLogo = String(s.logo_url || '').trim();
-  const lightLogo = String(s.light_logo_url || '').trim();
+  const lightLogo = '/assets/images/logo-light.svg';
   const appearance = window.matchMedia('(prefers-color-scheme: light)');
   const updateLogoForAppearance = () => {
     const chosenLogo = appearance.matches ? (lightLogo || darkLogo) : (darkLogo || lightLogo);
