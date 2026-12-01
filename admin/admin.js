@@ -989,16 +989,21 @@ function renderFile(field) {
 }
 
 function updateAdminLogo(settings = siteValues) {
-  const dark = String(settings.logo_url || '').trim();
-  const light = String(settings.light_logo_url || '').trim();
+  const dark = String(settings.logo_url || '').trim() || '/assets/images/logo.svg';
+  const light = String(settings.light_logo_url || '').trim() || '/assets/images/logo-light.svg';
   const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-  const url = prefersLight ? (light || dark) : (dark || light);
+  const url = prefersLight ? light : dark;
   const logo = document.querySelector('.admin-header .logo-img');
-  if (logo && url) {
+  if (logo) {
     const fallback = logo.previousElementSibling;
     logo.hidden = false;
     logo.alt = 'Noble Igwe logo';
-    logo.onerror = () => { logo.hidden = true; if (fallback) fallback.hidden = false; };
+    logo.onerror = () => {
+      const local = prefersLight ? '/assets/images/logo-light.svg' : '/assets/images/logo.svg';
+      if (logo.getAttribute('src') !== local) { logo.src = local; return; }
+      logo.hidden = true;
+      if (fallback) fallback.hidden = false;
+    };
     logo.onload = () => { if (fallback) fallback.hidden = true; };
     if (logo.getAttribute('src') !== url) logo.src = url;
     else { logo.hidden = false; if (fallback) fallback.hidden = true; }
