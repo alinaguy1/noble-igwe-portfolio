@@ -510,7 +510,7 @@ function applySettings(s) {
     const localLogo = appearance.matches ? '/assets/images/logo-light.svg' : '/assets/images/logo.svg';
     const chosenLogo = appearance.matches ? lightLogo : darkLogo;
 
-    $('.logo-img').forEach(img => {
+    document.querySelectorAll('.logo-img').forEach(img => {
       const fallback = img.previousElementSibling;
       img.alt = `${String(s.site_name || 'Noble Igwe')} logo`;
       img.hidden = false;
