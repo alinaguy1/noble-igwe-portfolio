@@ -8,7 +8,7 @@ import { getClient } from './supabase-client.js';
 import { setRoles } from './roles.js?v=20261201-role-rotation-syntax-fix';
 
 const $ = selector => document.querySelector(selector);
-const $ = selector => [...document.querySelectorAll(selector)];
+const $$ = selector => [...document.querySelectorAll(selector)];
 
 const lockBrandPeriod = element => {
   if (!element || element.nodeType !== 1) return;
