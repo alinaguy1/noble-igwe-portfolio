@@ -58,38 +58,6 @@ function renderWorkFilters() {
   });
 }
 
-function renderSelectedProjects() {
-  const section = document.querySelector('#selected-projects');
-  const grid = document.querySelector('#selected-project-grid');
-  if (!section || !grid) return;
-  const selected = categories.flatMap(category => (byCategory[category.slug] || [])
-    .filter(project => project.is_selected)
-    .map(project => ({...project, categoryName:category.name})));
-  grid.replaceChildren();
-  selected.forEach(project => {
-    const card = el('article','selected-project-card');
-    const imageLink = el('a','selected-project-image');
-    imageLink.href = '/case-study/' + encodeURIComponent(project.id);
-    imageLink.setAttribute('aria-label','Explore the '+project.title+' project');
-    const image = document.createElement('img');
-    image.src = project.image_url;
-    image.alt = project.title;
-    image.loading = 'lazy';
-    image.decoding = 'async';
-    imageLink.append(image);
-    const body = el('div','selected-project-body');
-    body.append(el('p','eyebrow',project.categoryName.toUpperCase() + (project.year ? ' / ' + project.year : '')));
-    body.append(el('h3','',project.title));
-    if (project.description) body.append(el('p','selected-project-description',project.description));
-    const link = el('a','text-link','Explore project');
-    link.href = '/case-study/' + encodeURIComponent(project.id);
-    link.append(el('span','',' ↗'));
-    body.append(link);
-    card.append(imageLink,body);
-    grid.append(card);
-  });
-  section.hidden = selected.length === 0;
-}
 const kickerFor = slug => `CATEGORY / ${String(categories.findIndex(c => c.slug === slug) + 1).padStart(2, '0')}`;
 
 function el(tag, className, text) {
@@ -441,7 +409,7 @@ if (supabase) {
     const [cats, projects] = await Promise.all([
       supabase.from('categories').select('slug,name,blurb,fit,sort_order').order('sort_order', { ascending: true }),
       supabase.from('portfolio_projects')
-        .select('id,title,category,year,client,description,image_url,featured,is_selected,role,tools,project_url,display_mode,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome')
+        .select('id,title,category,year,client,description,image_url,featured,role,tools,project_url,display_mode,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome')
         .eq('published', true)
         .order('sort_order', { ascending: true })
         .order('created_at', { ascending: false })
@@ -468,7 +436,6 @@ if (loaded) {
     setupCard(card, byCategory[cat.slug]);
   });
   renderWorkFilters();
-  renderSelectedProjects();
   const emptyState = document.querySelector('#work-empty-state');
   if (emptyState) emptyState.hidden = categories.length > 0;
 // Open the exact project requested by a website search result.
