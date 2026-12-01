@@ -752,9 +752,9 @@ const SITE_GROUPS = [
     { key: 'about_stat_years', label: 'Years of experience (+)', type: 'number', default: '5', min: '0', step: '1', hint: 'The number displayed in the About page statistics.' },
     { key: 'about_page_heading', label: 'Heading', type: 'textarea', rows: 2, hint: 'A new line makes a line break. *Asterisks* highlight in blue.' },
     { key: 'about_page_text', label: 'Your story', type: 'textarea', rows: 12, hint: 'Leave a blank line between paragraphs.' },
-    { key: 'signature_style', label: 'Signature colour', type: 'select', options: [['', 'My signature is already white / light'], ['invert', 'My signature is dark — turn it white']] }
   ], files: [
-    { key: 'signature_url', label: 'Signature (SVG)', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Shown under your story on the About page. Your photo (below) is used there too.' }
+    { key: 'signature_url', label: 'Dark-mode signature', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Used on dark backgrounds. Upload a white or light version.' },
+    { key: 'light_signature_url', label: 'Light-mode signature', accept: 'image/svg+xml,image/png,image/webp', types: ['image/svg+xml', 'image/png', 'image/webp'], maxMb: 2, image: true, contain: true, hint: 'Used on light backgrounds. Upload a dark version of your signature.' }
   ] },
   { title: 'Homepage sections', fields: [
     { key: 'homepage_show_featured_work', label: 'Show Featured Work', type: 'checkbox' },
@@ -840,7 +840,15 @@ function updateAdminLogo(settings = siteValues) {
   const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
   const url = prefersLight ? (light || dark) : (dark || light);
   const logo = document.querySelector('.admin-header .logo-img');
-  if (logo && url) { logo.hidden = false; logo.src = url; logo.alt = 'Noble Igwe logo'; logo.onerror = () => { logo.hidden = true; }; }
+  if (logo && url) {
+    const fallback = logo.previousElementSibling;
+    logo.hidden = false;
+    logo.alt = 'Noble Igwe logo';
+    logo.onerror = () => { logo.hidden = true; if (fallback) fallback.hidden = false; };
+    logo.onload = () => { if (fallback) fallback.hidden = true; };
+    if (logo.getAttribute('src') !== url) logo.src = url;
+    else { logo.hidden = false; if (fallback) fallback.hidden = true; }
+  }
 }
 
 async function loadSite() {
