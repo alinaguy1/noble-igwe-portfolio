@@ -50,8 +50,10 @@ function renderProcess(value) {
 async function loadProject() {
   $('#case-study-year').textContent=String(new Date().getFullYear());
   const status=$('#case-study-status');
-  const id=decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || new URLSearchParams(location.search).get('id') || '');
-  if(!id || id==='case-study') { status.textContent='This project link is incomplete.'; return; }
+  const lastSegment=location.pathname.split('/').filter(Boolean).pop() || '';
+  const queryId=new URLSearchParams(location.search).get('id');
+  const id=decodeURIComponent((lastSegment==='case-study' || lastSegment==='case-study.html' || lastSegment==='index.html') ? (queryId || '') : lastSegment);
+  if(!id) { status.textContent='This project link is incomplete.'; return; }
   const db=await getClient();
   if(!db) { status.textContent='The project could not be loaded right now.'; return; }
   const {data:project,error}=await db.from('portfolio_projects').select('*').eq('id',id).eq('published',true).maybeSingle();
