@@ -736,7 +736,7 @@ const SITE_GROUPS = [
     { key: 'hero_label', label: 'Top-right label', hint: 'e.g. PORTFOLIO / 2026. Leave empty to hide it.' },
     { key: 'hero_roles', label: 'Rotating roles (one per line)', type: 'textarea', rows: 9, hint: 'These change one after another under your name, switching between blue and red.' },
     { key: 'hero_tagline', label: 'Tagline', hint: 'Put *asterisks* around a word to highlight it in red.' },
-    { key: 'hero_intro_label', label: 'Intro label', hint: 'Small label above your introduction.' },
+    { key: 'hero_intro_label', label: 'Intro label', default: 'A LITTLE ABOUT MY PRACTICE', hint: 'Small label above your introduction.' },
     { key: 'hero_intro', label: 'Intro paragraph', type: 'textarea', rows: 3 }
   ] },
   { title: 'Personal status area', fields: [
