@@ -617,3 +617,31 @@ body[class*="page-"] .library-action {
   border-color: var(--line) !important;
   color: var(--ink) !important;
 }
+
+
+/* Final brand details: punctuation stays red, and Search matches the Contact CTA dimensions. */
+.period,
+body[class*="page-"] .period,
+body[class*="page-"] .platform-title .period {
+  color: #dd052c !important;
+}
+.main-nav .site-search-trigger,
+.main-nav .nav-cta {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 12px 17px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+/* Keep Search as an outline-only control, including on the About page. */
+body:has(.about-page) .main-nav .site-search-trigger:hover,
+body:has(.about-page) .main-nav .site-search-trigger:focus-visible {
+  color: #fff !important;
+  background: transparent !important;
+  border-color: #fff !important;
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
