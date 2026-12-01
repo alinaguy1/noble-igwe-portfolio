@@ -489,3 +489,18 @@ body:has(.about-page) .main-nav .nav-cta{order:5}
 .platform-search-dialog #platform-search-results p{color:#555!important}
 .platform-search-dialog #platform-search-results>a:hover,
 .platform-search-dialog #platform-search-results>a:focus-visible{background:#eee!important}
+
+
+/* Give the header Search navigation link a clear white outline. */
+.site-header .main-nav .site-search-trigger{
+  border:1px solid #fff!important;
+  outline:1px solid #fff!important;
+  outline-offset:2px!important;
+  color:#fff!important;
+}
+.site-header .main-nav .site-search-trigger:hover,
+.site-header .main-nav .site-search-trigger:focus-visible{
+  border-color:#fff!important;
+  outline-color:#fff!important;
+  color:#fff!important;
+}
