@@ -186,7 +186,6 @@ function applySettings(s) {
 
   // Homepage hero
   setText('#hero-greeting', s, 'hero_greeting');
-  setText('#platform-availability', s, 'availability');
   setText('#hero-label', s, 'hero_label');
 
   if (has(s, 'hero_roles') && s.hero_roles.trim()) {
