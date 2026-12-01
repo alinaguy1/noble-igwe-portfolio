@@ -40,7 +40,6 @@ document.querySelector('#listing-title').textContent = pageCopy.title;
 document.querySelector('#listing-kicker').textContent = pageCopy.kicker;
 document.querySelector('#listing-intro').textContent = pageCopy.intro;
 if (isLibrary) {
-  search.placeholder = pageCopy.searchPlaceholder || 'Search this collection…';
   const footerText = document.querySelector('.site-footer p');
   const footerLink = document.querySelector('.site-footer .back-top');
   if (footerText && pageCopy.footerText) footerText.textContent = pageCopy.footerText;
@@ -50,6 +49,7 @@ const desc = document.querySelector('meta[name="description"]'); if (desc) desc.
 const grid = document.querySelector('#listing-grid');
 const search = document.querySelector('#listing-search');
 const category = document.querySelector('#listing-category');
+if (isLibrary) search.placeholder = pageCopy.searchPlaceholder || 'Search this collection…';
 let items = [];
 const route = { journal: '/journal/', resource: '/resources/', collection: '/resources/', service: '/services/' };
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined && text !== null) n.textContent = String(text); return n; };
