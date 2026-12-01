@@ -501,27 +501,45 @@ function applySettings(s) {
   }
 
   // Select the uploaded logo variant for the visitor's current device theme.
+  // Use querySelectorAll (the $ helper returns only one element), and recover
+  // correctly when the HTML's initial image request failed before this module ran.
   const darkLogo = String(s.logo_url || '').trim() || '/assets/images/logo.svg';
   const lightLogo = String(s.light_logo_url || '').trim() || '/assets/images/logo-light.svg';
   const appearance = window.matchMedia('(prefers-color-scheme: light)');
   const updateLogoForAppearance = () => {
+    const localLogo = appearance.matches ? '/assets/images/logo-light.svg' : '/assets/images/logo.svg';
     const chosenLogo = appearance.matches ? lightLogo : darkLogo;
-    $( '.logo-img').forEach(img => {
+
+    $('.logo-img').forEach(img => {
       const fallback = img.previousElementSibling;
-      img.hidden = false;
       img.alt = `${String(s.site_name || 'Noble Igwe')} logo`;
+      img.hidden = false;
+      if (fallback) fallback.hidden = true;
+
       img.onerror = () => {
-        if (img.dataset.localFallback !== 'true') {
+        // Try the matching bundled SVG once if an admin-uploaded logo fails.
+        if (chosenLogo !== localLogo && img.dataset.localFallback !== 'true') {
           img.dataset.localFallback = 'true';
-          img.src = appearance.matches ? '/assets/images/logo-light.svg' : '/assets/images/logo.svg';
+          img.src = localLogo;
           return;
         }
         img.hidden = true;
         if (fallback) fallback.hidden = false;
       };
-      img.onload = () => { img.dataset.localFallback = 'false'; if (fallback) fallback.hidden = true; };
-      if (img.getAttribute('src') !== chosenLogo) img.src = chosenLogo;
-      else if (fallback) fallback.hidden = true;
+
+      img.onload = () => {
+        img.hidden = false;
+        img.dataset.localFallback = 'false';
+        if (fallback) fallback.hidden = true;
+      };
+
+      // A broken image may already have fired the HTML onerror handler before
+      // this module attaches its handlers. Retry it instead of hiding its fallback.
+      const failedBeforeHandler = img.complete && img.naturalWidth === 0;
+      if (img.getAttribute('src') !== chosenLogo || failedBeforeHandler || img.hidden) {
+        img.dataset.localFallback = 'false';
+        img.src = chosenLogo;
+      }
     });
   };
   updateLogoForAppearance();
