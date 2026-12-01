@@ -186,7 +186,6 @@ function applySettings(s) {
 
   // Homepage hero
   setText('#hero-greeting', s, 'hero_greeting');
-  setText('#hero-availability', s, 'availability');
   setText('#platform-availability', s, 'availability');
   setText('#hero-label', s, 'hero_label');
 
@@ -201,7 +200,6 @@ function applySettings(s) {
     tagline.hidden = !s.hero_tagline.trim();
   }
 
-  setText('#hero-intro-label', s, 'hero_intro_label');
   setText('#hero-intro', s, 'hero_intro');
 
   // Homepage About teaser
@@ -356,10 +354,10 @@ function applySettings(s) {
   const lightLogo = String(s.light_logo_url || '').trim();
   const appearance = window.matchMedia('(prefers-color-scheme: light)');
   const updateLogoForAppearance = () => {
-    const chosenLogo = (!appearance.matches || !lightLogo) ? darkLogo : lightLogo;
+    const chosenLogo = appearance.matches ? (lightLogo || darkLogo) : (darkLogo || lightLogo);
     if (!chosenLogo) return;
     $('.logo-img').forEach(img => {
-      if (img.getAttribute('src') !== chosenLogo) img.src = chosenLogo;
+      if (img.getAttribute('src') !== chosenLogo) { img.hidden = false; img.src = chosenLogo; }
     });
   };
   updateLogoForAppearance();
