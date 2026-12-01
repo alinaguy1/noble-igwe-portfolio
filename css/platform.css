@@ -228,3 +228,68 @@
  .library-page .library-card{background:var(--panel);border-color:var(--line)}
  .library-page .platform-controls input,.library-page .platform-controls select{background:var(--panel);color:var(--ink);border-color:var(--line)}
 }
+
+/* Final Library theme alignment: use the exact shared portfolio palette. */
+.library-page,
+.library-page html {
+  background:var(--bg);
+  color:var(--ink);
+}
+.library-page .site-header {
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  border-bottom-color:var(--line);
+}
+.library-page .wordmark,
+.library-page .main-nav>a:not(.nav-cta) { color:var(--ink); }
+.library-page .main-nav>a:hover,
+.library-page .main-nav>a.is-active,
+.library-page .main-nav>a.is-current { color:var(--blue); }
+.library-page .menu-toggle span { background:var(--ink); }
+.library-page .platform-page,
+.library-page .platform-title,
+.library-page .library-card,
+.library-page .library-card h2,
+.library-page .library-card .library-price-box,
+.library-page .library-card .library-action-secondary {
+  color:var(--ink);
+}
+.library-page .platform-kicker,
+.library-page .platform-title em { color:var(--blue); }
+.library-page .platform-intro,
+.library-page .library-card .library-card-description,
+.library-page .platform-empty,
+.library-page .site-footer p,
+.library-page .back-top { color:var(--muted); }
+.library-page .platform-controls input,
+.library-page .platform-controls select {
+  background:var(--panel);
+  color:var(--ink);
+  border-color:var(--line);
+}
+.library-page .platform-grid>.library-card {
+  background:var(--panel);
+  border-color:var(--line);
+}
+.library-page .library-card .library-price-box {
+  background:var(--panel-2);
+  border-color:var(--line);
+}
+.library-page .library-card .library-action {
+  background:var(--blue);
+  border-color:var(--blue);
+  color:#fff!important;
+}
+.library-page .library-card .library-purchase-row .library-action {
+  background:var(--red);
+  border-color:var(--red);
+}
+.library-page .library-card .library-action-secondary {
+  background:transparent;
+  border-color:var(--line);
+}
+@media(prefers-color-scheme:light) {
+  .library-page .site-header {
+    background:rgba(247,247,245,.9);
+  }
+}
+
