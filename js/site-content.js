@@ -506,7 +506,7 @@ function applySettings(s) {
   const appearance = window.matchMedia('(prefers-color-scheme: light)');
   const updateLogoForAppearance = () => {
     const chosenLogo = appearance.matches ? lightLogo : darkLogo;
-    $$$('.logo-img').forEach(img => {
+    $( '.logo-img').forEach(img => {
       const fallback = img.previousElementSibling;
       img.hidden = false;
       img.alt = `${String(s.site_name || 'Noble Igwe')} logo`;
