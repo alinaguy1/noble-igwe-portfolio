@@ -316,8 +316,8 @@ body[class*="page-"] .platform-quote-card { border-color: var(--page-border, var
 body[class*="page-"] .button,
 body[class*="page-"] .platform-form button,
 body[class*="page-"] .library-action {
-  background-color: var(--page-button-bg, var(--page-accent, var(--blue)));
-  border-color: var(--page-button-bg, var(--page-accent, var(--blue)));
+  background-color: var(--page-button-bg, var(--red, #dd052c));
+  border-color: var(--page-button-bg, var(--red, #dd052c));
   color: var(--page-button-text, #fff) !important;
 }
 body[class*="page-"] input:not([type="checkbox"]):not([type="radio"]),
