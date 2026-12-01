@@ -53,6 +53,9 @@ create table if not exists public.content_items (
   updated_at timestamptz not null default now(),
   unique(content_type, slug)
 );
+alter table public.content_items drop constraint if exists content_items_content_type_check;
+alter table public.content_items add constraint content_items_content_type_check
+  check (content_type in ('journal','resource','collection','service','testimonial','milestone','exploring','experiment'));
 create index if not exists content_items_public_idx on public.content_items(content_type,status,featured,sort_order,created_at desc);
 create index if not exists content_items_slug_idx on public.content_items(content_type,slug);
 alter table public.content_items enable row level security;
