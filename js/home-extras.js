@@ -17,8 +17,7 @@ function renderStatus(settings) {
 
   const entries = [
     ['CURRENTLY WORKING ON', settings.current_focus, 'status-focus'],
-    ['CURRENTLY EXPLORING', settings.currently_learning, 'status-learning'],
-    ['AVAILABILITY', settings.availability, 'status-availability']
+    ['CURRENTLY EXPLORING', settings.currently_learning, 'status-learning']
   ].filter(([, value]) => String(value || '').trim());
 
   grid.replaceChildren();
