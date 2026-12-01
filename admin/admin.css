@@ -97,18 +97,7 @@
 .admin-project button,.crud-actions button,.admin-logout{background:var(--panel-2);color:var(--ink);border-color:var(--line)}
 .admin-project button:hover,.crud-actions button:hover{border-color:var(--blue);color:var(--blue)}
 .admin-form input:focus-visible,.admin-form select:focus-visible,.admin-form textarea:focus-visible,.admin-tabs button:focus-visible,.admin-project button:focus-visible,.crud-actions button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media(prefers-color-scheme:light){
-.admin-body{background:#f7f7f5;color:#171717}
-.admin-login h1,.admin-welcome h1,.admin-panel h2,.site-group h2,.admin-stats span,.admin-project strong,.crud-row strong{color:#171717}
-.admin-back,.admin-logout,.admin-project button,.crud-actions button,.admin-form label{color:#292929}
-.admin-panel,.admin-login,.admin-stats>div,.site-group{background:#fff;border-color:#d5d5cf}
-.admin-form input:not([type=file]):not([type=checkbox]),.admin-form select,.admin-form textarea,.admin-filter select{background:#fff;color:#171717;border-color:#c7c7c0}
-.admin-project,.crud-row,.file-field{border-color:#d5d5cf}
-.admin-project button,.crud-actions button,.admin-logout{background:#f3f3f0;color:#202020;border-color:#c7c7c0}
-.admin-tabs button:hover,.admin-tabs button.active{color:#171717}
-.admin-form input::placeholder,.admin-form textarea::placeholder{color:#666660}
-.admin-project small,.crud-row small{color:#62625d}
-}
+
 /* Consistent dashboard contrast in both device themes. */
 .admin-body{background:var(--bg);color:var(--ink)}
 .admin-login h1,.admin-welcome h1,.admin-panel h2,.site-group h2,.admin-stats span,.admin-project strong,.crud-row strong{color:var(--ink)}
@@ -123,19 +112,7 @@
 .admin-header .wordmark{display:flex;align-items:center;min-width:110px}
 .admin-header .logo-img[hidden]{display:none}
 .admin-form input:focus-visible,.admin-form select:focus-visible,.admin-form textarea:focus-visible,.admin-tabs button:focus-visible,.admin-project button:focus-visible,.crud-actions button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media(prefers-color-scheme:light){
- .admin-body{background:#f7f7f5;color:#171717}
- .admin-login h1,.admin-welcome h1,.admin-panel h2,.site-group h2,.admin-stats span,.admin-project strong,.crud-row strong{color:#171717}
- .admin-muted,.admin-intro,.admin-footnote,.field-hint,.upload-hint{color:#5b5b55}
- .admin-header>div{color:#55554f}
- .admin-back,.admin-logout,.admin-project button,.crud-actions button,.admin-form label{color:#242420}
- .admin-panel,.admin-login,.admin-stats>div,.site-group{background:#fff;border-color:#d5d5cf}
- .admin-form input:not([type=file]):not([type=checkbox]),.admin-form select,.admin-form textarea,.admin-filter select{background:#fff;color:#171717;border-color:#bdbdb5}
- .admin-project,.crud-row,.file-field{background:#fafaf8;border-color:#d5d5cf}
- .admin-project button,.crud-actions button,.admin-logout{background:#f0f0ec;color:#202020;border-color:#c7c7c0}
- .admin-form input::placeholder,.admin-form textarea::placeholder{color:#666660}
- .admin-project small,.crud-row small{color:#62625d}
-}
+
 /* Native colour pickers for the editable site palette. */
 .admin-form input.site-colour-input,
 .site-group input.site-colour-input{
