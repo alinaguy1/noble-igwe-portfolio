@@ -136,3 +136,14 @@
  .admin-form input::placeholder,.admin-form textarea::placeholder{color:#666660}
  .admin-project small,.crud-row small{color:#62625d}
 }
+/* Native colour pickers for the editable site palette. */
+.admin-form input.site-colour-input,
+.site-group input.site-colour-input{
+  width:100%;height:48px;min-height:48px;padding:5px;
+  border:1px solid var(--line);border-radius:2px;
+  background:var(--panel-2);cursor:pointer;
+}
+.admin-form input.site-colour-input::-webkit-color-swatch-wrapper{padding:2px}
+.admin-form input.site-colour-input::-webkit-color-swatch{border:1px solid var(--line);border-radius:1px}
+.admin-form input.site-colour-input::-moz-color-swatch{border:1px solid var(--line);border-radius:1px}
+.site-group .field-hint{display:block;line-height:1.55}
