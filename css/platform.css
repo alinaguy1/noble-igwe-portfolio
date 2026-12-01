@@ -365,3 +365,49 @@ body[class*="page-"] select {
   color: var(--page-input-text, var(--page-text, var(--ink)));
   border-color: var(--page-border, var(--line));
 }
+
+
+/* Library readability: explicitly set readable foregrounds for every content state. */
+.library-page .platform-kicker,
+.library-page .library-type-label { color: var(--blue) !important; }
+.library-page .platform-title,
+.library-page .library-card h2,
+.library-page .library-price-box,
+.library-page .library-action-secondary,
+.library-page .platform-controls input,
+.library-page .platform-controls select { color: var(--ink) !important; }
+.library-page .platform-intro,
+.library-page .library-card-description,
+.library-page .platform-empty,
+.library-page .site-footer,
+.library-page .site-footer p,
+.library-page .back-top { color: var(--muted) !important; }
+.library-page .library-card-description,
+.library-page .platform-empty { opacity: 1 !important; }
+.library-page .library-card,
+.library-page .library-price-box { background-color: var(--panel) !important; }
+.library-page .platform-controls input,
+.library-page .platform-controls select {
+  background-color: var(--panel) !important;
+  border: 1px solid var(--line) !important;
+}
+@media (prefers-color-scheme: light) {
+  .library-page .platform-intro,
+  .library-page .library-card-description,
+  .library-page .platform-empty,
+  .library-page .site-footer,
+  .library-page .site-footer p,
+  .library-page .back-top { color: #55565b !important; }
+  .library-page .platform-kicker,
+  .library-page .library-type-label { color: #006b9e !important; }
+}
+@media (prefers-color-scheme: dark) {
+  .library-page .platform-intro,
+  .library-page .library-card-description,
+  .library-page .platform-empty,
+  .library-page .site-footer,
+  .library-page .site-footer p,
+  .library-page .back-top { color: #c4c4c4 !important; }
+  .library-page .platform-kicker,
+  .library-page .library-type-label { color: #43baf0 !important; }
+}
