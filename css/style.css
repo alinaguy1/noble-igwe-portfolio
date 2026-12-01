@@ -811,3 +811,17 @@ html.no-scroll{overflow:hidden}
   .dynamic-card-actions button.text-link{background:#007eb8;border-color:#007eb8;color:#fff}
   .dynamic-card-actions button.text-link:hover{background:#006b9d;border-color:#006b9d;color:#fff}
 }
+
+/* About page text and surfaces follow the visitor's device theme */
+.about-page-copy h1,.about-portrait figcaption span,.signature-fallback{color:var(--ink)}
+.about-page-text p{color:var(--muted)}
+.about-page-text p:first-child::first-line{color:var(--ink)}
+.about-stats-section{background:var(--panel)}
+.about-stat-number{color:var(--ink)}
+.about-stat-label{color:var(--muted)}
+@media(prefers-color-scheme:light){
+.about-page-copy h1,.about-portrait figcaption span,.signature-fallback,.about-page-text p:first-child::first-line,.about-stat-number{color:#171717}
+.about-page-text p,.about-stat-label{color:#555550}
+.about-stats-section{background:#eeeeeb;border-color:#d5d5cf}
+.about-page .portrait-frame{background:#e5e5e1;border-color:#d5d5cf}
+}
