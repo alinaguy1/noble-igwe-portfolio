@@ -10,16 +10,31 @@ const pathType = location.pathname.split('/').filter(Boolean).pop()?.replace(/\.
 const type = new URLSearchParams(location.search).get('type') || pathType;
 const cfg = configs[type] || configs.journal;
 const isLibrary = type === 'resources' || type === 'collections';
-document.title = `${cfg.title.replace('.', '')} | Noble Igwe`;
+let pageCopy = cfg;
+if (isLibrary) {
+  try {
+    const { data, error } = await db.from('site_settings').select('key,value').in('key', ['library_kicker','library_title','library_intro']);
+    if (!error) {
+      const saved = Object.fromEntries((data || []).map(row => [row.key, row.value || '']));
+      pageCopy = {
+        ...cfg,
+        kicker: saved.library_kicker || cfg.kicker,
+        title: saved.library_title || cfg.title,
+        intro: saved.library_intro || cfg.intro
+      };
+    }
+  } catch (_) {}
+}
+document.title = `${pageCopy.title.replace('.', '')} | Noble Igwe`;
 const setMeta = (selector, attr, value) => {
   let el = document.querySelector(selector);
   if (!el) { el = document.createElement('meta'); el.setAttribute(attr, selector.includes('og:') ? selector.match(/og:[^\]]+/)?.[0] : selector.match(/name="([^"]+)/)?.[1]); document.head.append(el); }
   el.content = value;
 };
-document.querySelector('#listing-title').textContent = cfg.title;
-document.querySelector('#listing-kicker').textContent = cfg.kicker;
-document.querySelector('#listing-intro').textContent = cfg.intro;
-const desc = document.querySelector('meta[name="description"]'); if (desc) desc.content = cfg.intro;
+document.querySelector('#listing-title').textContent = pageCopy.title;
+document.querySelector('#listing-kicker').textContent = pageCopy.kicker;
+document.querySelector('#listing-intro').textContent = pageCopy.intro;
+const desc = document.querySelector('meta[name="description"]'); if (desc) desc.content = pageCopy.intro;
 const grid = document.querySelector('#listing-grid');
 const search = document.querySelector('#listing-search');
 const category = document.querySelector('#listing-category');
