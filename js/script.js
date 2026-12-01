@@ -130,7 +130,6 @@ document.querySelectorAll('[data-placeholder-link]').forEach(link => {
     const path = cleanPath(url.pathname);
     const current =
       path === currentPath ||
-      (currentPath.startsWith('/journal/') && path === '/journal') ||
       ((currentPath.startsWith('/resources/') || currentPath.startsWith('/collections/')) && path === '/resources') ||
       (currentPath.startsWith('/services/') && path === '/services');
 
