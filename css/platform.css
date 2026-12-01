@@ -592,3 +592,26 @@ body:has(.about-page) .main-nav .site-search-trigger:focus-visible {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
+
+
+/* Primary Library and page action buttons use the brand red, not the blue highlight. */
+.library-page .library-card .library-action,
+.library-page .library-card .library-purchase-row .library-action,
+.library-page .library-card .library-action:hover,
+.library-page .library-card .library-action:focus-visible,
+.library-page .library-card .library-purchase-row .library-action:hover,
+.library-page .library-card .library-purchase-row .library-action:focus-visible,
+body[class*="page-"] .platform-form button,
+body[class*="page-"] .button,
+body[class*="page-"] .library-action {
+  background-color: var(--red, #dd052c) !important;
+  border-color: var(--red, #dd052c) !important;
+  color: #fff !important;
+}
+.library-page .library-card .library-action-secondary,
+.library-page .library-card .library-action-secondary:hover,
+.library-page .library-card .library-action-secondary:focus-visible {
+  background: transparent !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
