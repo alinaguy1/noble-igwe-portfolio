@@ -1,7 +1,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-:root{--bg:#000;--panel:#0b0b0b;--panel-2:#111;--ink:#fff;--muted:#a3a3a3;--line:#262626;--blue:#0097dc;--red:#dd052c;--serif:Georgia,"Times New Roman",serif;--sans:"DM Sans",Arial,sans-serif;--display:Manrope,var(--sans);--mono:"DM Mono",monospace}
+:root{color-scheme:dark;--bg:#000;--panel:#0b0b0b;--panel-2:#111;--ink:#fff;--muted:#a3a3a3;--line:#262626;--blue:#0097dc;--red:#dd052c;--serif:Georgia,"Times New Roman",serif;--sans:"DM Sans",Arial,sans-serif;--display:Manrope,var(--sans);--mono:"DM Mono",monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
