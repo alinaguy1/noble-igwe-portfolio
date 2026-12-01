@@ -5,6 +5,7 @@
 // If Supabase is not configured, the built-in HTML content stays unchanged.
 
 import { getClient } from './supabase-client.js';
+import { setRoles } from './roles.js';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -303,7 +304,7 @@ function applySettings(s) {
   setText('#hero-label', s, 'hero_label');
 
   if (has(s, 'hero_roles') && s.hero_roles.trim()) {
-    window.setHeroRoles?.(s.hero_roles.split(/[\r\n]+/).filter(Boolean));
+    setRoles(s.hero_roles.split(/[\r\n]+/).filter(Boolean));
   }
 
   const tagline = $('#hero-tagline');
