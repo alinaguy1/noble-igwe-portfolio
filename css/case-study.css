@@ -38,3 +38,11 @@
 .case-study-page-footer{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding-top:45px;border-top:1px solid var(--line)}
 @media(max-width:700px){.case-study-hero{padding-top:75px}.case-study-cover img{aspect-ratio:4/3}.case-study-story-block{grid-template-columns:1fr;gap:14px;padding:32px 0}.case-study-story-block>p:last-child{grid-column:1}.case-study-process-block{grid-template-columns:1fr;gap:24px}.case-study-gallery{grid-template-columns:1fr}.case-study-page-footer{align-items:flex-start;flex-direction:column}.case-study-header-back{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.case-study-page *{scroll-behavior:auto!important}}
+
+@media (prefers-color-scheme: light) {
+  .case-study-header-back,.case-study-hero h1 { color:var(--ink); }
+  .case-study-loading,.case-study-facts span,.case-study-story-block>p:last-child,
+  .process-copy>p,.process-steps p { color:#55554f; }
+  .case-study-cover,.case-study-cover img,.case-study-gallery figure { background:var(--panel-2); }
+  .process-rail span { background:var(--bg); color:var(--ink); }
+}
