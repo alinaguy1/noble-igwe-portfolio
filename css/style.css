@@ -683,3 +683,53 @@ html.no-scroll{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .experience-item,.experience-item h3{transition:none}
 }
+
+
+/* Respect the visitor's operating-system appearance preference. */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f7f7f5;
+    --panel: #eeeeeb;
+    --panel-2: #e5e5e1;
+    --ink: #171717;
+    --muted: #666660;
+    --line: #d5d5cf;
+  }
+  html,body { background:var(--bg); color:var(--ink); }
+  .site-header { background:rgba(247,247,245,.9); }
+  .wordmark,.hero h1,.hero h1 .name-part,.hero-tagline,.hero-portrait figcaption span,
+  .section-heading h2,.filter-button.active,.project-meta h3,.about-copy h2,
+  .capability-row h3,.tools-list span,.experience-item h3,.contact-section h2,
+  .contact-details>a,.text-link,.project-dialog,.project-dialog h2,.dialog-close,
+  .cat-card,.cv-intro h2,.lb-close,.lb-text h3 { color:var(--ink); }
+  .main-nav>a:not(.nav-cta),.hero-topline,.availability-status { color:#454540; }
+  .filter-button { color:#777770; }
+  .filter-button:hover { color:var(--ink); }
+  .about-columns p,.experience-item div>p:last-child,.experience-points,
+  .case-study-intro,.case-study-story-block>p:last-child,.process-copy>p,
+  .process-steps p { color:#55554f; }
+  .capability-row:hover { background:#e9e9e5; }
+  .site-header,.about-section,.experience-section { border-color:var(--line); }
+  .about-section,.experience-section { background:var(--panel); }
+  .project-dialog { background:#fff; box-shadow:0 20px 90px #0002; }
+  .project-dialog::backdrop { background:#17171766; }
+  .category-view { background:var(--bg); color:var(--ink); }
+  .cv-header { background:rgba(247,247,245,.94); }
+  .lightbox { background:rgba(247,247,245,.97); }
+  .lb-text { color:var(--ink); }
+  .project-dialog>p:not(.eyebrow) { color:#55554f; }
+  .project-dialog .dialog-reminder { color:var(--muted)!important; }
+  .project-art .art-brand,.project-art .art-logo { color:#fff; }
+  .project-art .art-print { color:#000; }
+  .cat-shade { background:linear-gradient(to top,#000 6%,#000000b3 45%,transparent); }
+  .personal-status-grid { background:#fff; }
+  .personal-status-value { color:#171717; }
+  .status-learning .personal-status-value { color:var(--blue); }
+  .status-availability .personal-status-value { color:var(--red); }
+  .home-extra-card h2 { color:var(--ink); }
+  .hero-intro-label { color:var(--blue); }
+  .case-study-cover,.case-study-gallery figure { background:var(--panel-2); }
+  .case-study-cover img { background:var(--panel-2); }
+  .process-rail span { background:var(--bg); color:var(--ink); }
+}
