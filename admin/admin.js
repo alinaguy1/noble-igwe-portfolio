@@ -812,7 +812,14 @@ const SITE_GROUPS = [
     { key: 'page_home_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_home_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
     { key: 'page_home_panel', label: 'Cards / boxes background', type: 'color', default: '#0b0b0b' },
-    { key: 'page_home_accent', label: 'Links / highlights / buttons', type: 'color', default: '#0097dc' }
+    { key: 'page_home_accent', label: 'Links / highlights / buttons', type: 'color', default: '#0097dc' },
+    { key: 'page_home_header', label: 'Header / navigation background', type: 'color', default: '#000000' },
+    { key: 'page_home_muted', label: 'Secondary / small text', type: 'color', default: '#a3a3a3' },
+    { key: 'page_home_border', label: 'Outlines and dividers', type: 'color', default: '#262626' },
+    { key: 'page_home_button_bg', label: 'Button background', type: 'color', default: '#0097dc' },
+    { key: 'page_home_button_text', label: 'Button text', type: 'color', default: '#ffffff' },
+    { key: 'page_home_input_bg', label: 'Search / form field background', type: 'color', default: '#0b0b0b' },
+    { key: 'page_home_input_text', label: 'Search / form field text', type: 'color', default: '#ffffff' }
   ], files: [
     { key: 'page_home_background_image', label: 'Page background image (optional)', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, contain: false, hint: 'Upload a background image for this page. Leave empty to use its colour.' }
   ] },
@@ -821,7 +828,14 @@ const SITE_GROUPS = [
     { key: 'page_about_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_about_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
     { key: 'page_about_panel', label: 'Cards / boxes background', type: 'color', default: '#0b0b0b' },
-    { key: 'page_about_accent', label: 'Links / highlights / buttons', type: 'color', default: '#0097dc' }
+    { key: 'page_about_accent', label: 'Links / highlights / buttons', type: 'color', default: '#0097dc' },
+    { key: 'page_about_header', label: 'Header / navigation background', type: 'color', default: '#000000' },
+    { key: 'page_about_muted', label: 'Secondary / small text', type: 'color', default: '#a3a3a3' },
+    { key: 'page_about_border', label: 'Outlines and dividers', type: 'color', default: '#262626' },
+    { key: 'page_about_button_bg', label: 'Button background', type: 'color', default: '#0097dc' },
+    { key: 'page_about_button_text', label: 'Button text', type: 'color', default: '#ffffff' },
+    { key: 'page_about_input_bg', label: 'Search / form field background', type: 'color', default: '#0b0b0b' },
+    { key: 'page_about_input_text', label: 'Search / form field text', type: 'color', default: '#ffffff' }
   ], files: [
     { key: 'page_about_background_image', label: 'Page background image (optional)', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, contain: false, hint: 'Upload a background image for this page. Leave empty to use its colour.' }
   ] },
@@ -830,7 +844,14 @@ const SITE_GROUPS = [
     { key: 'page_work_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_work_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
     { key: 'page_work_panel', label: 'Cards / boxes background', type: 'color', default: '#0b0b0b' },
-    { key: 'page_work_accent', label: 'Links / highlights / buttons', type: 'color', default: '#0097dc' }
+    { key: 'page_work_accent', label: 'Links / highlights / buttons', type: 'color', default: '#0097dc' },
+    { key: 'page_work_header', label: 'Header / navigation background', type: 'color', default: '#000000' },
+    { key: 'page_work_muted', label: 'Secondary / small text', type: 'color', default: '#a3a3a3' },
+    { key: 'page_work_border', label: 'Outlines and dividers', type: 'color', default: '#262626' },
+    { key: 'page_work_button_bg', label: 'Button background', type: 'color', default: '#0097dc' },
+    { key: 'page_work_button_text', label: 'Button text', type: 'color', default: '#ffffff' },
+    { key: 'page_work_input_bg', label: 'Search / form field background', type: 'color', default: '#0b0b0b' },
+    { key: 'page_work_input_text', label: 'Search / form field text', type: 'color', default: '#ffffff' }
   ], files: [
     { key: 'page_work_background_image', label: 'Page background image (optional)', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, contain: false, hint: 'Upload a background image for this page. Leave empty to use its colour.' }
   ] },
@@ -839,7 +860,14 @@ const SITE_GROUPS = [
     { key: 'page_library_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_library_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
     { key: 'page_library_panel', label: 'Cards / boxes background', type: 'color', default: '#0b0b0b' },
-    { key: 'page_library_accent', label: 'Links / highlights / buttons', type: 'color', default: '#0097dc' }
+    { key: 'page_library_accent', label: 'Links / highlights / buttons', type: 'color', default: '#0097dc' },
+    { key: 'page_library_header', label: 'Header / navigation background', type: 'color', default: '#000000' },
+    { key: 'page_library_muted', label: 'Secondary / small text', type: 'color', default: '#a3a3a3' },
+    { key: 'page_library_border', label: 'Outlines and dividers', type: 'color', default: '#262626' },
+    { key: 'page_library_button_bg', label: 'Button background', type: 'color', default: '#0097dc' },
+    { key: 'page_library_button_text', label: 'Button text', type: 'color', default: '#ffffff' },
+    { key: 'page_library_input_bg', label: 'Search / form field background', type: 'color', default: '#0b0b0b' },
+    { key: 'page_library_input_text', label: 'Search / form field text', type: 'color', default: '#ffffff' }
   ], files: [
     { key: 'page_library_background_image', label: 'Page background image (optional)', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, contain: false, hint: 'Upload a background image for this page. Leave empty to use its colour.' }
   ] },
@@ -848,7 +876,14 @@ const SITE_GROUPS = [
     { key: 'page_experience_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_experience_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
     { key: 'page_experience_panel', label: 'Cards / boxes background', type: 'color', default: '#0b0b0b' },
-    { key: 'page_experience_accent', label: 'Links / highlights / buttons', type: 'color', default: '#0097dc' }
+    { key: 'page_experience_accent', label: 'Links / highlights / buttons', type: 'color', default: '#0097dc' },
+    { key: 'page_experience_header', label: 'Header / navigation background', type: 'color', default: '#000000' },
+    { key: 'page_experience_muted', label: 'Secondary / small text', type: 'color', default: '#a3a3a3' },
+    { key: 'page_experience_border', label: 'Outlines and dividers', type: 'color', default: '#262626' },
+    { key: 'page_experience_button_bg', label: 'Button background', type: 'color', default: '#0097dc' },
+    { key: 'page_experience_button_text', label: 'Button text', type: 'color', default: '#ffffff' },
+    { key: 'page_experience_input_bg', label: 'Search / form field background', type: 'color', default: '#0b0b0b' },
+    { key: 'page_experience_input_text', label: 'Search / form field text', type: 'color', default: '#ffffff' }
   ], files: [
     { key: 'page_experience_background_image', label: 'Page background image (optional)', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, contain: false, hint: 'Upload a background image for this page. Leave empty to use its colour.' }
   ] },
@@ -857,7 +892,14 @@ const SITE_GROUPS = [
     { key: 'page_contact_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_contact_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
     { key: 'page_contact_panel', label: 'Cards / boxes background', type: 'color', default: '#0b0b0b' },
-    { key: 'page_contact_accent', label: 'Links / highlights / buttons', type: 'color', default: '#0097dc' }
+    { key: 'page_contact_accent', label: 'Links / highlights / buttons', type: 'color', default: '#0097dc' },
+    { key: 'page_contact_header', label: 'Header / navigation background', type: 'color', default: '#000000' },
+    { key: 'page_contact_muted', label: 'Secondary / small text', type: 'color', default: '#a3a3a3' },
+    { key: 'page_contact_border', label: 'Outlines and dividers', type: 'color', default: '#262626' },
+    { key: 'page_contact_button_bg', label: 'Button background', type: 'color', default: '#0097dc' },
+    { key: 'page_contact_button_text', label: 'Button text', type: 'color', default: '#ffffff' },
+    { key: 'page_contact_input_bg', label: 'Search / form field background', type: 'color', default: '#0b0b0b' },
+    { key: 'page_contact_input_text', label: 'Search / form field text', type: 'color', default: '#ffffff' }
   ], files: [
     { key: 'page_contact_background_image', label: 'Page background image (optional)', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, contain: false, hint: 'Upload a background image for this page. Leave empty to use its colour.' }
   ] },
