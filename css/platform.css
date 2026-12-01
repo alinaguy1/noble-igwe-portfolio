@@ -525,20 +525,22 @@ body:has(.about-page) .main-nav .nav-cta{order:5}
 }
 
 
-/* Header Search navlink: red background, no decorative outline. */
+/* Header Search navlink: transparent background with outline only. */
 .site-header .main-nav .site-search-trigger{
-  background:#dd052c!important;
+  background:transparent!important;
   border:0!important;
-  outline:none!important;
+  outline:1px solid #fff!important;
+  outline-offset:2px!important;
   box-shadow:none!important;
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
 .site-header .main-nav .site-search-trigger:hover,
 .site-header .main-nav .site-search-trigger:focus-visible{
-  background:#b90425!important;
+  background:transparent!important;
   border:0!important;
-  outline:none!important;
+  outline:1px solid #fff!important;
+  outline-offset:2px!important;
   box-shadow:none!important;
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
