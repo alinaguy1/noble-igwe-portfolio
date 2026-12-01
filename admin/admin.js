@@ -1016,7 +1016,7 @@ async function loadSite() {
   data.forEach(row => { siteValues[row.key] = row.value ?? ''; });
   updateAdminLogo(siteValues);
   SITE_GROUPS.forEach(group => {
-    (group.fields || []).forEach(field => { if(field.type==='checkbox') siteInputs[field.key].checked = siteValues[field.key] !== 'false'; else siteInputs[field.key].value = siteValues[field.key] ?? field.default ?? ''; });
+    (group.fields || []).forEach(field => { if(field.type==='checkbox') siteInputs[field.key].checked = siteValues[field.key] === undefined ? Boolean(field.default ?? true) : siteValues[field.key] !== 'false'; else siteInputs[field.key].value = siteValues[field.key] ?? field.default ?? ''; });
     (group.files || []).forEach(field => renderFile(field));
   });
 }
