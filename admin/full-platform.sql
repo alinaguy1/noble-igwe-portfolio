@@ -122,6 +122,12 @@ create policy analytics_admin_read on public.analytics_events for select to auth
 alter table public.portfolio_projects add column if not exists gallery_urls text[] not null default '{}';
 
 
+-- Expose only non-sensitive homepage status settings to public visitors.
+drop policy if exists "Public can view portfolio homepage status" on public.site_settings;
+create policy "Public can view portfolio homepage status"
+  on public.site_settings for select to anon, authenticated
+  using (key in ('hero_intro_label','current_focus','currently_learning','availability'));
+
 -- Private admin-only configuration. Do not store private recipient addresses in public site_settings.
 create table if not exists public.admin_settings (key text primary key, value text not null default '', updated_at timestamptz not null default now());
 alter table public.admin_settings enable row level security;
