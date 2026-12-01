@@ -350,11 +350,22 @@ function applySettings(s) {
     });
   }
 
-  // Logo
-  if (has(s, 'logo_url') && s.logo_url.trim()) {
-    $$('.logo-img').forEach(img => {
-      img.src = s.logo_url.trim();
+  // Use a dedicated dark logo on light backgrounds when one has been uploaded.
+  // Fall back to the standard logo until the alternate version is provided.
+  const darkLogo = String(s.logo_url || '').trim();
+  const lightLogo = String(s.light_logo_url || '').trim();
+  const appearance = window.matchMedia('(prefers-color-scheme: light)');
+  const updateLogoForAppearance = () => {
+    const chosenLogo = (!appearance.matches || !lightLogo) ? darkLogo : lightLogo;
+    if (!chosenLogo) return;
+    $('.logo-img').forEach(img => {
+      if (img.getAttribute('src') !== chosenLogo) img.src = chosenLogo;
     });
+  };
+  updateLogoForAppearance();
+  if (!window.__portfolioLogoAppearanceListenerAdded) {
+    appearance.addEventListener?.('change', updateLogoForAppearance);
+    window.__portfolioLogoAppearanceListenerAdded = true;
   }
 }
 
