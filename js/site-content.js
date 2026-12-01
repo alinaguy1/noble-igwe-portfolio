@@ -230,10 +230,20 @@ function applySettings(s) {
     text: s['page_' + pageKey + '_text'],
     heading: s['page_' + pageKey + '_heading'],
     panel: s['page_' + pageKey + '_panel'],
-    accent: s['page_' + pageKey + '_accent']
+    accent: s['page_' + pageKey + '_accent'],
+    header: s['page_' + pageKey + '_header'],
+    muted: s['page_' + pageKey + '_muted'],
+    border: s['page_' + pageKey + '_border'],
+    buttonBg: s['page_' + pageKey + '_button_bg'],
+    buttonText: s['page_' + pageKey + '_button_text'],
+    inputBg: s['page_' + pageKey + '_input_bg'],
+    inputText: s['page_' + pageKey + '_input_text']
   };
   Object.entries(pageSettings).forEach(([name,value]) => {
-    if (/^#[0-9a-f]{6}$/i.test(String(value || ''))) document.body.style.setProperty('--page-' + name, value);
+    if (/^#[0-9a-f]{6}$/i.test(String(value || ''))) {
+      const cssName = name.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase());
+      document.body.style.setProperty('--page-' + cssName, value);
+    }
   });
   const pageImage = String(s['page_' + pageKey + '_background_image'] || '').trim();
   if (pageImage) document.body.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.24)), url("' + pageImage.replace(/["\\\\]/g, '') + '")';
