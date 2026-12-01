@@ -390,8 +390,8 @@ function applySettings(s) {
     if (!signature) return;
     const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
     const darkSignature = String(s.signature_url || '').trim();
-    const lightSignature = '/assets/images/signature-light.svg';
-    const chosenSignature = prefersLight ? lightSignature : (darkSignature || lightSignature);
+    const lightSignature = String(s.light_signature_url || '').trim() || '/assets/images/signature-light.svg';
+    const chosenSignature = prefersLight ? lightSignature : (darkSignature || '/assets/images/signature.svg');
     if (chosenSignature) {
       signature.hidden = false;
       signature.classList.remove('is-dark');
@@ -488,18 +488,25 @@ function applySettings(s) {
   }
 
   // Select the uploaded logo variant for the visitor's current device theme.
-  const darkLogo = String(s.logo_url || '').trim();
-  const lightLogo = '/assets/images/logo-light.svg';
+  const darkLogo = String(s.logo_url || '').trim() || '/assets/images/logo.svg';
+  const lightLogo = String(s.light_logo_url || '').trim() || '/assets/images/logo-light.svg';
   const appearance = window.matchMedia('(prefers-color-scheme: light)');
   const updateLogoForAppearance = () => {
-    const chosenLogo = appearance.matches ? (lightLogo || darkLogo) : (darkLogo || lightLogo);
-    if (!chosenLogo) return;
-    $$('.logo-img').forEach(img => {
+    const chosenLogo = appearance.matches ? lightLogo : darkLogo;
+    $('.logo-img').forEach(img => {
       const fallback = img.previousElementSibling;
       img.hidden = false;
       img.alt = `${String(s.site_name || 'Noble Igwe')} logo`;
-      img.onerror = () => { img.hidden = true; if (fallback) fallback.hidden = false; };
-      img.onload = () => { if (fallback) fallback.hidden = true; };
+      img.onerror = () => {
+        if (img.dataset.localFallback !== 'true') {
+          img.dataset.localFallback = 'true';
+          img.src = appearance.matches ? '/assets/images/logo-light.svg' : '/assets/images/logo.svg';
+          return;
+        }
+        img.hidden = true;
+        if (fallback) fallback.hidden = false;
+      };
+      img.onload = () => { img.dataset.localFallback = 'false'; if (fallback) fallback.hidden = true; };
       if (img.getAttribute('src') !== chosenLogo) img.src = chosenLogo;
       else if (fallback) fallback.hidden = true;
     });
