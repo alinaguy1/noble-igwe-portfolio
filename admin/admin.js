@@ -808,6 +808,7 @@ const SITE_GROUPS = [
     { key: 'page_description', label: 'Page description', type: 'textarea', rows: 2 }
   ] },
   { title: 'Homepage page appearance', fields: [
+    { key: 'page_home_custom_palette', label: 'Enable custom colours for this page', type: 'checkbox', default: false, hint: 'Turn this on to use the colours below instead of the automatic dark / light theme palette.' },
     { key: 'page_home_bg', label: 'Background colour', type: 'color', default: '#000000' },
     { key: 'page_home_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_home_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
@@ -824,6 +825,7 @@ const SITE_GROUPS = [
     { key: 'page_home_background_image', label: 'Page background image (optional)', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, contain: false, hint: 'Upload a background image for this page. Leave empty to use its colour.' }
   ] },
   { title: 'About page appearance', fields: [
+    { key: 'page_about_custom_palette', label: 'Enable custom colours for this page', type: 'checkbox', default: false, hint: 'Turn this on to use the colours below instead of the automatic dark / light theme palette.' },
     { key: 'page_about_bg', label: 'Background colour', type: 'color', default: '#000000' },
     { key: 'page_about_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_about_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
@@ -840,6 +842,7 @@ const SITE_GROUPS = [
     { key: 'page_about_background_image', label: 'Page background image (optional)', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, contain: false, hint: 'Upload a background image for this page. Leave empty to use its colour.' }
   ] },
   { title: 'Work page appearance', fields: [
+    { key: 'page_work_custom_palette', label: 'Enable custom colours for this page', type: 'checkbox', default: false, hint: 'Turn this on to use the colours below instead of the automatic dark / light theme palette.' },
     { key: 'page_work_bg', label: 'Background colour', type: 'color', default: '#000000' },
     { key: 'page_work_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_work_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
@@ -856,6 +859,7 @@ const SITE_GROUPS = [
     { key: 'page_work_background_image', label: 'Page background image (optional)', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, contain: false, hint: 'Upload a background image for this page. Leave empty to use its colour.' }
   ] },
   { title: 'Library page appearance', fields: [
+    { key: 'page_library_custom_palette', label: 'Enable custom colours for this page', type: 'checkbox', default: false, hint: 'Turn this on to use the colours below instead of the automatic dark / light theme palette.' },
     { key: 'page_library_bg', label: 'Background colour', type: 'color', default: '#000000' },
     { key: 'page_library_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_library_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
@@ -872,6 +876,7 @@ const SITE_GROUPS = [
     { key: 'page_library_background_image', label: 'Page background image (optional)', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, contain: false, hint: 'Upload a background image for this page. Leave empty to use its colour.' }
   ] },
   { title: 'Experience page appearance', fields: [
+    { key: 'page_experience_custom_palette', label: 'Enable custom colours for this page', type: 'checkbox', default: false, hint: 'Turn this on to use the colours below instead of the automatic dark / light theme palette.' },
     { key: 'page_experience_bg', label: 'Background colour', type: 'color', default: '#000000' },
     { key: 'page_experience_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_experience_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
@@ -888,6 +893,7 @@ const SITE_GROUPS = [
     { key: 'page_experience_background_image', label: 'Page background image (optional)', accept: 'image/png,image/jpeg,image/webp', types: ['image/jpeg', 'image/png', 'image/webp'], maxMb: 5, image: true, contain: false, hint: 'Upload a background image for this page. Leave empty to use its colour.' }
   ] },
   { title: 'Contact page appearance', fields: [
+    { key: 'page_contact_custom_palette', label: 'Enable custom colours for this page', type: 'checkbox', default: false, hint: 'Turn this on to use the colours below instead of the automatic dark / light theme palette.' },
     { key: 'page_contact_bg', label: 'Background colour', type: 'color', default: '#000000' },
     { key: 'page_contact_text', label: 'Body text colour', type: 'color', default: '#ffffff' },
     { key: 'page_contact_heading', label: 'Heading colour', type: 'color', default: '#ffffff' },
