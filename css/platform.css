@@ -504,3 +504,22 @@ body:has(.about-page) .main-nav .nav-cta{order:5}
   outline-color:#fff!important;
   color:#fff!important;
 }
+
+
+/* Blue header Search navigation link. */
+.site-header .main-nav .site-search-trigger{
+  background:#0097dc!important;
+  border:1px solid #fff!important;
+  outline:1px solid #fff!important;
+  outline-offset:2px!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.site-header .main-nav .site-search-trigger:hover,
+.site-header .main-nav .site-search-trigger:focus-visible{
+  background:#007db8!important;
+  border-color:#fff!important;
+  outline-color:#fff!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
