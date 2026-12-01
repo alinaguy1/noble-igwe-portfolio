@@ -239,10 +239,13 @@ function applySettings(s) {
     inputBg: s['page_' + pageKey + '_input_bg'],
     inputText: s['page_' + pageKey + '_input_text']
   };
+  const useCustomPagePalette = String(s['page_' + pageKey + '_custom_palette']) === 'true';
   Object.entries(pageSettings).forEach(([name,value]) => {
-    if (/^#[0-9a-f]{6}$/i.test(String(value || ''))) {
-      const cssName = name.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase());
+    const cssName = name.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase());
+    if (useCustomPagePalette && /^#[0-9a-f]{6}$/i.test(String(value || ''))) {
       document.body.style.setProperty('--page-' + cssName, value);
+    } else {
+      document.body.style.removeProperty('--page-' + cssName);
     }
   });
   const pageImage = String(s['page_' + pageKey + '_background_image'] || '').trim();
