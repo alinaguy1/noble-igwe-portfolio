@@ -336,3 +336,32 @@ input[type="search"]:focus {
   outline: 2px solid var(--blue, #0097dc);
   outline-offset: 2px;
 }
+
+/* Fine-grained page controls: navigation, supporting copy, dividers, actions and fields. */
+body[class*="page-"] .site-header {
+  background-color: var(--page-header, rgba(0,0,0,.92));
+  border-color: var(--page-border, var(--line));
+}
+body[class*="page-"] .platform-kicker,
+body[class*="page-"] .platform-intro,
+body[class*="page-"] .platform-card small,
+body[class*="page-"] .section-aside { color: var(--page-muted, var(--muted)); }
+body[class*="page-"] hr,
+body[class*="page-"] .platform-panel,
+body[class*="page-"] .platform-card,
+body[class*="page-"] .platform-stat,
+body[class*="page-"] .platform-quote-card { border-color: var(--page-border, var(--line)); }
+body[class*="page-"] .button,
+body[class*="page-"] .platform-form button,
+body[class*="page-"] .library-action {
+  background-color: var(--page-button-bg, var(--page-accent, var(--blue)));
+  border-color: var(--page-button-bg, var(--page-accent, var(--blue)));
+  color: var(--page-button-text, #fff) !important;
+}
+body[class*="page-"] input:not([type="checkbox"]):not([type="radio"]),
+body[class*="page-"] textarea,
+body[class*="page-"] select {
+  background-color: var(--page-input-bg, var(--page-panel, var(--panel)));
+  color: var(--page-input-text, var(--page-text, var(--ink)));
+  border-color: var(--page-border, var(--line));
+}
