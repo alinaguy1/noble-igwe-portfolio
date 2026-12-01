@@ -255,22 +255,28 @@ function applySettings(s) {
   });
   animateAboutCounters();
 
-  // Signature
+  // Switch between separately uploaded signature artwork for each device theme.
   const signature = $('#signature');
-
-  if (
-    signature &&
-    has(s, 'signature_url') &&
-    s.signature_url.trim()
-  ) {
-    signature.src = s.signature_url.trim();
-  }
-
-  if (signature) {
-    signature.classList.toggle(
-      'is-dark',
-      s.signature_style === 'invert'
-    );
+  const updateSignatureForAppearance = () => {
+    if (!signature) return;
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    const darkSignature = String(s.signature_url || '').trim();
+    const lightSignature = String(s.light_signature_url || '').trim();
+    const chosenSignature = prefersLight ? (lightSignature || darkSignature) : (darkSignature || lightSignature);
+    if (chosenSignature) {
+      signature.hidden = false;
+      signature.classList.remove('is-dark');
+      if (signature.getAttribute('src') !== chosenSignature) signature.src = chosenSignature;
+    } else {
+      signature.hidden = true;
+    }
+    const fallback = $('.signature-fallback');
+    if (fallback) fallback.hidden = Boolean(chosenSignature);
+  };
+  updateSignatureForAppearance();
+  if (!window.__portfolioSignatureAppearanceListenerAdded) {
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', updateSignatureForAppearance);
+    window.__portfolioSignatureAppearanceListenerAdded = true;
   }
 
   // Contact
@@ -347,16 +353,21 @@ function applySettings(s) {
     });
   }
 
-  // Use a dedicated dark logo on light backgrounds when one has been uploaded.
-  // Fall back to the standard logo until the alternate version is provided.
+  // Select the uploaded logo variant for the visitor's current device theme.
   const darkLogo = String(s.logo_url || '').trim();
   const lightLogo = String(s.light_logo_url || '').trim();
   const appearance = window.matchMedia('(prefers-color-scheme: light)');
   const updateLogoForAppearance = () => {
     const chosenLogo = appearance.matches ? (lightLogo || darkLogo) : (darkLogo || lightLogo);
     if (!chosenLogo) return;
-    $('.logo-img').forEach(img => {
-      if (img.getAttribute('src') !== chosenLogo) { img.hidden = false; img.src = chosenLogo; }
+    $$('.logo-img').forEach(img => {
+      const fallback = img.previousElementSibling;
+      img.hidden = false;
+      img.alt = `${String(s.site_name || 'Noble Igwe')} logo`;
+      img.onerror = () => { img.hidden = true; if (fallback) fallback.hidden = false; };
+      img.onload = () => { if (fallback) fallback.hidden = true; };
+      if (img.getAttribute('src') !== chosenLogo) img.src = chosenLogo;
+      else if (fallback) fallback.hidden = true;
     });
   };
   updateLogoForAppearance();
