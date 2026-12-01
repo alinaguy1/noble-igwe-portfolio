@@ -1,5 +1,57 @@
 
 // Applies text, images, links, experience and skills saved in the admin dashboard (Supabase).
+
+/**
+ * In light appearance, invert only near-neutral (black/white/grey) signature
+ * pixels. Chromatic pixels are left untouched. The source image is cached so
+ * switching appearance never compounds the effect.
+ */
+function applySelectiveSignatureNegative(img, source, invertNeutral) {
+  if (!img || !source) return;
+  img.dataset.signatureSource = source;
+  img.crossOrigin = 'anonymous';
+  const render = () => {
+    if (img.dataset.signatureSource !== source) return;
+    if (!invertNeutral) {
+      if (img.src !== source) img.src = source;
+      return;
+    }
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      context.drawImage(img, 0, 0);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+      const data = pixels.data;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] === 0) continue;
+        const max = Math.max(data[i], data[i + 1], data[i + 2]);
+        const min = Math.min(data[i], data[i + 1], data[i + 2]);
+        // Treat only genuinely black/white/grey pixels as monochrome.
+        if (max - min <= 18) {
+          data[i] = 255 - data[i];
+          data[i + 1] = 255 - data[i + 1];
+          data[i + 2] = 255 - data[i + 2];
+        }
+      }
+      context.putImageData(pixels, 0, 0);
+      img.dataset.signatureProcessed = source;
+      img.src = canvas.toDataURL('image/png');
+    } catch (error) {
+      // A host that blocks cross-origin canvas access keeps the original art.
+      console.info('Selective signature negative unavailable for this image.', error);
+      img.src = source;
+    }
+  };
+  if (img.complete && img.naturalWidth) render();
+  else {
+    img.addEventListener('load', render, { once: true });
+    if (img.getAttribute('src') !== source) img.src = source;
+  }
+}
+
+
 // Works on every page: anything a page doesn't have is simply skipped.
 // If Supabase is not configured, the built-in HTML content stays unchanged.
 
@@ -298,7 +350,7 @@ function applySettings(s) {
     if (chosenSignature) {
       signature.hidden = false;
       signature.classList.remove('is-dark');
-      if (signature.getAttribute('src') !== chosenSignature) signature.src = chosenSignature;
+      applySelectiveSignatureNegative(signature, chosenSignature, prefersLight);
     } else {
       signature.hidden = true;
     }
