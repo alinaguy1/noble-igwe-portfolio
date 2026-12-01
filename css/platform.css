@@ -279,7 +279,9 @@ body[class*="page-"] .platform-quote-card,
 body[class*="page-"] .platform-search-dialog {
   background-color: var(--page-panel, var(--panel));
 }
-body[class*="page-"] a:hover,
+/* Keep page accent settings on intentional highlight elements only.
+   Do not apply the page accent to every link hover: that overrides original
+   component colours, including elements that are meant to turn brand red. */
 body[class*="page-"] .period,
 body[class*="page-"] .platform-title em { color: var(--page-accent, var(--blue)); }
 body[class*="page-"] { background-repeat: no-repeat; background-position: center top; background-size: cover; background-attachment: scroll; }
