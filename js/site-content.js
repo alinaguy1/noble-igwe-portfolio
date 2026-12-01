@@ -201,6 +201,7 @@ function applySettings(s) {
     tagline.hidden = !s.hero_tagline.trim();
   }
 
+  setText('#hero-intro-label', s, 'hero_intro_label');
   setText('#hero-intro', s, 'hero_intro');
 
   // Homepage About teaser
