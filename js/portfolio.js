@@ -414,10 +414,16 @@ if (supabase) {
         .order('sort_order', { ascending: true })
         .order('created_at', { ascending: false })
     ]);
-    if (!cats.error && !projects.error && cats.data) {
+    if (!cats.error && cats.data) {
       categories = cats.data;
       categories.forEach(c => { byCategory[c.slug] = []; });
-      projects.data.forEach(p => { if (byCategory[p.category]) byCategory[p.category].push(p); });
+      if (projects.error) {
+        console.warn('Could not load published work items; showing category filters while the work data is unavailable.', projects.error);
+      } else {
+        (projects.data || []).forEach(project => {
+          if (byCategory[project.category]) byCategory[project.category].push(project);
+        });
+      }
       loaded = true;
     }
   } catch (error) {
@@ -427,9 +433,8 @@ if (supabase) {
 
 if (loaded) {
   cardGrid.replaceChildren();
-  // Hide categories that do not yet contain published work. This prevents
-  // decorative/demo artwork from appearing as a substitute for real projects.
-  categories = categories.filter(cat => (byCategory[cat.slug] || []).length > 0);
+  // Keep every admin-managed category available so the Work filters remain
+  // visible even when a category has no published projects yet.
   categories.forEach((cat, index) => {
     const card = buildCard(cat, index);
     cardGrid.append(card);
