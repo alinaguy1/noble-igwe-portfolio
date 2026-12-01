@@ -828,5 +828,5 @@ html.no-scroll{overflow:hidden}
 /* Remove the former availability indicator if old markup or cached content remains. */
 .availability-status,.availability-dot,#hero-availability,#platform-availability{display:none!important}
 
-/* Theme-specific uploaded signature files are used directly; do not invert their colours. */
-.signature-img.is-dark{filter:none}
+/* Signature contrast is handled pixel-by-pixel in site-content.js. */
+.signature-img{filter:none!important}
