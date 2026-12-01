@@ -781,3 +781,33 @@ html.no-scroll{overflow:hidden}
   .capability-tools{padding-top:2px}
   .capability-tool{font-size:9px;padding:7px 9px;min-height:30px}
 }
+
+
+/* Digital Projects cards: keep text and actions readable in both themes. */
+.work-websites-block{color:var(--ink)}
+.work-subheading h3{color:var(--ink)}
+.dynamic-card{color:var(--ink);background:var(--panel);border-color:var(--line)}
+.dynamic-card h3{color:var(--ink)}
+.dynamic-card p{color:var(--muted)}
+.dynamic-tags span{color:var(--blue);border-color:var(--line);background:transparent}
+.dynamic-card-media{background:var(--panel-2)}
+.dynamic-card-actions .text-link{color:var(--ink)}
+.dynamic-card-actions .text-link:hover{color:var(--blue)}
+.dynamic-card-actions button.text-link{color:#fff}
+.dynamic-card-actions button.text-link:hover{color:#fff}
+@media(prefers-color-scheme:dark){
+  .work-subheading h3,.dynamic-card h3{color:#f7f7f5}
+  .dynamic-card p{color:#c4c4c4}
+  .dynamic-card-actions .text-link{color:#f4f4f4}
+}
+@media(prefers-color-scheme:light){
+  .work-subheading h3{color:#171717}
+  .dynamic-card{background:#fff;border-color:#d5d5cf}
+  .dynamic-card h3{color:#171717}
+  .dynamic-card p{color:#55554f}
+  .dynamic-tags span{color:#006fa5;border-color:#c9dce5;background:#f2f9fc}
+  .dynamic-card-actions .text-link{color:#171717}
+  .dynamic-card-actions .text-link:hover{color:#006fa5}
+  .dynamic-card-actions button.text-link{background:#007eb8;border-color:#007eb8;color:#fff}
+  .dynamic-card-actions button.text-link:hover{background:#006b9d;border-color:#006b9d;color:#fff}
+}
