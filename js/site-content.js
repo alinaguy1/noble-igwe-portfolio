@@ -8,11 +8,13 @@
  */
 function applySelectiveSignatureNegative(img, source, invertNeutral) {
   if (!img || !source) return;
+  if (invertNeutral && img.dataset.signatureProcessed === source) return;
   img.dataset.signatureSource = source;
   img.crossOrigin = 'anonymous';
   const render = () => {
     if (img.dataset.signatureSource !== source) return;
     if (!invertNeutral) {
+      delete img.dataset.signatureProcessed;
       if (img.src !== source) img.src = source;
       return;
     }
