@@ -293,3 +293,35 @@
   }
 }
 
+
+
+/* Search fields use the same crisp outlined treatment as the contact form. */
+.platform-controls input[type="search"],
+.platform-search-dialog > input[type="search"] {
+  border: 1px solid #000 !important;
+  box-shadow: inset 0 0 0 1px #000;
+  border-radius: 2px;
+}
+.platform-controls input[type="search"]:focus,
+.platform-search-dialog > input[type="search"]:focus {
+  outline: 2px solid var(--blue, #0097dc);
+  outline-offset: 2px;
+}
+
+/* Per-page appearance controls from the admin dashboard. */
+body[class*="page-"] { background-color: var(--page-bg, var(--bg)); color: var(--page-text, var(--ink)); }
+body[class*="page-"] h1, body[class*="page-"] h2, body[class*="page-"] h3 { color: var(--page-heading, inherit); }
+body[class*="page-"] .platform-card,
+body[class*="page-"] .platform-panel,
+body[class*="page-"] .platform-stat,
+body[class*="page-"] .platform-quote-card,
+body[class*="page-"] .platform-search-dialog {
+  background-color: var(--page-panel, var(--panel));
+}
+body[class*="page-"] a:hover,
+body[class*="page-"] .period,
+body[class*="page-"] .platform-title em { color: var(--page-accent, var(--blue)); }
+body[class*="page-"] { background-repeat: no-repeat; background-position: center top; background-size: cover; background-attachment: scroll; }
+@media (prefers-reduced-motion: no-preference) {
+  body[class*="page-"] { background-attachment: fixed; }
+}
