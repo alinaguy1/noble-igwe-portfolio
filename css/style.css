@@ -636,3 +636,50 @@ html.no-scroll{overflow:hidden}
 @media(max-width:850px){.selected-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.design-process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.design-process-step:nth-child(2){border-right:0}.design-process-step:nth-child(n+3){border-top:1px solid var(--line)}.design-process-step:nth-child(3){padding-left:0}}
 @media(max-width:560px){.work-filters{gap:6px;margin-bottom:22px}.work-filter{padding:9px 11px;font-size:8px}.selected-work-section{padding-top:35px;padding-bottom:65px}.selected-project-grid{grid-template-columns:1fr;gap:14px}.selected-project-body{padding:17px}.design-process-section{padding-top:62px;padding-bottom:75px}.design-process-grid{grid-template-columns:1fr}.design-process-step,.design-process-step:not(:first-child){padding:22px 0;border-right:0;border-top:1px solid var(--line)}.design-process-step:first-child{border-top:0}.design-process-step h3{margin:18px 0 9px}}
 @media(prefers-reduced-motion:reduce){.work-filter,.selected-project-card,.selected-project-image img{transition:none}.selected-project-card:hover,.selected-project-card:hover .selected-project-image img{transform:none}}
+
+ 
+/* Portfolio refinements inspired by the reference: personal intro, status and timeline. */
+.hero-intro-label{margin:0 0 10px;color:var(--blue);font:10px var(--mono);letter-spacing:1.35px;text-transform:uppercase}
+.hero-intro{max-width:560px;font-size:clamp(14px,1.15vw,16px);line-height:1.85}
+.personal-status-section{padding-top:4px;padding-bottom:76px}
+.personal-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--panel)}
+.personal-status-card{min-width:0;padding:22px 24px 24px;border-right:1px solid var(--line)}
+.personal-status-card:last-child{border-right:0}
+.personal-status-label{margin:0 0 12px;color:var(--muted);font:9px var(--mono);letter-spacing:1.15px}
+.personal-status-value{margin:0;color:#fff;font:600 clamp(14px,1.5vw,18px)/1.5 var(--display);overflow-wrap:anywhere}
+.status-focus .personal-status-value{color:#fff}
+.status-learning .personal-status-value{color:var(--blue)}
+.status-availability .personal-status-value{color:var(--red)}
+.personal-status-section[hidden],.platform-home-teasers[hidden]{display:none!important}
+.home-extra-card{border-top:1px solid var(--line);padding-top:14px}
+.home-extra-card img{aspect-ratio:4/3;object-fit:cover;background:#101010}
+.home-extra-card .platform-card-meta{padding:17px 0}
+.home-extra-card small{color:var(--blue)}
+.home-extra-card h2{font:650 clamp(18px,2vw,25px)/1.2 var(--display);letter-spacing:-.04em}
+.home-extra-card p{color:var(--muted)}
+.home-extra-link{display:inline-flex;margin-top:12px;padding-bottom:6px;border-bottom:1px solid var(--red);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.home-extra-link:hover,.home-extra-link:focus-visible{color:var(--blue);border-color:var(--blue)}
+/* A restrained timeline rail makes the existing admin-managed experience easier to scan. */
+.experience-list{position:relative;padding-left:28px;border-top:0}
+.experience-list::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:1px;background:linear-gradient(to bottom,var(--blue),var(--line) 78%,transparent)}
+.experience-item{position:relative;transition:background .2s ease}
+.experience-item::before{content:"";position:absolute;left:-27px;top:38px;width:9px;height:9px;border:2px solid var(--blue);border-radius:50%;background:var(--panel);box-shadow:0 0 0 4px var(--panel)}
+.experience-item:hover h3{color:var(--blue)}
+.experience-date{font-size:11px}
+.experience-item h3{transition:color .2s ease}
+@media(max-width:850px){
+  .personal-status-grid{grid-template-columns:1fr}
+  .personal-status-card{border-right:0;border-bottom:1px solid var(--line);padding:18px 20px}
+  .personal-status-card:last-child{border-bottom:0}
+}
+@media(max-width:700px){
+  .experience-list{padding-left:22px}
+  .experience-list::before{left:4px}
+  .experience-item{grid-template-columns:1fr;gap:9px;padding:24px 0}
+  .experience-item::before{left:-23px;top:29px}
+  .experience-date{padding-top:0}
+  .experience-type{text-align:left;padding-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .experience-item,.experience-item h3{transition:none}
+}
