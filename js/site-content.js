@@ -4,7 +4,7 @@
 // Works on every page: anything a page doesn't have is simply skipped.
 // If Supabase is not configured, the built-in HTML content stays unchanged.
 
-import { getClient } from './supabase-client.js';
+import { fetchPublicSiteContent } from './services/site-content-service.js';
 import { setRoles } from './roles.js';
 
 const $ = selector => document.querySelector(selector);
@@ -614,34 +614,11 @@ function renderSkills(rows, toolRows = []) {
   if (section) section.hidden = capabilities.length === 0;
 }
 
-// Load content from Supabase.
+// Load content from the Supabase service layer.
 async function loadSiteContent() {
-  const supabase = await getClient();
-
-  if (!supabase) { applySettings({}); return; }
-
   try {
-    const [settings, experience, skills, tools] = await Promise.all([
-      supabase
-        .from('site_settings')
-        .select('key,value'),
-
-      supabase
-        .from('experience')
-        .select('*')
-        .order('sort_order', { ascending: true }),
-
-      supabase
-        .from('skills')
-        .select('*')
-        .order('sort_order', { ascending: true }),
-
-      supabase
-        .from('tools')
-        .select('name,skill_category,sort_order,is_visible')
-        .eq('is_visible', true)
-        .order('sort_order', { ascending: true })
-    ]);
+    const { settings, experience, skills, tools } =
+      await fetchPublicSiteContent();
 
     if (settings.error) {
       throw settings.error;
@@ -659,7 +636,6 @@ async function loadSiteContent() {
     if (!skills.error && skills.data) {
       renderSkills(skills.data, tools.data || []);
     }
-
   } catch (error) {
     console.info(
       'Could not load saved site content. Showing built-in content.',
@@ -668,5 +644,4 @@ async function loadSiteContent() {
     applySettings({});
   }
 }
-
 loadSiteContent();
