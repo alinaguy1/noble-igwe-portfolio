@@ -71,3 +71,74 @@ revoke all on function public.consume_edge_rate_limit(text, integer, integer)
   from public, anon, authenticated;
 grant execute on function public.consume_edge_rate_limit(text, integer, integer)
   to service_role;
+
+
+-- The public inquiry RPC can be called without loading the website. Add a modest
+-- per-email submission limit as a second layer alongside the form honeypot.
+create index if not exists project_inquiries_email_created_idx
+  on public.project_inquiries (lower(email), created_at desc);
+
+create or replace function public.submit_project_inquiry(
+  p_name text,
+  p_email text,
+  p_organisation text default '',
+  p_project_type text default '',
+  p_description text default '',
+  p_budget text default '',
+  p_timeline text default '',
+  p_reference_urls text default ''
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = pg_catalog
+as $function$
+declare
+  new_id uuid;
+  recent_count integer;
+begin
+  if char_length(trim(coalesce(p_name, ''))) not between 2 and 100 then
+    raise exception 'Please provide a valid name.';
+  end if;
+
+  if char_length(trim(coalesce(p_email, ''))) < 5
+    or p_email !~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$' then
+    raise exception 'Please provide a valid email address.';
+  end if;
+
+  if char_length(trim(coalesce(p_description, ''))) not between 10 and 5000 then
+    raise exception 'Please provide a project description.';
+  end if;
+
+  select count(*) into recent_count
+  from public.project_inquiries
+  where lower(email) = lower(trim(p_email))
+    and created_at > now() - interval '15 minutes';
+
+  if recent_count >= 3 then
+    raise exception 'Please wait before submitting another inquiry.';
+  end if;
+
+  insert into public.project_inquiries (
+    name, email, organisation, project_type, description, budget, timeline, reference_urls
+  )
+  values (
+    trim(p_name),
+    trim(p_email),
+    left(coalesce(p_organisation, ''), 150),
+    left(coalesce(p_project_type, ''), 100),
+    trim(p_description),
+    left(coalesce(p_budget, ''), 100),
+    left(coalesce(p_timeline, ''), 100),
+    left(coalesce(p_reference_urls, ''), 1000)
+  )
+  returning id into new_id;
+
+  return new_id;
+end;
+$function$;
+
+revoke all on function public.submit_project_inquiry(text, text, text, text, text, text, text, text)
+  from public;
+grant execute on function public.submit_project_inquiry(text, text, text, text, text, text, text, text)
+  to anon, authenticated;
