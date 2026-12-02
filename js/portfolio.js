@@ -385,7 +385,7 @@ function renderCaseStudy(item) {
         link.rel = 'noopener noreferrer';
         caseStudyFooter.append(link);
       }
-    } catch (_) {
+    } catch {
       /* Ignore an invalid optional project URL. */
     }
   }
@@ -575,7 +575,7 @@ if (loaded) {
           if (!view.open) {
             try {
               view.showModal();
-            } catch (_) {
+            } catch {
               view.setAttribute('open', '');
             }
           }
