@@ -168,7 +168,7 @@ Deno.serve(async (request) => {
     const rateLimitSalt = Deno.env.get('RATE_LIMIT_SALT');
     const ip = clientIp(request);
 
-    if (!supabaseUrl || !serviceRoleKey || !resendApiKey || !rateLimitSalt || !ip) {
+    if (!supabaseUrl || !serviceRoleKey || !resendApiKey || !rateLimitSalt || rateLimitSalt.length < 32 || !ip) {
       return jsonResponse({ error: 'Notification service is not configured.' }, 503, origin);
     }
 
