@@ -42,8 +42,11 @@ export class TokenStore {
     this.commit((_current, themes) => { themes[this.mode] = structuredClone(defaults); });
   }
 
-  resetToken(key, value) {
-    this.updateToken(key, value);
+  resetToken(key, value, opacity = 100) {
+    this.commit((tokens) => {
+      tokens[key] = value;
+      tokens[`${key}-opacity`] = opacity;
+    });
   }
 
   undo() {

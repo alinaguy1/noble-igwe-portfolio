@@ -102,7 +102,7 @@ function renderTokens() {
       reset.type = 'button';
       reset.className = 'theme-token-reset';
       reset.textContent = 'Reset';
-      reset.addEventListener('click', () => store.resetToken(key, defaults[store.mode][key]));
+      reset.addEventListener('click', () => store.resetToken(key, defaults[store.mode][key], defaults[store.mode][`${key}-opacity`] ?? 100));
       row.append(name, picker, hex, opacity, reset);
       section.append(row);
     });
@@ -116,9 +116,9 @@ function renderSelected() {
     return;
   }
   const colors = store.current.elements?.[selected.key] || {
-    text: selected.text.startsWith('rgb') ? '#ffffff' : selected.text,
-    background: '#000000',
-    border: '#262626',
+    text: selected.text,
+    background: selected.background,
+    border: selected.border,
     hover: '',
   };
   renderInspector(inspector, selected, colors, (property, value) => {

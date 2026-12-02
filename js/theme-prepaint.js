@@ -22,6 +22,26 @@ try {
         root.style.setProperty(`--theme-${key}`, color);
       }
     });
+    const safeColor = (value) => /^#[\\da-f]{6}$/i.test(value || '') ? value : '';
+    const rules = [];
+    Object.entries(tokens.elements || {}).forEach(([key, colors]) => {
+      const safeKey = key.replace(/[^a-zA-Z0-9_-]/g, '');
+      const selector = `[data-theme-key="${safeKey}"]`;
+      const text = safeColor(colors.text);
+      const background = safeColor(colors.background);
+      const border = safeColor(colors.border);
+      const hover = safeColor(colors.hover);
+      if (text) rules.push(`${selector}{color:${text} !important;-webkit-text-fill-color:${text} !important;}`);
+      if (background) rules.push(`${selector}{background-color:${background} !important;}`);
+      if (border) rules.push(`${selector}{border-color:${border} !important;}`);
+      if (hover) rules.push(`${selector}:hover{color:${hover} !important;border-color:${hover} !important;}`);
+    });
+    if (rules.length) {
+      const style = document.createElement('style');
+      style.id = 'cached-published-theme';
+      style.textContent = rules.join('\\n');
+      document.head.append(style);
+    }
   }
 } catch {
   root.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';

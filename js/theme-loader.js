@@ -40,12 +40,17 @@ function applyTheme(theme) {
     document.head.append(style);
   }
   const rules = [];
+  const safeColor = (value) => /^#[\\da-f]{6}$/i.test(value || '') ? value : '';
   Object.entries(elements).forEach(([key, colors]) => {
     const selector = `[data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
-    if (colors.text) rules.push(`${selector}{color:${colors.text} !important;-webkit-text-fill-color:${colors.text} !important;}`);
-    if (colors.background) rules.push(`${selector}{background-color:${colors.background} !important;}`);
-    if (colors.border) rules.push(`${selector}{border-color:${colors.border} !important;}`);
-    if (colors.hover) rules.push(`${selector}:hover{color:${colors.hover} !important;border-color:${colors.hover} !important;}`);
+    const text = safeColor(colors.text);
+    const background = safeColor(colors.background);
+    const border = safeColor(colors.border);
+    const hover = safeColor(colors.hover);
+    if (text) rules.push(`${selector}{color:${text} !important;-webkit-text-fill-color:${text} !important;}`);
+    if (background) rules.push(`${selector}{background-color:${background} !important;}`);
+    if (border) rules.push(`${selector}{border-color:${border} !important;}`);
+    if (hover) rules.push(`${selector}:hover{color:${hover} !important;border-color:${hover} !important;}`);
   });
   style.textContent = rules.join('\n');
 }
