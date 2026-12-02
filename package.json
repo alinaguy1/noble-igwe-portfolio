@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "lint": "eslint .",
-    "format": "prettier --write \"**/*.{html,css,js,json,ts}\"",
-    "format:check": "prettier --check \"**/*.{html,css,js,json,ts}\""
+    "format": "prettier --write \"**/*.{html,css,js,json}\"",
+    "format:check": "prettier --check \"**/*.{html,css,js,json}\""
   },
   "devDependencies": {
     "eslint": "^9.39.1",
