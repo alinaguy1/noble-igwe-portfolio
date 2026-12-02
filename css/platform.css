@@ -868,33 +868,33 @@
 
 /* Library surfaces and controls: readable in both device themes */
 .platform-page {
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 .platform-kicker,
 .platform-card small {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .platform-title,
 .platform-card h2 {
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 .platform-intro,
 .platform-card p {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .platform-controls input,
 .platform-controls select {
-  background: var(--panel);
-  color: var(--ink);
-  border: 1px solid var(--line);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
 }
 .platform-controls input::placeholder {
-  color: var(--muted);
+  color: var(--color-text-muted);
   opacity: 1;
 }
 .platform-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
 }
 .platform-card .platform-card-meta {
   padding: 18px;
@@ -903,22 +903,22 @@
   line-height: 1.2;
 }
 .platform-card .library-action {
-  border-color: var(--blue);
-  background: var(--blue);
+  border-color: var(--color-brand-blue);
+  background: var(--color-brand-blue);
   color: var(--color-neutral-ffffff);
 }
 .platform-card .library-price-box {
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  color: var(--ink);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
 }
 .platform-empty {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .platform-panel {
-  background: var(--panel);
-  border-color: var(--line);
-  color: var(--ink);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
 }
 .platform-form input,
 .platform-form textarea,
@@ -926,13 +926,13 @@
 .platform-admin input,
 .platform-admin textarea,
 .platform-admin select {
-  background: var(--bg);
-  color: var(--ink);
-  border-color: var(--line);
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
 }
 .platform-form input::placeholder,
 .platform-form textarea::placeholder {
-  color: var(--muted);
+  color: var(--color-text-muted);
   opacity: 1;
 }
 
@@ -944,19 +944,19 @@
   min-height: 70vh;
 }
 .platform-kicker {
-  color: var(--blue);
-  font: 500 10px var(--mono);
+  color: var(--color-brand-blue);
+  font: 500 10px var(--font-monospace);
   letter-spacing: 1.5px;
 }
 .platform-title {
-  color: var(--ink);
-  font: 600 clamp(42px, 7vw, 76px)/1.02 var(--display);
+  color: var(--color-text-primary);
+  font: 600 clamp(42px, 7vw, 76px)/1.02 var(--font-display);
   letter-spacing: -0.065em;
   margin: 18px 0;
 }
 .platform-intro {
   max-width: 650px;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 15px;
   line-height: 1.8;
   margin-bottom: 36px;
@@ -964,43 +964,43 @@
 .platform-controls input,
 .platform-controls select {
   min-height: 48px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--ink);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
   padding: 12px 15px;
-  font: 13px var(--sans);
+  font: 13px var(--font-body);
   border-radius: 0;
 }
 .platform-controls input::placeholder {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .platform-controls input:focus,
 .platform-controls select:focus {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--color-brand-blue);
   outline-offset: 2px;
 }
 .platform-grid {
   gap: 20px;
 }
 .platform-grid > * {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  color: var(--ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
 }
 .platform-grid h2,
 .platform-grid h3,
 .platform-grid strong {
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 .platform-grid p,
 .platform-grid small {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .platform-grid a {
-  color: var(--blue);
+  color: var(--color-brand-blue);
 }
 .platform-empty {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 @media (max-width: 640px) {
@@ -1025,14 +1025,14 @@
   gap: 10px;
   margin: 34px 0 30px;
   padding: 16px 0 20px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 .platform-controls input,
 .platform-controls select {
   min-height: 46px;
   border-radius: 0;
-  font: 11px var(--mono);
+  font: 11px var(--font-monospace);
   letter-spacing: 0.025em;
 }
 .platform-controls input {
@@ -1047,7 +1047,7 @@
 }
 .platform-controls input:focus-visible,
 .platform-controls select:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--color-brand-blue);
   outline-offset: 3px;
 }
 .platform-grid {
@@ -1059,15 +1059,15 @@
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  background: var(--panel);
-  border: 1px solid var(--line);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   transition:
     border-color 0.25s ease,
     transform 0.25s ease,
     box-shadow 0.25s ease;
 }
 .platform-grid > .library-card:hover {
-  border-color: var(--blue);
+  border-color: var(--color-brand-blue);
   transform: translateY(-3px);
   box-shadow: 0 14px 34px var(--color-overlay-black-080);
 }
@@ -1079,7 +1079,7 @@
   flex: 0 0 auto;
   margin: 0;
   object-fit: cover;
-  background: var(--panel-2);
+  background: var(--color-surface-raised);
 }
 .library-card > .library-video-poster img {
   width: 100%;
@@ -1095,21 +1095,21 @@
   padding: 20px;
 }
 .library-type-label {
-  color: var(--blue);
-  border-color: var(--line);
+  color: var(--color-brand-blue);
+  border-color: var(--color-border);
   background: var(--color-transparent);
   font-size: 9px;
   letter-spacing: 0.12em;
 }
 .library-card h2 {
   margin: 0;
-  color: var(--ink);
-  font: 600 clamp(19px, 2vw, 25px)/1.16 var(--display);
+  color: var(--color-text-primary);
+  font: 600 clamp(19px, 2vw, 25px)/1.16 var(--font-display);
   letter-spacing: -0.045em;
 }
 .library-card .library-card-description {
-  color: var(--muted);
-  font: 12px/1.8 var(--sans);
+  color: var(--color-text-muted);
+  font: 12px/1.8 var(--font-body);
   margin: 0;
 }
 .library-purchase-row {
@@ -1120,39 +1120,39 @@
   margin-top: auto;
   min-height: 42px;
   padding: 12px 15px;
-  background: var(--blue);
-  border: 1px solid var(--blue);
+  background: var(--color-brand-blue);
+  border: 1px solid var(--color-brand-blue);
   color: var(--color-neutral-ffffff) !important;
-  font: 10px var(--mono);
+  font: 10px var(--font-monospace);
   letter-spacing: 0.08em;
 }
 .library-card .library-purchase-row .library-action {
   margin: 0;
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--color-brand-red);
+  border-color: var(--color-brand-red);
 }
 .library-card .library-action:hover,
 .library-card .library-action:focus-visible {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--color-brand-red);
+  border-color: var(--color-brand-red);
   color: var(--color-neutral-ffffff) !important;
 }
 .library-card .library-price-box {
   min-height: 42px;
-  background: var(--panel-2);
-  border-color: var(--line);
-  color: var(--ink);
+  background: var(--color-surface-raised);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
 }
 .library-card .library-action-secondary {
   margin-top: auto;
   background: var(--color-transparent);
-  border-color: var(--line);
-  color: var(--ink) !important;
+  border-color: var(--color-border);
+  color: var(--color-text-primary) !important;
 }
 .library-card .library-action-secondary:hover,
 .library-card .library-action-secondary:focus-visible {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--color-brand-blue);
+  border-color: var(--color-brand-blue);
   color: var(--color-neutral-ffffff) !important;
 }
 .library-play-button {
@@ -1161,8 +1161,8 @@
 .platform-empty {
   grid-column: 1/-1;
   padding: 34px 0;
-  border-top: 1px solid var(--line);
-  font: 11px var(--mono);
+  border-top: 1px solid var(--color-border);
+  font: 11px var(--font-monospace);
   letter-spacing: 0.04em;
 }
 
@@ -1198,78 +1198,78 @@
 
 /* Library contrast and theme consistency. */
 .library-page {
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
 }
 .library-page .platform-title {
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 .library-page .platform-title em {
-  color: var(--blue);
+  color: var(--color-brand-blue);
 }
 .library-page .platform-kicker {
-  color: var(--blue);
+  color: var(--color-brand-blue);
 }
 .library-page .platform-intro {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .library-page .platform-controls {
-  border-color: var(--line);
+  border-color: var(--color-border);
 }
 .library-page .platform-controls input,
 .library-page .platform-controls select {
-  background: var(--panel);
-  color: var(--ink);
-  border-color: var(--line);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
 }
 .library-page .platform-controls input::placeholder {
-  color: var(--muted);
+  color: var(--color-text-muted);
   opacity: 1;
 }
 .library-page .library-card {
-  background: var(--panel);
-  border-color: var(--line);
-  color: var(--ink);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
 }
 .library-page .library-card h2 {
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 .library-page .library-card .library-card-description {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .library-page .library-card .library-price-box {
-  background: var(--panel-2);
-  color: var(--ink);
-  border-color: var(--line);
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
 }
 .library-page .library-card .library-action-secondary {
-  color: var(--ink) !important;
+  color: var(--color-text-primary) !important;
 }
 .library-page .site-footer {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 /* Final Library theme alignment: use the exact shared portfolio palette. */
 .library-page,
 .library-page html {
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
 }
 .library-page .site-header {
-  background: color-mix(in srgb, var(--bg) 90%, var(--color-transparent));
-  border-bottom-color: var(--line);
+  background: color-mix(in srgb, var(--color-canvas) 90%, var(--color-transparent));
+  border-bottom-color: var(--color-border);
 }
 .library-page .wordmark,
 .library-page .main-nav > a:not(.nav-cta) {
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 .library-page .main-nav > a:hover,
 .library-page .main-nav > a.is-active,
 .library-page .main-nav > a.is-current {
-  color: var(--blue);
+  color: var(--color-brand-blue);
 }
 .library-page .menu-toggle span {
-  background: var(--ink);
+  background: var(--color-text-primary);
 }
 .library-page .platform-page,
 .library-page .platform-title,
@@ -1277,45 +1277,45 @@
 .library-page .library-card h2,
 .library-page .library-card .library-price-box,
 .library-page .library-card .library-action-secondary {
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 .library-page .platform-kicker,
 .library-page .platform-title em {
-  color: var(--blue);
+  color: var(--color-brand-blue);
 }
 .library-page .platform-intro,
 .library-page .library-card .library-card-description,
 .library-page .platform-empty,
 .library-page .site-footer p,
 .library-page .back-top {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .library-page .platform-controls input,
 .library-page .platform-controls select {
-  background: var(--panel);
-  color: var(--ink);
-  border-color: var(--line);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
 }
 .library-page .platform-grid > .library-card {
-  background: var(--panel);
-  border-color: var(--line);
+  background: var(--color-surface);
+  border-color: var(--color-border);
 }
 .library-page .library-card .library-price-box {
-  background: var(--panel-2);
-  border-color: var(--line);
+  background: var(--color-surface-raised);
+  border-color: var(--color-border);
 }
 .library-page .library-card .library-action {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--color-brand-blue);
+  border-color: var(--color-brand-blue);
   color: var(--color-neutral-ffffff) !important;
 }
 .library-page .library-card .library-purchase-row .library-action {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--color-brand-red);
+  border-color: var(--color-brand-red);
 }
 .library-page .library-card .library-action-secondary {
   background: var(--color-transparent);
-  border-color: var(--line);
+  border-color: var(--color-border);
 }
 
 /* Search fields use the same crisp outlined treatment as the contact form. */
@@ -1333,8 +1333,8 @@
 
 /* Per-page appearance controls from the admin dashboard. */
 body[class*='page-'] {
-  background-color: var(--page-bg, var(--bg));
-  color: var(--page-text, var(--ink));
+  background-color: var(--page-bg, var(--color-canvas));
+  color: var(--page-text, var(--color-text-primary));
 }
 body[class*='page-'] h1,
 body[class*='page-'] h2,
@@ -1346,13 +1346,13 @@ body[class*='page-'] .platform-panel,
 body[class*='page-'] .platform-stat,
 body[class*='page-'] .platform-quote-card,
 body[class*='page-'] .platform-search-dialog {
-  background-color: var(--page-panel, var(--panel));
+  background-color: var(--page-panel, var(--color-surface));
 }
 /* Keep page accent settings on intentional highlight elements only.
    Do not apply the page accent to every link hover: that overrides original
    component colours, including elements that are meant to turn brand var(--color-legacy-red). */
 body[class*='page-'] .platform-title em {
-  color: var(--page-accent, var(--blue));
+  color: var(--page-accent, var(--color-brand-blue));
 }
 body[class*='page-'] {
   background-repeat: no-repeat;
@@ -1380,20 +1380,20 @@ input[type='search']:focus {
 /* Fine-grained page controls: navigation, supporting copy, dividers, actions and fields. */
 body[class*='page-'] .site-header {
   background-color: var(--page-header, var(--color-overlay-black-920));
-  border-color: var(--page-border, var(--line));
+  border-color: var(--page-border, var(--color-border));
 }
 body[class*='page-'] .platform-kicker,
 body[class*='page-'] .platform-intro,
 body[class*='page-'] .platform-card small,
 body[class*='page-'] .section-aside {
-  color: var(--page-muted, var(--muted));
+  color: var(--page-muted, var(--color-text-muted));
 }
 body[class*='page-'] hr,
 body[class*='page-'] .platform-panel,
 body[class*='page-'] .platform-card,
 body[class*='page-'] .platform-stat,
 body[class*='page-'] .platform-quote-card {
-  border-color: var(--page-border, var(--line));
+  border-color: var(--page-border, var(--color-border));
 }
 body[class*='page-'] .button,
 body[class*='page-'] .platform-form button,
@@ -1405,15 +1405,15 @@ body[class*='page-'] .library-action {
 body[class*='page-'] input:not([type='checkbox']):not([type='radio']),
 body[class*='page-'] textarea,
 body[class*='page-'] select {
-  background-color: var(--page-input-bg, var(--page-panel, var(--panel)));
-  color: var(--page-input-text, var(--page-text, var(--ink)));
-  border-color: var(--page-border, var(--line));
+  background-color: var(--page-input-bg, var(--page-panel, var(--color-surface)));
+  color: var(--page-input-text, var(--page-text, var(--color-text-primary)));
+  border-color: var(--page-border, var(--color-border));
 }
 
 /* Library readability: explicitly set readable foregrounds for every content state. */
 .library-page .platform-kicker,
 .library-page .library-type-label {
-  color: var(--blue) !important;
+  color: var(--color-brand-blue) !important;
 }
 .library-page .platform-title,
 .library-page .library-card h2,
@@ -1421,7 +1421,7 @@ body[class*='page-'] select {
 .library-page .library-action-secondary,
 .library-page .platform-controls input,
 .library-page .platform-controls select {
-  color: var(--ink) !important;
+  color: var(--color-text-primary) !important;
 }
 .library-page .platform-intro,
 .library-page .library-card-description,
@@ -1429,7 +1429,7 @@ body[class*='page-'] select {
 .library-page .site-footer,
 .library-page .site-footer p,
 .library-page .back-top {
-  color: var(--muted) !important;
+  color: var(--color-text-muted) !important;
 }
 .library-page .library-card-description,
 .library-page .platform-empty {
@@ -1437,12 +1437,12 @@ body[class*='page-'] select {
 }
 .library-page .library-card,
 .library-page .library-price-box {
-  background-color: var(--panel) !important;
+  background-color: var(--color-surface) !important;
 }
 .library-page .platform-controls input,
 .library-page .platform-controls select {
-  background-color: var(--panel) !important;
-  border: 1px solid var(--line) !important;
+  background-color: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
 }
 
 .library-page .platform-intro,
@@ -1781,8 +1781,8 @@ body:has(.about-page) .main-nav .nav-cta {
 .library-page .library-card .library-action-secondary:hover,
 .library-page .library-card .library-action-secondary:focus-visible {
   background: var(--color-transparent) !important;
-  border-color: var(--line) !important;
-  color: var(--ink) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-primary) !important;
 }
 
 /* Final brand details: punctuation stays var(--color-legacy-red), and Search matches the Contact CTA dimensions. */
