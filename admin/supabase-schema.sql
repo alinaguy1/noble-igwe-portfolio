@@ -1,8 +1,9 @@
 -- Run this in the Supabase SQL Editor. It is safe to run again, so use it for a fresh setup AND to upgrade an
 -- earlier version of this site (it moves old categories to the new ones and adds the new content tables).
 --
--- Before running: replace YOUR_ADMIN_USER_UUID (once, in is_admin below) with the UUID of the admin user you
--- created in Supabase Authentication > Users. Do not enable public sign-ups.
+-- Before running: verify the UUID in public.is_admin() matches your intended administrator in
+-- Supabase Authentication > Users. This UUID is an account identifier, not a service-role credential.
+-- Never place a Supabase service-role key in browser code or public repository files.
 
 create or replace function public.is_admin() returns boolean
 language sql stable as $$ select auth.uid() = '50d82f65-4470-467e-8b34-09d06aa185ae'::uuid $$;
