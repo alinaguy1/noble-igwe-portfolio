@@ -1,26 +1,37 @@
 -- Production security hardening for the existing Noble Igwe portfolio.
--- Run this AFTER the existing schema and platform migrations.
--- This does not delete rows or change admin write permissions.
-
+-- Run this AFTER admin/supabase-schema.sql, admin/portfolio-upgrades.sql,
+-- admin/full-platform.sql, and any optional site-settings migrations.
+-- This migration does not delete rows or change administrator write permissions.
+--
 -- RLS policies are permissive by default (they are OR'ed together). Remove every
--- standalone SELECT policy on site_settings so older broad policies cannot widen
--- access beyond the allowlist below. The admin ALL policy is deliberately retained.
+-- standalone SELECT policy on the affected tables so an older broad policy cannot
+-- widen public access. FOR ALL administrator policies are deliberately retained.
+
 do $$
 declare
   policy_row record;
 begin
   for policy_row in
-    select policyname
+    select schemaname, tablename, policyname
     from pg_policies
     where schemaname = 'public'
-      and tablename = 'site_settings'
+      and tablename = any (array[
+        'site_settings','skills','tools','websites','tech_stack','products','tutorials'
+      ])
       and cmd = 'SELECT'
   loop
-    execute format('drop policy if exists %I on public.site_settings', policy_row.policyname);
+    execute format(
+      'drop policy if exists %I on %I.%I',
+      policy_row.policyname,
+      policy_row.schemaname,
+      policy_row.tablename
+    );
   end loop;
 end
 $$;
 
+-- Visitors can read only the settings used to render the public website.
+-- Private recipient addresses and admin configuration belong in admin_settings.
 create policy "Public can view approved site settings"
   on public.site_settings
   for select
@@ -43,27 +54,22 @@ create policy "Public can view approved site settings"
     or left(key, 14) = 'homepage_show_'
   );
 
--- Keep administrator access constrained to the existing is_admin() function.
--- Never place a Supabase service-role key in browser code or SQL committed to Git.
-
-
--- Public platform listings expose only rows marked visible. Administrators retain
--- read access to hidden rows through a separate authenticated policy.
-drop policy if exists "Public can view skills" on public.skills;
-create policy "Public can view skills" on public.skills
-  for select to anon, authenticated using (is_visible = true);
+-- Public listings expose visible records only. The existing FOR ALL admin
+-- policies continue to grant the designated administrator full management access.
+create policy "Public can view skills"
+  on public.skills
+  for select to anon, authenticated
+  using (is_visible = true);
 
 do $$
 declare
   table_name text;
 begin
   foreach table_name in array array['tools','websites','tech_stack','products','tutorials'] loop
-    execute format('drop policy if exists %I on public.%I', table_name || '_public_read', table_name);
     execute format(
       'create policy %I on public.%I for select to anon, authenticated using (is_visible = true)',
       table_name || '_public_read', table_name
     );
-    execute format('drop policy if exists %I on public.%I', table_name || '_admin_read', table_name);
     execute format(
       'create policy %I on public.%I for select to authenticated using (public.is_admin())',
       table_name || '_admin_read', table_name
@@ -71,3 +77,8 @@ begin
   end loop;
 end
 $$;
+
+-- public.is_admin() remains the single authority for administrator access.
+-- Its UUID is an Auth user identifier, not a password, API key, or service secret.
+-- Verify the UUID against Supabase Authentication > Users before applying migrations.
+-- Never put a service-role key in browser code or committed SQL.
