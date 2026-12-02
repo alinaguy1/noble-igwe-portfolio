@@ -1,7 +1,7 @@
 .inner-page {
   min-height: 100vh;
-  background: var(--black, #050505);
-  color: #fff;
+  background: var(--var(--color-neutral-000000), var(--color-neutral-050505));
+  color: var(--color-neutral-ffffff);
 }
 .phase-page {
   padding-top: clamp(90px, 12vw, 160px);
@@ -12,15 +12,15 @@
   font: 700 clamp(64px, 11vw, 150px)/0.88 var(--display);
   letter-spacing: -0.085em;
   margin: 28px 0;
-  color: #fff;
+  color: var(--color-neutral-ffffff);
 }
 .phase-heading em {
   font-style: normal;
-  color: var(--blue, #168bd2);
+  color: var(--blue, var(--color-brand-blue-168bd2));
 }
 .phase-intro {
   max-width: 620px;
-  color: #aaa;
+  color: var(--color-neutral-aaaaaa);
   font-size: 14px;
   line-height: 1.8;
   margin: 30px 0 55px;
@@ -39,7 +39,7 @@
   border: 0;
   border-bottom: 1px solid var(--line);
   padding: 13px 0;
-  color: #fff;
+  color: var(--color-neutral-ffffff);
   font: 12px var(--body);
 }
 .selected-project-grid {
@@ -58,7 +58,7 @@
   width: 100%;
   aspect-ratio: 1.25;
   object-fit: cover;
-  background: #111;
+  background: var(--color-neutral-111111);
   transition:
     transform 0.45s,
     opacity 0.3s;
@@ -83,7 +83,7 @@
 }
 .selected-project-meta p {
   font-size: 12px;
-  color: #999;
+  color: var(--color-neutral-999999);
   line-height: 1.7;
   max-width: 520px;
 }
@@ -93,7 +93,7 @@
   max-height: 760px;
   object-fit: cover;
   margin: 45px 0;
-  background: #111;
+  background: var(--color-neutral-111111);
 }
 .case-study-facts {
   display: grid;
@@ -105,7 +105,7 @@
 }
 .case-study-facts p {
   font-size: 12px;
-  color: #ddd;
+  color: var(--color-neutral-dddddd);
   line-height: 1.6;
 }
 .case-study-body {
@@ -117,8 +117,8 @@
   border-bottom: 1px solid var(--line);
 }
 .case-study-copy {
-  white-space: pre-line;
-  color: #bbb;
+  var(--color-neutral-ffffff)-space: pre-line;
+  color: var(--color-neutral-bbbbbb);
   font-size: 14px;
   line-height: 1.9;
 }
@@ -134,7 +134,7 @@
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
+  var(--color-neutral-ffffff)-space: nowrap;
   border: 0;
 }
 .site-footer {
