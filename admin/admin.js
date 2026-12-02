@@ -1119,10 +1119,46 @@ function renderCategoryAppearance() {
   $('#work-category-background').value = /^#[0-9a-f]{6}$/i.test(settings.tileBackground || '') ? settings.tileBackground : '#0b0b0b';
   $('#work-category-gap').value = String(Math.min(36, Math.max(8, Number(settings.tileGap) || 18)));
   $('#work-category-gap-value').textContent = `${$('#work-category-gap').value} px`;
+  renderCategoryAppearancePreview(category);
 }
+
+function renderCategoryAppearancePreview(category = categories.find((item) => item.slug === ($('#work-filter').value || 'all'))) {
+  const preview = $('#work-category-appearance-preview');
+  if (!preview || !category) return;
+  const items = projects.filter((item) => item.category === category.slug).slice(0, 3);
+  const fit = $('#work-category-fit').value || category.fit || 'cover';
+  const ratio = $('#work-category-ratio').value || 'auto';
+  const background = $('#work-category-background').value || '#0b0b0b';
+  const gap = Number($('#work-category-gap').value) || 18;
+  preview.replaceChildren();
+  preview.style.gap = `${gap}px`;
+  if (!items.length) {
+    preview.append(h('p', { class: 'admin-muted', text: 'Add a project to this category to preview its artwork layout.' }));
+    return;
+  }
+  items.forEach((project) => {
+    const image = h('img', { src: project.image_url, alt: project.title || category.name });
+    image.style.objectFit = project.design_settings?.imageFit || fit;
+    image.style.objectPosition = project.design_settings?.imagePosition || 'center';
+    image.style.backgroundColor = project.design_settings?.imageBackground || background;
+    const tile = h('article', { class: 'work-category-preview-tile' }, image);
+    tile.style.backgroundColor = project.design_settings?.imageBackground || background;
+    if (project.design_settings?.imageAspectRatio && project.design_settings.imageAspectRatio !== 'auto')
+      tile.style.aspectRatio = project.design_settings.imageAspectRatio;
+    else if (ratio !== 'auto') tile.style.aspectRatio = ratio;
+    preview.append(tile);
+  });
+}
+
+['work-category-fit','work-category-ratio','work-category-background','work-category-gap'].forEach((id) => {
+  const control = $('#' + id);
+  control.addEventListener('input', () => renderCategoryAppearancePreview());
+  control.addEventListener('change', () => renderCategoryAppearancePreview());
+});
 
 $('#work-category-gap').addEventListener('input', (event) => {
   $('#work-category-gap-value').textContent = `${event.target.value} px`;
+  renderCategoryAppearancePreview();
 });
 
 $('#save-work-category-appearance').addEventListener('click', async () => {
