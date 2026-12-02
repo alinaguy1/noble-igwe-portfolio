@@ -54,7 +54,7 @@ const palette = {
     'card-bg': '#0b0b0b', 'card-border': '#262626',
     'button-bg': '#dd052c', 'button-text': '#ffffff', 'button-hover': '#f00a33',
     'heading-text': '#ffffff', 'body-text': '#ffffff', 'muted-text': '#a3a3a3',
-    link: '#0097dc', 'link-hover': '#43baf0',
+    link: '#0097dc', 'link-hover': '#0097dc',
     'form-bg': '#0b0b0b', 'form-text': '#ffffff', 'form-border': '#262626',
     'footer-bg': '#000000', 'footer-text': '#a3a3a3',
     'border-subtle': '#262626', 'border-strong': '#0097dc',
