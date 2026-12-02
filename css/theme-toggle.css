@@ -9,7 +9,7 @@
   padding: 0;
   border: 1px solid var(--color-neutral-555555);
   border-radius: 2px;
-  background: transparent;
+  background: var(--color-transparent);
   color: var(--color-neutral-ffffff);
   font: 18px/1 var(--mono, monospace);
   cursor: pointer;
@@ -20,9 +20,9 @@
 }
 .theme-toggle:hover,
 .theme-toggle:focus-visible {
-  border-color: var(--blue);
-  color: var(--blue);
-  outline: 2px solid var(--blue);
+  border-color: var(--var(--color-legacy-blue));
+  color: var(--var(--color-legacy-blue));
+  outline: 2px solid var(--var(--color-legacy-blue));
   outline-offset: 3px;
 }
 .theme-toggle-icon {
@@ -48,7 +48,7 @@ html[data-theme='light'] {
   --ink: var(--color-neutral-171717);
   --muted: var(--color-neutral-626262);
   --line: var(--color-neutral-d7d7d2);
-  --black: var(--color-neutral-f7f7f5);
+  --var(--color-neutral-000000): var(--color-neutral-f7f7f5);
   --color-canvas: var(--bg);
   --color-surface: var(--panel);
   --color-surface-raised: var(--panel-2);
@@ -57,9 +57,9 @@ html[data-theme='light'] {
   --color-text-muted: var(--muted);
   --color-text-inverse: var(--color-neutral-ffffff);
   --color-border: var(--line);
-  --color-focus: var(--blue);
-  --color-brand-blue: var(--blue);
-  --color-brand-red: var(--red);
+  --color-focus: var(--var(--color-legacy-blue));
+  --color-brand-var(--color-legacy-blue): var(--var(--color-legacy-blue));
+  --color-brand-var(--color-legacy-red): var(--var(--color-legacy-red));
 }
 html[data-theme='light'] body,
 html[data-theme='light'] body.inner-page,
@@ -84,7 +84,7 @@ html[data-theme='light'] .case-study-header-back {
 }
 html[data-theme='light'] .site-header .main-nav > a:hover,
 html[data-theme='light'] .site-header .main-nav > a:focus-visible {
-  color: var(--color-brand-blue-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 html[data-theme='light'] .theme-toggle {
   color: var(--color-neutral-171717);
@@ -176,7 +176,7 @@ html[data-theme='light'] .platform-search-dialog {
   border-color: var(--color-neutral-dededb) !important;
 }
 html[data-theme='light'] .about-stat {
-  background: transparent !important;
+  background: var(--color-transparent) !important;
   box-shadow: none !important;
 }
 html[data-theme='light'] .about-stat-number {
@@ -184,26 +184,26 @@ html[data-theme='light'] .about-stat-number {
   -webkit-text-fill-color: var(--color-neutral-171717) !important;
 }
 html[data-theme='light'] .about-stat-number span {
-  color: var(--color-brand-blue-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-blue-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 html[data-theme='light'] .about-stats-section {
-  background: transparent !important;
+  background: var(--color-transparent) !important;
 }
 html[data-theme='light'] .about-page .hero-actions > a.text-link,
 html[data-theme='light'] body:has(.about-page) .hero-actions > a.text-link {
   color: var(--color-neutral-171717) !important;
   -webkit-text-fill-color: var(--color-neutral-171717) !important;
-  border-bottom-color: var(--color-brand-blue-fixed) !important;
+  border-bottom-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 html[data-theme='light'] body:has(.about-page) .hero-actions > a.text-link span {
-  color: var(--color-brand-blue-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-blue-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 html[data-theme='light'] .about-page-copy h1 em,
 html[data-theme='light'] .case-study-process-heading h2 em {
-  color: var(--color-brand-blue-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-blue-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 html[data-theme='light'] .site-footer {
   color: var(--color-neutral-626262) !important;
@@ -244,7 +244,7 @@ html[data-theme='light'] .signature-img {
 }
 
 /* Final contrast guard: default all ordinary page copy to dark ink in light mode.
-   Brand accents and intentionally white-on-colour actions are restored below. */
+   Brand accents and intentionally var(--color-neutral-ffffff)-on-colour actions are restored below. */
 html[data-theme='light']
   body
   :is(h1, h2, h3, h4, h5, h6, p, li, span, strong, small, label, figcaption, a, button) {
@@ -253,8 +253,8 @@ html[data-theme='light']
 }
 html[data-theme='light'] body .period,
 html[data-theme='light'] body .period * {
-  color: var(--color-brand-red-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-red-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
 }
 html[data-theme='light'] body .eyebrow,
 html[data-theme='light'] body .platform-kicker,
@@ -266,13 +266,13 @@ html[data-theme='light'] body .about-page-copy h1 em,
 html[data-theme='light'] body .platform-title em,
 html[data-theme='light'] body .phase-heading em,
 html[data-theme='light'] body .case-study-process-heading h2 em {
-  color: var(--color-brand-blue-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-blue-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 html[data-theme='light'] body .hero-actions > a.text-link > span,
 html[data-theme='light'] body .about-page .hero-actions > a.text-link > span {
-  color: var(--color-brand-blue-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-blue-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 html[data-theme='light'] body a.button,
 html[data-theme='light'] body button.button,
@@ -297,8 +297,8 @@ html[data-theme='light'] body .theme-toggle {
 /* Requested light-mode refinements: emphasis, contact link, work filters and forms. */
 html[data-theme='light'] body .hero-tagline b,
 html[data-theme='light'] body .hero-tagline strong {
-  color: var(--color-brand-red-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-red-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
 }
 html[data-theme='light'] body .hero-actions > a.text-link,
 html[data-theme='light'] body .hero-actions > a.text-link:hover,
@@ -310,8 +310,8 @@ html[data-theme='light'] body a.text-link[href*='/contact'] {
 html[data-theme='light'] body .hero-actions > a.text-link > span,
 html[data-theme='light'] body .hero-actions > a.text-link:hover > span,
 html[data-theme='light'] body .hero-actions > a.text-link:focus-visible > span {
-  color: var(--color-brand-blue-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-blue-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 
 /* Work category filters: dark labels, visible outlines and a clear selected state. */
@@ -332,13 +332,13 @@ html[data-theme='light'] body .content-filters button:hover,
 html[data-theme='light'] body .content-filters button.active {
   color: var(--color-neutral-171717) !important;
   -webkit-text-fill-color: var(--color-neutral-171717) !important;
-  background: var(--color-brand-red-fce8ec) !important;
-  border-color: var(--color-brand-red-fixed) !important;
-  box-shadow: inset 0 -2px 0 var(--color-brand-red-fixed);
+  background: var(--color-brand-var(--color-legacy-red)-fce8ec) !important;
+  border-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  box-shadow: inset 0 -2px 0 var(--color-brand-var(--color-legacy-red)-fixed);
 }
 html[data-theme='light'] body .filter-button span {
-  color: var(--color-brand-blue-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-blue-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 
 /* Enquiry and feedback form labels, controls and select choices. */
@@ -378,12 +378,12 @@ html[data-theme='light'] body .platform-form textarea::placeholder {
 html[data-theme='light'] body .platform-form input:focus,
 html[data-theme='light'] body .platform-form textarea:focus,
 html[data-theme='light'] body .platform-form select:focus {
-  outline: 2px solid var(--color-brand-blue-fixed) !important;
+  outline: 2px solid var(--color-brand-var(--color-legacy-blue)-fixed) !important;
   outline-offset: 2px;
-  border-color: var(--color-brand-blue-fixed) !important;
+  border-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 
-/* Light-mode navigation contrast: black contact text and a black Search outline. */
+/* Light-mode navigation contrast: var(--color-neutral-000000) contact text and a var(--color-neutral-000000) Search outline. */
 html[data-theme='light'] body .site-header .main-nav .nav-cta,
 html[data-theme='light'] body .site-header .main-nav .nav-cta span,
 html[data-theme='light'] body .site-header .main-nav a[href^='mailto:inoblechibueze@gmail.com'] {
@@ -397,7 +397,7 @@ html[data-theme='light'] body .site-header .main-nav .site-search-trigger:focus-
   -webkit-text-fill-color: var(--color-neutral-171717) !important;
   border: 1px solid var(--color-neutral-171717) !important;
   outline-color: var(--color-neutral-171717) !important;
-  background: transparent !important;
+  background: var(--color-transparent) !important;
   box-shadow: none !important;
 }
 
@@ -408,15 +408,15 @@ html[data-theme='light'] body .cat-card .cat-top .cat-now * {
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
 }
 html[data-theme='light'] body .hero-roles .role-word {
-  color: var(--color-brand-blue-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-blue-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
-html[data-theme='light'] body .hero-roles .role-word.is-red {
-  color: var(--color-brand-red-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-red-fixed) !important;
+html[data-theme='light'] body .hero-roles .role-word.is-var(--color-legacy-red) {
+  color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
 }
 
-/* Search modal close control: keep the × black in every state. */
+/* Search modal close control: keep the × var(--color-neutral-000000) in every state. */
 html body .platform-search-dialog .platform-search-head button,
 html body .platform-search-dialog .platform-search-head button:hover,
 html body .platform-search-dialog .platform-search-head button:focus,
@@ -431,14 +431,14 @@ html[data-theme='light'] body .platform-search-dialog .platform-search-head butt
   border-color: var(--color-neutral-cccccc) !important;
 }
 
-/* Category detail screen: white canvas with readable dark content. */
+/* Category detail screen: var(--color-neutral-ffffff) canvas with readable dark content. */
 html body dialog.category-view,
 html body .category-view {
   background: var(--color-neutral-ffffff) !important;
   color: var(--color-neutral-171717) !important;
 }
 html body .category-view .cv-header {
-  background: var(--color-overlay-white-960) !important;
+  background: var(--color-overlay-var(--color-neutral-ffffff)-960) !important;
   color: var(--color-neutral-171717) !important;
   border-bottom-color: var(--color-neutral-dedede) !important;
 }
@@ -474,7 +474,7 @@ html body .category-view .cv-grid {
 /* Project item viewer: preserve strong dark-surface contrast in both themes. */
 html body dialog.category-view .lightbox,
 html body dialog.category-view .lightbox[hidden] {
-  background: var(--color-overlay-black-970) !important;
+  background: var(--color-overlay-var(--color-neutral-000000)-970) !important;
   color: var(--color-neutral-ffffff) !important;
 }
 html body dialog.category-view .lightbox .lb-text,
@@ -495,17 +495,17 @@ html body dialog.category-view .lightbox .lb-nav button:focus,
 html body dialog.category-view .lightbox .lb-nav button:focus-visible {
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
-  border-color: var(--color-brand-blue-fixed) !important;
+  border-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 
-/* Item viewer close control: white × on the dark viewer, including interaction states. */
+/* Item viewer close control: var(--color-neutral-ffffff) × on the dark viewer, including interaction states. */
 html body dialog.category-view .lightbox .lb-close,
 html body dialog.category-view .lightbox .lb-close:hover,
 html body dialog.category-view .lightbox .lb-close:focus,
 html body dialog.category-view .lightbox .lb-close:focus-visible {
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
-  background: transparent !important;
-  border-color: transparent !important;
+  background: var(--color-transparent) !important;
+  border-color: var(--color-transparent) !important;
   outline-color: var(--color-neutral-ffffff) !important;
 }
