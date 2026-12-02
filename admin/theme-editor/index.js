@@ -1,0 +1,190 @@
+import { createDefaultThemes, TOKEN_GROUPS, TOKEN_LABELS } from './token-defaults.js';
+import { TokenStore } from './token-store.js';
+import { PreviewBridge, previewPages } from './preview-bridge.js';
+import { renderInspector } from './inspector.js';
+import { loadThemeRows, saveThemeDraft, publishTheme } from './supabase-service.js';
+
+const root = document.querySelector('#tab-themes');
+if (!root) throw new Error('Site Contents editor markup is missing.');
+
+const $ = (selector) => root.querySelector(selector);
+const defaults = createDefaultThemes();
+const frame = $('#theme-preview-frame');
+const status = $('#theme-editor-status');
+const tokenList = $('#theme-token-groups');
+const inspector = $('#theme-editor-inspector');
+let selected = null;
+let saveTimer;
+let store;
+
+function setStatus(message, isError = false) {
+  status.textContent = message;
+  status.classList.toggle('error', isError);
+}
+
+function contrastRatio(first, second) {
+  const luminance = (hex) => {
+    const values = hex.replace('#', '').match(/.{2}/g).map((part) => parseInt(part, 16) / 255)
+      .map((value) => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
+    return .2126 * values[0] + .7152 * values[1] + .0722 * values[2];
+  };
+  const a = luminance(first), b = luminance(second);
+  return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+}
+
+function updateContrast(tokens) {
+  const warning = $('#theme-contrast-warning');
+  const ratio = contrastRatio(tokens['text-primary'] || '#ffffff', tokens['page-bg'] || '#000000');
+  warning.textContent = ratio < 4.5 ? `WCAG AA warning: primary text contrast is ${ratio.toFixed(2)}:1 (4.5:1 required).` : `Primary text contrast passes WCAG AA (${ratio.toFixed(2)}:1).`;
+  warning.classList.toggle('theme-editor-warning', ratio < 4.5);
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  setStatus('Draft changes pending…');
+  saveTimer = setTimeout(async () => {
+    try {
+      await saveThemeDraft(store.mode, store.current);
+      setStatus('Draft saved automatically.');
+    } catch (error) {
+      setStatus(`Draft could not be saved: ${error.message}`, true);
+    }
+  }, 650);
+}
+
+function refresh(tokens, mode) {
+  frame.dataset.mode = mode;
+  bridge.apply(tokens, mode);
+  renderTokens();
+  updateContrast(tokens);
+  scheduleSave();
+}
+
+const bridge = new PreviewBridge(frame, (selection) => {
+  selected = selection;
+  renderSelected();
+});
+
+function renderTokens() {
+  tokenList.replaceChildren();
+  TOKEN_GROUPS.forEach((group) => {
+    const section = document.createElement('section');
+    section.className = 'theme-token-group';
+    const title = document.createElement('h3');
+    title.textContent = group.label;
+    section.append(title);
+    group.tokens.forEach((key) => {
+      const row = document.createElement('label');
+      row.className = 'theme-token-control';
+      const name = document.createElement('span');
+      name.textContent = TOKEN_LABELS[key];
+      const picker = document.createElement('input');
+      picker.type = 'color';
+      picker.value = store.current[key] || '#000000';
+      picker.setAttribute('aria-label', `${TOKEN_LABELS[key]} color`);
+      const hex = document.createElement('input');
+      hex.type = 'text';
+      hex.value = store.current[key] || '';
+      hex.maxLength = 7;
+      hex.setAttribute('aria-label', `${TOKEN_LABELS[key]} hex value`);
+      picker.addEventListener('input', () => { hex.value = picker.value; store.updateToken(key, picker.value); });
+      hex.addEventListener('change', () => {
+        if (/^#[\da-f]{6}$/i.test(hex.value)) { picker.value = hex.value; store.updateToken(key, hex.value); }
+      });
+      const reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'theme-token-reset';
+      reset.textContent = 'Reset';
+      reset.addEventListener('click', () => store.resetToken(key, defaults[store.mode][key]));
+      row.append(name, picker, hex, reset);
+      section.append(row);
+    });
+    tokenList.append(section);
+  });
+}
+
+function renderSelected() {
+  if (!selected) {
+    renderInspector(inspector, null, {}, () => {});
+    return;
+  }
+  const colors = store.current.elements?.[selected.key] || {
+    text: selected.text.startsWith('rgb') ? '#ffffff' : selected.text,
+    background: '#000000',
+    border: '#262626',
+    hover: '',
+  };
+  renderInspector(inspector, selected, colors, (property, value) => {
+    store.updateElement(selected.key, property, value);
+  });
+}
+
+store = new TokenStore(defaults, refresh);
+
+async function initialize() {
+  try {
+    const rows = await loadThemeRows();
+    rows.forEach((row) => {
+      if (row.tokens && defaults[row.mode]) {
+        if (row.status === 'draft') defaults[row.mode] = row.tokens;
+        else defaults[row.mode] = { ...defaults[row.mode], ...row.tokens };
+      }
+    });
+  } catch (error) {
+    setStatus(`Could not load saved themes: ${error.message}. Defaults remain available.`, true);
+  }
+  store = new TokenStore(defaults, refresh);
+  renderTokens();
+  bridge.navigate('home');
+  bridge.apply(store.current, store.mode);
+  updateContrast(store.current);
+  $('#theme-mode').addEventListener('change', (event) => {
+    store.setMode(event.target.value);
+    renderSelected();
+  });
+  $('#theme-page').addEventListener('change', (event) => bridge.navigate(event.target.value));
+  $('#theme-device').addEventListener('change', (event) => {
+    const widths = { desktop: '100%', tablet: '768px', mobile: '390px' };
+    $('.theme-editor-frame-wrap').style.width = widths[event.target.value];
+  });
+  $('#theme-zoom').addEventListener('input', (event) => {
+    $('.theme-editor-frame-wrap').style.transform = `scale(${Number(event.target.value) / 100})`;
+  });
+  $('#theme-undo').addEventListener('click', () => { store.undo(); renderSelected(); });
+  $('#theme-redo').addEventListener('click', () => { store.redo(); renderSelected(); });
+  $('#duplicate-light-dark').addEventListener('click', () => store.duplicate('light', 'dark'));
+  $('#duplicate-dark-light').addEventListener('click', () => store.duplicate('dark', 'light'));
+  $('#theme-reset').addEventListener('click', () => {
+    if (window.confirm(`Reset the ${store.mode} theme to its original defaults?`)) store.resetMode(createDefaultThemes()[store.mode]);
+  });
+  $('#theme-publish').addEventListener('click', async () => {
+    const button = $('#theme-publish');
+    button.disabled = true;
+    try {
+      clearTimeout(saveTimer);
+      await saveThemeDraft(store.mode, store.current);
+      await publishTheme(store.mode, store.current);
+      setStatus(`${store.mode[0].toUpperCase() + store.mode.slice(1)} theme published. New page loads will use these colors.`);
+    } catch (error) {
+      setStatus(`Publish failed: ${error.message}`, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+  $('#theme-preview-reload').addEventListener('click', () => bridge.navigate($('#theme-page').value));
+  renderInspector(inspector, null, {}, () => {});
+}
+
+window.addEventListener('admin-auth-ready', (event) => {
+  if (event.detail?.signedIn && !root.dataset.initialized) {
+    root.dataset.initialized = 'true';
+    initialize();
+  }
+});
+if (!document.querySelector('#login-panel')?.hidden) {
+  window.addEventListener('admin-auth-ready', (event) => {
+    if (!event.detail?.signedIn) root.dataset.initialized = '';
+  });
+} else {
+  initialize();
+}

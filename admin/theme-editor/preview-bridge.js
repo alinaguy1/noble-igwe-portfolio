@@ -1,0 +1,150 @@
+const PAGE_URLS = {
+  home: '/index.html',
+  work: '/index.html#work',
+  experience: '/index.html#experience',
+  contact: '/index.html#contact',
+  about: '/about.html',
+  library: '/resources.html',
+};
+
+const KEY_STYLE_ID = 'noble-theme-preview-styles';
+
+function elementName(element) {
+  const label = element.getAttribute('aria-label') || element.getAttribute('id') ||
+    element.getAttribute('data-theme-key') || element.classList?.[0] || element.tagName.toLowerCase();
+  return String(label).replace(/[-_]/g, ' ').slice(0, 52);
+}
+
+function assignThemeKeys(document) {
+  let index = 0;
+  document.querySelectorAll('body *').forEach((element) => {
+    if (['SCRIPT', 'STYLE', 'LINK', 'META'].includes(element.tagName)) return;
+    if (!element.dataset.themeKey) {
+      const id = element.id ? element.id.toLowerCase().replace(/[^a-z0-9]+/g, '-') : '';
+      element.dataset.themeKey = id ? `id-${id}` : `auto-${String(++index).padStart(4, '0')}`;
+    }
+  });
+}
+
+function colorWithOpacity(color, opacity = 100) {
+  if (opacity >= 100) return color;
+  const match = /^#([\da-f]{6})$/i.exec(color || '');
+  if (!match) return color;
+  const value = Number.parseInt(match[1], 16);
+  return `rgba(${value >> 16}, ${(value >> 8) & 255}, ${value & 255}, ${opacity / 100})`;
+}
+
+export class PreviewBridge {
+  constructor(iframe, onSelect) {
+    this.iframe = iframe;
+    this.onSelect = onSelect;
+    this.selected = null;
+    this.hovered = null;
+    this.mode = 'dark';
+    this.tokens = {};
+    this.page = 'home';
+    iframe.addEventListener('load', () => this.connect());
+  }
+
+  navigate(page) {
+    this.page = page;
+    this.iframe.src = PAGE_URLS[page] || PAGE_URLS.home;
+  }
+
+  connect() {
+    const document = this.iframe.contentDocument;
+    if (!document) return;
+    assignThemeKeys(document);
+    document.documentElement.dataset.theme = this.mode;
+    this.injectEditorStyles(document);
+    this.apply(this.tokens, this.mode);
+    document.addEventListener('pointerover', (event) => {
+      const target = event.target.closest('[data-theme-key]');
+      if (!target || target === this.selected) return;
+      this.hovered = target;
+      target.classList.add('theme-editor-hover');
+      this.showOutline(target, 'hover');
+    });
+    document.addEventListener('pointerout', (event) => {
+      const target = event.target.closest('[data-theme-key]');
+      if (!target || target === this.selected) return;
+      target.classList.remove('theme-editor-hover');
+      this.hideOutline();
+    });
+    document.addEventListener('click', (event) => {
+      const target = event.target.closest('[data-theme-key]');
+      if (!target) return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.select(target);
+    }, true);
+  }
+
+  injectEditorStyles(document) {
+    if (document.getElementById(KEY_STYLE_ID)) return;
+    const style = document.createElement('style');
+    style.id = KEY_STYLE_ID;
+    style.textContent = `
+      [data-theme-key] { cursor: crosshair !important; }
+      .theme-editor-hover { outline: 1px solid #0097dc !important; outline-offset: 2px !important; }
+      .theme-editor-selected { outline: 2px solid #dd052c !important; outline-offset: 2px !important; }
+    `;
+    document.head.append(style);
+  }
+
+  showOutline(element, state) {
+    element.dataset.themeEditorState = state;
+  }
+
+  hideOutline() {
+    this.hovered?.removeAttribute('data-theme-editor-state');
+    this.hovered = null;
+  }
+
+  select(element) {
+    this.selected?.classList.remove('theme-editor-selected');
+    this.selected = element;
+    element.classList.add('theme-editor-selected');
+    this.onSelect({
+      key: element.dataset.themeKey,
+      name: elementName(element),
+      text: getComputedStyle(element).color,
+      background: getComputedStyle(element).backgroundColor,
+      border: getComputedStyle(element).borderColor,
+    });
+  }
+
+  apply(tokens, mode) {
+    this.tokens = tokens || {};
+    this.mode = mode || 'dark';
+    const document = this.iframe.contentDocument;
+    if (!document?.documentElement) return;
+    const root = document.documentElement;
+    root.dataset.theme = this.mode;
+    Object.entries(this.tokens).forEach(([key, value]) => {
+      if (key === 'elements' || !value) return;
+      root.style.setProperty(`--theme-${key}`, value);
+    });
+    this.applyElementStyles(document);
+  }
+
+  applyElementStyles(document) {
+    let style = document.getElementById('theme-editor-element-overrides');
+    if (!style) {
+      style = document.createElement('style');
+      style.id = 'theme-editor-element-overrides';
+      document.head.append(style);
+    }
+    const rules = [];
+    Object.entries(this.tokens.elements || {}).forEach(([key, colors]) => {
+      const selector = `[data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
+      if (colors.text) rules.push(`${selector}{color:${colors.text} !important;-webkit-text-fill-color:${colors.text} !important;}`);
+      if (colors.background) rules.push(`${selector}{background-color:${colors.background} !important;}`);
+      if (colors.border) rules.push(`${selector}{border-color:${colors.border} !important;}`);
+      if (colors.hover) rules.push(`${selector}:hover{color:${colors.hover} !important;border-color:${colors.hover} !important;}`);
+    });
+    style.textContent = rules.join('\n');
+  }
+}
+
+export const previewPages = Object.keys(PAGE_URLS);
