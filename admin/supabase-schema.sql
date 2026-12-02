@@ -98,7 +98,21 @@ create policy "Admin can manage categories" on public.categories for all using (
 
 drop policy if exists "Public can view site settings" on public.site_settings;
 drop policy if exists "Admin can manage site settings" on public.site_settings;
-create policy "Public can view site settings" on public.site_settings for select using (true);
+create policy "Public can view site settings" on public.site_settings
+  for select to anon, authenticated
+  using (
+    key in (
+      'site_name','page_title','page_description','availability',
+      'hero_label','hero_greeting','hero_roles','hero_tagline','hero_intro','hero_intro_label',
+      'about_heading','about_text_1','about_text_2','about_page_heading','about_page_text',
+      'contact_heading','contact_text','email',
+      'linkedin_url','instagram_url','facebook_url','pinterest_url','x_url','whatsapp_url',
+      'photo_url','logo_url','signature_url','signature_style','cv_url',
+      'current_focus','currently_learning','homepage_show_featured_work','nav_order'
+    )
+    or left(key, 5) in ('page_','nav__','nav_','palette')
+    or left(key, 8) = 'library_'
+  );
 create policy "Admin can manage site settings" on public.site_settings for all using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Public can view experience" on public.experience;
