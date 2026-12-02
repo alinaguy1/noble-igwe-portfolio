@@ -6,8 +6,8 @@ const cacheKey = 'nobleigwe-published-themes';
 try {
   const saved = localStorage.getItem(preferenceKey);
   const mode = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  if (mode === 'light') root.dataset.theme = 'light';
-  else root.removeAttribute('data-theme');
+  root.dataset.theme = mode === 'light' ? 'light' : 'dark';
+  root.style.colorScheme = mode;
   const themes = new URLSearchParams(window.location.search).has('theme-editor-preview')
     ? {}
     : JSON.parse(localStorage.getItem(cacheKey) || '{}');
@@ -51,6 +51,7 @@ try {
     }
   }
 } catch {
-  if (window.matchMedia('(prefers-color-scheme: light)').matches) root.dataset.theme = 'light';
-  else root.removeAttribute('data-theme');
+  const fallbackMode = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  root.dataset.theme = fallbackMode;
+  root.style.colorScheme = fallbackMode;
 }
