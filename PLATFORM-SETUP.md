@@ -23,19 +23,20 @@ This package keeps the existing static HTML/CSS/vanilla-JavaScript site, Supabas
 1. Keep a copy of the current live website and database before deployment. The ZIP does not contain live database records.
 2. In Supabase SQL Editor, run the existing setup scripts if not already applied: `admin/supabase-schema.sql`, then `admin/portfolio-upgrades.sql`.
 3. Run `admin/full-platform.sql`. It is additive and re-runnable. It adds `content_items`, `public_feedback`, `project_inquiries`, `analytics_events`, `admin_settings`, `portfolio_projects.gallery_urls`, inquiry RPC, and the `site-downloads` storage bucket with policies. It does not drop existing tables or records.
-4. Confirm your existing `public.is_admin()` function points to the correct Auth user UUID. Do not change it unless you have verified the actual admin UUID.
-5. Confirm the existing `portfolio-images` bucket is available for project and cover imagery. The migration creates a separate public-read `site-downloads` bucket (20 MB limit) for PDFs, ZIPs and office documents; writes remain admin-only.
-6. From the project root, deploy the two Edge Functions:
+4. After all existing schema and optional appearance/library migrations have been applied, run `admin/security-hardening.sql` last. It removes older permissive public-read policies on `site_settings`, limits visitor reads to approved public settings, and ensures hidden skills/tools/platform entries are visible only to the administrator. It does not delete content or change the existing admin account.
+5. Confirm your existing `public.is_admin()` function points to the correct Auth user UUID. Do not change it unless you have verified the actual admin UUID.
+6. Confirm the existing `portfolio-images` bucket is available for project and cover imagery. The migration creates a separate public-read `site-downloads` bucket (20 MB limit) for PDFs, ZIPs and office documents; writes remain admin-only.
+7. From the project root, deploy the two Edge Functions:
    - `supabase functions deploy notify-inquiry`
    - `supabase functions deploy sitemap`
      The included `supabase/config.toml` disables JWT verification for these public endpoints; the notification function still verifies the inquiry UUID against the database and sends only to the private configured recipient.
-7. Configure function secrets in Supabase:
+8. Configure function secrets in Supabase:
    - `RESEND_API_KEY` — required for email alerts.
    - `RESEND_FROM_EMAIL` — optional verified sender, e.g. `Noble Igwe Website <notifications@yourdomain.com>`.
    - `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_URL` are supplied by the Supabase Edge Functions environment in standard projects; if unavailable, configure them as secrets. Never put the service role key in browser code.
    - `INQUIRY_NOTIFICATION_EMAIL` is an optional fallback. Prefer setting the recipient privately from Admin → Site content → Private project inquiry notification email. This value is stored in the admin-only `admin_settings` table, not public `site_settings`.
-8. Deploy the entire folder to the existing Vercel project. The updated `vercel.json` routes `/journal`, `/resources`, `/collections`, `/services` and their detail URLs to shared static templates, and `/sitemap.xml` to the Supabase sitemap function.
-9. Test `/admin.html`, sign in, and use the new Overview, Content library, Inquiries, Feedback and Analytics tabs.
+9. Deploy the entire folder to the existing Vercel project. The updated `vercel.json` routes `/journal`, `/resources`, `/collections`, `/services` and their detail URLs to shared static templates, and `/sitemap.xml` to the Supabase sitemap function.
+10. Test `/admin.html`, sign in, and use the new Overview, Content library, Inquiries, Feedback and Analytics tabs.
 
 ## Admin content types
 
@@ -55,7 +56,8 @@ Analytics are first-party and event-based. “Unique sessions” are distinct br
 
 - Public visitors can insert inquiries and pending feedback, but cannot read inquiry records or change moderation status.
 - Public visitors can read approved feedback only.
-- Public visitors can read published content only.
+- Public visitors can read published content and explicitly visible platform records only.
+- Public visitors can read only the approved public `site_settings` keys after `admin/security-hardening.sql` is applied; private admin settings remain restricted.
 - Admin-only writes use the existing `public.is_admin()` function.
 - The notification recipient is stored in `admin_settings`, which has no public read policy.
 - Browser code uses only the Supabase publishable/anon key. Never expose a service-role key.
