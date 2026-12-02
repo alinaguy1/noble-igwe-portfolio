@@ -357,3 +357,16 @@ html body dialog.category-view .lightbox .lb-nav button:focus-visible{
   -webkit-text-fill-color:#fff!important;
   border-color:#0097dc!important;
 }
+
+
+/* Item viewer close control: white × on the dark viewer, including interaction states. */
+html body dialog.category-view .lightbox .lb-close,
+html body dialog.category-view .lightbox .lb-close:hover,
+html body dialog.category-view .lightbox .lb-close:focus,
+html body dialog.category-view .lightbox .lb-close:focus-visible{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:transparent!important;
+  border-color:transparent!important;
+  outline-color:#fff!important;
+}
