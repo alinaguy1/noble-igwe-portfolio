@@ -116,6 +116,12 @@ function setupCard(card, items) {
     img.src = item.image_url;
     img.alt = `${item.title} — ${cat.name.toLowerCase()}`;
     img.decoding = 'async';
+    const appearance = item.design_settings || {};
+    img.style.objectFit = appearance.imageFit || cat.fit || 'cover';
+    img.style.objectPosition = appearance.imagePosition || 'center';
+    img.style.backgroundColor = appearance.imageBackground || 'transparent';
+    if (Number(appearance.imageScale) && Number(appearance.imageScale) !== 100)
+      img.style.transform = `scale(${Math.min(120, Math.max(80, Number(appearance.imageScale))) / 100})`;
     if (i > 0) img.loading = 'lazy';
     slide.append(img);
     stack.append(slide);
@@ -156,6 +162,18 @@ function makeTile(item, indexInCategory) {
   img.alt = item.title;
   img.loading = 'lazy';
   img.decoding = 'async';
+  const appearance = item.design_settings || {};
+  img.style.objectFit = appearance.imageFit || (meta(current)?.fit === 'contain' ? 'contain' : 'cover');
+  img.style.objectPosition = appearance.imagePosition || 'center';
+  img.style.backgroundColor = appearance.imageBackground || 'transparent';
+  if (Number(appearance.imageScale) && Number(appearance.imageScale) !== 100)
+    img.style.transform = `scale(${Math.min(120, Math.max(80, Number(appearance.imageScale))) / 100})`;
+  if (appearance.imageAspectRatio && appearance.imageAspectRatio !== 'auto') {
+    tile.style.aspectRatio = appearance.imageAspectRatio;
+    img.style.width = '100%';
+    img.style.height = '100%';
+  }
+  if (appearance.imageBackground) tile.style.backgroundColor = appearance.imageBackground;
   tile.append(img, el('span', 'cv-cap', item.title.toUpperCase()));
   tile.addEventListener('click', () => {
     if (item.display_mode === 'folder') openProjectFolder(indexInCategory);
@@ -185,6 +203,12 @@ function openCategory(slug) {
   document.querySelector('#cv-blurb').textContent = cat.blurb || '';
   document.querySelector('#cv-count').textContent = countLabel(items.length);
   grid.className = `cv-grid section-wrap is-${cat.fit}`;
+  const categoryAppearance = cat.design_settings || {};
+  grid.style.gap = `${Math.min(36, Math.max(8, Number(categoryAppearance.tileGap) || 18))}px`;
+  if (categoryAppearance.tileBackground) grid.style.setProperty('--category-tile-background', categoryAppearance.tileBackground);
+  if (categoryAppearance.tileAspectRatio && categoryAppearance.tileAspectRatio !== 'auto')
+    grid.style.setProperty('--category-tile-ratio', categoryAppearance.tileAspectRatio);
+  else grid.style.removeProperty('--category-tile-ratio');
   grid.replaceChildren();
   rendered = 0;
   emptyMsg.hidden = items.length > 0;
@@ -422,6 +446,11 @@ function showLightbox() {
   const img = document.querySelector('#lb-image');
   img.src = item.image_url;
   img.alt = item.title;
+  const appearance = item.design_settings || {};
+  img.style.objectFit = appearance.imageFit || (meta(current).fit === 'contain' ? 'contain' : 'cover');
+  img.style.objectPosition = appearance.imagePosition || 'center';
+  img.style.backgroundColor = appearance.imageBackground || 'transparent';
+  img.style.transform = `scale(${Math.min(120, Math.max(80, Number(appearance.imageScale) || 100)) / 100})`;
   document.querySelector('#lb-title').textContent = item.title;
   document.querySelector('#lb-meta').textContent = [meta(current).name, item.client, item.year]
     .filter(Boolean)
@@ -514,12 +543,12 @@ if (supabase) {
     const [cats, projects] = await Promise.all([
       supabase
         .from('categories')
-        .select('slug,name,blurb,fit,sort_order')
+        .select('slug,name,blurb,fit,sort_order,design_settings')
         .order('sort_order', { ascending: true }),
       supabase
         .from('portfolio_projects')
         .select(
-          'id,title,category,year,client,description,image_url,featured,role,tools,project_url,display_mode,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome',
+          'id,title,category,year,client,description,image_url,featured,role,tools,project_url,display_mode,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome,design_settings',
         )
         .eq('published', true)
         .order('sort_order', { ascending: true })
