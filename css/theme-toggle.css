@@ -9,7 +9,7 @@
   padding: 0;
   border: 1px solid var(--color-neutral-555555);
   border-radius: 2px;
-  background: transparent;
+  background: var(--color-transparent);
   color: var(--color-neutral-ffffff);
   font: 18px/1 var(--mono, monospace);
   cursor: pointer;
@@ -176,7 +176,7 @@ html[data-theme='light'] .platform-search-dialog {
   border-color: var(--color-neutral-dededb) !important;
 }
 html[data-theme='light'] .about-stat {
-  background: transparent !important;
+  background: var(--color-transparent) !important;
   box-shadow: none !important;
 }
 html[data-theme='light'] .about-stat-number {
@@ -188,7 +188,7 @@ html[data-theme='light'] .about-stat-number span {
   -webkit-text-fill-color: var(--color-brand-blue-fixed) !important;
 }
 html[data-theme='light'] .about-stats-section {
-  background: transparent !important;
+  background: var(--color-transparent) !important;
 }
 html[data-theme='light'] .about-page .hero-actions > a.text-link,
 html[data-theme='light'] body:has(.about-page) .hero-actions > a.text-link {
@@ -383,7 +383,7 @@ html[data-theme='light'] body .platform-form select:focus {
   border-color: var(--color-brand-blue-fixed) !important;
 }
 
-/* Light-mode navigation contrast: black contact text and a black Search outline. */
+/* Light-mode navigation contrast: var(--color-basic-black) contact text and a var(--color-basic-black) Search outline. */
 html[data-theme='light'] body .site-header .main-nav .nav-cta,
 html[data-theme='light'] body .site-header .main-nav .nav-cta span,
 html[data-theme='light'] body .site-header .main-nav a[href^='mailto:inoblechibueze@gmail.com'] {
@@ -397,7 +397,7 @@ html[data-theme='light'] body .site-header .main-nav .site-search-trigger:focus-
   -webkit-text-fill-color: var(--color-neutral-171717) !important;
   border: 1px solid var(--color-neutral-171717) !important;
   outline-color: var(--color-neutral-171717) !important;
-  background: transparent !important;
+  background: var(--color-transparent) !important;
   box-shadow: none !important;
 }
 
@@ -416,7 +416,7 @@ html[data-theme='light'] body .hero-roles .role-word.is-red {
   -webkit-text-fill-color: var(--color-brand-red-fixed) !important;
 }
 
-/* Search modal close control: keep the × black in every state. */
+/* Search modal close control: keep the × var(--color-basic-black) in every state. */
 html body .platform-search-dialog .platform-search-head button,
 html body .platform-search-dialog .platform-search-head button:hover,
 html body .platform-search-dialog .platform-search-head button:focus,
@@ -431,7 +431,7 @@ html[data-theme='light'] body .platform-search-dialog .platform-search-head butt
   border-color: var(--color-neutral-cccccc) !important;
 }
 
-/* Category detail screen: white canvas with readable dark content. */
+/* Category detail screen: var(--color-basic-white) canvas with readable dark content. */
 html body dialog.category-view,
 html body .category-view {
   background: var(--color-neutral-ffffff) !important;
@@ -498,14 +498,14 @@ html body dialog.category-view .lightbox .lb-nav button:focus-visible {
   border-color: var(--color-brand-blue-fixed) !important;
 }
 
-/* Item viewer close control: white × on the dark viewer, including interaction states. */
+/* Item viewer close control: var(--color-basic-white) × on the dark viewer, including interaction states. */
 html body dialog.category-view .lightbox .lb-close,
 html body dialog.category-view .lightbox .lb-close:hover,
 html body dialog.category-view .lightbox .lb-close:focus,
 html body dialog.category-view .lightbox .lb-close:focus-visible {
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
-  background: transparent !important;
-  border-color: transparent !important;
+  background: var(--color-transparent) !important;
+  border-color: var(--color-transparent) !important;
   outline-color: var(--color-neutral-ffffff) !important;
 }
