@@ -166,6 +166,9 @@ html {
   scroll-padding-top: 90px;
   background: var(--color-canvas);
 }
+em {
+  font-style: normal;
+}
 body {
   margin: 0;
   background: var(--color-canvas);
