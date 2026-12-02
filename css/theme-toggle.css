@@ -262,3 +262,13 @@ html[data-theme="light"] body .site-header .main-nav .site-search-trigger:focus-
   background:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* Preserve the work-card filename and role colours in light mode too. */
+html[data-theme="light"] body .cat-card .cat-top .cat-now,
+html[data-theme="light"] body .cat-card .cat-top .cat-now *{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html[data-theme="light"] body .hero-roles .role-word{color:#0097dc!important;-webkit-text-fill-color:#0097dc!important;}
+html[data-theme="light"] body .hero-roles .role-word.is-red{color:#dd052c!important;-webkit-text-fill-color:#dd052c!important;}
