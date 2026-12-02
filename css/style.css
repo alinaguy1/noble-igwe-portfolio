@@ -1740,7 +1740,9 @@ html.no-scroll {
 }
 .is-contain .cv-item {
   aspect-ratio: 1;
-  background: var(--color-neutral-f4f4f4);
+  /* Use the active theme surface; never force a white tile in dark mode. */
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
 }
 .is-contain .cv-item img {
   width: 100%;
@@ -3999,4 +4001,30 @@ html.is-ready .site-preloader {
   .work-category-preview {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+
+/* Category detail view follows the active site theme, including dark mode. */
+html:not([data-theme='light']) .category-view {
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
+}
+html:not([data-theme='light']) .category-view .cv-header {
+  background: var(--color-overlay);
+  border-bottom-color: var(--color-border);
+}
+html:not([data-theme='light']) .category-view .cv-intro h2,
+html:not([data-theme='light']) .category-view .cv-back,
+html:not([data-theme='light']) .category-view .cv-item {
+  color: var(--color-text-primary);
+}
+html:not([data-theme='light']) .category-view .cv-grid .cv-item {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border);
+}
+html:not([data-theme='light']) .category-view .cv-grid .cv-item img {
+  background-color: var(--color-surface-raised);
+}
+html:not([data-theme='light']) .category-view::backdrop {
+  background: var(--color-overlay);
 }
