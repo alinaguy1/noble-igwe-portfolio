@@ -7,7 +7,9 @@ try {
   const saved = localStorage.getItem(preferenceKey);
   const mode = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   root.dataset.theme = mode;
-  const themes = JSON.parse(localStorage.getItem(cacheKey) || '{}');
+  const themes = new URLSearchParams(window.location.search).has('theme-editor-preview')
+    ? {}
+    : JSON.parse(localStorage.getItem(cacheKey) || '{}');
   const tokens = themes[mode];
   if (tokens && typeof tokens === 'object') {
     Object.entries(tokens).forEach(([key, value]) => {

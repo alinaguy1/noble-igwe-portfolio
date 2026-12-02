@@ -2,6 +2,7 @@ export const THEME_MODES = ['dark', 'light'];
 
 export const TOKEN_GROUPS = [
   { label: 'Page', tokens: ['page-bg', 'surface', 'surface-raised', 'text-primary', 'text-muted', 'border'] },
+  { label: 'Brand', tokens: ['brand-blue', 'brand-red'] },
   { label: 'Navigation', tokens: ['nav-bg', 'nav-text', 'nav-hover'] },
   { label: 'Hero', tokens: ['hero-bg', 'hero-title', 'hero-copy'] },
   { label: 'Work', tokens: ['work-bg', 'work-card'] },
@@ -20,6 +21,7 @@ export const TOKEN_GROUPS = [
 
 export const TOKEN_LABELS = {
   'page-bg': 'Page background', surface: 'Surface', 'surface-raised': 'Raised surface',
+  'brand-blue': 'Brand blue', 'brand-red': 'Brand red',
   'text-primary': 'Primary text', 'text-muted': 'Muted text', border: 'Border',
   'nav-bg': 'Navigation background', 'nav-text': 'Navigation text', 'nav-hover': 'Navigation hover',
   'hero-bg': 'Hero background', 'hero-title': 'Hero title', 'hero-copy': 'Hero copy',
@@ -39,6 +41,7 @@ export const TOKEN_LABELS = {
 
 const palette = {
   dark: {
+    'brand-blue': '#0097dc', 'brand-red': '#dd052c',
     'page-bg': '#000000', surface: '#0b0b0b', 'surface-raised': '#111111',
     'text-primary': '#ffffff', 'text-muted': '#a3a3a3', border: '#262626',
     'nav-bg': '#000000', 'nav-text': '#ffffff', 'nav-hover': '#0097dc',
@@ -57,6 +60,7 @@ const palette = {
     'border-subtle': '#262626', 'border-strong': '#555555',
   },
   light: {
+    'brand-blue': '#0097dc', 'brand-red': '#dd052c',
     'page-bg': '#f7f7f5', surface: '#f0f0ed', 'surface-raised': '#e9e9e6',
     'text-primary': '#171717', 'text-muted': '#626262', border: '#d7d7d2',
     'nav-bg': '#f7f7f5', 'nav-text': '#171717', 'nav-hover': '#0097dc',
