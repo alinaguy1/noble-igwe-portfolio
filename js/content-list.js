@@ -61,23 +61,9 @@ if (isLibrary) {
         footerLink: saved.library_footer_link || 'BACK HOME ↑',
       };
     }
-  } catch (_) {}
+  } catch {}
 }
 document.title = `${pageCopy.title.replace('.', '')} | Noble Igwe`;
-const setMeta = (selector, attr, value) => {
-  let el = document.querySelector(selector);
-  if (!el) {
-    el = document.createElement('meta');
-    el.setAttribute(
-      attr,
-      selector.includes('og:')
-        ? selector.match(/og:[^\]]+/)?.[0]
-        : selector.match(/name="([^"]+)/)?.[1],
-    );
-    document.head.append(el);
-  }
-  el.content = value;
-};
 document.querySelector('#listing-title').textContent = pageCopy.title;
 document.querySelector('#listing-kicker').textContent = pageCopy.kicker;
 document.querySelector('#listing-intro').textContent = pageCopy.intro;
@@ -128,7 +114,7 @@ function ytId(value) {
       return (
         u.searchParams.get('v') || u.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] || ''
       );
-  } catch (_) {}
+  } catch {}
   return '';
 }
 function action(parent, href, label) {
@@ -356,7 +342,7 @@ try {
       let hashId = '';
       try {
         hashId = decodeURIComponent(location.hash.slice(1));
-      } catch (_) {
+      } catch {
         return;
       }
       if (!hashId.startsWith('library-product-') && !hashId.startsWith('library-tutorial-')) return;
