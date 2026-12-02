@@ -37,3 +37,8 @@ Individual project URLs use `/work/<slug>`. Vercel rewrites these clean URLs to 
 ## Complete platform additions
 
 For the consolidated content platform (Journal, Resources, Collections, Services, testimonials, milestones, visitor feedback, project inquiries, analytics, private notification settings, galleries and clean dynamic routes), follow `PLATFORM-SETUP.md` and run `admin/full-platform.sql` after the existing schema and portfolio-upgrades scripts. The consolidated migration includes the selected-project and case-study columns; no additional project migration is needed.
+
+
+## Final security migration
+
+After running the base schema, portfolio upgrades, full platform migration and any optional settings migrations, run `admin/security-hardening.sql` in the Supabase SQL Editor. This is the final RLS cleanup: public visitors can read only approved site settings and visible skills/tools/platform records, while the existing administrator retains access to hidden records. No content rows are deleted.
