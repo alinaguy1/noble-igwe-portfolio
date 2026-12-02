@@ -53,7 +53,9 @@
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.content = light ? "#f7f7f5" : "#000000";
       });
-      host.append(button);
+      const contactLink = nav && nav.querySelector('.nav-cta');
+      if (contactLink) contactLink.after(button);
+      else host.append(button);
     }
     function updateButton() {
       const light = root.dataset.theme === "light";
