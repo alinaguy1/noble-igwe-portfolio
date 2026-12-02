@@ -130,3 +130,6 @@
 .nav-order-controls{display:flex;gap:6px}
 .nav-order-controls button{min-width:34px;padding:6px 10px;border:1px solid var(--line,#555);background:transparent;color:inherit;cursor:pointer}
 .nav-order-controls button:disabled{opacity:.35;cursor:not-allowed}
+
+
+.private-inquiry-panel{margin-bottom:20px}
