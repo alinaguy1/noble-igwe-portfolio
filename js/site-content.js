@@ -267,7 +267,7 @@ function applySettings(s) {
               paths[k] === u.pathname.replace(/\/$/, '') || (k === 'home' && u.pathname === '/'),
           ) || ''
         );
-      } catch (_) {
+      } catch {
         return '';
       }
     };
@@ -305,7 +305,7 @@ function applySettings(s) {
             ((path === href.replace(/\/$/, '') && !url.hash) ||
               (href === '/contact' && url.hash === '#contact'))
           );
-        } catch (_) {
+        } catch {
           return false;
         }
       })
