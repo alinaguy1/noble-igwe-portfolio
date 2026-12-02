@@ -1,4 +1,4 @@
-/* Persistent icon-only light/dark switch for every public page. */
+/* Persistent visitor theme switch shared by all public pages. */
 (() => {
   const KEY = 'nobleigwe-theme';
   const root = document.documentElement;
@@ -7,14 +7,15 @@
   const DARK_LOGO = '/assets/images/logo.svg';
   const DARK_SIGNATURE = '/assets/images/signature.svg';
 
-  let saved = null;
-  try {
-    saved = localStorage.getItem(KEY);
-  } catch {}
-  if (saved === 'light') root.dataset.theme = 'light';
-  else delete root.dataset.theme;
+  function preferredMode() {
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {}
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
 
-  function setBrandAssets(light) {
+  function updateBrandAssets(light) {
     document.querySelectorAll('.logo-img').forEach((img) => {
       if (!img.dataset.darkThemeSrc && img.getAttribute('src') !== LIGHT_LOGO) {
         img.dataset.darkThemeSrc = img.getAttribute('src') || DARK_LOGO;
@@ -30,8 +31,18 @@
       const target = light ? LIGHT_SIGNATURE : signature.dataset.darkThemeSrc || DARK_SIGNATURE;
       if (signature.getAttribute('src') !== target) signature.setAttribute('src', target);
       const fallback = signature.previousElementSibling;
-      if (fallback && fallback.classList.contains('signature-fallback')) fallback.hidden = true;
+      if (fallback?.classList.contains('signature-fallback')) fallback.hidden = true;
     }
+  }
+
+  function applyMode(mode, persist = false) {
+    root.dataset.theme = mode;
+    if (persist) {
+      try { localStorage.setItem(KEY, mode); } catch {}
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = mode === 'light' ? '#f7f7f5' : '#000000';
+    updateBrandAssets(mode === 'light');
   }
 
   function mount() {
@@ -46,16 +57,9 @@
       button.setAttribute('data-theme-toggle', '');
       button.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true"></span>';
       button.addEventListener('click', () => {
-        const light = root.dataset.theme !== 'light';
-        if (light) root.dataset.theme = 'light';
-        else delete root.dataset.theme;
-        try {
-          localStorage.setItem(KEY, light ? 'light' : 'dark');
-        } catch {}
+        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        applyMode(next, true);
         updateButton();
-        setBrandAssets(light);
-        const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.content = light ? '#f7f7f5' : '#000000';
       });
       const contactLink = nav && nav.querySelector('.nav-cta');
       if (contactLink) contactLink.after(button);
@@ -67,11 +71,9 @@
       button.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
       button.title = light ? 'Switch to dark mode' : 'Switch to light mode';
     }
+    applyMode(preferredMode());
     updateButton();
-    setBrandAssets(root.dataset.theme === 'light');
 
-    // Supabase can set the logo/signature after this script starts. Preserve those
-    // dark-mode URLs while keeping the supplied high-contrast assets in light mode.
     const observer = new MutationObserver((records) => {
       if (root.dataset.theme !== 'light') return;
       for (const record of records) {
@@ -84,12 +86,11 @@
         }
       }
     });
-    document
-      .querySelectorAll('.logo-img, #signature')
-      .forEach((img) => observer.observe(img, { attributes: true, attributeFilter: ['src'] }));
+    document.querySelectorAll('.logo-img, #signature').forEach((img) => {
+      observer.observe(img, { attributes: true, attributeFilter: ['src'] });
+    });
   }
 
-  if (document.readyState === 'loading')
-    document.addEventListener('DOMContentLoaded', mount, { once: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
   else mount();
 })();

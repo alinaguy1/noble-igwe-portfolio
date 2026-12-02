@@ -1,12 +1,19 @@
-/* Set theme and enhancement state before styles render to avoid a theme flash. */
+/* Apply the remembered visitor mode and cached theme tokens before CSS paints. */
 document.documentElement.classList.add('js');
-
+const root = document.documentElement;
+const preferenceKey = 'nobleigwe-theme';
+const cacheKey = 'nobleigwe-published-themes';
 try {
-  if (localStorage.getItem('nobleigwe-theme') === 'light') {
-    document.documentElement.dataset.theme = 'light';
-    const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = '#f7f7f5';
+  const saved = localStorage.getItem(preferenceKey);
+  const mode = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  root.dataset.theme = mode;
+  const themes = JSON.parse(localStorage.getItem(cacheKey) || '{}');
+  const tokens = themes[mode];
+  if (tokens && typeof tokens === 'object') {
+    Object.entries(tokens).forEach(([key, value]) => {
+      if (key !== 'elements' && typeof value === 'string') root.style.setProperty(`--theme-${key}`, value);
+    });
   }
 } catch {
-  // Storage can be unavailable in private browsing; retain the CSS default.
+  root.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }

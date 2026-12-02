@@ -72,12 +72,13 @@
     </script>
     <link rel="stylesheet" href="/css/platform.css?v=20261202-production-ready-tokens" />
     <link rel="stylesheet" href="/css/theme-toggle.css?v=20261202-production-ready-tokens" />
+    <link rel="stylesheet" href="/css/theme-editor.css" />
   </head>
 
   <body>
     <div class="page-noise" aria-hidden="true"></div>
 
-    <header class="site-header" id="top">
+    <header class="site-header" id="top" data-theme-key="site-header">
       <a class="wordmark" href="/" aria-label="Noble Igwe home">
         <span class="wm-text" hidden>
           NI
@@ -118,7 +119,7 @@
     </header>
 
     <main>
-      <section class="about-page section-wrap">
+      <section class="about-page section-wrap" data-theme-key="about-section">
         <figure class="about-portrait reveal">
           <div class="portrait-frame">
             <div class="portrait-fallback js-initials" aria-hidden="true">
@@ -146,7 +147,7 @@
         <div class="about-page-copy">
           <p class="eyebrow reveal">ABOUT ME</p>
 
-          <h1 class="reveal" id="about-page-heading">
+          <h1 class="reveal" id="about-page-heading" data-theme-key="about-title">
             Creative thinker.
             <br />
             <em>Visual storyteller.</em>
@@ -203,7 +204,7 @@
       </section>
     </main>
 
-    <section class="about-stats-section" aria-label="Professional highlights">
+    <section class="about-stats-section" aria-label="Professional highlights" data-theme-key="about-highlights">
       <div class="section-wrap about-stats-grid">
         <article class="about-stat">
           <strong
@@ -271,7 +272,7 @@
       </h2>
       <div id="about-milestone-grid" class="platform-grid"></div>
     </section>
-    <footer class="site-footer section-wrap">
+    <footer class="site-footer section-wrap" data-theme-key="site-footer">
       <div class="footer-top">
         <a class="wordmark" href="/">
           <span class="wm-text" hidden>
@@ -371,6 +372,7 @@
     <script type="module" src="/js/analytics.js"></script>
     <script type="module" src="/js/site-search.js"></script>
     <script type="module" src="/js/theme-toggle.js?v=20261202-prepaint-nav-order"></script>
+    <script type="module" src="/js/theme-loader.js"></script>
     <script type="module" src="/js/image-fallbacks.js"></script>
   </body>
 </html>

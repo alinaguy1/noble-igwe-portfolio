@@ -120,10 +120,11 @@
     </style>
     <link rel="stylesheet" href="/css/platform.css?v=20261202-production-ready-tokens" />
     <link rel="stylesheet" href="/css/theme-toggle.css?v=20261202-production-ready-tokens" />
+    <link rel="stylesheet" href="/css/theme-editor.css" />
   </head>
   <body>
     <div class="page-noise" aria-hidden="true"></div>
-    <header class="site-header" id="top">
+    <header class="site-header" id="top" data-theme-key="site-header">
       <a class="wordmark" href="/" data-route aria-label="Noble Igwe home">
         <span class="wm-text" hidden>
           NI
@@ -163,11 +164,11 @@
     </header>
 
     <main>
-      <section class="hero section-wrap">
+      <section class="hero section-wrap" data-theme-key="hero-section">
         <div class="hero-content">
           <div class="hero-text">
             <p class="hero-greeting reveal" id="hero-greeting">Hey, I’m</p>
-            <h1 class="reveal" id="hero-name">
+            <h1 class="reveal" id="hero-name" data-theme-key="hero-title">
               <span class="name-part">Noble</span>
               <span class="name-part">Igwe</span>
               <span class="period">.</span>
@@ -241,7 +242,7 @@
         <div class="personal-status-grid" id="personal-status-grid"></div>
       </section>
 
-      <section class="work-section section-wrap" id="work">
+      <section class="work-section section-wrap" id="work" data-theme-key="work-section">
         <div class="section-heading reveal">
           <div>
             <h2>
@@ -387,7 +388,7 @@
         </div>
       </section>
 
-      <section class="experience-section" id="experience">
+      <section class="experience-section" id="experience" data-theme-key="experience-section">
         <div class="section-wrap experience-inner">
           <div class="section-heading reveal">
             <div>
@@ -561,7 +562,7 @@
         </div>
       </section>
 
-      <section class="contact-section section-wrap" id="contact">
+      <section class="contact-section section-wrap" id="contact" data-theme-key="contact-section">
         <h2 class="reveal" id="contact-heading">
           Let’s make
           <br />
@@ -663,7 +664,7 @@
         </section>
       </div>
     </section>
-    <footer class="site-footer section-wrap">
+    <footer class="site-footer section-wrap" data-theme-key="site-footer">
       <div class="footer-top">
         <a class="wordmark" href="/" data-route>
           <span class="wm-text" hidden>
@@ -905,6 +906,7 @@
     <script type="module" src="/js/navigation.js"></script>
 
     <script type="module" src="/js/theme-toggle.js?v=20261202-prepaint-nav-order"></script>
+    <script type="module" src="/js/theme-loader.js"></script>
     <script type="module" src="/js/image-fallbacks.js"></script>
   </body>
 </html>

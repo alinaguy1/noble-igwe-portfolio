@@ -17,10 +17,11 @@
     <link rel="stylesheet" href="/css/project-pages.css?v=20261202-production-ready-tokens" />
     <link rel="stylesheet" href="/css/platform.css?v=20261202-production-ready-tokens" />
     <link rel="stylesheet" href="/css/theme-toggle.css?v=20261202-production-ready-tokens" />
+    <link rel="stylesheet" href="/css/theme-editor.css" />
     <link rel="icon" href="/assets/images/logo-fav.svg" />
   </head>
   <body class="inner-page library-page">
-    <header class="site-header">
+    <header class="site-header" data-theme-key="site-header">
       <a class="wordmark" href="/">
         <span class="wm-text" hidden>
           NI
@@ -46,9 +47,9 @@
         <span></span>
       </button>
     </header>
-    <main class="platform-page">
+    <main class="platform-page" data-theme-key="library-section">
       <p class="platform-kicker" id="listing-kicker">NOBLE IGWE / EXPLORE</p>
-      <h1 class="platform-title" id="listing-title">The Library.</h1>
+      <h1 class="platform-title" id="listing-title" data-theme-key="library-title">The Library.</h1>
       <p class="platform-intro" id="listing-intro">
         Thoughts, useful materials and things worth sharing.
       </p>
@@ -59,11 +60,11 @@
           <option value="">All categories</option>
         </select>
       </div>
-      <div id="listing-grid" class="platform-grid" aria-live="polite">
+      <div id="listing-grid" class="platform-grid" aria-live="polite" data-theme-key="library-grid">
         <p class="platform-empty">Loading…</p>
       </div>
     </main>
-    <footer class="site-footer section-wrap">
+    <footer class="site-footer section-wrap" data-theme-key="site-footer">
       <p>
         ©
         <span id="year"></span>
@@ -77,6 +78,7 @@
     <script type="module" src="/js/analytics.js"></script>
     <script type="module" src="/js/site-search.js"></script>
     <script type="module" src="/js/theme-toggle.js?v=20261202-prepaint-nav-order"></script>
+    <script type="module" src="/js/theme-loader.js"></script>
     <script type="module" src="/js/image-fallbacks.js"></script>
   </body>
 </html>
