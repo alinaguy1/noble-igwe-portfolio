@@ -56,10 +56,7 @@
     const lightSource = image.dataset.lightThemeSrc || (isSignature ? LIGHT_SIGNATURE : LIGHT_LOGO);
     const customLogo = !isSignature ? configuredLogo(light ? 'light' : 'dark') : '';
     const target = customLogo || (light ? lightSource : darkSource);
-    if (customLogo) {
-      if (light) image.dataset.lightThemeSrc = customLogo;
-      else image.dataset.darkThemeSrc = customLogo;
-    }
+
     if (image.getAttribute('src') !== target) {
       image.classList.remove('is-theme-ready');
       changingSources.add(image);
@@ -130,6 +127,7 @@
     updateButton();
 
     const observer = new MutationObserver((records) => {
+      if (new URLSearchParams(window.location.search).has('theme-editor-preview')) return;
       if (root.dataset.theme !== 'light') return;
       for (const record of records) {
         const image = record.target;
