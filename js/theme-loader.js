@@ -103,6 +103,7 @@ async function start() {
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(themes)); } catch {}
     const activeMode = selectedMode();
     if (themes[activeMode]) applyTheme(themes[activeMode]);
+    window.dispatchEvent(new CustomEvent('site-theme-assets-refresh', { detail: { mode: activeMode } }));
   } catch {
     // Keep the cached or CSS theme when Supabase is unavailable.
   }
