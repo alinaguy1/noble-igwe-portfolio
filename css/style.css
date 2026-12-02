@@ -3922,3 +3922,48 @@ html.is-ready .site-preloader {
     transform: none;
     clip-path: none;
   }
+
+
+/* Work appearance settings saved from the admin editor. */
+.cv-grid .cv-item {
+  background: var(--category-tile-background, var(--panel-2));
+}
+.cv-grid[style*="--category-tile-ratio"] .cv-item {
+  aspect-ratio: var(--category-tile-ratio);
+}
+.cv-grid[style*="--category-tile-ratio"] .cv-item img {
+  width: 100%;
+  height: 100%;
+}
+.cv-grid .cv-item img {
+  max-width: 100%;
+}
+.work-appearance-fields {
+  display: grid;
+  gap: 12px;
+  border: 1px solid var(--line);
+  padding: 14px;
+  margin: 10px 0;
+}
+.work-appearance-fields legend {
+  padding: 0 7px;
+  color: var(--blue);
+  font: 10px var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.work-appearance-preview {
+  display: block;
+  width: 100%;
+  max-height: 190px;
+  object-fit: contain;
+  object-position: center;
+  background: #0b0b0b;
+  border: 1px solid var(--line);
+}
+.work-category-appearance {
+  margin-top: 16px;
+}
+.work-category-appearance[hidden] {
+  display: none;
+}
