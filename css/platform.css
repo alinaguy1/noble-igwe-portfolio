@@ -617,3 +617,6 @@ html body .hero-actions>a.button.button-dark[href="/work"]:focus-visible>span{
   background: #f2f2f2 !important;
   border-color: #ccc !important;
 }
+
+
+.entry-feedback{margin-top:65px}
