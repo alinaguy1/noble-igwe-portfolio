@@ -272,3 +272,19 @@ html[data-theme="light"] body .cat-card .cat-top .cat-now *{
 }
 html[data-theme="light"] body .hero-roles .role-word{color:#0097dc!important;-webkit-text-fill-color:#0097dc!important;}
 html[data-theme="light"] body .hero-roles .role-word.is-red{color:#dd052c!important;-webkit-text-fill-color:#dd052c!important;}
+
+
+/* Search modal close control: keep the × black in every state. */
+html body .platform-search-dialog .platform-search-head button,
+html body .platform-search-dialog .platform-search-head button:hover,
+html body .platform-search-dialog .platform-search-head button:focus,
+html body .platform-search-dialog .platform-search-head button:focus-visible,
+html[data-theme="light"] body .platform-search-dialog .platform-search-head button,
+html[data-theme="light"] body .platform-search-dialog .platform-search-head button:hover,
+html[data-theme="light"] body .platform-search-dialog .platform-search-head button:focus,
+html[data-theme="light"] body .platform-search-dialog .platform-search-head button:focus-visible {
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+  background: #fff !important;
+  border-color: #ccc !important;
+}
