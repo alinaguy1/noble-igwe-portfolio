@@ -1,7 +1,6 @@
 import { getClient } from './supabase-client.js';
 const db = await getClient();
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s ?? '');
 async function teaser(type, target) {
   const root = $(target);
   if (!root) return;
