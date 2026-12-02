@@ -2611,13 +2611,10 @@ html.no-scroll {
 }
 
 .dynamic-placeholder {
+  min-height: 180px;
   height: 100%;
-  display: grid;
-  place-items: center;
-  color: var(--color-neutral-202020);
-  font: 800 76px var(--font-display);
-  letter-spacing: -0.08em;
-  background: var(--color-neutral-0b0b0b);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
 }
 
 /* Tools are displayed directly beneath the skill they belong to. */
