@@ -19,7 +19,8 @@ export function renderInspector(container, selection, colors, onChange) {
     ['text', 'Text color'],
     ['background', 'Background'],
     ['border', 'Border'],
-    ['hover', 'Hover color'],
+    ['hover', 'Hover text / border'],
+    ['hoverBackground', 'Hover background'],
   ].forEach(([property, label]) => {
     const row = document.createElement('label');
     row.className = 'theme-inspector-control';

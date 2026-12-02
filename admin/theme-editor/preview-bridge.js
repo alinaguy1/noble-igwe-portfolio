@@ -186,6 +186,7 @@ export class PreviewBridge {
       if (colors.background) rules.push(`${selector}{--theme-element-background:${colors.background};background-color:var(--theme-element-background) !important;}`);
       if (colors.border) rules.push(`${selector}{--theme-element-border:${colors.border};border-color:var(--theme-element-border) !important;}`);
       if (colors.hover) rules.push(`${selector}{--theme-element-hover:${colors.hover};}${selector}:hover{color:var(--theme-element-hover) !important;border-color:var(--theme-element-hover) !important;}`);
+      if (colors.hoverBackground) rules.push(`${selector}{--theme-element-hover-background:${colors.hoverBackground};}${selector}:hover{background-color:var(--theme-element-hover-background) !important;}`);
     });
     style.textContent = rules.join('\n');
   }

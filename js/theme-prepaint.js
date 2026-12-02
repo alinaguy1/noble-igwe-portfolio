@@ -39,6 +39,8 @@ try {
       if (background) rules.push(`${selector}{--theme-element-background:${background};background-color:var(--theme-element-background) !important;}`);
       if (border) rules.push(`${selector}{--theme-element-border:${border};border-color:var(--theme-element-border) !important;}`);
       if (hover) rules.push(`${selector}{--theme-element-hover:${hover};}${selector}:hover{color:var(--theme-element-hover) !important;border-color:var(--theme-element-hover) !important;}`);
+      const hoverBackground = safeColor(colors.hoverBackground);
+      if (hoverBackground) rules.push(`${selector}{--theme-element-hover-background:${hoverBackground};}${selector}:hover{background-color:var(--theme-element-hover-background) !important;}`);
 
     });
     if (rules.length) {
