@@ -155,6 +155,8 @@ export class PreviewBridge {
       text: rgbToHex(this.iframe.contentWindow.getComputedStyle(element).color),
       background: rgbToHex(this.iframe.contentWindow.getComputedStyle(element).backgroundColor),
       border: rgbToHex(this.iframe.contentWindow.getComputedStyle(element).borderColor),
+      isLogo: element.matches('img.logo-img'),
+      imageSrc: element.matches('img') ? element.currentSrc || element.src : '',
     });
   }
 
@@ -167,8 +169,21 @@ export class PreviewBridge {
     if (this.mode === 'light') root.dataset.theme = 'light';
     else root.removeAttribute('data-theme');
     Object.entries(this.tokens).forEach(([key, value]) => {
-      if (key === 'elements' || key.endsWith('-opacity') || !value) return;
+      if (key === 'elements' || key === 'logo_url' || key.endsWith('-opacity') || !value) return;
       root.style.setProperty(`--theme-${key}`, colorWithOpacity(value, this.tokens[`${key}-opacity`] ?? 100));
+    });
+    const logoUrl = typeof this.tokens.logo_url === 'string' ? this.tokens.logo_url.trim() : '';
+    document.querySelectorAll('.logo-img').forEach((image) => {
+      const fallback = this.mode === 'light'
+        ? (image.dataset.lightThemeSrc || '/assets/images/logo-light.svg')
+        : (image.dataset.darkThemeSrc || '/assets/images/logo.svg');
+      const target = logoUrl || fallback;
+      if (logoUrl) {
+        if (this.mode === 'light') image.dataset.lightThemeSrc = logoUrl;
+        else image.dataset.darkThemeSrc = logoUrl;
+      }
+      if (image.getAttribute('src') !== target) image.setAttribute('src', target);
+      image.classList.add('is-theme-ready');
     });
     this.applyElementStyles(document);
   }
