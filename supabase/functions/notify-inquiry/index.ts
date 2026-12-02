@@ -57,7 +57,22 @@ Deno.serve(async (request) => {
   }
 
   try {
-    const payload = await request.json();
+    const contentType = request.headers.get('Content-Type') || '';
+    if (!contentType.toLowerCase().startsWith('application/json')) {
+      return jsonResponse({ error: 'Content-Type must be application/json.' }, 415, origin);
+    }
+
+    const declaredLength = Number(request.headers.get('Content-Length') || '0');
+    if (declaredLength > 8192) {
+      return jsonResponse({ error: 'Request body is too large.' }, 413, origin);
+    }
+
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 8192) {
+      return jsonResponse({ error: 'Request body is too large.' }, 413, origin);
+    }
+
+    const payload = JSON.parse(rawBody);
     const inquiryId = payload?.inquiry_id;
 
     if (
