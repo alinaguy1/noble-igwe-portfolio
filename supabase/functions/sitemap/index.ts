@@ -89,17 +89,19 @@ Deno.serve(async (request) => {
       fetchAll((from, to) =>
         db
           .from('portfolio_projects')
-          .select('slug,created_at')
+          .select('id,slug,created_at')
           .eq('published', true)
           .not('slug', 'is', null)
+          .order('id', { ascending: true })
           .range(from, to),
       ),
       fetchAll((from, to) =>
         db
           .from('content_items')
-          .select('content_type,slug,updated_at')
+          .select('id,content_type,slug,updated_at')
           .eq('status', 'published')
           .not('slug', 'is', null)
+          .order('id', { ascending: true })
           .range(from, to),
       ),
     ]);
