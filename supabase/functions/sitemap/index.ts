@@ -104,6 +104,10 @@ Deno.serve(async (request) => {
       ),
     ]);
 
+    if (projects.length + items.length > MAX_DYNAMIC_URLS) {
+      throw new Error('Sitemap exceeds the 50,000 URL protocol limit.');
+    }
+
     const entries = new Map<string, SitemapEntry>();
     const add = (path: string, lastmod?: unknown) => {
       const loc = makeUrl(base, path);
