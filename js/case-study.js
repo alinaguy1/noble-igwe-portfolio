@@ -131,6 +131,14 @@ async function loadProject() {
   const cover = $('#case-study-cover-image');
   cover.src = project.image_url || '';
   cover.alt = title + ' project artwork';
+  const appearance = project.design_settings || {};
+  cover.style.objectFit = appearance.imageFit || 'cover';
+  cover.style.objectPosition = appearance.imagePosition || 'center';
+  cover.style.backgroundColor = appearance.imageBackground || 'transparent';
+  if (appearance.imageAspectRatio && appearance.imageAspectRatio !== 'auto') {
+    cover.style.aspectRatio = appearance.imageAspectRatio;
+  }
+  cover.style.transform = `scale(${Math.min(120, Math.max(80, Number(appearance.imageScale) || 100)) / 100})`;
   if (!project.image_url) cover.closest('figure').hidden = true;
 
   showBlock('#case-study-overview-block', '#case-study-overview', project.case_study_overview);
