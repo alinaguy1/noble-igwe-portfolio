@@ -190,8 +190,8 @@ async function initialize() {
       .sort((first, second) => (first.status === 'published' ? -1 : 1) - (second.status === 'published' ? -1 : 1))
       .forEach((row) => {
         if (!row.tokens || !defaults[row.mode]) return;
-        const merged = { ...defaults[row.mode], ...row.tokens };
-        merged.elements = { ...defaults[row.mode].elements, ...row.tokens.elements };
+        const merged = { ...baseDefaults[row.mode], ...row.tokens };
+        merged.elements = { ...(row.tokens.elements || {}) };
         defaults[row.mode] = merged;
       });
   } catch (error) {
