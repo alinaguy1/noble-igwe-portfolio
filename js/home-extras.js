@@ -90,9 +90,7 @@ async function loadHomeExtras() {
     if (!achievementsResult.error) {
       renderCards('#home-achievements-grid', achievementsResult.data || [], '#achievements-preview');
     }
-  } catch (error) {
-    console.info('Homepage extras are unavailable right now.', error);
-  }
+  } catch { }
 }
 
 loadHomeExtras();
