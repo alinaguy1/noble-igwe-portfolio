@@ -103,7 +103,7 @@ async function loadProject() {
 
   const { data: category } = await db
     .from('categories')
-    .select('name')
+    .select('name,fit,design_settings')
     .eq('slug', project.category)
     .maybeSingle();
   const title = project.title || 'Project case study';
@@ -132,9 +132,9 @@ async function loadProject() {
   cover.src = project.image_url || '';
   cover.alt = title + ' project artwork';
   const appearance = project.design_settings || {};
-  cover.style.objectFit = appearance.imageFit || 'cover';
+  cover.style.objectFit = appearance.imageFit || category?.fit || 'cover';
   cover.style.objectPosition = appearance.imagePosition || 'center';
-  cover.style.backgroundColor = appearance.imageBackground || 'transparent';
+  cover.style.backgroundColor = appearance.imageBackground || category?.design_settings?.tileBackground || 'transparent';
   if (appearance.imageAspectRatio && appearance.imageAspectRatio !== 'auto') {
     cover.style.aspectRatio = appearance.imageAspectRatio;
   }
