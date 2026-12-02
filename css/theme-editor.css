@@ -22,6 +22,7 @@
   --color-brand-blue-fixed:var(--theme-brand-blue); --color-brand-red-fixed:var(--theme-brand-red);
   --color-brand-blue:var(--theme-brand-blue); --color-brand-red:var(--theme-brand-red);
   --color-brand-red-f00a33:var(--theme-button-hover);
+  --color-overlay:var(--theme-nav-bg);
 }
 html[data-theme='light'] {
   color-scheme:light;
