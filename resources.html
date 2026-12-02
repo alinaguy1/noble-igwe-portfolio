@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/css/style.css?v=20261202-production-ready-tokens" />
@@ -21,6 +21,7 @@
     <link rel="icon" href="/assets/images/logo-fav.svg" />
   </head>
   <body class="inner-page library-page">
+    <div class="site-preloader" aria-hidden="false"><span class="site-preloader-mark">NI<span>.</span></span></div>
     <header class="site-header" data-theme-key="site-header">
       <a class="wordmark" href="/">
         <span class="wm-text" hidden>
@@ -29,7 +30,7 @@
         </span>
         <img
           class="logo-img"
-          src="/assets/images/logo.svg"
+          src="/assets/images/logo.svg" data-dark-theme-src="/assets/images/logo.svg" data-light-theme-src="/assets/images/logo-light.svg?v=20261202-supplied"
           alt="Noble Igwe logo"
           data-image-fallback="wordmark"
         />
@@ -38,7 +39,7 @@
         <a href="/">Home</a>
         <a href="/about">About</a>
         <a href="/work">Work</a>
-        <a href="/resources">Library</a>
+        <a href="/resources">Resources</a>
         <a href="/experience">Experience</a>
         <a href="/#contact">Contact</a>
       </nav>
@@ -49,7 +50,7 @@
     </header>
     <main class="platform-page" data-theme-key="library-section">
       <p class="platform-kicker" id="listing-kicker">NOBLE IGWE / EXPLORE</p>
-      <h1 class="platform-title" id="listing-title" data-theme-key="library-title">The Library.</h1>
+      <h1 class="platform-title" id="listing-title" data-theme-key="library-title">Resources.</h1>
       <p class="platform-intro" id="listing-intro">
         Thoughts, useful materials and things worth sharing.
       </p>
@@ -77,6 +78,7 @@
     <script type="module" src="/js/content-list.js"></script>
     <script type="module" src="/js/analytics.js"></script>
     <script type="module" src="/js/site-search.js"></script>
+    <script src="/js/preloader.js" defer></script>
     <script type="module" src="/js/theme-toggle.js?v=20261202-prepaint-nav-order"></script>
     <script type="module" src="/js/theme-loader.js"></script>
     <script type="module" src="/js/image-fallbacks.js"></script>
