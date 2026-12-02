@@ -36,7 +36,8 @@
   }
 
   function applyMode(mode, persist = false) {
-    root.dataset.theme = mode;
+    if (mode === 'light') root.dataset.theme = 'light';
+    else root.removeAttribute('data-theme');
     window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { mode } }));
     if (persist) {
       try { localStorage.setItem(KEY, mode); } catch {}

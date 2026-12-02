@@ -6,7 +6,8 @@ const cacheKey = 'nobleigwe-published-themes';
 try {
   const saved = localStorage.getItem(preferenceKey);
   const mode = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  root.dataset.theme = mode;
+  if (mode === 'light') root.dataset.theme = 'light';
+  else root.removeAttribute('data-theme');
   const themes = new URLSearchParams(window.location.search).has('theme-editor-preview')
     ? {}
     : JSON.parse(localStorage.getItem(cacheKey) || '{}');
@@ -28,7 +29,8 @@ try {
     const rules = [];
     Object.entries(tokens.elements || {}).forEach(([key, colors]) => {
       const safeKey = key.replace(/[^a-zA-Z0-9_-]/g, '');
-      const selector = `html[data-theme='${mode}'] body [data-theme-key][data-theme-key="${safeKey}"]`;
+      const themeSelector = mode === 'light' ? "html[data-theme='light']" : "html:not([data-theme='light'])";
+      const selector = `${themeSelector} body [data-theme-key][data-theme-key="${safeKey}"]`;
       const text = safeColor(colors.text);
       const background = safeColor(colors.background);
       const border = safeColor(colors.border);
@@ -47,5 +49,6 @@ try {
     }
   }
 } catch {
-  root.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  if (window.matchMedia('(prefers-color-scheme: light)').matches) root.dataset.theme = 'light';
+  else root.removeAttribute('data-theme');
 }

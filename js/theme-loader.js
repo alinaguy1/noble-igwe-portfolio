@@ -51,7 +51,8 @@ function applyTheme(theme) {
   const rules = [];
   const safeColor = (value) => /^#[\da-f]{6}$/i.test(value || '') ? value : '';
   Object.entries(elements).forEach(([key, colors]) => {
-    const selector = `html[data-theme='${selectedMode()}'] body [data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
+    const themeSelector = selectedMode() === 'light' ? "html[data-theme='light']" : "html:not([data-theme='light'])";
+    const selector = `${themeSelector} body [data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
     const text = safeColor(colors.text);
     const background = safeColor(colors.background);
     const border = safeColor(colors.border);

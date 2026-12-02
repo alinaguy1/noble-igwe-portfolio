@@ -66,7 +66,8 @@ export class PreviewBridge {
     const document = this.iframe.contentDocument;
     if (!document) return;
     const assignNewThemeKey = assignThemeKeys(document);
-    document.documentElement.dataset.theme = this.mode;
+    if (this.mode === 'light') document.documentElement.dataset.theme = 'light';
+    else document.documentElement.removeAttribute('data-theme');
     this.injectEditorStyles(document);
     this.apply(this.tokens, this.mode);
     document.addEventListener('pointerover', (event) => {
@@ -161,7 +162,8 @@ export class PreviewBridge {
     const document = this.iframe.contentDocument;
     if (!document?.documentElement) return;
     const root = document.documentElement;
-    root.dataset.theme = this.mode;
+    if (this.mode === 'light') root.dataset.theme = 'light';
+    else root.removeAttribute('data-theme');
     Object.entries(this.tokens).forEach(([key, value]) => {
       if (key === 'elements' || key.endsWith('-opacity') || !value) return;
       root.style.setProperty(`--theme-${key}`, colorWithOpacity(value, this.tokens[`${key}-opacity`] ?? 100));
@@ -178,7 +180,8 @@ export class PreviewBridge {
     }
     const rules = [];
     Object.entries(this.tokens.elements || {}).forEach(([key, colors]) => {
-      const selector = `html[data-theme='${this.mode}'] body [data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
+      const themeSelector = this.mode === 'light' ? "html[data-theme='light']" : "html:not([data-theme='light'])";
+      const selector = `${themeSelector} body [data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
       if (colors.text) rules.push(`${selector}{--theme-element-text:${colors.text};color:var(--theme-element-text) !important;-webkit-text-fill-color:var(--theme-element-text) !important;}`);
       if (colors.background) rules.push(`${selector}{--theme-element-background:${colors.background};background-color:var(--theme-element-background) !important;}`);
       if (colors.border) rules.push(`${selector}{--theme-element-border:${colors.border};border-color:var(--theme-element-border) !important;}`);
