@@ -321,11 +321,11 @@ function applySettings(s) {
       });
   });
   if ($('#listing-kicker') && has(s, 'library_kicker'))
-    $('#listing-kicker').textContent = s.library_kicker;
+    $('#listing-kicker').textContent = String(s.library_kicker).replace(/Library/gi, 'Resources');
   if ($('#listing-title') && has(s, 'library_title'))
-    $('#listing-title').textContent = String(s.library_title).replace(/Library/gi, 'Resources');
+    $('#listing-title').textContent = String(s.library_title).replace(/The\\s+Library/gi, 'Resources').replace(/Library/gi, 'Resources');
   if ($('#listing-intro') && has(s, 'library_intro'))
-    $('#listing-intro').textContent = s.library_intro;
+    $('#listing-intro').textContent = String(s.library_intro).replace(/Library/gi, 'Resources');
   const root = document.documentElement;
   // Red is a fixed brand colour. Older dashboard settings sometimes saved
   // the blue accent into palette_red; do not let that recolour red punctuation.
