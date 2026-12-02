@@ -2,30 +2,30 @@
   min-height: 100vh;
 }
 .case-study-header-back {
-  font: 10px var(--mono);
+  font: 10px var(--font-monospace);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-neutral-ffffff);
 }
 .case-study-header-back span {
-  color: var(--blue);
+  color: var(--color-brand-blue);
 }
 .case-study-loading {
   padding-top: 100px;
   padding-bottom: 160px;
   color: var(--color-neutral-aaaaaa);
-  font: 11px var(--mono);
+  font: 11px var(--font-monospace);
 }
 .case-study-hero {
   padding-top: clamp(90px, 12vw, 150px);
 }
 .case-study-hero > .eyebrow {
-  color: var(--blue);
+  color: var(--color-brand-blue);
 }
 .case-study-hero h1 {
   max-width: 1050px;
   margin: 20px 0 24px;
-  font: 800 clamp(48px, 9vw, 112px)/0.94 var(--display);
+  font: 800 clamp(48px, 9vw, 112px)/0.94 var(--font-display);
   letter-spacing: -0.085em;
   color: var(--color-neutral-ffffff);
 }
@@ -43,14 +43,14 @@
 }
 .case-study-facts span {
   padding: 8px 11px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border);
   color: var(--color-neutral-d5d5d5);
-  font: 9px var(--mono);
+  font: 9px var(--font-monospace);
 }
 .case-study-cover {
   margin: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border);
   background: var(--color-neutral-101010);
 }
 .case-study-cover img {
@@ -70,16 +70,16 @@
   grid-template-columns: minmax(150px, 0.7fr) 1.3fr;
   gap: 28px 8vw;
   padding: 44px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-border);
 }
 .case-study-story-block > .eyebrow {
-  color: var(--blue);
+  color: var(--color-brand-blue);
   margin: 9px 0;
 }
 .case-study-story-block h2,
 .case-study-gallery-block h2 {
   margin: 0 0 18px;
-  font: 700 clamp(28px, 4.5vw, 52px)/1.05 var(--display);
+  font: 700 clamp(28px, 4.5vw, 52px)/1.05 var(--font-display);
   letter-spacing: -0.06em;
 }
 .case-study-story-block > p:last-child {
@@ -95,20 +95,20 @@
   grid-template-columns: 1fr 1.2fr;
   gap: 40px 8vw;
   padding: clamp(45px, 7vw, 82px) 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-border);
 }
 .case-study-process-heading .eyebrow {
-  color: var(--blue);
+  color: var(--color-brand-blue);
 }
 .case-study-process-heading h2 {
   margin: 18px 0;
-  font: 700 clamp(34px, 5vw, 62px)/1.03 var(--display);
+  font: 700 clamp(34px, 5vw, 62px)/1.03 var(--font-display);
   letter-spacing: -0.07em;
 }
 .case-study-process-heading h2 em {
-  font-family: var(--serif);
+  font-family: var(--font-editorial);
   font-weight: 400;
-  color: var(--blue);
+  color: var(--color-brand-blue);
 }
 .case-study-process-content {
   display: grid;
@@ -127,11 +127,11 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border: 1px solid var(--blue);
+  border: 1px solid var(--color-brand-blue);
   border-radius: 50%;
   background: var(--color-neutral-050505);
   color: var(--color-neutral-ffffff);
-  font: 9px var(--mono);
+  font: 9px var(--font-monospace);
 }
 .process-rail span:not(:last-child)::after {
   content: '';
@@ -140,7 +140,7 @@
   left: 16px;
   width: 1px;
   height: calc(100% + 28px);
-  background: linear-gradient(var(--blue), var(--line));
+  background: linear-gradient(var(--color-brand-blue), var(--color-border));
 }
 .process-copy > p {
   margin: 0;
@@ -160,14 +160,14 @@
   gap: 20px;
   padding: 0 0 30px;
   margin: 0 0 24px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-border);
 }
 .process-steps li:last-child {
   border-bottom: 0;
 }
 .process-steps li > span {
-  color: var(--blue);
-  font: 10px var(--mono);
+  color: var(--color-brand-blue);
+  font: 10px var(--font-monospace);
 }
 .process-steps p {
   margin: 0;
@@ -181,10 +181,10 @@
 }
 .case-study-gallery-block {
   padding: 65px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-border);
 }
 .case-study-gallery-block > .eyebrow {
-  color: var(--blue);
+  color: var(--color-brand-blue);
 }
 .case-study-gallery {
   display: grid;
@@ -195,7 +195,7 @@
 .case-study-gallery figure {
   margin: 0;
   background: var(--color-neutral-101010);
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border);
 }
 .case-study-gallery img {
   display: block;
@@ -210,7 +210,7 @@
   gap: 22px;
   flex-wrap: wrap;
   padding-top: 45px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-border);
 }
 @media (max-width: 700px) {
   .case-study-hero {
