@@ -204,8 +204,23 @@ function openCategory(slug) {
   document.querySelector('#cv-count').textContent = countLabel(items.length);
   grid.className = `cv-grid section-wrap is-${cat.fit}`;
   const categoryAppearance = cat.design_settings || {};
+  const themeMode = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  const themeColors = categoryAppearance.themeColors?.[themeMode] || {};
+  const themeProperties = {
+    '--category-canvas': themeColors.canvas,
+    '--category-text': themeColors.text,
+    '--category-muted': themeColors.muted,
+    '--category-header': themeColors.header,
+    '--category-border': themeColors.border,
+    '--category-accent': themeColors.accent,
+  };
+  Object.entries(themeProperties).forEach(([property, value]) => {
+    if (value) view.style.setProperty(property, value);
+    else view.style.removeProperty(property);
+  });
+  if (categoryAppearance.tileBackground) view.style.setProperty('--category-tile-background', categoryAppearance.tileBackground);
+  else view.style.removeProperty('--category-tile-background');
   grid.style.gap = `${Math.min(36, Math.max(8, Number(categoryAppearance.tileGap) || 18))}px`;
-  if (categoryAppearance.tileBackground) grid.style.setProperty('--category-tile-background', categoryAppearance.tileBackground);
   if (categoryAppearance.tileAspectRatio && categoryAppearance.tileAspectRatio !== 'auto')
     grid.style.setProperty('--category-tile-ratio', categoryAppearance.tileAspectRatio);
   else grid.style.removeProperty('--category-tile-ratio');
