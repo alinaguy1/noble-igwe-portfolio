@@ -431,44 +431,46 @@ html[data-theme='light'] body .platform-search-dialog .platform-search-head butt
   border-color: var(--color-neutral-cccccc) !important;
 }
 
-/* Category detail screen: var(--color-basic-white) canvas with readable dark content. */
+/* Category detail uses the same published theme tokens as every other page.
+   Category-specific overrides (when saved in Work) are provided by style.css. */
 html body dialog.category-view,
 html body .category-view {
-  background: var(--color-neutral-ffffff) !important;
-  color: var(--color-neutral-171717) !important;
+  background: var(--category-canvas, var(--theme-work-bg, var(--color-canvas))) !important;
+  color: var(--category-text, var(--theme-text-primary, var(--color-text-primary))) !important;
 }
 html body .category-view .cv-header {
-  background: var(--color-overlay-white-960) !important;
-  color: var(--color-neutral-171717) !important;
-  border-bottom-color: var(--color-neutral-dedede) !important;
+  background: var(--category-header, var(--theme-nav-bg, var(--color-overlay))) !important;
+  color: var(--category-text, var(--theme-nav-text, var(--color-text-primary))) !important;
+  border-bottom-color: var(--category-border, var(--theme-border, var(--color-border))) !important;
 }
 html body .category-view .cv-intro h2,
 html body .category-view .cv-header .wordmark,
 html body .category-view .cv-header .wordmark .wm-text {
-  color: var(--color-neutral-171717) !important;
-  -webkit-text-fill-color: var(--color-neutral-171717) !important;
+  color: var(--category-text, var(--theme-heading-text, var(--color-text-primary))) !important;
+  -webkit-text-fill-color: var(--category-text, var(--theme-heading-text, var(--color-text-primary))) !important;
 }
 html body .category-view .cv-intro #cv-blurb,
 html body .category-view .cv-empty {
-  color: var(--color-neutral-555555) !important;
+  color: var(--category-muted, var(--theme-text-muted, var(--color-text-muted))) !important;
 }
 html body .category-view .cv-back {
-  color: var(--color-neutral-171717) !important;
-  border-color: var(--color-neutral-171717) !important;
-  background: var(--color-neutral-ffffff) !important;
+  color: var(--category-accent, var(--theme-link, var(--color-brand-blue))) !important;
+  border-color: var(--category-accent, var(--theme-link, var(--color-brand-blue))) !important;
+  background: transparent !important;
 }
 html body .category-view .cv-back:hover,
 html body .category-view .cv-back:focus-visible {
-  color: var(--color-neutral-ffffff) !important;
-  background: var(--color-neutral-171717) !important;
-  border-color: var(--color-neutral-171717) !important;
+  color: var(--theme-button-text, var(--color-text-inverse)) !important;
+  background: var(--category-accent, var(--theme-link, var(--color-brand-blue))) !important;
+  border-color: var(--category-accent, var(--theme-link, var(--color-brand-blue))) !important;
 }
 html body .category-view .cv-item {
-  background: var(--color-neutral-f4f4f4);
-  border-color: var(--color-neutral-dedede);
+  color: var(--category-text, var(--theme-text-primary, var(--color-text-primary))) !important;
+  background: var(--category-tile-background, var(--theme-work-card, var(--color-surface-raised))) !important;
+  border-color: var(--category-border, var(--theme-card-border, var(--color-border))) !important;
 }
 html body .category-view .cv-grid {
-  color: var(--color-neutral-171717) !important;
+  color: var(--category-text, var(--theme-body-text, var(--color-text-primary))) !important;
 }
 
 /* Project item viewer: preserve strong dark-surface contrast in both themes. */
