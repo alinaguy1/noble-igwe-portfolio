@@ -71,7 +71,7 @@ export class PreviewBridge {
       if (!target || target === this.selected) return;
       this.hovered = target;
       target.classList.add('theme-editor-hover');
-      this.showOutline(target, 'hover');
+      this.showOutline(target, 'hover', event);
     });
     document.addEventListener('pointerout', (event) => {
       const target = event.target.closest('[data-theme-key]');
@@ -108,16 +108,32 @@ export class PreviewBridge {
       [data-theme-key] { cursor: crosshair !important; }
       .theme-editor-hover { outline: 1px solid #0097dc !important; outline-offset: 2px !important; }
       .theme-editor-selected { outline: 2px solid #dd052c !important; outline-offset: 2px !important; }
+      #theme-editor-hover-label { position:fixed; z-index:2147483647; padding:6px 9px; border:1px solid #0097dc; background:#050505; color:#fff; font:11px/1.2 'DM Mono',monospace; pointer-events:none; max-width:170px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      #theme-editor-hover-label[hidden] { display:none; }
     `;
     document.head.append(style);
   }
 
-  showOutline(element, state) {
+  showOutline(element, state, event) {
     element.dataset.themeEditorState = state;
+    const document = this.iframe.contentDocument;
+    let label = document.getElementById('theme-editor-hover-label');
+    if (!label) {
+      label = document.createElement('div');
+      label.id = 'theme-editor-hover-label';
+      label.setAttribute('aria-hidden', 'true');
+      document.body.append(label);
+    }
+    label.textContent = elementName(element);
+    label.style.left = `${Math.max(8, Math.min(event.clientX + 12, document.documentElement.clientWidth - 180))}px`;
+    label.style.top = `${Math.max(8, Math.min(event.clientY + 12, document.documentElement.clientHeight - 36))}px`;
+    label.hidden = false;
   }
 
   hideOutline() {
     this.hovered?.removeAttribute('data-theme-editor-state');
+    const label = this.iframe.contentDocument?.getElementById('theme-editor-hover-label');
+    if (label) label.hidden = true;
     this.hovered = null;
   }
 
@@ -157,7 +173,7 @@ export class PreviewBridge {
     }
     const rules = [];
     Object.entries(this.tokens.elements || {}).forEach(([key, colors]) => {
-      const selector = `[data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
+      const selector = `html[data-theme='${this.mode}'] body [data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
       if (colors.text) rules.push(`${selector}{--theme-element-text:${colors.text};color:var(--theme-element-text) !important;-webkit-text-fill-color:var(--theme-element-text) !important;}`);
       if (colors.background) rules.push(`${selector}{--theme-element-background:${colors.background};background-color:var(--theme-element-background) !important;}`);
       if (colors.border) rules.push(`${selector}{--theme-element-border:${colors.border};border-color:var(--theme-element-border) !important;}`);

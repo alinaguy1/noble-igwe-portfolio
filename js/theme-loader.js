@@ -51,7 +51,7 @@ function applyTheme(theme) {
   const rules = [];
   const safeColor = (value) => /^#[\da-f]{6}$/i.test(value || '') ? value : '';
   Object.entries(elements).forEach(([key, colors]) => {
-    const selector = `[data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
+    const selector = `html[data-theme='${selectedMode()}'] body [data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
     const text = safeColor(colors.text);
     const background = safeColor(colors.background);
     const border = safeColor(colors.border);
