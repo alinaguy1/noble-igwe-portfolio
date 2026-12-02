@@ -62,6 +62,7 @@ For email alerts, create a Resend account, verify a sending domain, then set the
 
 ```powershell
 npx supabase secrets set RESEND_API_KEY=re_your_real_key
+npx supabase secrets set "ALLOWED_ORIGINS=https://nobleigwe.vercel.app,http://localhost:5500,http://127.0.0.1:5500"
 npx supabase secrets set "RESEND_FROM_EMAIL=Noble Igwe Website <notifications@yourdomain.com>"
 ```
 
