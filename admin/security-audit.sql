@@ -67,3 +67,34 @@ where n.nspname = 'public'
 -- 7) Verify there is no browser-facing service-role credential in repository code
 -- separately with the GitHub Secret History Scan workflow. The publishable/anon
 -- Supabase key in supabase-config.js is expected to be public; RLS is the boundary.
+
+
+-- 8) Verify notification delivery columns and the private rate-limit table.
+select
+  column_name,
+  data_type
+from information_schema.columns
+where table_schema = 'public'
+  and table_name = 'project_inquiries'
+  and column_name in ('notification_sent_at', 'notification_claimed_at')
+order by column_name;
+
+select
+  c.relname as table_name,
+  c.relrowsecurity as rls_enabled,
+  c.relforcerowsecurity as rls_forced
+from pg_class c
+join pg_namespace n on n.oid = c.relnamespace
+where n.nspname = 'public'
+  and c.relname = 'edge_rate_limits';
+
+-- 9) Verify only the service role can execute the private rate-limit RPC.
+select
+  p.oid::regprocedure as function_name,
+  p.prosecdef as security_definer,
+  p.proconfig as function_settings,
+  p.proacl as function_acl
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public'
+  and p.proname = 'consume_edge_rate_limit';
