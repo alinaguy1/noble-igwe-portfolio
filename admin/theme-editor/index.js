@@ -33,11 +33,42 @@ function contrastRatio(first, second) {
   return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
 }
 
-function updateContrast(tokens) {
+function updateContrast(tokens, selection = null) {
   const warning = $('#theme-contrast-warning');
-  const ratio = contrastRatio(tokens['text-primary'] || '#ffffff', tokens['page-bg'] || '#000000');
-  warning.textContent = ratio < 4.5 ? `WCAG AA warning: primary text contrast is ${ratio.toFixed(2)}:1 (4.5:1 required).` : `Primary text contrast passes WCAG AA (${ratio.toFixed(2)}:1).`;
-  warning.classList.toggle('theme-editor-warning', ratio < 4.5);
+  const pairs = [
+    ['Primary text', 'text-primary', 'page-bg'],
+    ['Muted text', 'text-muted', 'page-bg'],
+    ['Navigation', 'nav-text', 'nav-bg'],
+    ['Hero title', 'hero-title', 'hero-bg'],
+    ['Hero copy', 'hero-copy', 'hero-bg'],
+    ['Contact copy', 'contact-copy', 'contact-bg'],
+    ['About copy', 'about-copy', 'about-bg'],
+    ['Form text', 'form-text', 'form-bg'],
+    ['Button text', 'button-text', 'button-bg'],
+    ['Footer text', 'footer-text', 'footer-bg'],
+    ['Heading text', 'heading-text', 'page-bg'],
+    ['Body text', 'body-text', 'page-bg'],
+  ];
+  const failures = pairs.flatMap(([label, foreground, background]) => {
+    const textColor = tokens[foreground];
+    const backgroundColor = tokens[background];
+    if (!/^#[\\da-f]{6}$/i.test(textColor || '') || !/^#[\\da-f]{6}$/i.test(backgroundColor || '')) return [];
+    const ratio = contrastRatio(textColor, backgroundColor);
+    return ratio < 4.5 ? [`${label} ${ratio.toFixed(2)}:1`] : [];
+  });
+  if (selection) {
+    const colors = tokens.elements?.[selection.key] || {};
+    const textColor = colors.text || selection.text;
+    const backgroundColor = colors.background || selection.background;
+    if (/^#[\\da-f]{6}$/i.test(textColor || '') && /^#[\\da-f]{6}$/i.test(backgroundColor || '')) {
+      const ratio = contrastRatio(textColor, backgroundColor);
+      if (ratio < 4.5) failures.push(`${selection.name} ${ratio.toFixed(2)}:1`);
+    }
+  }
+  warning.textContent = failures.length
+    ? `WCAG AA warning: low contrast for ${failures.join(', ')}. Aim for at least 4.5:1.`
+    : 'WCAG AA contrast checks pass for the configured text and background pairs.';
+  warning.classList.toggle('theme-editor-warning', failures.length > 0);
 }
 
 function scheduleSave() {
@@ -66,7 +97,7 @@ async function saveBothDrafts() {
 function refresh(tokens, mode) {
   frame.dataset.mode = mode;
   bridge.apply(tokens, mode);
-  updateContrast(tokens);
+  updateContrast(tokens, selected);
   scheduleSave();
 }
 
@@ -135,6 +166,7 @@ function renderSelected() {
   renderInspector(inspector, selected, colors, (property, value) => {
     store.updateElement(selected.key, property, value);
   });
+  updateContrast(store.current, selected);
 }
 
 store = new TokenStore(defaults, refresh);
