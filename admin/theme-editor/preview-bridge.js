@@ -138,15 +138,16 @@ export class PreviewBridge {
   }
 
   select(element) {
+    this.hideOutline();
     this.selected?.classList.remove('theme-editor-selected');
     this.selected = element;
     element.classList.add('theme-editor-selected');
     this.onSelect({
       key: element.dataset.themeKey,
       name: elementName(element),
-      text: rgbToHex(getComputedStyle(element).color),
-      background: rgbToHex(getComputedStyle(element).backgroundColor),
-      border: rgbToHex(getComputedStyle(element).borderColor),
+      text: rgbToHex(this.iframe.contentWindow.getComputedStyle(element).color),
+      background: rgbToHex(this.iframe.contentWindow.getComputedStyle(element).backgroundColor),
+      border: rgbToHex(this.iframe.contentWindow.getComputedStyle(element).borderColor),
     });
   }
 

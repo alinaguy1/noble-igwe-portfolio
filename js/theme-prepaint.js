@@ -26,7 +26,7 @@ try {
     const rules = [];
     Object.entries(tokens.elements || {}).forEach(([key, colors]) => {
       const safeKey = key.replace(/[^a-zA-Z0-9_-]/g, '');
-      const selector = `html[data-theme='${mode}'] body [data-theme-key="${safeKey}"]`;
+      const selector = `html[data-theme='${mode}'] body [data-theme-key][data-theme-key="${safeKey}"]`;
       const text = safeColor(colors.text);
       const background = safeColor(colors.background);
       const border = safeColor(colors.border);

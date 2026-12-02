@@ -77,8 +77,13 @@ const palette = {
 };
 
 export function createDefaultThemes() {
-  return Object.fromEntries(THEME_MODES.map((mode) => [
-    mode,
-    { ...palette[mode], ...Object.fromEntries(Object.keys(palette[mode]).map((key) => [`${key}-opacity`, 100])), elements: {} },
-  ]));
+  return Object.fromEntries(THEME_MODES.map((mode) => {
+    const tokens = {
+      ...palette[mode],
+      ...Object.fromEntries(Object.keys(palette[mode]).map((key) => [`${key}-opacity`, 100])),
+      elements: {},
+    };
+    tokens['nav-bg-opacity'] = mode === 'dark' ? 88 : 97;
+    return [mode, tokens];
+  }));
 }
