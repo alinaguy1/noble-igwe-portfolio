@@ -1,7 +1,6 @@
 import { getClient } from './supabase-client.js';
 
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s ?? '');
 const node = (tag, cls, text) => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -20,8 +19,6 @@ const empty = (grid, text) => {
   const p = node('p', 'dynamic-empty', text);
   grid.replaceChildren(p);
 };
-const sparkle =
-  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>';
 
 function renderTicker(selector, labels) {
   const root = $(selector);
