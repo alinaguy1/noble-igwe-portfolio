@@ -95,8 +95,7 @@ async function loadFeatured() {
       note.textContent = 'Selected projects need a cover image before they can appear here.';
       root.append(note);
     }
-  } catch (error) {
-    console.error('Featured work could not be loaded:', error);
+  } catch {
     root.replaceChildren();
     const note = document.createElement('p');
     note.className = 'platform-empty';
