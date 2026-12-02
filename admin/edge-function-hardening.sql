@@ -110,6 +110,8 @@ begin
     raise exception 'Please provide a project description.';
   end if;
 
+  perform pg_advisory_xact_lock(hashtextextended(lower(trim(p_email)), 0));
+
   select count(*) into recent_count
   from public.project_inquiries
   where lower(email) = lower(trim(p_email))
