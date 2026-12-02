@@ -636,11 +636,7 @@ async function loadSiteContent() {
     if (!skills.error && skills.data) {
       renderSkills(skills.data, tools.data || []);
     }
-  } catch (error) {
-    console.info(
-      'Could not load saved site content. Showing built-in content.',
-      error
-    );
+  } catch {
     applySettings({});
   }
 }
