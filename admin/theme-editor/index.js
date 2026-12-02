@@ -2,7 +2,7 @@ import { createDefaultThemes, TOKEN_GROUPS, TOKEN_LABELS } from './token-default
 import { TokenStore } from './token-store.js';
 import { PreviewBridge } from './preview-bridge.js';
 import { renderInspector } from './inspector.js';
-import { loadThemeRows, saveThemeDraft, publishTheme } from './supabase-service.js';
+import { loadThemeRows, saveThemeDraft, publishTheme, uploadThemeLogo, listThemeLogos } from './supabase-service.js';
 
 const root = document.querySelector('#tab-themes');
 if (!root) throw new Error('Site Contents editor markup is missing.');
@@ -164,6 +164,68 @@ function renderTokens() {
   });
 }
 
+function renderLogoControls() {
+  const section = document.createElement('section');
+  section.className = 'theme-logo-controls';
+  const heading = document.createElement('h3');
+  heading.textContent = `${store.mode === 'light' ? 'Light' : 'Dark'} mode logo`;
+  const help = document.createElement('p');
+  help.textContent = 'Choose an existing uploaded logo or upload the exact logo artwork you want used in this mode.';
+  const preview = document.createElement('img');
+  preview.className = 'theme-logo-preview';
+  preview.alt = 'Selected logo preview';
+  preview.src = store.current.logo_url || selected.imageSrc || '';
+  const picker = document.createElement('select');
+  picker.className = 'theme-editor-preview-select';
+  picker.setAttribute('aria-label', 'Choose an uploaded logo');
+  picker.add(new Option('Choose an uploaded logo…', ''));
+  const upload = document.createElement('input');
+  upload.type = 'file';
+  upload.accept = '.svg,image/svg+xml,image/png,image/jpeg,image/webp';
+  upload.setAttribute('aria-label', 'Upload a logo file');
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.textContent = 'Use built-in logo for this mode';
+  reset.addEventListener('click', () => {
+    store.updateToken('logo_url', '');
+    setStatus(`${store.mode} mode will use its built-in logo.`);
+    renderSelected();
+  });
+  picker.addEventListener('change', () => {
+    if (!picker.value) return;
+    store.updateToken('logo_url', picker.value);
+    setStatus('Logo selected. Publish this mode to make it live.');
+    renderSelected();
+  });
+  upload.addEventListener('change', async () => {
+    const file = upload.files?.[0];
+    if (!file) return;
+    upload.disabled = true;
+    setStatus('Uploading logo…');
+    try {
+      const url = await uploadThemeLogo(file);
+      store.updateToken('logo_url', url);
+      setStatus('Logo uploaded and saved to this mode’s draft. Publish to make it live.');
+      renderSelected();
+    } catch (error) {
+      setStatus(`Logo upload failed: ${error.message}`, true);
+    } finally {
+      upload.disabled = false;
+      upload.value = '';
+    }
+  });
+  section.append(heading, help, preview, picker, upload, reset);
+  inspector.append(section);
+  listThemeLogos().then((logos) => {
+    logos.forEach((logo) => picker.add(new Option(logo.name, logo.url)));
+    if (store.current.logo_url) picker.value = store.current.logo_url;
+  }).catch((error) => {
+    const note = document.createElement('small');
+    note.textContent = `Uploaded logo library unavailable: ${error.message}`;
+    section.append(note);
+  });
+}
+
 function renderSelected() {
   if (!selected) {
     renderInspector(inspector, null, {}, () => {});
@@ -178,6 +240,7 @@ function renderSelected() {
   renderInspector(inspector, selected, colors, (property, value) => {
     store.updateElement(selected.key, property, value);
   });
+  if (selected.isLogo) renderLogoControls();
   updateContrast(store.current, selected);
 }
 
