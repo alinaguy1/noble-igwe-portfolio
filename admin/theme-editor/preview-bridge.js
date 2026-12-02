@@ -178,10 +178,6 @@ export class PreviewBridge {
         ? (image.dataset.lightThemeSrc || '/assets/images/logo-light.svg')
         : (image.dataset.darkThemeSrc || '/assets/images/logo.svg');
       const target = logoUrl || fallback;
-      if (logoUrl) {
-        if (this.mode === 'light') image.dataset.lightThemeSrc = logoUrl;
-        else image.dataset.darkThemeSrc = logoUrl;
-      }
       if (image.getAttribute('src') !== target) image.setAttribute('src', target);
       image.classList.add('is-theme-ready');
     });
