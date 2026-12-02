@@ -5,15 +5,15 @@
 alter table public.project_inquiries
   add column if not exists notification_claimed_at timestamptz;
 
-create index if not exists edge_rate_limits_updated_at_idx
-  on public.edge_rate_limits (updated_at);
-
 create table if not exists public.edge_rate_limits (
   key_hash text primary key check (key_hash ~ '^[0-9a-f]{64}$'),
   window_started_at timestamptz not null,
   request_count integer not null check (request_count >= 0),
   updated_at timestamptz not null default now()
 );
+
+create index if not exists edge_rate_limits_updated_at_idx
+  on public.edge_rate_limits (updated_at);
 
 alter table public.edge_rate_limits enable row level security;
 revoke all on public.edge_rate_limits from public, anon, authenticated;
@@ -60,6 +60,9 @@ begin
     updated_at = current_time
   returning request_count into current_count;
 
+  delete from public.edge_rate_limits
+  where updated_at < current_time - interval '2 days';
+
   return current_count <= p_max_requests;
 end;
 $function$;
@@ -68,20 +71,3 @@ revoke all on function public.consume_edge_rate_limit(text, integer, integer)
   from public, anon, authenticated;
 grant execute on function public.consume_edge_rate_limit(text, integer, integer)
   to service_role;
-
--- Remove old rate-limit keys periodically when the function is called.
--- This bounded cleanup runs at most once per 100-second clock bucket.
-create or replace function public.cleanup_edge_rate_limits()
-returns void
-language plpgsql
-security definer
-set search_path = pg_catalog
-as $function$
-begin
-  delete from public.edge_rate_limits
-  where updated_at < clock_timestamp() - interval '2 days';
-end;
-$function$;
-
-revoke all on function public.cleanup_edge_rate_limits() from public, anon, authenticated;
-grant execute on function public.cleanup_edge_rate_limits() to service_role;
