@@ -45,7 +45,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/css/style.css?v=20261202-production-ready-tokens" />
@@ -123,6 +123,7 @@
     <link rel="stylesheet" href="/css/theme-editor.css" />
   </head>
   <body>
+    <div class="site-preloader" aria-hidden="false"><span class="site-preloader-mark">NI<span>.</span></span></div>
     <div class="page-noise" aria-hidden="true"></div>
     <header class="site-header" id="top" data-theme-key="site-header">
       <a class="wordmark" href="/" data-route aria-label="Noble Igwe home">
@@ -132,7 +133,7 @@
         </span>
         <img
           class="logo-img"
-          src="/assets/images/logo.svg"
+          src="/assets/images/logo.svg" data-dark-theme-src="/assets/images/logo.svg" data-light-theme-src="/assets/images/logo-light.svg?v=20261202-supplied"
           alt="Noble Igwe logo"
           data-image-fallback="wordmark"
         />
@@ -145,7 +146,7 @@
         <a href="/about">About</a>
         <a href="/work" data-route>Work</a>
 
-        <a href="/resources">Library</a>
+        <a href="/resources">Resources</a>
         <a href="/experience" data-route>Experience</a>
         <a href="/contact" data-route>Contact</a>
         <button
@@ -223,13 +224,6 @@
               / GRAPHIC DESIGNER
             </figcaption>
           </figure>
-        </div>
-        <div class="hero-index">
-          <span>01 / 05</span>
-          <span>
-            SCROLL TO EXPLORE
-            <b>↓</b>
-          </span>
         </div>
       </section>
 
@@ -673,7 +667,7 @@
           </span>
           <img
             class="logo-img"
-            src="/assets/images/logo.svg"
+            src="/assets/images/logo.svg" data-dark-theme-src="/assets/images/logo.svg" data-light-theme-src="/assets/images/logo-light.svg?v=20261202-supplied"
             alt="Noble Igwe logo"
             data-image-fallback="wordmark"
           />
@@ -746,7 +740,7 @@
           <span id="footer-name">NOBLE IGWE</span>
         </p>
         <nav class="footer-section-links" aria-label="Portfolio sections">
-          <a href="/resources">Library</a>
+          <a href="/resources">Resources</a>
         </nav>
         <a href="/" data-route class="back-top">BACK TO TOP ↑</a>
       </div>
@@ -905,6 +899,7 @@
 
     <script type="module" src="/js/navigation.js"></script>
 
+    <script src="/js/preloader.js" defer></script>
     <script type="module" src="/js/theme-toggle.js?v=20261202-prepaint-nav-order"></script>
     <script type="module" src="/js/theme-loader.js"></script>
     <script type="module" src="/js/image-fallbacks.js"></script>
