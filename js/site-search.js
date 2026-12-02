@@ -105,10 +105,9 @@ if (header) {
         return;
       }
       links.forEach(addResult);
-    } catch (error) {
+    } catch {
       if (currentRequest !== requestId) return;
       results.textContent = 'Search is temporarily unavailable. Please try again shortly.';
-      console.error('Website search failed:', error);
     }
   }
 }
