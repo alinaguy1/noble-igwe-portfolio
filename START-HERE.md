@@ -40,7 +40,7 @@ If the original portfolio schema is not already installed, apply `admin/supabase
 
 These scripts are designed to be additive, but they have prerequisites. Do not run the older schema scripts blindly against a live database. If the inspection results are unclear, stop and share the results before running SQL.
 
-The existing project image bucket is `portfolio-images`. Do not delete or recreate it. `full-platform.sql` creates the separate `site-downloads` bucket for downloadable documents. After all optional appearance/library migrations have been applied, run `admin/security-hardening.sql` last. It replaces legacy public-read policies with the approved public settings and published/visible content rules; it does not delete content or change the existing administrator write policies. Run `admin/security-audit.sql` afterward to inspect RLS and Storage policies. These SQL files are committed to the repository but are not applied to your live Supabase project automatically.
+The existing project image bucket is `portfolio-images`. Do not delete or recreate it. `full-platform.sql` creates the separate `site-downloads` bucket for downloadable documents. After all optional appearance/library migrations have been applied, run `admin/security-hardening.sql` last. It replaces legacy public-read policies with the approved public settings and published/visible content rules; it does not delete content or change the existing administrator write policies. Run `admin/security-audit.sql` afterward to inspect RLS and Storage policies. Then run `admin/edge-function-hardening.sql` once. It adds a private rate-limit table, the notification claim lease, and a limit of three inquiries per email address per 15 minutes. These SQL files are committed to the repository but are not applied to your live Supabase project automatically.
 
 ## 4. Confirm the browser Supabase credentials
 
@@ -63,8 +63,14 @@ For email alerts, create a Resend account, verify a sending domain, then set the
 ```powershell
 npx supabase secrets set RESEND_API_KEY=re_your_real_key
 npx supabase secrets set "ALLOWED_ORIGINS=https://nobleigwe.vercel.app,http://localhost:5500,http://127.0.0.1:5500"
+npx supabase secrets set RATE_LIMIT_SALT=PASTE_A_RANDOM_SECRET_OF_AT_LEAST_32_CHARACTERS
 npx supabase secrets set "RESEND_FROM_EMAIL=Noble Igwe Website <notifications@yourdomain.com>"
+
+# Confirm configured secret names only. Do not share secret values.
+npx supabase secrets list
 ```
+
+`RATE_LIMIT_SALT` is required by the hardened notification function. Generate a unique random value in a password manager; do not commit it or paste it into ChatGPT. The notification function limits calls to 10 per source IP per 10 minutes. The inquiry RPC separately limits each normalized email address to 3 submissions per 15 minutes. This is baseline anti-abuse protection, not a substitute for Cloudflare Turnstile; the public inquiry RPC can still be called directly with different email addresses.
 
 Email alerts are optional. Project enquiries can still be saved in Supabase and visitors can send the prefilled enquiry to WhatsApp. The WhatsApp destination in this package is **+234 903 643 1940**. The visitor must press Send in WhatsApp; a website cannot silently send a WhatsApp message from their account.
 
@@ -110,7 +116,7 @@ The homepage Featured Work section reads published selected projects from `portf
 
 ## 9. Final checks
 
-After deployment, test on desktop and mobile:
+After the SQL migration, secrets and Edge Functions are deployed, first check the sitemap at `https://nobleigwe.vercel.app/sitemap.xml` (it should return HTTP 200 and XML) and inspect the production response headers with `curl.exe -I https://nobleigwe.vercel.app/`. An unapproved Origin sent to the `notify-inquiry` endpoint should receive HTTP 403. Then test on desktop and mobile:
 
 - Homepage logo, Featured Work cards and project links.
 - About page statistics and Experience list.
@@ -120,4 +126,6 @@ After deployment, test on desktop and mobile:
 - Image uploads and document downloads.
 - Browser console for failed Supabase requests.
 
-The package has local source-level checks, but a live authenticated test against your Supabase account and a production deployment can only be completed in your accounts. Do not treat the site as live until these checks pass.
+Use Supabase → Edge Functions → Logs to inspect function failures. In Supabase → Project Settings → Edge Functions → Secrets, verify the required secret names are present; never share their values. Set `SITEMAP_SITE_URL` only if the canonical host differs from `https://nobleigwe.vercel.app`.
+
+The repository checks do not deploy to Vercel, apply SQL, or prove live email delivery. Complete the checks above in your connected accounts before treating the site as production-ready.
