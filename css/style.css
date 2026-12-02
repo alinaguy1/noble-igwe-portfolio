@@ -3995,29 +3995,21 @@ html.is-ready .site-preloader {
 }
 
 
-/* Category detail follows the active site theme and accepts per-category admin overrides. */
-html[data-theme='light'] .category-view {
-  --category-canvas: #f7f7f5;
-  --category-text: #171717;
-  --category-muted: #666666;
-  --category-header: rgba(247, 247, 245, .96);
-  --category-border: #dededb;
-  --category-accent: #0097dc;
-  --category-tile-background: #f0f0ed;
-}
-html:not([data-theme='light']) .category-view {
-  --category-canvas: #050505;
-  --category-text: #f7f7f5;
-  --category-muted: #a3a3a3;
-  --category-header: rgba(0, 0, 0, .92);
-  --category-border: #292929;
-  --category-accent: #0097dc;
-  --category-tile-background: #111111;
+/* Category details inherit the same Site Contents tokens as the rest of the site.
+   Inline values are only added by the Work editor when a category has its own override. */
+.category-view {
+  --category-canvas: var(--theme-work-bg, var(--color-canvas));
+  --category-text: var(--theme-text-primary, var(--color-text-primary));
+  --category-muted: var(--theme-text-muted, var(--color-text-muted));
+  --category-header: var(--theme-nav-bg, var(--color-overlay));
+  --category-border: var(--theme-border, var(--color-border));
+  --category-accent: var(--theme-brand-blue, var(--color-brand-blue));
+  --category-tile-background: var(--theme-work-card, var(--color-surface-raised));
 }
 .category-view .cv-intro h2,
 .category-view .cv-item { color: var(--category-text); }
 .category-view .cv-back { border-color: var(--category-accent); color: var(--category-accent); }
-.category-view .cv-back:hover { background: var(--category-accent); color: #ffffff; }
+.category-view .cv-back:hover { background: var(--category-accent); color: var(--theme-button-text, var(--color-text-inverse)); }
 .category-view .cv-grid .cv-item { background: var(--category-tile-background); border-color: var(--category-border); }
 .category-view .cv-grid .cv-item img { background-color: var(--category-tile-background); }
 .category-view::backdrop { background: var(--category-canvas); }
