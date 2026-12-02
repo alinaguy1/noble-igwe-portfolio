@@ -24,7 +24,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--blue);
+  background: var(--var(--color-legacy-blue));
   margin-right: 8px;
 }
 .admin-back,
@@ -33,7 +33,7 @@
   color: var(--color-neutral-ffffff);
 }
 .admin-back:hover {
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
 }
 .admin-login {
   max-width: 520px;
@@ -51,7 +51,7 @@
 }
 .admin-login h1 em {
   font: italic 400 1em var(--serif);
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
 }
 .admin-muted {
   font-size: 12px;
@@ -84,7 +84,7 @@
 .admin-form input:focus,
 .admin-form select:focus,
 .admin-form textarea:focus {
-  border-color: var(--blue);
+  border-color: var(--var(--color-legacy-blue));
 }
 .admin-form input[type='file'] {
   font: 11px var(--sans);
@@ -99,12 +99,12 @@
 .form-message {
   font-size: 11px;
   line-height: 1.6;
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
   margin: 0;
   min-height: 14px;
 }
 .form-message.error {
-  color: var(--red);
+  color: var(--var(--color-legacy-red));
 }
 .admin-workspace {
   padding: 70px 0;
@@ -119,13 +119,13 @@
 }
 .admin-logout {
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--color-transparent);
   padding: 12px 16px;
   cursor: pointer;
 }
 .admin-logout:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--var(--color-legacy-red));
+  color: var(--var(--color-legacy-red));
 }
 .admin-stats {
   display: flex;
@@ -182,7 +182,7 @@
   grid-template-columns: auto 1fr !important;
 }
 .admin-check input {
-  accent-color: var(--red);
+  accent-color: var(--var(--color-legacy-red));
 }
 .admin-project-list {
   display: grid;
@@ -215,15 +215,15 @@
 }
 .admin-project button {
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--color-transparent);
   padding: 8px;
   font-size: 10px;
   cursor: pointer;
   color: var(--color-neutral-ffffff);
 }
 .admin-project button:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--var(--color-legacy-red));
+  color: var(--var(--color-legacy-red));
 }
 .admin-footnote {
   font-size: 10px;
@@ -295,7 +295,7 @@
   gap: 6px;
 }
 .admin-actions button {
-  white-space: nowrap;
+  var(--color-neutral-ffffff)-space: nowrap;
 }
 .admin-form label small {
   font-size: 10px;
@@ -316,7 +316,7 @@
   font: 600 12px var(--sans);
   padding: 14px 18px;
   cursor: pointer;
-  border-bottom: 2px solid transparent;
+  border-bottom: 2px solid var(--color-transparent);
   margin-bottom: -1px;
   transition: color 0.2s;
 }
@@ -325,7 +325,7 @@
 }
 .admin-tabs button.active {
   color: var(--color-neutral-ffffff);
-  border-bottom-color: var(--red);
+  border-bottom-color: var(--var(--color-legacy-red));
 }
 .admin-tab[hidden] {
   display: none;
@@ -392,19 +392,19 @@
 .crud-actions button,
 .admin-form .crud-cancel {
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--color-transparent);
   color: var(--color-neutral-ffffff);
   padding: 8px 10px;
   font-size: 10px;
   cursor: pointer;
 }
 .crud-actions button:hover {
-  border-color: var(--blue);
-  color: var(--blue);
+  border-color: var(--var(--color-legacy-blue));
+  color: var(--var(--color-legacy-blue));
 }
 .crud-actions button.danger:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--var(--color-legacy-red));
+  color: var(--var(--color-legacy-red));
 }
 .crud-actions button:disabled {
   opacity: 0.3;
@@ -472,7 +472,7 @@
   padding: 6px;
 }
 .file-field a {
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
 }
 .file-field button {
   border: 1px solid var(--line);
@@ -483,21 +483,21 @@
   cursor: pointer;
 }
 .file-field button:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--var(--color-legacy-red));
+  color: var(--var(--color-legacy-red));
 }
 
 /* Edit dialog */
 .admin-dialog {
   width: min(560px, calc(100% - 32px));
-  border: 1px solid var(--blue);
+  border: 1px solid var(--var(--color-legacy-blue));
   background: var(--color-neutral-0a0a0a);
   color: var(--color-neutral-ffffff);
   padding: 34px;
   box-shadow: 0 20px 90px var(--color-neutral-000000);
 }
 .admin-dialog::backdrop {
-  background: var(--color-overlay-black-800);
+  background: var(--color-overlay-var(--color-neutral-000000)-800);
 }
 .admin-dialog .admin-form {
   margin-top: 0;
@@ -546,7 +546,7 @@
   overflow: auto;
   padding: 12px;
   border: 1px solid var(--line, var(--color-neutral-333333));
-  background: var(--color-overlay-white-020);
+  background: var(--color-overlay-var(--color-neutral-ffffff)-020);
 }
 .expertise-tool-option {
   display: flex;
@@ -554,20 +554,20 @@
   gap: 9px;
   min-width: 0;
   padding: 7px 8px;
-  border: 1px solid transparent;
+  border: 1px solid var(--color-transparent);
   border-radius: 4px;
   font-size: 12px;
   cursor: pointer;
 }
 .expertise-tool-option:hover {
   border-color: var(--line, var(--color-neutral-444444));
-  background: var(--color-overlay-white-040);
+  background: var(--color-overlay-var(--color-neutral-ffffff)-040);
 }
 .expertise-tool-option input {
   width: 15px;
   height: 15px;
   flex: 0 0 auto;
-  accent-color: var(--blue, var(--color-brand-blue-5c9eff));
+  accent-color: var(--var(--color-legacy-blue), var(--color-brand-var(--color-legacy-blue)-5c9eff));
 }
 .expertise-tool-option span {
   overflow-wrap: anywhere;
@@ -584,7 +584,7 @@
 .expertise-tool-count {
   margin: 0;
   font-size: 11px;
-  color: var(--blue, var(--color-brand-blue-7eb0ff));
+  color: var(--var(--color-legacy-blue), var(--color-brand-var(--color-legacy-blue)-7eb0ff));
   font-family: var(--mono, 'DM Mono', monospace);
 }
 @media (max-width: 600px) {
@@ -619,7 +619,7 @@
 .project-asset-admin-group {
   padding: 18px;
   border: 1px solid var(--line);
-  background: var(--color-overlay-white-020);
+  background: var(--color-overlay-var(--color-neutral-ffffff)-020);
 }
 .project-asset-group-heading {
   display: flex;
@@ -634,7 +634,7 @@
 .project-asset-group-heading button,
 .project-asset-admin-card button {
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--color-transparent);
   color: var(--color-neutral-dddddd);
   padding: 7px 10px;
   font: 9px var(--mono);
@@ -642,8 +642,8 @@
 }
 .project-asset-group-heading button:hover,
 .project-asset-admin-card button:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--var(--color-legacy-red));
+  color: var(--var(--color-legacy-red));
 }
 .project-asset-admin-grid {
   display: grid;
@@ -675,7 +675,7 @@
   flex-direction: column;
   gap: 8px;
   margin-top: 16px;
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
   font: 10px var(--mono);
   cursor: pointer;
 }
@@ -767,8 +767,8 @@
 }
 .admin-project button:hover,
 .crud-actions button:hover {
-  border-color: var(--blue);
-  color: var(--blue);
+  border-color: var(--var(--color-legacy-blue));
+  color: var(--var(--color-legacy-blue));
 }
 .admin-form input:focus-visible,
 .admin-form select:focus-visible,
@@ -776,7 +776,7 @@
 .admin-tabs button:focus-visible,
 .admin-project button:focus-visible,
 .crud-actions button:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--var(--color-legacy-blue));
   outline-offset: 2px;
 }
 
@@ -855,7 +855,7 @@
 .admin-tabs button:focus-visible,
 .admin-project button:focus-visible,
 .crud-actions button:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--var(--color-legacy-blue));
   outline-offset: 2px;
 }
 
@@ -909,7 +909,7 @@
   min-width: 34px;
   padding: 6px 10px;
   border: 1px solid var(--line, var(--color-neutral-555555));
-  background: transparent;
+  background: var(--color-transparent);
   color: inherit;
   cursor: pointer;
 }
