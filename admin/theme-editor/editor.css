@@ -32,3 +32,6 @@
 .theme-token-control input[type=range] { accent-color: var(--blue); }
 .theme-token-reset { grid-column: 1/-1; justify-self:end; }
 .theme-editor-status.error { color: var(--red); }
+
+.theme-token-opacity-label,.theme-token-opacity-value { font-size:9px; color:var(--muted); }
+.theme-token-opacity-value { justify-self:end; font-family:var(--mono); }
