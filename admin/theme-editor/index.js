@@ -132,12 +132,14 @@ store = new TokenStore(defaults, refresh);
 async function initialize() {
   try {
     const rows = await loadThemeRows();
-    rows.forEach((row) => {
-      if (row.tokens && defaults[row.mode]) {
-        if (row.status === 'draft') defaults[row.mode] = row.tokens;
-        else defaults[row.mode] = { ...defaults[row.mode], ...row.tokens };
-      }
-    });
+    rows
+      .sort((first, second) => (first.status === 'published' ? -1 : 1) - (second.status === 'published' ? -1 : 1))
+      .forEach((row) => {
+        if (!row.tokens || !defaults[row.mode]) return;
+        const merged = { ...defaults[row.mode], ...row.tokens };
+        merged.elements = { ...defaults[row.mode].elements, ...row.tokens.elements };
+        defaults[row.mode] = merged;
+      });
   } catch (error) {
     setStatus(`Could not load saved themes: ${error.message}. Defaults remain available.`, true);
   }
