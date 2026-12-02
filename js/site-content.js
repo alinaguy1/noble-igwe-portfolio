@@ -101,20 +101,6 @@ function applyName(name) {
     h1.append(firstName, document.createTextNode(' '), otherNames, dot);
   }
 
-  const mark = initials(name);
-
-  [...$$('.wm-text'), ...$$('.js-initials')].forEach((node) => {
-    node.replaceChildren(document.createTextNode(mark));
-
-    const period = document.createElement('span');
-    period.className = 'period';
-    period.textContent = '.';
-    period.style.color = '#dd052c';
-    period.style.webkitTextFillColor = '#dd052c';
-
-    node.append(period);
-  });
-
   $$('.js-name, #footer-name').forEach((node) => {
     node.textContent = name.toUpperCase();
   });
