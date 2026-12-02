@@ -781,3 +781,9 @@ body.page-home .contact-section .period {
   color: #dd052c !important;
   -webkit-text-fill-color: #dd052c !important;
 }
+
+
+/* Work category cards: white index and category title; keep only the full stop red. */
+.cat-card .cat-num{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.cat-card .cat-info h3{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.cat-card .cat-info h3 .period{color:#dd052c!important;-webkit-text-fill-color:#dd052c!important}
