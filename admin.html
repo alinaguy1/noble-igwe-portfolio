@@ -433,8 +433,6 @@
           <p class="admin-muted admin-intro">Adjust your portfolio colors in Light and Dark modes. Changes are saved as drafts and only become public when you publish.</p>
           <div class="theme-editor-toolbar">
             <div class="theme-editor-modes">
-              <label for="theme-mode" class="admin-muted">Editing mode</label>
-              <select id="theme-mode" class="theme-editor-preview-select"><option value="dark">Dark</option><option value="light">Light</option></select>
               <button type="button" id="duplicate-light-dark">Duplicate Light → Dark</button>
               <button type="button" id="duplicate-dark-light">Duplicate Dark → Light</button>
             </div>
@@ -444,7 +442,9 @@
             </div>
           </div>
           <div class="theme-editor-layout">
-            <aside class="theme-editor-panel"><h2>Color controls</h2><div id="theme-token-groups" class="theme-editor-token-groups"></div></aside>
+            <aside class="theme-editor-panel">
+              <div class="theme-editor-modes"><label for="theme-mode" class="admin-muted">Theme mode</label><select id="theme-mode" class="theme-editor-preview-select"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+              <h2>Color controls</h2><div id="theme-token-groups" class="theme-editor-token-groups"></div></aside>
             <section class="theme-editor-stage" aria-label="Live site preview">
               <div class="theme-editor-toolbar">
                 <select id="theme-page" class="theme-editor-preview-select" aria-label="Preview page">

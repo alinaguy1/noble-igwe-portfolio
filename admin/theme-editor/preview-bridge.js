@@ -132,6 +132,7 @@ export class PreviewBridge {
 
   hideOutline() {
     this.hovered?.removeAttribute('data-theme-editor-state');
+    this.hovered?.classList.remove('theme-editor-hover');
     const label = this.iframe.contentDocument?.getElementById('theme-editor-hover-label');
     if (label) label.hidden = true;
     this.hovered = null;

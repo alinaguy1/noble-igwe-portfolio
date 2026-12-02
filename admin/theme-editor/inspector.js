@@ -28,7 +28,10 @@ export function renderInspector(container, selection, colors, onChange) {
     const picker = document.createElement('input');
     picker.type = 'color';
     picker.value = colors[property] || '#ffffff';
-    picker.addEventListener('input', () => onChange(property, picker.value));
+    picker.addEventListener('input', () => {
+      hex.value = picker.value;
+      onChange(property, picker.value);
+    });
     const hex = document.createElement('input');
     hex.type = 'text';
     hex.value = colors[property] || '';
