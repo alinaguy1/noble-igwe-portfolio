@@ -329,3 +329,31 @@ html body .category-view .cv-item {
 html body .category-view .cv-grid {
   color: #171717 !important;
 }
+
+
+/* Project item viewer: preserve strong dark-surface contrast in both themes. */
+html body dialog.category-view .lightbox,
+html body dialog.category-view .lightbox[hidden]{
+  background:rgba(0,0,0,.97)!important;
+  color:#fff!important;
+}
+html body dialog.category-view .lightbox .lb-text,
+html body dialog.category-view .lightbox .lb-text h3,
+html body dialog.category-view .lightbox #lb-meta,
+html body dialog.category-view .lightbox #lb-title,
+html body dialog.category-view .lightbox #lb-pos{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body dialog.category-view .lightbox #lb-desc{
+  color:#e5e5e5!important;
+  -webkit-text-fill-color:#e5e5e5!important;
+}
+html body dialog.category-view .lightbox .lb-nav button,
+html body dialog.category-view .lightbox .lb-nav button:hover,
+html body dialog.category-view .lightbox .lb-nav button:focus,
+html body dialog.category-view .lightbox .lb-nav button:focus-visible{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border-color:#0097dc!important;
+}
