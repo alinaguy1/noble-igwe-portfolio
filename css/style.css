@@ -185,6 +185,13 @@ a,
 button {
   color: inherit;
 }
+
+/* Icon glyphs and inline SVGs inherit the contrast of their surrounding control. */
+.fa-solid,
+.fa-regular,
+.fa-brands {
+  color: currentColor;
+}
 a {
   cursor: pointer;
   text-decoration: none;
