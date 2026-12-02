@@ -91,7 +91,7 @@ async function loadProject() {
       const {data:assets}=await db.from('portfolio_assets').select('title,image_url,sort_order').eq('group_id',group.id).order('sort_order').order('created_at');
       (assets || []).forEach(asset=>addGalleryImage(gallery,asset.image_url,asset.title || group.title || title));
     }
-  } catch(error) { console.info('Optional project gallery unavailable.',error); }
+  } catch { }
   if(gallery.children.length) $('#case-study-gallery-block').hidden=false;
 
   const liveUrl=safeExternal(project.project_url);
@@ -102,4 +102,4 @@ async function loadProject() {
   status.hidden=true;
   $('#case-study-article').hidden=false;
 }
-loadProject().catch(error=>{console.error('Could not load project case study.',error);$('#case-study-status').textContent='Something went wrong while loading this project.';});
+loadProject().catch(() => { $('#case-study-status').textContent='Something went wrong while loading this project.'; });
