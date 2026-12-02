@@ -7,10 +7,11 @@ const FALLBACK_HANDLERS = {
     const fallback = image.previousElementSibling;
     if (fallback) fallback.hidden = false;
   },
-  signature(image) {
-    image.hidden = false;
+  signature(image, eventType) {
     const fallback = image.previousElementSibling;
-    if (fallback) fallback.hidden = true;
+    const loaded = eventType === 'load';
+    image.hidden = !loaded;
+    if (fallback) fallback.hidden = loaded;
   },
 };
 
@@ -20,7 +21,7 @@ function applyImageFallback(event) {
 
   const fallbackName = image.dataset.imageFallback;
   if (Object.hasOwn(FALLBACK_HANDLERS, fallbackName)) {
-    FALLBACK_HANDLERS[fallbackName](image);
+    FALLBACK_HANDLERS[fallbackName](image, event.type);
   }
 }
 
