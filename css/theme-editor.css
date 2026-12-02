@@ -66,3 +66,39 @@ body { background-color:var(--theme-page-bg) !important; color:var(--theme-body-
 input,select,textarea { background-color:var(--theme-form-bg); color:var(--theme-form-text); border-color:var(--theme-form-border); }
 .button { background-color:var(--theme-button-bg); color:var(--theme-button-text); }
 .button:hover,.button:focus-visible { border-color:var(--theme-button-hover); }
+
+/* Light-mode overrides let published tokens supersede the legacy light palette. */
+html[data-theme='light'] body { background-color:var(--theme-page-bg) !important; color:var(--theme-body-text) !important; }
+html[data-theme='light'] .site-header { background-color:var(--theme-nav-bg) !important; border-color:var(--theme-border) !important; }
+html[data-theme='light'] .site-header .main-nav > a:not(.nav-cta) { color:var(--theme-nav-text) !important; }
+html[data-theme='light'] .site-header .main-nav > a:not(.nav-cta):hover,
+html[data-theme='light'] .site-header .main-nav > a:not(.nav-cta):focus-visible { color:var(--theme-nav-hover) !important; }
+html[data-theme='light'] .hero { background-color:var(--theme-hero-bg) !important; }
+html[data-theme='light'] .hero h1,
+html[data-theme='light'] .hero h1 .name-part { color:var(--theme-hero-title) !important; -webkit-text-fill-color:var(--theme-hero-title) !important; }
+html[data-theme='light'] .hero-intro,
+html[data-theme='light'] .hero-tagline { color:var(--theme-hero-copy) !important; -webkit-text-fill-color:var(--theme-hero-copy) !important; }
+html[data-theme='light'] #work { background-color:var(--theme-work-bg) !important; }
+html[data-theme='light'] #work .project-card { background-color:var(--theme-work-card) !important; }
+html[data-theme='light'] #experience { background-color:var(--theme-experience-bg) !important; }
+html[data-theme='light'] #experience .experience-item { background-color:var(--theme-experience-card) !important; }
+html[data-theme='light'] #contact { background-color:var(--theme-contact-bg) !important; }
+html[data-theme='light'] #contact p { color:var(--theme-contact-copy) !important; }
+html[data-theme='light'] .about-page,
+html[data-theme='light'] .about-section { background-color:var(--theme-about-bg) !important; }
+html[data-theme='light'] .about-page .about-page-text { color:var(--theme-about-copy) !important; }
+html[data-theme='light'] .platform-page { background-color:var(--theme-library-bg) !important; }
+html[data-theme='light'] .platform-card { background-color:var(--theme-library-card) !important; }
+html[data-theme='light'] .project-card,
+html[data-theme='light'] .dynamic-card { background-color:var(--theme-card-bg) !important; border-color:var(--theme-card-border) !important; }
+html[data-theme='light'] .site-footer { background-color:var(--theme-footer-bg) !important; color:var(--theme-footer-text) !important; border-color:var(--theme-border) !important; }
+html[data-theme='light'] .site-footer a,
+html[data-theme='light'] a.text-link { color:var(--theme-link) !important; }
+html[data-theme='light'] .site-footer a:hover,
+html[data-theme='light'] a.text-link:hover { color:var(--theme-link-hover) !important; }
+html[data-theme='light'] input,
+html[data-theme='light'] select,
+html[data-theme='light'] textarea { background-color:var(--theme-form-bg) !important; color:var(--theme-form-text) !important; border-color:var(--theme-form-border) !important; }
+html[data-theme='light'] .button { background-color:var(--theme-button-bg) !important; color:var(--theme-button-text) !important; }
+html[data-theme='light'] .button:hover,
+html[data-theme='light'] .button:focus-visible { border-color:var(--theme-button-hover) !important; }

@@ -23,13 +23,15 @@ function elementName(element) {
 
 function assignThemeKeys(document) {
   let index = 0;
-  document.querySelectorAll('body *').forEach((element) => {
+  const assign = (element) => {
     if (['SCRIPT', 'STYLE', 'LINK', 'META'].includes(element.tagName)) return;
     if (!element.dataset.themeKey) {
       const id = element.id ? element.id.toLowerCase().replace(/[^a-z0-9]+/g, '-') : '';
       element.dataset.themeKey = id ? `id-${id}` : `auto-${String(++index).padStart(4, '0')}`;
     }
-  });
+  };
+  document.querySelectorAll('body *').forEach(assign);
+  return assign;
 }
 
 function colorWithOpacity(color, opacity = 100) {
@@ -60,7 +62,7 @@ export class PreviewBridge {
   connect() {
     const document = this.iframe.contentDocument;
     if (!document) return;
-    assignThemeKeys(document);
+    const assignNewThemeKey = assignThemeKeys(document);
     document.documentElement.dataset.theme = this.mode;
     this.injectEditorStyles(document);
     this.apply(this.tokens, this.mode);
@@ -91,7 +93,8 @@ export class PreviewBridge {
     const observer = new MutationObserver((records) => records.forEach((record) => {
       record.addedNodes.forEach((node) => {
         if (node.nodeType !== Node.ELEMENT_NODE) return;
-        assignThemeKeys({ querySelectorAll: () => [node, ...node.querySelectorAll('*')] });
+        assignNewThemeKey(node);
+        node.querySelectorAll('*').forEach(assignNewThemeKey);
       });
     }));
     observer.observe(document.body, { childList: true, subtree: true });
