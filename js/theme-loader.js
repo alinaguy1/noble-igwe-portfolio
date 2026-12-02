@@ -8,18 +8,27 @@ function selectedMode() {
 
 function assignThemeKeys() {
   let index = 0;
-  document.querySelectorAll('body *').forEach((element) => {
-    if (['SCRIPT', 'STYLE', 'LINK', 'META'].includes(element.tagName)) return;
+  const assign = (element) => {
+    if (!element.matches || ['SCRIPT', 'STYLE', 'LINK', 'META'].includes(element.tagName)) return;
     if (!element.dataset.themeKey) {
       const id = element.id ? element.id.toLowerCase().replace(/[^a-z0-9]+/g, '-') : '';
       element.dataset.themeKey = id ? `id-${id}` : `auto-${String(++index).padStart(4, '0')}`;
     }
-  });
+  };
+  document.querySelectorAll('body *').forEach(assign);
+  const observer = new MutationObserver((records) => records.forEach((record) =>
+    record.addedNodes.forEach((node) => {
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      assign(node);
+      node.querySelectorAll?.('*').forEach(assign);
+    }),
+  ));
+  observer.observe(document.body, { childList: true, subtree: true });
 }
 
 function colorWithOpacity(color, opacity = 100) {
   if (opacity >= 100) return color;
-  const match = /^#([\\da-f]{6})$/i.exec(color || '');
+  const match = /^#([\da-f]{6})$/i.exec(color || '');
   if (!match) return color;
   const value = Number.parseInt(match[1], 16);
   return `rgba(${value >> 16}, ${(value >> 8) & 255}, ${value & 255}, ${opacity / 100})`;
@@ -40,17 +49,18 @@ function applyTheme(theme) {
     document.head.append(style);
   }
   const rules = [];
-  const safeColor = (value) => /^#[\\da-f]{6}$/i.test(value || '') ? value : '';
+  const safeColor = (value) => /^#[\da-f]{6}$/i.test(value || '') ? value : '';
   Object.entries(elements).forEach(([key, colors]) => {
     const selector = `[data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
     const text = safeColor(colors.text);
     const background = safeColor(colors.background);
     const border = safeColor(colors.border);
     const hover = safeColor(colors.hover);
-    if (text) rules.push(`${selector}{color:${text} !important;-webkit-text-fill-color:${text} !important;}`);
-    if (background) rules.push(`${selector}{background-color:${background} !important;}`);
-    if (border) rules.push(`${selector}{border-color:${border} !important;}`);
-    if (hover) rules.push(`${selector}:hover{color:${hover} !important;border-color:${hover} !important;}`);
+    if (text) rules.push(`${selector}{--theme-element-text:${text};color:var(--theme-element-text) !important;-webkit-text-fill-color:var(--theme-element-text) !important;}`);
+    if (background) rules.push(`${selector}{--theme-element-background:${background};background-color:var(--theme-element-background) !important;}`);
+    if (border) rules.push(`${selector}{--theme-element-border:${border};border-color:var(--theme-element-border) !important;}`);
+    if (hover) rules.push(`${selector}{--theme-element-hover:${hover};}${selector}:hover{color:var(--theme-element-hover) !important;border-color:var(--theme-element-hover) !important;}`);
+
   });
   style.textContent = rules.join('\n');
 }

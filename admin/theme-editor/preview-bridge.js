@@ -144,10 +144,10 @@ export class PreviewBridge {
     const rules = [];
     Object.entries(this.tokens.elements || {}).forEach(([key, colors]) => {
       const selector = `[data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
-      if (colors.text) rules.push(`${selector}{color:${colors.text} !important;-webkit-text-fill-color:${colors.text} !important;}`);
-      if (colors.background) rules.push(`${selector}{background-color:${colors.background} !important;}`);
-      if (colors.border) rules.push(`${selector}{border-color:${colors.border} !important;}`);
-      if (colors.hover) rules.push(`${selector}:hover{color:${colors.hover} !important;border-color:${colors.hover} !important;}`);
+      if (colors.text) rules.push(`${selector}{--theme-element-text:${colors.text};color:var(--theme-element-text) !important;-webkit-text-fill-color:var(--theme-element-text) !important;}`);
+      if (colors.background) rules.push(`${selector}{--theme-element-background:${colors.background};background-color:var(--theme-element-background) !important;}`);
+      if (colors.border) rules.push(`${selector}{--theme-element-border:${colors.border};border-color:var(--theme-element-border) !important;}`);
+      if (colors.hover) rules.push(`${selector}{--theme-element-hover:${colors.hover};}${selector}:hover{color:var(--theme-element-hover) !important;border-color:var(--theme-element-hover) !important;}`);
     });
     style.textContent = rules.join('\n');
   }

@@ -8,6 +8,7 @@ const root = document.querySelector('#tab-themes');
 if (!root) throw new Error('Site Contents editor markup is missing.');
 
 const $ = (selector) => root.querySelector(selector);
+const baseDefaults = createDefaultThemes();
 const defaults = createDefaultThemes();
 const frame = $('#theme-preview-frame');
 const status = $('#theme-editor-status');
@@ -102,7 +103,7 @@ function renderTokens() {
       reset.type = 'button';
       reset.className = 'theme-token-reset';
       reset.textContent = 'Reset';
-      reset.addEventListener('click', () => store.resetToken(key, defaults[store.mode][key], defaults[store.mode][`${key}-opacity`] ?? 100));
+      reset.addEventListener('click', () => store.resetToken(key, baseDefaults[store.mode][key], baseDefaults[store.mode][`${key}-opacity`] ?? 100));
       row.append(name, picker, hex, opacity, reset);
       section.append(row);
     });
