@@ -6,6 +6,11 @@
 alter table public.skills add column if not exists sort_order integer not null default 0;
 alter table public.skills add column if not exists is_visible boolean not null default true;
 
+-- Hidden skills stay available to the administrator but are not publicly readable.
+drop policy if exists "Public can view skills" on public.skills;
+create policy "Public can view skills" on public.skills
+  for select to anon, authenticated using (is_visible = true);
+
 create table if not exists public.tools (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -167,7 +172,9 @@ declare t text;
 begin
   foreach t in array array['tools','websites','tech_stack','products','tutorials'] loop
     execute format('drop policy if exists %I on public.%I', t || '_public_read', t);
-    execute format('create policy %I on public.%I for select to anon, authenticated using (true)', t || '_public_read', t);
+    execute format('create policy %I on public.%I for select to anon, authenticated using (is_visible = true)', t || '_public_read', t);
+    execute format('drop policy if exists %I on public.%I', t || '_admin_read', t);
+    execute format('create policy %I on public.%I for select to authenticated using (public.is_admin())', t || '_admin_read', t);
     execute format('drop policy if exists %I on public.%I', t || '_admin_insert', t);
     execute format('create policy %I on public.%I for insert to authenticated with check (public.is_admin())', t || '_admin_insert', t);
     execute format('drop policy if exists %I on public.%I', t || '_admin_update', t);
