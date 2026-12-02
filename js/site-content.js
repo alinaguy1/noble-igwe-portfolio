@@ -421,14 +421,21 @@ function applySettings(s) {
   });
   animateAboutCounters();
 
-  // Use one signature asset on the site's permanent dark theme.
+  // Keep the CMS-provided signature as the dark asset; the theme controller
+  // selects the black/light-mode artwork before displaying it.
   const signature = $('#signature');
   const signatureUrl = String(s.signature_url || '').trim() || '/assets/images/signature.svg';
   if (signature) {
-    signature.hidden = !signatureUrl;
-    if (signatureUrl) signature.src = signatureUrl;
+    signature.dataset.darkThemeSrc = signatureUrl;
     const fallback = $('.signature-fallback');
-    if (fallback) fallback.hidden = Boolean(signatureUrl);
+    if (!signatureUrl) {
+      signature.hidden = true;
+      if (fallback) fallback.hidden = false;
+    } else {
+      signature.hidden = true;
+      if (fallback) fallback.hidden = true;
+      window.dispatchEvent(new CustomEvent('site-theme-assets-refresh'));
+    }
   }
 
   // Contact
