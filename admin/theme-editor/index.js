@@ -139,13 +139,22 @@ function renderTokens() {
       opacity.value = String(store.current[`${key}-opacity`] ?? 100);
       opacity.className = 'theme-editor-opacity';
       opacity.setAttribute('aria-label', `${TOKEN_LABELS[key]} opacity`);
-      opacity.addEventListener('input', () => store.updateToken(`${key}-opacity`, Number(opacity.value)));
+      const opacityLabel = document.createElement('span');
+      opacityLabel.className = 'theme-token-opacity-label';
+      opacityLabel.textContent = 'Opacity';
+      const opacityValue = document.createElement('output');
+      opacityValue.className = 'theme-token-opacity-value';
+      opacityValue.textContent = `${opacity.value}%`;
+      opacity.addEventListener('input', () => {
+        opacityValue.textContent = `${opacity.value}%`;
+        store.updateToken(`${key}-opacity`, Number(opacity.value));
+      });
       const reset = document.createElement('button');
       reset.type = 'button';
       reset.className = 'theme-token-reset';
       reset.textContent = 'Reset';
       reset.addEventListener('click', () => store.resetToken(key, baseDefaults[store.mode][key], baseDefaults[store.mode][`${key}-opacity`] ?? 100));
-      row.append(name, picker, hex, opacity, reset);
+      row.append(name, picker, hex, opacityLabel, opacity, opacityValue, reset);
       section.append(row);
     });
     tokenList.append(section);
