@@ -1355,10 +1355,12 @@ function openEdit(project) {
   editForm.elements.is_selected.checked = Boolean(project.is_selected);
   editForm.elements.case_study_enabled.checked = Boolean(project.case_study_enabled);
   const appearance = project.design_settings || {};
-  editForm.elements.design_image_fit.value = appearance.imageFit || 'cover';
+  const projectCategory = categories.find((item) => item.slug === project.category);
+  editForm.elements.design_image_fit.value = appearance.imageFit || projectCategory?.fit || 'cover';
   editForm.elements.design_image_position.value = appearance.imagePosition || 'center';
   editForm.elements.design_image_aspect_ratio.value = appearance.imageAspectRatio || 'auto';
-  editForm.elements.design_image_background.value = /^#[0-9a-f]{6}$/i.test(appearance.imageBackground || '') ? appearance.imageBackground : '#0b0b0b';
+  const categoryBackground = projectCategory?.design_settings?.tileBackground || '#0b0b0b';
+  editForm.elements.design_image_background.value = /^#[0-9a-f]{6}$/i.test(appearance.imageBackground || '') ? appearance.imageBackground : categoryBackground;
   editForm.elements.design_image_scale.value = String(appearance.imageScale || 100);
   $('#project-edit-scale-value').textContent = `${editForm.elements.design_image_scale.value}%`;
   updateProjectAppearancePreview();
@@ -1461,13 +1463,7 @@ projectForm.addEventListener('submit', async (event) => {
     case_study_approach: $('#project-approach').value.trim(),
     case_study_process: $('#project-process').value.trim(),
     case_study_outcome: $('#project-outcome').value.trim(),
-    design_settings: {
-      imageFit: 'cover',
-      imagePosition: 'center',
-      imageAspectRatio: 'auto',
-      imageBackground: '#0b0b0b',
-      imageScale: 100,
-    },
+    design_settings: {},
   };
 
   submit.disabled = true;
