@@ -20,6 +20,7 @@
     <link rel="icon" href="/assets/images/logo-fav.svg" />
   </head>
   <body class="inner-page">
+    <div class="site-preloader" aria-hidden="false"><span class="site-preloader-mark">NI<span>.</span></span></div>
     <header class="site-header">
       <a class="wordmark" href="/">
         <span class="wm-text" hidden>
@@ -28,7 +29,7 @@
         </span>
         <img
           class="logo-img"
-          src="/assets/images/logo.svg"
+          src="/assets/images/logo.svg" data-dark-theme-src="/assets/images/logo.svg" data-light-theme-src="/assets/images/logo-light.svg?v=20261202-supplied"
           alt="Noble Igwe logo"
           data-image-fallback="wordmark"
         />
@@ -60,7 +61,8 @@
     <script type="module" src="/js/content-entry.js"></script>
     <script type="module" src="/js/analytics.js"></script>
     <script type="module" src="/js/site-search.js"></script>
-    <script type="module" src="/js/theme-toggle.js?v=20261202-prepaint-nav-order"></script>
+    <script src="/js/preloader.js" defer></script>
+    <script type="module" src="/js/theme-toggle.js?v=20261202-brand-assets-fix"></script>
     <script type="module" src="/js/image-fallbacks.js"></script>
   </body>
 </html>
