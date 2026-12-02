@@ -28,3 +28,7 @@
 .theme-editor-opacity { grid-column:1/-1; width:100%; }
 @media(max-width:1100px){.theme-editor-layout{grid-template-columns:230px minmax(0,1fr)}.theme-editor-inspector-panel{grid-column:1/-1}.theme-editor-inspector{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.theme-editor-layout{grid-template-columns:1fr}.theme-editor-panel{padding:12px}.theme-editor-canvas{min-height:520px;padding:10px}.theme-editor-frame{height:620px}.theme-editor-token-groups{max-height:360px}.theme-editor-inspector{grid-template-columns:1fr}}
+
+.theme-token-control input[type=range] { accent-color: var(--blue); }
+.theme-token-reset { grid-column: 1/-1; justify-self:end; }
+.theme-editor-status.error { color: var(--red); }

@@ -1,6 +1,6 @@
 import { createDefaultThemes, TOKEN_GROUPS, TOKEN_LABELS } from './token-defaults.js';
 import { TokenStore } from './token-store.js';
-import { PreviewBridge, previewPages } from './preview-bridge.js';
+import { PreviewBridge } from './preview-bridge.js';
 import { renderInspector } from './inspector.js';
 import { loadThemeRows, saveThemeDraft, publishTheme } from './supabase-service.js';
 
@@ -55,7 +55,6 @@ function scheduleSave() {
 function refresh(tokens, mode) {
   frame.dataset.mode = mode;
   bridge.apply(tokens, mode);
-  renderTokens();
   updateContrast(tokens);
   scheduleSave();
 }
@@ -148,6 +147,7 @@ async function initialize() {
   updateContrast(store.current);
   $('#theme-mode').addEventListener('change', (event) => {
     store.setMode(event.target.value);
+    renderTokens();
     renderSelected();
   });
   $('#theme-page').addEventListener('change', (event) => bridge.navigate(event.target.value));
@@ -158,12 +158,12 @@ async function initialize() {
   $('#theme-zoom').addEventListener('input', (event) => {
     $('.theme-editor-frame-wrap').style.transform = `scale(${Number(event.target.value) / 100})`;
   });
-  $('#theme-undo').addEventListener('click', () => { store.undo(); renderSelected(); });
-  $('#theme-redo').addEventListener('click', () => { store.redo(); renderSelected(); });
-  $('#duplicate-light-dark').addEventListener('click', () => store.duplicate('light', 'dark'));
-  $('#duplicate-dark-light').addEventListener('click', () => store.duplicate('dark', 'light'));
+  $('#theme-undo').addEventListener('click', () => { store.undo(); renderTokens(); renderSelected(); });
+  $('#theme-redo').addEventListener('click', () => { store.redo(); renderTokens(); renderSelected(); });
+  $('#duplicate-light-dark').addEventListener('click', () => { store.duplicate('light', 'dark'); renderTokens(); });
+  $('#duplicate-dark-light').addEventListener('click', () => { store.duplicate('dark', 'light'); renderTokens(); });
   $('#theme-reset').addEventListener('click', () => {
-    if (window.confirm(`Reset the ${store.mode} theme to its original defaults?`)) store.resetMode(createDefaultThemes()[store.mode]);
+    if (window.confirm(`Reset the ${store.mode} theme to its original defaults?`)) { store.resetMode(createDefaultThemes()[store.mode]); renderTokens(); }
   });
   $('#theme-publish').addEventListener('click', async () => {
     const button = $('#theme-publish');
