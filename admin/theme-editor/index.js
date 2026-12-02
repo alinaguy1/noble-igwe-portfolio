@@ -52,7 +52,7 @@ function updateContrast(tokens, selection = null) {
   const failures = pairs.flatMap(([label, foreground, background]) => {
     const textColor = tokens[foreground];
     const backgroundColor = tokens[background];
-    if (!/^#[\\da-f]{6}$/i.test(textColor || '') || !/^#[\\da-f]{6}$/i.test(backgroundColor || '')) return [];
+    if (!/^#[\da-f]{6}$/i.test(textColor || '') || !/^#[\da-f]{6}$/i.test(backgroundColor || '')) return [];
     const ratio = contrastRatio(textColor, backgroundColor);
     return ratio < 4.5 ? [`${label} ${ratio.toFixed(2)}:1`] : [];
   });
@@ -60,7 +60,7 @@ function updateContrast(tokens, selection = null) {
     const colors = tokens.elements?.[selection.key] || {};
     const textColor = colors.text || selection.text;
     const backgroundColor = colors.background || selection.background;
-    if (/^#[\\da-f]{6}$/i.test(textColor || '') && /^#[\\da-f]{6}$/i.test(backgroundColor || '')) {
+    if (/^#[\da-f]{6}$/i.test(textColor || '') && /^#[\da-f]{6}$/i.test(backgroundColor || '')) {
       const ratio = contrastRatio(textColor, backgroundColor);
       if (ratio < 4.5) failures.push(`${selection.name} ${ratio.toFixed(2)}:1`);
     }
