@@ -45,3 +45,29 @@ create policy "Public can view approved site settings"
 
 -- Keep administrator access constrained to the existing is_admin() function.
 -- Never place a Supabase service-role key in browser code or SQL committed to Git.
+
+
+-- Public platform listings expose only rows marked visible. Administrators retain
+-- read access to hidden rows through a separate authenticated policy.
+drop policy if exists "Public can view skills" on public.skills;
+create policy "Public can view skills" on public.skills
+  for select to anon, authenticated using (is_visible = true);
+
+do $$
+declare
+  table_name text;
+begin
+  foreach table_name in array array['tools','websites','tech_stack','products','tutorials'] loop
+    execute format('drop policy if exists %I on public.%I', table_name || '_public_read', table_name);
+    execute format(
+      'create policy %I on public.%I for select to anon, authenticated using (is_visible = true)',
+      table_name || '_public_read', table_name
+    );
+    execute format('drop policy if exists %I on public.%I', table_name || '_admin_read', table_name);
+    execute format(
+      'create policy %I on public.%I for select to authenticated using (public.is_admin())',
+      table_name || '_admin_read', table_name
+    );
+  end loop;
+end
+$$;
