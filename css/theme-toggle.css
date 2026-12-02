@@ -466,8 +466,8 @@ html body .category-view .cv-back:focus-visible {
 }
 html body .category-view .cv-item {
   color: var(--category-text, var(--theme-text-primary, var(--color-text-primary))) !important;
-  background: var(--category-tile-background, var(--theme-work-card, var(--color-surface-raised))) !important;
-  border-color: var(--category-border, var(--theme-card-border, var(--color-border))) !important;
+  background: var(--category-tile-background, var(--theme-work-card, var(--color-surface-raised)));
+  border-color: var(--category-border, var(--theme-card-border, var(--color-border)));
 }
 html body .category-view .cv-grid {
   color: var(--category-text, var(--theme-body-text, var(--color-text-primary))) !important;
