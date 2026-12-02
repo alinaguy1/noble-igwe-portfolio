@@ -1,6 +1,6 @@
 .inner-page {
   min-height: 100vh;
-  background: var(--black, var(--color-neutral-050505));
+  background: var(--var(--color-neutral-000000), var(--color-neutral-050505));
   color: var(--color-neutral-ffffff);
 }
 .phase-page {
@@ -16,7 +16,7 @@
 }
 .phase-heading em {
   font-style: normal;
-  color: var(--blue, var(--color-brand-blue-168bd2));
+  color: var(--var(--color-legacy-blue), var(--color-brand-var(--color-legacy-blue)-168bd2));
 }
 .phase-intro {
   max-width: 620px;
@@ -35,7 +35,7 @@
 }
 .project-tools input {
   width: min(100%, 320px);
-  background: transparent;
+  background: var(--color-transparent);
   border: 0;
   border-bottom: 1px solid var(--line);
   padding: 13px 0;
@@ -72,7 +72,7 @@
 }
 .selected-project-meta > span {
   font: 9px var(--mono);
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -117,7 +117,7 @@
   border-bottom: 1px solid var(--line);
 }
 .case-study-copy {
-  white-space: pre-line;
+  var(--color-neutral-ffffff)-space: pre-line;
   color: var(--color-neutral-bbbbbb);
   font-size: 14px;
   line-height: 1.9;
@@ -134,7 +134,7 @@
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
+  var(--color-neutral-ffffff)-space: nowrap;
   border: 0;
 }
 .site-footer {
