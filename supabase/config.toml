@@ -1,6 +1,6 @@
-# Public inquiry notifications are triggered after anonymous form submissions.
-# The handler enforces an origin allowlist, validates the inquiry UUID, and atomically
-# claims each notification to prevent duplicate email sends. Configure ALLOWED_ORIGINS.
+# Public inquiry notifications are invoked after the inquiry has been stored.
+# The handler enforces an exact origin allowlist, a request-size limit, UUID validation,
+# IP-based rate limiting, and a recoverable atomic notification claim.
 [functions.notify-inquiry]
 verify_jwt = false
 
