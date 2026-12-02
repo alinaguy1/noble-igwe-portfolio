@@ -3967,3 +3967,36 @@ html.is-ready .site-preloader {
 .work-category-appearance[hidden] {
   display: none;
 }
+
+
+.work-category-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+  padding: 14px;
+  margin: 14px 0;
+  background: #080808;
+  border: 1px solid var(--line);
+}
+.work-category-preview-tile {
+  min-width: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #0b0b0b;
+  border: 1px solid var(--line);
+}
+.work-category-preview-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.work-category-preview > p {
+  grid-column: 1 / -1;
+}
+@media (max-width: 600px) {
+  .work-category-preview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
