@@ -108,12 +108,14 @@ create policy "Public can view site settings" on public.site_settings
       'contact_heading','contact_text','email',
       'linkedin_url','instagram_url','facebook_url','pinterest_url','x_url','whatsapp_url',
       'photo_url','logo_url','signature_url','signature_style','cv_url',
-      'current_focus','currently_learning','homepage_show_featured_work','nav_order'
+      'current_focus','currently_learning','about_stat_projects','about_stat_clients','about_stat_years',
+      'homepage_show_featured_work','nav_order'
     )
     or left(key, 5) = 'page_'
     or left(key, 4) = 'nav_'
     or left(key, 7) = 'palette'
     or left(key, 8) = 'library_'
+    or left(key, 14) = 'homepage_show_'
   );
 create policy "Admin can manage site settings" on public.site_settings for all using (public.is_admin()) with check (public.is_admin());
 
