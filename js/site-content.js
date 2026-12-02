@@ -289,7 +289,7 @@ function applySettings(s) {
     '/': s.nav_home,
     '/about': s.nav_about,
     '/work': s.nav_work,
-    '/resources': s.nav_library,
+    '/resources': 'Resources',
     '/experience': s.nav_experience,
     '/contact': s.nav_contact,
   };
@@ -313,17 +313,17 @@ function applySettings(s) {
         const arrow = link.querySelector('span');
         if (arrow) {
           const value = arrow.textContent;
-          link.textContent = label.trim() + ' ';
+          link.textContent = label.trim().replace(/\\bLibrary\\b/gi, 'Resources') + ' ';
           const next = document.createElement('span');
           next.textContent = value;
           link.append(next);
-        } else link.textContent = label.trim();
+        } else link.textContent = label.trim().replace(/\\bLibrary\\b/gi, 'Resources');
       });
   });
   if ($('#listing-kicker') && has(s, 'library_kicker'))
     $('#listing-kicker').textContent = s.library_kicker;
   if ($('#listing-title') && has(s, 'library_title'))
-    $('#listing-title').textContent = s.library_title;
+    $('#listing-title').textContent = String(s.library_title).replace(/\\bLibrary\\b/gi, 'Resources');
   if ($('#listing-intro') && has(s, 'library_intro'))
     $('#listing-intro').textContent = s.library_intro;
   const root = document.documentElement;
