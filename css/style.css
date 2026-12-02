@@ -664,7 +664,7 @@ button {
   transform: rotate(-8deg);
 }
 .social-orbit i {
-  font: italic 400 0.65em var(--font-editorial);
+  font: 500 0.65em var(--font-editorial);
 }
 .social-stamp {
   position: absolute;
@@ -703,7 +703,7 @@ button {
   transform: translate(-8%, -2%);
 }
 .travel-copy em {
-  font: italic 400 0.73em var(--font-editorial);
+  font: 500 0.73em var(--font-editorial);
   letter-spacing: -0.06em;
   color: var(--color-brand-red);
 }
@@ -758,7 +758,7 @@ button {
   letter-spacing: -0.09em;
 }
 .print-title em {
-  font: italic 400 1.1em var(--font-editorial);
+  font: 500 1.1em var(--font-editorial);
   color: var(--color-brand-red);
 }
 .print-circle {
@@ -2003,7 +2003,7 @@ html.no-scroll {
   color: var(--color-neutral-cfcfcf);
 }
 .hero-tagline b {
-  font: italic 400 1em var(--font-editorial);
+  font: 500 1em var(--font-editorial);
   color: var(--color-brand-red);
 }
 .hero-bottom {
