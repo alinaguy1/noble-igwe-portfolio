@@ -106,8 +106,8 @@ html[data-theme='light'] a.text-link:hover { color:var(--theme-link-hover) !impo
 html[data-theme='light'] input,
 html[data-theme='light'] select,
 html[data-theme='light'] textarea { background-color:var(--theme-form-bg) !important; color:var(--theme-form-text) !important; border-color:var(--theme-form-border) !important; }
-html[data-theme='light'] .button { background-color:var(--theme-button-bg) !important; color:var(--theme-button-text) !important; }
-html[data-theme='light'] .button:hover { background-color:var(--theme-button-hover) !important; border-color:var(--theme-button-hover) !important; }
+html[data-theme='light'] .button-dark { background-color:var(--theme-button-bg) !important; color:var(--theme-button-text) !important; }
+html[data-theme='light'] .button-dark:hover { background-color:var(--theme-button-hover) !important; border-color:var(--theme-button-hover) !important; }
 html[data-theme='light'] .site-header .main-nav > a.nav-cta { background-color:transparent !important; border-color:var(--theme-nav-hover) !important; color:var(--theme-nav-hover) !important; }
 html[data-theme='light'] .site-header .main-nav > a.nav-cta:hover { background-color:var(--theme-nav-hover) !important; color:#ffffff !important; }
 
