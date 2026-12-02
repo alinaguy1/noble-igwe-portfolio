@@ -243,3 +243,22 @@ html[data-theme="light"] body .platform-form select:focus{
   outline-offset:2px;
   border-color:#0097dc!important;
 }
+
+
+/* Light-mode navigation contrast: black contact text and a black Search outline. */
+html[data-theme="light"] body .site-header .main-nav .nav-cta,
+html[data-theme="light"] body .site-header .main-nav .nav-cta span,
+html[data-theme="light"] body .site-header .main-nav a[href^="mailto:inoblechibueze@gmail.com"]{
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+}
+html[data-theme="light"] body .site-header .main-nav .site-search-trigger,
+html[data-theme="light"] body .site-header .main-nav .site-search-trigger:hover,
+html[data-theme="light"] body .site-header .main-nav .site-search-trigger:focus-visible{
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+  border:1px solid #171717!important;
+  outline-color:#171717!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
