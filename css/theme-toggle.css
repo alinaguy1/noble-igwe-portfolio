@@ -1,9 +1,12 @@
 
-/* Compact theme switch */
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:6px 9px;border:1px solid #555;border-radius:2px;background:transparent;color:#fff;font:10px var(--mono,monospace);white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
-.theme-toggle:hover,.theme-toggle:focus-visible{border-color:var(--blue);color:var(--blue);outline-offset:3px}
-.theme-toggle-icon{font-size:15px;line-height:1}
-@media(max-width:600px){.theme-toggle{margin-top:2px;min-height:34px}.main-nav .theme-toggle{align-self:flex-start}}
+/* Compact icon-only theme switch */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-width:34px;padding:0;border:1px solid #555;border-radius:2px;background:transparent;color:#fff;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.theme-toggle:hover,.theme-toggle:focus-visible{border-color:var(--blue);color:var(--blue);outline:2px solid transparent;outline-offset:3px}
+.theme-toggle-icon{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.site-header>.theme-toggle{margin-left:14px;flex:0 0 auto}
+@media(max-width:600px){.theme-toggle{width:34px;height:34px;min-width:34px}.main-nav .theme-toggle{align-self:flex-start;margin-top:2px}.site-header>.theme-toggle{margin-left:auto;margin-right:12px}}
+html[data-theme="light"] .theme-toggle{color:#171717;border-color:#aaa}
+html[data-theme="light"] .theme-toggle:hover,html[data-theme="light"] .theme-toggle:focus-visible{color:#0097dc;border-color:#0097dc}
 
 /* Light palette: dark mode remains the default. */
 html[data-theme="light"]{color-scheme:light;--bg:#f7f7f5;--panel:#fff;--panel-2:#efefed;--ink:#171717;--muted:#626262;--line:#dededb}
