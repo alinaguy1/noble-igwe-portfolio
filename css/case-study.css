@@ -8,7 +8,7 @@
   color: var(--color-neutral-ffffff);
 }
 .case-study-header-back span {
-  color: var(--var(--color-legacy-blue));
+  color: var(--blue);
 }
 .case-study-loading {
   padding-top: 100px;
@@ -20,7 +20,7 @@
   padding-top: clamp(90px, 12vw, 150px);
 }
 .case-study-hero > .eyebrow {
-  color: var(--var(--color-legacy-blue));
+  color: var(--blue);
 }
 .case-study-hero h1 {
   max-width: 1050px;
@@ -73,7 +73,7 @@
   border-bottom: 1px solid var(--line);
 }
 .case-study-story-block > .eyebrow {
-  color: var(--var(--color-legacy-blue));
+  color: var(--blue);
   margin: 9px 0;
 }
 .case-study-story-block h2,
@@ -88,7 +88,7 @@
   color: var(--color-neutral-c8c8c8);
   font-size: 14px;
   line-height: 1.95;
-  var(--color-neutral-ffffff)-space: pre-line;
+  white-space: pre-line;
 }
 .case-study-process-block {
   display: grid;
@@ -98,7 +98,7 @@
   border-bottom: 1px solid var(--line);
 }
 .case-study-process-heading .eyebrow {
-  color: var(--var(--color-legacy-blue));
+  color: var(--blue);
 }
 .case-study-process-heading h2 {
   margin: 18px 0;
@@ -108,7 +108,7 @@
 .case-study-process-heading h2 em {
   font-family: var(--serif);
   font-weight: 400;
-  color: var(--var(--color-legacy-blue));
+  color: var(--blue);
 }
 .case-study-process-content {
   display: grid;
@@ -127,7 +127,7 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border: 1px solid var(--var(--color-legacy-blue));
+  border: 1px solid var(--blue);
   border-radius: 50%;
   background: var(--color-neutral-050505);
   color: var(--color-neutral-ffffff);
@@ -140,14 +140,14 @@
   left: 16px;
   width: 1px;
   height: calc(100% + 28px);
-  background: linear-gradient(var(--var(--color-legacy-blue)), var(--line));
+  background: linear-gradient(var(--blue), var(--line));
 }
 .process-copy > p {
   margin: 0;
   color: var(--color-neutral-c8c8c8);
   font-size: 14px;
   line-height: 1.95;
-  var(--color-neutral-ffffff)-space: pre-line;
+  white-space: pre-line;
 }
 .process-steps {
   margin: 0;
@@ -166,7 +166,7 @@
   border-bottom: 0;
 }
 .process-steps li > span {
-  color: var(--var(--color-legacy-blue));
+  color: var(--blue);
   font: 10px var(--mono);
 }
 .process-steps p {
@@ -174,7 +174,7 @@
   color: var(--color-neutral-c8c8c8);
   font-size: 14px;
   line-height: 1.9;
-  var(--color-neutral-ffffff)-space: pre-line;
+  white-space: pre-line;
 }
 .case-study-outcome {
   border-bottom: 0;
@@ -184,7 +184,7 @@
   border-top: 1px solid var(--line);
 }
 .case-study-gallery-block > .eyebrow {
-  color: var(--var(--color-legacy-blue));
+  color: var(--blue);
 }
 .case-study-gallery {
   display: grid;
