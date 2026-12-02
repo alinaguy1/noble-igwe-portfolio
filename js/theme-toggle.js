@@ -6,16 +6,10 @@
   const LIGHT_SIGNATURE = '/assets/images/signature-light.svg?v=20261202-supplied';
   const DARK_LOGO = '/assets/images/logo.svg';
   const DARK_SIGNATURE = '/assets/images/signature.svg';
-  const changingSources = new WeakSet();
   const assetRequestIds = new WeakMap();
 
-  function preferredMode() {
-    try {
-      const saved = localStorage.getItem(KEY);
-      if (saved === 'light' || saved === 'dark') return saved;
-    } catch {}
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
+  // theme-prepaint.js is the single source of truth for the initial mode.
+  const initialMode = root.dataset.theme === 'light' ? 'light' : 'dark';
 
   function configuredLogo(mode) {
     try {
@@ -74,7 +68,6 @@
     if (image.getAttribute('src') !== target) {
       image.classList.remove('is-theme-ready');
       image.style.visibility = 'hidden';
-      changingSources.add(image);
       image.setAttribute('src', target);
       revealWhenReady(image, isSignature, target);
       return;
@@ -83,8 +76,8 @@
   }
 
   function updateBrandAssets(light) {
+    // The preloader image also has .logo-img, so process every logo exactly once.
     document.querySelectorAll('.logo-img').forEach((image) => setBrandAsset(image, light, 'logo'));
-    document.querySelectorAll('.site-preloader-logo').forEach((image) => setBrandAsset(image, light, 'logo'));
     const signature = document.querySelector('#signature');
     if (signature) setBrandAsset(signature, light, 'signature');
   }
@@ -93,8 +86,8 @@
 
   function applyMode(mode, persist = false) {
     const light = mode === 'light';
-    if (light) root.dataset.theme = 'light';
-    else root.removeAttribute('data-theme');
+    root.dataset.theme = light ? 'light' : 'dark';
+    root.style.colorScheme = light ? 'light' : 'dark';
 
     updateBrandAssets(light);
     window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { mode: light ? 'light' : 'dark' } }));
@@ -110,7 +103,7 @@
     const nav = document.querySelector('.main-nav');
     const host = nav || document.querySelector('.site-header');
     if (!host) {
-      applyMode(preferredMode());
+      applyMode(initialMode);
       return;
     }
 
@@ -138,28 +131,9 @@
       button.title = light ? 'Switch to dark mode' : 'Switch to light mode';
     }
 
-    applyMode(preferredMode());
+    applyMode(initialMode);
     updateButton();
 
-    const observer = new MutationObserver((records) => {
-      if (new URLSearchParams(window.location.search).has('theme-editor-preview')) return;
-      if (root.dataset.theme !== 'light') return;
-      for (const record of records) {
-        const image = record.target;
-        if (changingSources.has(image)) {
-          changingSources.delete(image);
-          continue;
-        }
-        const current = image.getAttribute('src');
-        if (current && current !== image.dataset.lightThemeSrc) {
-          image.dataset.darkThemeSrc = current;
-          setBrandAsset(image, true, image.matches('#signature') ? 'signature' : 'logo');
-        }
-      }
-    });
-    document.querySelectorAll('.logo-img, #signature').forEach((image) => {
-      observer.observe(image, { attributes: true, attributeFilter: ['src'] });
-    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
