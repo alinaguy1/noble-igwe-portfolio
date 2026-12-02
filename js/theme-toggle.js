@@ -10,7 +10,7 @@
   let saved = null;
   try {
     saved = localStorage.getItem(KEY);
-  } catch (_) {}
+  } catch {}
   if (saved === 'light') root.dataset.theme = 'light';
   else delete root.dataset.theme;
 
@@ -51,7 +51,7 @@
         else delete root.dataset.theme;
         try {
           localStorage.setItem(KEY, light ? 'light' : 'dark');
-        } catch (_) {}
+        } catch {}
         updateButton();
         setBrandAssets(light);
         const meta = document.querySelector('meta[name="theme-color"]');
