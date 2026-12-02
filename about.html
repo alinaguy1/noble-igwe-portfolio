@@ -39,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -76,6 +76,7 @@
   </head>
 
   <body>
+    <div class="site-preloader" aria-hidden="false"><span class="site-preloader-mark">NI<span>.</span></span></div>
     <div class="page-noise" aria-hidden="true"></div>
 
     <header class="site-header" id="top" data-theme-key="site-header">
@@ -86,7 +87,7 @@
         </span>
         <img
           class="logo-img"
-          src="/assets/images/logo.svg"
+          src="/assets/images/logo.svg" data-dark-theme-src="/assets/images/logo.svg" data-light-theme-src="/assets/images/logo-light.svg?v=20261202-supplied"
           alt="Noble Igwe logo"
           data-image-fallback="wordmark"
         />
@@ -102,7 +103,7 @@
         <a href="/">Home</a>
         <a href="/work">Work</a>
 
-        <a href="/resources">Library</a>
+        <a href="/resources">Resources</a>
         <button
           type="button"
           class="site-search-trigger"
@@ -182,7 +183,7 @@
             <img
               id="signature"
               class="signature-img"
-              src="/assets/images/signature.svg"
+              src="/assets/images/signature.svg" data-dark-theme-src="/assets/images/signature.svg" data-light-theme-src="/assets/images/signature-light.svg?v=20261202-supplied"
               alt="Signature of Noble Igwe"
               hidden
               data-image-fallback="signature"
@@ -281,7 +282,7 @@
           </span>
           <img
             class="logo-img"
-            src="/assets/images/logo.svg"
+            src="/assets/images/logo.svg" data-dark-theme-src="/assets/images/logo.svg" data-light-theme-src="/assets/images/logo-light.svg?v=20261202-supplied"
             alt="Noble Igwe logo"
             data-image-fallback="wordmark"
           />
@@ -371,6 +372,7 @@
     <script type="module" src="/js/about-platform.js"></script>
     <script type="module" src="/js/analytics.js"></script>
     <script type="module" src="/js/site-search.js"></script>
+    <script src="/js/preloader.js" defer></script>
     <script type="module" src="/js/theme-toggle.js?v=20261202-prepaint-nav-order"></script>
     <script type="module" src="/js/theme-loader.js"></script>
     <script type="module" src="/js/image-fallbacks.js"></script>
