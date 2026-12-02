@@ -3,16 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      /* Apply the saved theme before the browser paints the page. */
-      try {
-        if (localStorage.getItem('nobleigwe-theme') === 'light') {
-          document.documentElement.dataset.theme = 'light';
-          const themeColor = document.querySelector('meta[name="theme-color"]');
-          if (themeColor) themeColor.content = '#f7f7f5';
-        }
-      } catch (_) {}
-    </script>
+    <script src="/js/theme-prepaint.js"></script>
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#000000" />
     <meta name="description" content="Explore this project by Noble Igwe." />
@@ -37,9 +28,7 @@
     <link rel="stylesheet" href="/css/case-study.css?v=20261202-design-tokens" />
     <link rel="stylesheet" href="/css/theme-toggle.css?v=20261202-design-tokens" />
     <link rel="icon" type="image/svg+xml" href="/assets/images/logo-fav.svg" />
-    <script>
-      document.documentElement.classList.add('js');
-    </script>
+    
   </head>
   <body class="case-study-page">
     <div class="page-noise" aria-hidden="true"></div>
