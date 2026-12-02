@@ -40,7 +40,7 @@ If the original portfolio schema is not already installed, apply `admin/supabase
 
 These scripts are designed to be additive, but they have prerequisites. Do not run the older schema scripts blindly against a live database. If the inspection results are unclear, stop and share the results before running SQL.
 
-The existing project image bucket is `portfolio-images`. Do not delete or recreate it. `full-platform.sql` creates the separate `site-downloads` bucket for downloadable documents.
+The existing project image bucket is `portfolio-images`. Do not delete or recreate it. `full-platform.sql` creates the separate `site-downloads` bucket for downloadable documents. After all optional appearance/library migrations have been applied, run `admin/security-hardening.sql` last. It replaces legacy public-read policies with the approved public settings and published/visible content rules; it does not delete content or change the existing administrator write policies. Run `admin/security-audit.sql` afterward to inspect RLS and Storage policies. These SQL files are committed to the repository but are not applied to your live Supabase project automatically.
 
 ## 4. Confirm the browser Supabase credentials
 
