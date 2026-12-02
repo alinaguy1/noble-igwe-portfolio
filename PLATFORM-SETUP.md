@@ -24,21 +24,21 @@ This package keeps the existing static HTML/CSS/vanilla-JavaScript site, Supabas
 2. In Supabase SQL Editor, run the existing setup scripts if not already applied: `admin/supabase-schema.sql`, then `admin/portfolio-upgrades.sql`.
 3. Run `admin/full-platform.sql`. It is additive and re-runnable. It adds `content_items`, `public_feedback`, `project_inquiries`, `analytics_events`, `admin_settings`, `portfolio_projects.gallery_urls`, inquiry RPC, and the `site-downloads` storage bucket with policies. It does not drop existing tables or records.
 4. Run `admin/security-hardening.sql` after all schema migrations. It removes legacy broad public SELECT policies on `site_settings`, restores the explicit public-settings allowlist, and restricts public platform listings to visible records. It does not delete content or change administrator write permissions.
-4. After all existing schema and optional appearance/library migrations have been applied, run `admin/security-hardening.sql` last. It removes older permissive public-read policies on `site_settings`, limits visitor reads to approved public settings, and ensures hidden skills/tools/platform entries are visible only to the administrator. It does not delete content or change the existing admin account.
-5. Confirm your existing `public.is_admin()` function points to the correct Auth user UUID. Do not change it unless you have verified the actual admin UUID.
-6. Confirm the existing `portfolio-images` bucket is available for project and cover imagery. The migration creates a separate public-read `site-downloads` bucket (20 MB limit) for PDFs, ZIPs and office documents; writes remain admin-only.
-7. From the project root, deploy the two Edge Functions:
+5. After all existing schema and optional appearance/library migrations have been applied, run `admin/security-hardening.sql` last. It removes older permissive public-read policies on `site_settings`, limits visitor reads to approved public settings, and ensures hidden skills/tools/platform entries are visible only to the administrator. It does not delete content or change the existing admin account.
+6. Confirm your existing `public.is_admin()` function points to the correct Auth user UUID. Do not change it unless you have verified the actual admin UUID.
+7. Confirm the existing `portfolio-images` bucket is available for project and cover imagery. The migration creates a separate public-read `site-downloads` bucket (20 MB limit) for PDFs, ZIPs and office documents; writes remain admin-only.
+8. From the project root, deploy the two Edge Functions:
    - `supabase functions deploy notify-inquiry`
    - `supabase functions deploy sitemap`
      The included `supabase/config.toml` disables JWT verification for these public endpoints; the notification function still verifies the inquiry UUID against the database and sends only to the private configured recipient.
-8. Configure function secrets in Supabase:
+9. Configure function secrets in Supabase:
    - `RESEND_API_KEY` — required for email alerts.
    - `RESEND_FROM_EMAIL` — optional verified sender, e.g. `Noble Igwe Website <notifications@yourdomain.com>`.
    - `ALLOWED_ORIGINS` — comma-separated browser origins allowed to call `notify-inquiry`; default is `https://nobleigwe.vercel.app,http://localhost:5500,http://127.0.0.1:5500`. Add your verified Vercel domain if it differs. This is an origin restriction, not a substitute for rate limiting.
    - `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_URL` are supplied by the Supabase Edge Functions environment in standard projects; if unavailable, configure them as secrets. Never put the service role key in browser code.
    - `INQUIRY_NOTIFICATION_EMAIL` is an optional fallback. Prefer setting the recipient privately from Admin → Site content → Private project inquiry notification email. This value is stored in the admin-only `admin_settings` table, not public `site_settings`.
-9. Deploy the entire folder to the existing Vercel project. The updated `vercel.json` routes `/journal`, `/resources`, `/collections`, `/services` and their detail URLs to shared static templates, and `/sitemap.xml` to the Supabase sitemap function.
-10. Test `/admin.html`, sign in, and use the new Overview, Content library, Inquiries, Feedback and Analytics tabs.
+10. Deploy the entire folder to the existing Vercel project. The updated `vercel.json` routes `/journal`, `/resources`, `/collections`, `/services` and their detail URLs to shared static templates, and `/sitemap.xml` to the Supabase sitemap function.
+11. Test `/admin.html`, sign in, and use the new Overview, Content library, Inquiries, Feedback and Analytics tabs.
 
 ## Admin content types
 
