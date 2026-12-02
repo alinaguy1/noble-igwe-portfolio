@@ -112,27 +112,26 @@ html[data-theme='light'] .site-header .main-nav > a.nav-cta { background-color:t
 html[data-theme='light'] .site-header .main-nav > a.nav-cta:hover { background-color:var(--theme-nav-hover) !important; color:#ffffff !important; }
 
 body h1, body h2, body h3 { color:var(--theme-heading-text); }
-body .eyebrow,
 body .section-aside,
-body .experience-date,
-body .experience-type,
-body .hero-greeting,
 body .platform-kicker { color:var(--theme-muted-text); }
 .platform-card { border-color:var(--theme-card-border); }
-.site-header .main-nav > a.nav-cta { background-color:var(--theme-button-bg); color:var(--theme-button-text); }
-.button { border-color:var(--theme-border); }
+..button { border-color:var(--theme-border); }
 :focus-visible { outline-color:var(--theme-border-strong); }
 hr,
 .capability-row,
 .experience-item { border-color:var(--theme-border-subtle); }
 html[data-theme='light'] body h1,
 html[data-theme='light'] body h2,
-html[data-theme='light'] body h3 { color:var(--theme-heading-text); }
-html[data-theme='light'] body .eyebrow,
+html[data-theme='light'] body h3 {
+  color:var(--theme-heading-text) !important;
+  -webkit-text-fill-color:var(--theme-heading-text) !important;
+}
+html[data-theme='light'] .hero h1,
+html[data-theme='light'] .hero h1 .name-part {
+  color:var(--theme-hero-title) !important;
+  -webkit-text-fill-color:var(--theme-hero-title) !important;
+}
 html[data-theme='light'] body .section-aside,
-html[data-theme='light'] body .experience-date,
-html[data-theme='light'] body .experience-type,
-html[data-theme='light'] body .hero-greeting,
 html[data-theme='light'] body .platform-kicker { color:var(--theme-muted-text) !important; }
 html[data-theme='light'] .site-header .main-nav > a.nav-cta { background-color:var(--theme-button-bg) !important; color:var(--theme-button-text) !important; }
 html[data-theme='light'] .platform-card { border-color:var(--theme-card-border) !important; }
