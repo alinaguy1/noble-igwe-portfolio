@@ -1,0 +1,73 @@
+
+/* Compact theme switch */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:6px 9px;border:1px solid #555;border-radius:2px;background:transparent;color:#fff;font:10px var(--mono,monospace);white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.theme-toggle:hover,.theme-toggle:focus-visible{border-color:var(--blue);color:var(--blue);outline-offset:3px}
+.theme-toggle-icon{font-size:15px;line-height:1}
+@media(max-width:600px){.theme-toggle{margin-top:2px;min-height:34px}.main-nav .theme-toggle{align-self:flex-start}}
+
+/* Light palette: dark mode remains the default. */
+html[data-theme="light"]{color-scheme:light;--bg:#f7f7f5;--panel:#fff;--panel-2:#efefed;--ink:#171717;--muted:#626262;--line:#dededb}
+html[data-theme="light"] body{background:#f7f7f5!important;background-image:none!important;color:#171717!important}
+html[data-theme="light"] .site-header{background:rgba(247,247,245,.94)!important;color:#171717!important;border-bottom-color:#dededb!important}
+html[data-theme="light"] .site-header .wordmark,
+html[data-theme="light"] .site-header .wordmark .wm-text,
+html[data-theme="light"] .site-header .main-nav>a,
+html[data-theme="light"] .site-header .main-nav>a:not(.nav-cta),
+html[data-theme="light"] .site-header .main-nav>a.is-current,
+html[data-theme="light"] .site-header .main-nav>a.is-active{color:#171717!important}
+html[data-theme="light"] .site-header .main-nav>a:hover,
+html[data-theme="light"] .site-header .main-nav>a:focus-visible{color:#0097dc!important}
+html[data-theme="light"] .theme-toggle{color:#171717;border-color:#aaa}
+html[data-theme="light"] .site-header .menu-toggle span{background:#171717!important}
+html[data-theme="light"] .main-nav{background:transparent}
+html[data-theme="light"] .hero h1,
+html[data-theme="light"] .hero h1 .name-part,
+html[data-theme="light"] .hero-tagline,
+html[data-theme="light"] .section-heading h2,
+html[data-theme="light"] .about-copy h2,
+html[data-theme="light"] .contact-section h2,
+html[data-theme="light"] .capability-row h3,
+html[data-theme="light"] .experience-item h3,
+html[data-theme="light"] .work-subheading h3,
+html[data-theme="light"] .dynamic-card h3{color:#171717!important}
+html[data-theme="light"] .hero-intro,
+html[data-theme="light"] .about-columns p,
+html[data-theme="light"] .capability-row p,
+html[data-theme="light"] .experience-item p,
+html[data-theme="light"] .dynamic-card p,
+html[data-theme="light"] .section-aside{color:#626262!important}
+html[data-theme="light"] .work-section,
+html[data-theme="light"] .about-section,
+html[data-theme="light"] .experience-section,
+html[data-theme="light"] .capabilities,
+html[data-theme="light"] .contact-section,
+html[data-theme="light"] .about-stats-section{background:#f7f7f5!important;color:#171717!important}
+html[data-theme="light"] .project-card,
+html[data-theme="light"] .dynamic-card,
+html[data-theme="light"] .about-stat,
+html[data-theme="light"] .platform-card,
+html[data-theme="light"] .case-study-story-block,
+html[data-theme="light"] .case-study-process-block{background:#fff!important;color:#171717!important;border-color:#dededb!important}
+html[data-theme="light"] .project-card h3,
+html[data-theme="light"] .platform-page,
+html[data-theme="light"] .platform-page h1,
+html[data-theme="light"] .platform-page h2,
+html[data-theme="light"] .platform-page h3,
+html[data-theme="light"] .about-page-copy h1,
+html[data-theme="light"] .case-study-hero h1,
+html[data-theme="light"] .case-study-body h2{color:#171717!important}
+html[data-theme="light"] .platform-page p,
+html[data-theme="light"] .case-study-body p,
+html[data-theme="light"] .about-page-text p{color:#626262}
+html[data-theme="light"] .site-footer{color:#626262!important;border-color:#dededb!important}
+html[data-theme="light"] .site-footer a{color:#171717!important}
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea{background:#fff!important;color:#171717!important;border-color:#c8c8c4!important}
+html[data-theme="light"] .main-nav.open,
+html[data-theme="light"] .site-header .main-nav{background:#f7f7f5!important}
+html[data-theme="light"] .project-dialog,
+html[data-theme="light"] .platform-search-dialog{background:#fff!important;color:#171717!important}
+html[data-theme="light"] .project-dialog h2,
+html[data-theme="light"] .project-dialog p{color:#171717!important}
+html[data-theme="light"] .case-study-page-footer{border-color:#dededb!important}
