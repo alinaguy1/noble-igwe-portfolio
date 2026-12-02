@@ -2,7 +2,6 @@ import { getClient } from './supabase-client.js';
 
 const root = document.querySelector('#home-featured-projects');
 const section = document.querySelector('#featured-work');
-const esc = (value) => String(value ?? '');
 
 function makeCard(project) {
   const link = document.createElement('a');
