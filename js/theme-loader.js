@@ -104,7 +104,6 @@ async function start() {
     const activeMode = selectedMode();
     if (themes[activeMode]) applyTheme(themes[activeMode]);
     window.dispatchEvent(new CustomEvent('site-theme-assets-refresh', { detail: { mode: activeMode } }));
-    window.dispatchEvent(new CustomEvent('site-theme-assets-refresh', { detail: { mode: activeMode } }));
   } catch {
     // Keep the cached or CSS theme when Supabase is unavailable.
   }
