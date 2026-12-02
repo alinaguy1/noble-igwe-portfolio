@@ -11,17 +11,14 @@ const PROJECT_QUERY_PARAMETER = 'project';
 const ROUTE_RETRY_DELAYS = [300, 900];
 const HEADER_SCROLL_GAP = 20;
 
-const normalisePath = (path) =>
-  path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+const normalisePath = (path) => (path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path);
 
 function scrollToSection(path, smooth = false) {
   const normalisedPath = normalisePath(path);
 
   if (!(normalisedPath in ROUTES)) return;
 
-  const hashId = window.location.hash
-    ? decodeURIComponent(window.location.hash.slice(1))
-    : '';
+  const hashId = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
   const sectionId = hashId || ROUTES[normalisedPath];
 
   if (!sectionId) {
@@ -39,10 +36,7 @@ function scrollToSection(path, smooth = false) {
   const header = document.querySelector('.site-header');
   const headerHeight = header ? header.offsetHeight : 0;
   const position =
-    section.getBoundingClientRect().top +
-    window.scrollY -
-    headerHeight -
-    HEADER_SCROLL_GAP;
+    section.getBoundingClientRect().top + window.scrollY - headerHeight - HEADER_SCROLL_GAP;
 
   window.scrollTo({
     top: Math.max(0, position),
@@ -81,19 +75,13 @@ function handleNavigationClick(event) {
 
   const path = normalisePath(url.pathname);
 
-  if (
-    url.searchParams.has(PROJECT_QUERY_PARAMETER) ||
-    !(path in ROUTES)
-  ) {
+  if (url.searchParams.has(PROJECT_QUERY_PARAMETER) || !(path in ROUTES)) {
     return;
   }
 
   event.preventDefault();
 
-  if (
-    normalisePath(window.location.pathname) !== path ||
-    window.location.hash !== url.hash
-  ) {
+  if (normalisePath(window.location.pathname) !== path || window.location.hash !== url.hash) {
     window.history.pushState({}, '', path + url.hash);
   }
 

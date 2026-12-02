@@ -7,8 +7,8 @@ const CYCLE_MS = 3400;
 const MAX_SLIDES = 8;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let categories = [];          // [{ slug, name, blurb, fit }]
-const byCategory = {};        // slug -> pieces
+let categories = []; // [{ slug, name, blurb, fit }]
+const byCategory = {}; // slug -> pieces
 
 const view = document.querySelector('#category-view');
 const scroller = document.querySelector('#cv-scroll');
@@ -27,30 +27,33 @@ const caseStudyTags = document.querySelector('#case-study-tags');
 const caseStudyContent = document.querySelector('#case-study-content');
 const caseStudyFooter = document.querySelector('#case-study-footer');
 
-let current = null;   // slug of the open category
+let current = null; // slug of the open category
 let rendered = 0;
 let lbIndex = 0;
 
-const meta = slug => categories.find(c => c.slug === slug);
-const countLabel = n => `${n} ${n === 1 ? 'PROJECT' : 'PROJECTS'}`;
+const meta = (slug) => categories.find((c) => c.slug === slug);
+const countLabel = (n) => `${n} ${n === 1 ? 'PROJECT' : 'PROJECTS'}`;
 
 function renderWorkFilters() {
   const root = document.querySelector('#work-filters');
   if (!root) return;
   root.replaceChildren();
-  const filters = [{slug:'all',name:'All work'}, ...categories.map(category => ({slug:category.slug,name:category.name}))];
-  filters.forEach((filter,index) => {
-    const button = el('button','work-filter',filter.name);
+  const filters = [
+    { slug: 'all', name: 'All work' },
+    ...categories.map((category) => ({ slug: category.slug, name: category.name })),
+  ];
+  filters.forEach((filter, index) => {
+    const button = el('button', 'work-filter', filter.name);
     button.type = 'button';
     button.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
     if (index === 0) button.classList.add('is-active');
     button.addEventListener('click', () => {
-      root.querySelectorAll('button').forEach(item => {
+      root.querySelectorAll('button').forEach((item) => {
         const active = item === button;
-        item.classList.toggle('is-active',active);
-        item.setAttribute('aria-pressed',String(active));
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
       });
-      cardGrid.querySelectorAll('.cat-card').forEach(card => {
+      cardGrid.querySelectorAll('.cat-card').forEach((card) => {
         card.hidden = filter.slug !== 'all' && card.dataset.category !== filter.slug;
       });
     });
@@ -58,7 +61,8 @@ function renderWorkFilters() {
   });
 }
 
-const kickerFor = slug => `CATEGORY / ${String(categories.findIndex(c => c.slug === slug) + 1).padStart(2, '0')}`;
+const kickerFor = (slug) =>
+  `CATEGORY / ${String(categories.findIndex((c) => c.slug === slug) + 1).padStart(2, '0')}`;
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -92,10 +96,16 @@ function buildCard(cat, index) {
 function setupCard(card, items) {
   const cat = meta(card.dataset.category);
   const count = card.querySelector('.cat-count');
-  if (!items.length) { count.textContent = 'COMING SOON'; return; }
+  if (!items.length) {
+    count.textContent = 'COMING SOON';
+    return;
+  }
   count.textContent = countLabel(items.length);
 
-  const ordered = [...items.filter(i => i.featured), ...items.filter(i => !i.featured)].slice(0, MAX_SLIDES);
+  const ordered = [...items.filter((i) => i.featured), ...items.filter((i) => !i.featured)].slice(
+    0,
+    MAX_SLIDES,
+  );
   const stack = card.querySelector('.cat-stack');
   const caption = card.querySelector('.cat-now');
   stack.replaceChildren();
@@ -114,17 +124,26 @@ function setupCard(card, items) {
   caption.textContent = ordered[0].title;
 
   if (slides.length < 2 || reducedMotion) return;
-  let index = 0, paused = false;
-  card.addEventListener('mouseenter', () => { paused = true; });
-  card.addEventListener('mouseleave', () => { paused = false; });
-  const offset = categories.findIndex(c => c.slug === cat.slug) * 600;
-  setTimeout(() => setInterval(() => {
-    if (paused || document.hidden) return;
-    slides[index].classList.remove('is-active');
-    index = (index + 1) % slides.length;
-    slides[index].classList.add('is-active');
-    caption.textContent = ordered[index].title;
-  }, CYCLE_MS), offset);
+  let index = 0,
+    paused = false;
+  card.addEventListener('mouseenter', () => {
+    paused = true;
+  });
+  card.addEventListener('mouseleave', () => {
+    paused = false;
+  });
+  const offset = categories.findIndex((c) => c.slug === cat.slug) * 600;
+  setTimeout(
+    () =>
+      setInterval(() => {
+        if (paused || document.hidden) return;
+        slides[index].classList.remove('is-active');
+        index = (index + 1) % slides.length;
+        slides[index].classList.add('is-active');
+        caption.textContent = ordered[index].title;
+      }, CYCLE_MS),
+    offset,
+  );
 }
 
 // ---------- Category view ----------
@@ -147,7 +166,9 @@ function makeTile(item, indexInCategory) {
 
 function renderMore() {
   const items = byCategory[current] || [];
-  items.slice(rendered, rendered + PAGE_SIZE).forEach((item, i) => grid.append(makeTile(item, rendered + i)));
+  items
+    .slice(rendered, rendered + PAGE_SIZE)
+    .forEach((item, i) => grid.append(makeTile(item, rendered + i)));
   rendered = Math.min(items.length, rendered + PAGE_SIZE);
   const remaining = items.length - rendered;
   moreWrap.hidden = remaining <= 0;
@@ -182,7 +203,6 @@ view.addEventListener('close', () => {
 });
 moreBtn.addEventListener('click', renderMore);
 
-
 const folderDialog = document.querySelector('#project-folder-dialog');
 const folderGroups = document.querySelector('#project-folder-groups');
 const folderPreview = document.querySelector('#folder-image-preview');
@@ -192,70 +212,133 @@ async function openProjectFolder(index) {
   const project = (byCategory[current] || [])[index];
   if (!project) return;
   document.querySelector('#project-folder-title').textContent = project.title;
-  document.querySelector('#project-folder-back').textContent = `← Back to ${meta(current)?.name || 'Work'}`;
-  document.querySelector('#project-folder-meta').textContent = [meta(current)?.name, project.client, project.year].filter(Boolean).join(' / ').toUpperCase();
+  document.querySelector('#project-folder-back').textContent =
+    `← Back to ${meta(current)?.name || 'Work'}`;
+  document.querySelector('#project-folder-meta').textContent = [
+    meta(current)?.name,
+    project.client,
+    project.year,
+  ]
+    .filter(Boolean)
+    .join(' / ')
+    .toUpperCase();
   document.querySelector('#project-folder-description').textContent = project.description || '';
-  folderGroups.replaceChildren(el('p','project-folder-loading','Loading project contents…'));
+  folderGroups.replaceChildren(el('p', 'project-folder-loading', 'Loading project contents…'));
   folderDialog.showModal();
-  const {data: groups,error} = await supabase.from('portfolio_asset_groups').select('id,title,sort_order').eq('project_id',project.id).order('sort_order').order('created_at');
-  if (error) { folderGroups.replaceChildren(el('p','project-folder-empty','Project contents could not be loaded. Please try again later.')); return; }
+  const { data: groups, error } = await supabase
+    .from('portfolio_asset_groups')
+    .select('id,title,sort_order')
+    .eq('project_id', project.id)
+    .order('sort_order')
+    .order('created_at');
+  if (error) {
+    folderGroups.replaceChildren(
+      el(
+        'p',
+        'project-folder-empty',
+        'Project contents could not be loaded. Please try again later.',
+      ),
+    );
+    return;
+  }
   folderGroups.replaceChildren();
   if (project.case_study_enabled) {
-    const caseStudy = el('section','project-folder-case-study');
-    caseStudy.append(el('p','eyebrow','PROJECT STORY'),el('h3','','Behind the project'));
+    const caseStudy = el('section', 'project-folder-case-study');
+    caseStudy.append(el('p', 'eyebrow', 'PROJECT STORY'), el('h3', '', 'Behind the project'));
     const story = [
-      ['OVERVIEW',project.case_study_overview],['THE CHALLENGE',project.case_study_challenge],
-      ['THE APPROACH',project.case_study_approach],['DESIGN PROCESS',project.case_study_process],
-      ['THE OUTCOME',project.case_study_outcome]
+      ['OVERVIEW', project.case_study_overview],
+      ['THE CHALLENGE', project.case_study_challenge],
+      ['THE APPROACH', project.case_study_approach],
+      ['DESIGN PROCESS', project.case_study_process],
+      ['THE OUTCOME', project.case_study_outcome],
     ];
-    story.filter(([,value])=>value && String(value).trim()).forEach(([label,value])=>{
-      const block=el('div','project-folder-story-block');
-      block.append(el('p','eyebrow',label),el('p','',String(value).trim()));
-      caseStudy.append(block);
-    });
-    if(project.role || project.tools) caseStudy.append(el('p','project-folder-role',[project.role,project.tools].filter(Boolean).join(' · ')));
-    if(caseStudy.children.length>2) folderGroups.append(caseStudy);
+    story
+      .filter(([, value]) => value && String(value).trim())
+      .forEach(([label, value]) => {
+        const block = el('div', 'project-folder-story-block');
+        block.append(el('p', 'eyebrow', label), el('p', '', String(value).trim()));
+        caseStudy.append(block);
+      });
+    if (project.role || project.tools)
+      caseStudy.append(
+        el('p', 'project-folder-role', [project.role, project.tools].filter(Boolean).join(' · ')),
+      );
+    if (caseStudy.children.length > 2) folderGroups.append(caseStudy);
   }
   if (!groups.length) {
-    const legacy = [project.image_url,...(project.gallery_urls || [])].filter(Boolean);
-    const section = el('section','project-folder-group');
-    section.append(el('p','eyebrow','PROJECT GALLERY'),el('h3','','Project gallery'));
-    const grid = el('div','project-folder-grid');
-    legacy.forEach((url,i)=>grid.append(makeFolderAsset(url, i===0 ? project.title : 'Project image '+(i+1))));
-    section.append(grid); folderGroups.append(section);
+    const legacy = [project.image_url, ...(project.gallery_urls || [])].filter(Boolean);
+    const section = el('section', 'project-folder-group');
+    section.append(el('p', 'eyebrow', 'PROJECT GALLERY'), el('h3', '', 'Project gallery'));
+    const grid = el('div', 'project-folder-grid');
+    legacy.forEach((url, i) =>
+      grid.append(makeFolderAsset(url, i === 0 ? project.title : 'Project image ' + (i + 1))),
+    );
+    section.append(grid);
+    folderGroups.append(section);
   } else {
     for (const group of groups) {
-      const {data: assets,error:assetError}=await supabase.from('portfolio_assets').select('id,title,image_url').eq('group_id',group.id).order('sort_order').order('created_at');
-      const section=el('section','project-folder-group');
-      section.append(el('p','eyebrow','PROJECT ASSETS'),el('h3','',group.title));
-      if(assetError) section.append(el('p','project-folder-empty','Images could not be loaded.'));
-      else if(!assets.length) section.append(el('p','project-folder-empty','No images in this group yet.'));
-      else { const grid=el('div','project-folder-grid'); assets.forEach(asset=>grid.append(makeFolderAsset(asset.image_url,asset.title||group.title))); section.append(grid); }
+      const { data: assets, error: assetError } = await supabase
+        .from('portfolio_assets')
+        .select('id,title,image_url')
+        .eq('group_id', group.id)
+        .order('sort_order')
+        .order('created_at');
+      const section = el('section', 'project-folder-group');
+      section.append(el('p', 'eyebrow', 'PROJECT ASSETS'), el('h3', '', group.title));
+      if (assetError)
+        section.append(el('p', 'project-folder-empty', 'Images could not be loaded.'));
+      else if (!assets.length)
+        section.append(el('p', 'project-folder-empty', 'No images in this group yet.'));
+      else {
+        const grid = el('div', 'project-folder-grid');
+        assets.forEach((asset) =>
+          grid.append(makeFolderAsset(asset.image_url, asset.title || group.title)),
+        );
+        section.append(grid);
+      }
       folderGroups.append(section);
     }
   }
-  if (!folderGroups.children.length) folderGroups.append(el('p','project-folder-empty','No project assets have been added yet.'));
+  if (!folderGroups.children.length)
+    folderGroups.append(el('p', 'project-folder-empty', 'No project assets have been added yet.'));
 }
 function makeFolderAsset(url, title) {
-  const button=el('button','project-folder-asset');
-  button.type='button'; button.setAttribute('aria-label','View '+title);
-  const image=document.createElement('img'); image.src=url; image.alt=title; image.loading='lazy'; image.decoding='async';
-  button.append(image,el('span','',title));
-  button.addEventListener('click',()=>{folderPreviewImage.src=url;folderPreviewImage.alt=title;folderPreviewCaption.textContent=title;folderPreview.showModal();});
+  const button = el('button', 'project-folder-asset');
+  button.type = 'button';
+  button.setAttribute('aria-label', 'View ' + title);
+  const image = document.createElement('img');
+  image.src = url;
+  image.alt = title;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  button.append(image, el('span', '', title));
+  button.addEventListener('click', () => {
+    folderPreviewImage.src = url;
+    folderPreviewImage.alt = title;
+    folderPreviewCaption.textContent = title;
+    folderPreview.showModal();
+  });
   return button;
 }
-document.querySelector('#project-folder-back').addEventListener('click',()=>folderDialog.close());
-document.querySelector('#folder-image-close').addEventListener('click',()=>folderPreview.close());
-folderPreview.addEventListener('click',event=>{if(event.target===folderPreview)folderPreview.close();});
+document
+  .querySelector('#project-folder-back')
+  .addEventListener('click', () => folderDialog.close());
+document
+  .querySelector('#folder-image-close')
+  .addEventListener('click', () => folderPreview.close());
+folderPreview.addEventListener('click', (event) => {
+  if (event.target === folderPreview) folderPreview.close();
+});
 
 // ---------- Lightbox ----------
 function hideCaseStudy(immediate = true) {
   caseStudyButton.setAttribute('aria-expanded', 'false');
   caseStudyOverlay.classList.remove('is-open');
   if (immediate) caseStudyOverlay.hidden = true;
-  else window.setTimeout(() => {
-    if (!caseStudyOverlay.classList.contains('is-open')) caseStudyOverlay.hidden = true;
-  }, 240);
+  else
+    window.setTimeout(() => {
+      if (!caseStudyOverlay.classList.contains('is-open')) caseStudyOverlay.hidden = true;
+    }, 240);
 }
 
 function addCaseStudySection(label, value) {
@@ -267,14 +350,21 @@ function addCaseStudySection(label, value) {
 
 function renderCaseStudy(item) {
   caseStudyTitle.textContent = item.title || 'Project case study';
-  caseStudyMeta.textContent = [meta(current)?.name, item.client, item.year, 'CASE STUDY'].filter(Boolean).join(' / ').toUpperCase();
+  caseStudyMeta.textContent = [meta(current)?.name, item.client, item.year, 'CASE STUDY']
+    .filter(Boolean)
+    .join(' / ')
+    .toUpperCase();
   caseStudyTags.replaceChildren();
   caseStudyContent.replaceChildren();
   caseStudyFooter.replaceChildren();
 
   if (item.role) caseStudyTags.append(el('span', 'case-study-tag', item.role));
-  if (item.tools) item.tools.split(',').map(tool => tool.trim()).filter(Boolean)
-    .forEach(tool => caseStudyTags.append(el('span', 'case-study-tag', tool)));
+  if (item.tools)
+    item.tools
+      .split(',')
+      .map((tool) => tool.trim())
+      .filter(Boolean)
+      .forEach((tool) => caseStudyTags.append(el('span', 'case-study-tag', tool)));
 
   addCaseStudySection('OVERVIEW', item.case_study_overview);
   addCaseStudySection('THE CHALLENGE', item.case_study_challenge);
@@ -282,7 +372,7 @@ function renderCaseStudy(item) {
   addCaseStudySection('DESIGN PROCESS', item.case_study_process);
   addCaseStudySection('THE OUTCOME', item.case_study_outcome);
 
-  const fullStory = el('a','case-study-link','Open full case study ↗');
+  const fullStory = el('a', 'case-study-link', 'Open full case study ↗');
   fullStory.href = '/case-study/' + encodeURIComponent(item.id);
   caseStudyFooter.append(fullStory);
   if (item.project_url) {
@@ -295,7 +385,9 @@ function renderCaseStudy(item) {
         link.rel = 'noopener noreferrer';
         caseStudyFooter.append(link);
       }
-    } catch (_) { /* Ignore an invalid optional project URL. */ }
+    } catch (_) {
+      /* Ignore an invalid optional project URL. */
+    }
   }
 }
 
@@ -316,7 +408,7 @@ caseStudyClose.addEventListener('click', () => {
   hideCaseStudy(false);
   caseStudyButton.focus();
 });
-caseStudyOverlay.addEventListener('click', event => {
+caseStudyOverlay.addEventListener('click', (event) => {
   if (event.target === caseStudyOverlay) {
     hideCaseStudy(false);
     caseStudyButton.focus();
@@ -331,12 +423,16 @@ function showLightbox() {
   img.src = item.image_url;
   img.alt = item.title;
   document.querySelector('#lb-title').textContent = item.title;
-  document.querySelector('#lb-meta').textContent = [meta(current).name, item.client, item.year].filter(Boolean).join(' / ').toUpperCase();
+  document.querySelector('#lb-meta').textContent = [meta(current).name, item.client, item.year]
+    .filter(Boolean)
+    .join(' / ')
+    .toUpperCase();
   const desc = document.querySelector('#lb-desc');
   desc.textContent = item.description || '';
   desc.hidden = !item.description;
   caseStudyButton.hidden = !item.case_study_enabled;
-  document.querySelector('#lb-pos').textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+  document.querySelector('#lb-pos').textContent =
+    `${String(lbIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
   lightbox.classList.toggle('is-contain', meta(current).fit === 'contain');
 }
 
@@ -360,19 +456,23 @@ lightbox.querySelector('.lb-close').addEventListener('click', () => {
 });
 document.querySelector('#lb-prev').addEventListener('click', () => stepLightbox(-1));
 document.querySelector('#lb-next').addEventListener('click', () => stepLightbox(1));
-lightbox.addEventListener('click', event => {
-  if (event.target === lightbox || event.target.classList.contains('lb-stage')) lightbox.hidden = true;
+lightbox.addEventListener('click', (event) => {
+  if (event.target === lightbox || event.target.classList.contains('lb-stage'))
+    lightbox.hidden = true;
 });
-view.addEventListener('cancel', event => {
+view.addEventListener('cancel', (event) => {
   if (!caseStudyOverlay.hidden) {
     event.preventDefault();
     hideCaseStudy(false);
     caseStudyButton.focus();
     return;
   }
-  if (!lightbox.hidden) { event.preventDefault(); lightbox.hidden = true; }
+  if (!lightbox.hidden) {
+    event.preventDefault();
+    lightbox.hidden = true;
+  }
 });
-view.addEventListener('keydown', event => {
+view.addEventListener('keydown', (event) => {
   if (!caseStudyOverlay.hidden) {
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -386,18 +486,23 @@ view.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') stepLightbox(-1);
 });
 let touchX = null;
-lightbox.addEventListener('touchstart', event => { touchX = event.touches[0].clientX; }, { passive: true });
-lightbox.addEventListener('touchend', event => {
+lightbox.addEventListener(
+  'touchstart',
+  (event) => {
+    touchX = event.touches[0].clientX;
+  },
+  { passive: true },
+);
+lightbox.addEventListener('touchend', (event) => {
   if (touchX === null) return;
   const dx = event.changedTouches[0].clientX - touchX;
   if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
   touchX = null;
 });
 
-
 // ---------- Start ----------
 const cardGrid = document.querySelector('#cat-grid');
-cardGrid.addEventListener('click', event => {
+cardGrid.addEventListener('click', (event) => {
   const card = event.target.closest('.cat-card');
   if (card) openCategory(card.dataset.category);
 });
@@ -407,24 +512,32 @@ let loaded = false;
 if (supabase) {
   try {
     const [cats, projects] = await Promise.all([
-      supabase.from('categories').select('slug,name,blurb,fit,sort_order').order('sort_order', { ascending: true }),
-      supabase.from('portfolio_projects')
-        .select('id,title,category,year,client,description,image_url,featured,role,tools,project_url,display_mode,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome')
+      supabase
+        .from('categories')
+        .select('slug,name,blurb,fit,sort_order')
+        .order('sort_order', { ascending: true }),
+      supabase
+        .from('portfolio_projects')
+        .select(
+          'id,title,category,year,client,description,image_url,featured,role,tools,project_url,display_mode,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome',
+        )
         .eq('published', true)
         .order('sort_order', { ascending: true })
-        .order('created_at', { ascending: false })
+        .order('created_at', { ascending: false }),
     ]);
     if (!cats.error && cats.data) {
       categories = cats.data;
-      categories.forEach(c => { byCategory[c.slug] = []; });
+      categories.forEach((c) => {
+        byCategory[c.slug] = [];
+      });
       if (!projects.error) {
-        (projects.data || []).forEach(project => {
+        (projects.data || []).forEach((project) => {
           if (byCategory[project.category]) byCategory[project.category].push(project);
         });
       }
       loaded = true;
     }
-  } catch { }
+  } catch {}
 }
 
 if (loaded) {
@@ -439,18 +552,18 @@ if (loaded) {
   renderWorkFilters();
   const emptyState = document.querySelector('#work-empty-state');
   if (emptyState) emptyState.hidden = categories.length > 0;
-// Open the exact project requested by a website search result.
+  // Open the exact project requested by a website search result.
   // Search links return to the homepage and request this exact project.
   const requestedProject = new URLSearchParams(location.search).get('project');
   if (requestedProject) {
     const requestedId = String(requestedProject).trim();
-    const category = categories.find(cat =>
-      (byCategory[cat.slug] || []).some(project => String(project.id).trim() === requestedId)
+    const category = categories.find((cat) =>
+      (byCategory[cat.slug] || []).some((project) => String(project.id).trim() === requestedId),
     );
 
     if (category) {
       const projectIndex = byCategory[category.slug].findIndex(
-        project => String(project.id).trim() === requestedId
+        (project) => String(project.id).trim() === requestedId,
       );
 
       if (projectIndex >= 0) {
@@ -460,7 +573,11 @@ if (loaded) {
         view.classList.add('is-search-direct');
         requestAnimationFrame(() => {
           if (!view.open) {
-            try { view.showModal(); } catch (_) { view.setAttribute('open', ''); }
+            try {
+              view.showModal();
+            } catch (_) {
+              view.setAttribute('open', '');
+            }
           }
           const requested = byCategory[category.slug][projectIndex];
           if (requested.display_mode === 'folder') openProjectFolder(projectIndex);

@@ -16,7 +16,8 @@ if (header) {
 
   const dialog = document.createElement('dialog');
   dialog.className = 'platform-search-dialog';
-  dialog.innerHTML = '<form method="dialog" class="platform-search-head"><label for="platform-search-input">Search the website</label><button type="submit" aria-label="Close search">×</button></form><input id="platform-search-input" type="search" placeholder="Search work, journal and library…" autocomplete="off"><div id="platform-search-results" aria-live="polite"></div>';
+  dialog.innerHTML =
+    '<form method="dialog" class="platform-search-head"><label for="platform-search-input">Search the website</label><button type="submit" aria-label="Close search">×</button></form><input id="platform-search-input" type="search" placeholder="Search work, journal and library…" autocomplete="off"><div id="platform-search-results" aria-live="polite"></div>';
   document.body.append(dialog);
 
   const input = dialog.querySelector('input');
@@ -38,7 +39,10 @@ if (header) {
   function addResult(item) {
     const a = document.createElement('a');
     a.href = item.url;
-    if (item.external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    if (item.external) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
     const title = document.createElement('strong');
     title.textContent = item.title;
     const description = document.createElement('p');
@@ -57,7 +61,11 @@ if (header) {
       return;
     }
 
-    const safe = q.replace(/[%,_(),]/g, ' ').replace(/[^a-z0-9\s-]/gi, ' ').trim().replace(/\s+/g, ' ');
+    const safe = q
+      .replace(/[%,_(),]/g, ' ')
+      .replace(/[^a-z0-9\s-]/gi, ' ')
+      .trim()
+      .replace(/\s+/g, ' ');
     if (safe.length < 2) return;
     results.textContent = 'Searching…';
 
@@ -65,43 +73,86 @@ if (header) {
       const db = await getClient();
       const pattern = `%${safe}%`;
       const [contentResult, projectResult, productResult, tutorialResult] = await Promise.all([
-        db.from('content_items').select('title,slug,excerpt,body,content_type').eq('status', 'published').neq('content_type', 'journal').or(`title.ilike.${pattern},excerpt.ilike.${pattern},body.ilike.${pattern}`).limit(20),
-        db.from('portfolio_projects').select('id,title,description,category').eq('published', true).or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`).limit(20),
-        db.from('products').select('id,title,description,product_type,price_text').eq('is_visible', true).or(`title.ilike.${pattern},description.ilike.${pattern},product_type.ilike.${pattern}`).limit(20),
-        db.from('tutorials').select('id,title,description,category').eq('is_visible', true).or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`).limit(20)
+        db
+          .from('content_items')
+          .select('title,slug,excerpt,body,content_type')
+          .eq('status', 'published')
+          .neq('content_type', 'journal')
+          .or(`title.ilike.${pattern},excerpt.ilike.${pattern},body.ilike.${pattern}`)
+          .limit(20),
+        db
+          .from('portfolio_projects')
+          .select('id,title,description,category')
+          .eq('published', true)
+          .or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`)
+          .limit(20),
+        db
+          .from('products')
+          .select('id,title,description,product_type,price_text')
+          .eq('is_visible', true)
+          .or(`title.ilike.${pattern},description.ilike.${pattern},product_type.ilike.${pattern}`)
+          .limit(20),
+        db
+          .from('tutorials')
+          .select('id,title,description,category')
+          .eq('is_visible', true)
+          .or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`)
+          .limit(20),
       ]);
       if (currentRequest !== requestId) return;
 
       const links = [];
       if (!contentResult.error) {
-        (contentResult.data || []).forEach(item => {
-          const prefix = ({ resource: 'resources', collection: 'resources', service: 'services' })[item.content_type];
-          if (prefix && item.slug) links.push({ title: item.title, description: item.excerpt || item.body, url: `/${prefix}/${encodeURIComponent(item.slug)}${item.content_type === 'collection' ? '?type=collection' : ''}` });
+        (contentResult.data || []).forEach((item) => {
+          const prefix = { resource: 'resources', collection: 'resources', service: 'services' }[
+            item.content_type
+          ];
+          if (prefix && item.slug)
+            links.push({
+              title: item.title,
+              description: item.excerpt || item.body,
+              url: `/${prefix}/${encodeURIComponent(item.slug)}${item.content_type === 'collection' ? '?type=collection' : ''}`,
+            });
         });
       }
       if (!projectResult.error) {
-        (projectResult.data || []).forEach(item => links.push({ title: item.title, description: item.description || item.category, url: `/?project=${encodeURIComponent(item.id)}#work` }));
+        (projectResult.data || []).forEach((item) =>
+          links.push({
+            title: item.title,
+            description: item.description || item.category,
+            url: `/?project=${encodeURIComponent(item.id)}#work`,
+          }),
+        );
       }
       if (!productResult.error) {
-        (productResult.data || []).forEach(item => links.push({
-          title: item.title,
-          description: [item.product_type, item.price_text, item.description].filter(Boolean).join(' · '),
-          url: `/resources#library-product-${encodeURIComponent(item.id)}`
-        }));
+        (productResult.data || []).forEach((item) =>
+          links.push({
+            title: item.title,
+            description: [item.product_type, item.price_text, item.description]
+              .filter(Boolean)
+              .join(' · '),
+            url: `/resources#library-product-${encodeURIComponent(item.id)}`,
+          }),
+        );
       }
       if (!tutorialResult.error) {
-        (tutorialResult.data || []).forEach(item => links.push({
-          title: item.title,
-          description: [item.category || 'Tutorial', item.description].filter(Boolean).join(' · '),
-          url: `/resources#library-tutorial-${encodeURIComponent(item.id)}`
-        }));
+        (tutorialResult.data || []).forEach((item) =>
+          links.push({
+            title: item.title,
+            description: [item.category || 'Tutorial', item.description]
+              .filter(Boolean)
+              .join(' · '),
+            url: `/resources#library-tutorial-${encodeURIComponent(item.id)}`,
+          }),
+        );
       }
 
       results.replaceChildren();
       if (!links.length) {
-        results.textContent = contentResult.error && projectResult.error && productResult.error && tutorialResult.error
-          ? 'Search is temporarily unavailable. Please try again shortly.'
-          : 'No matching results. Try another keyword.';
+        results.textContent =
+          contentResult.error && projectResult.error && productResult.error && tutorialResult.error
+            ? 'Search is temporarily unavailable. Please try again shortly.'
+            : 'No matching results. Try another keyword.';
         return;
       }
       links.forEach(addResult);

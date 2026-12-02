@@ -17,14 +17,14 @@ The platform brings together:
 
 ## Technology
 
-| Layer | Technology |
-|---|---|
-| Frontend | HTML5, CSS3, vanilla JavaScript |
-| Backend services | Supabase |
-| Database | Supabase PostgreSQL |
-| Authentication | Supabase Auth |
-| File storage | Supabase Storage |
-| Hosting and deployment | Vercel |
+| Layer                  | Technology                      |
+| ---------------------- | ------------------------------- |
+| Frontend               | HTML5, CSS3, vanilla JavaScript |
+| Backend services       | Supabase                        |
+| Database               | Supabase PostgreSQL             |
+| Authentication         | Supabase Auth                   |
+| File storage           | Supabase Storage                |
+| Hosting and deployment | Vercel                          |
 
 No React, Next.js or frontend build pipeline is required for the core website.
 

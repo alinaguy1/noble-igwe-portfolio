@@ -1,4 +1,3 @@
-
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
 
@@ -8,15 +7,12 @@ if (menuToggle && nav) {
     const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
 
     menuToggle.setAttribute('aria-expanded', String(!isOpen));
-    menuToggle.setAttribute(
-      'aria-label',
-      isOpen ? 'Open navigation' : 'Close navigation'
-    );
+    menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
 
     nav.classList.toggle('open', !isOpen);
   });
 
-  nav.querySelectorAll('a').forEach(link => {
+  nav.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       nav.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
@@ -38,13 +34,13 @@ if (menuToggle && nav) {
     '.footer-top',
     '.footer-bottom',
     '.dynamic-grid > *',
-    '.platform-grid > *'
+    '.platform-grid > *',
   ].join(',');
 
-  const prepareReveal = root => {
+  const prepareReveal = (root) => {
     if (root.nodeType !== 1) return;
     if (root.matches(revealSelectors)) root.classList.add('reveal');
-    root.querySelectorAll?.(revealSelectors).forEach(element => {
+    root.querySelectorAll?.(revealSelectors).forEach((element) => {
       element.classList.add('reveal');
     });
   };
@@ -52,38 +48,41 @@ if (menuToggle && nav) {
   prepareReveal(document.body);
 
   if (!('IntersectionObserver' in window)) {
-    document.querySelectorAll('.reveal').forEach(element => {
+    document.querySelectorAll('.reveal').forEach((element) => {
       element.classList.add('is-visible');
     });
     return;
   }
 
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    });
-  }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -6% 0px'
-  });
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: '0px 0px -6% 0px',
+    },
+  );
 
-  const observeReveals = root => {
+  const observeReveals = (root) => {
     if (root.nodeType !== 1) return;
     if (root.matches('.reveal') && !root.classList.contains('is-visible')) {
       revealObserver.observe(root);
     }
-    root.querySelectorAll?.('.reveal:not(.is-visible)').forEach(element => {
+    root.querySelectorAll?.('.reveal:not(.is-visible)').forEach((element) => {
       revealObserver.observe(element);
     });
   };
 
   observeReveals(document.body);
 
-  const contentObserver = new MutationObserver(mutations => {
-    mutations.forEach(mutation => {
-      mutation.addedNodes.forEach(node => {
+  const contentObserver = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      mutation.addedNodes.forEach((node) => {
         if (node.nodeType !== 1) return;
         prepareReveal(node);
         observeReveals(node);
@@ -102,18 +101,17 @@ if (year) {
 }
 
 // Placeholder social links
-document.querySelectorAll('[data-placeholder-link]').forEach(link => {
-  link.addEventListener('click', event => {
+document.querySelectorAll('[data-placeholder-link]').forEach((link) => {
+  link.addEventListener('click', (event) => {
     if (link.getAttribute('href') !== '#') return;
 
     event.preventDefault();
 
     alert(
-      `Add your ${link.dataset.placeholderLink} profile URL in the admin dashboard (Site content) before publishing.`
+      `Add your ${link.dataset.placeholderLink} profile URL in the admin dashboard (Site content) before publishing.`,
     );
   });
 });
-
 
 // Active navigation: keep page links active and track homepage sections while scrolling.
 (() => {
@@ -121,16 +119,17 @@ document.querySelectorAll('[data-placeholder-link]').forEach(link => {
   if (!mainNav) return;
 
   const links = [...mainNav.querySelectorAll('a[href]')];
-  const cleanPath = value => value.endsWith('/') ? (value.slice(0, -1) || '/') : value;
+  const cleanPath = (value) => (value.endsWith('/') ? value.slice(0, -1) || '/' : value);
   const currentPath = cleanPath(window.location.pathname);
 
   // Preserve active states for standalone pages and nested content pages.
-  links.forEach(link => {
+  links.forEach((link) => {
     const url = new URL(link.href, window.location.origin);
     const path = cleanPath(url.pathname);
     const current =
       path === currentPath ||
-      ((currentPath.startsWith('/resources/') || currentPath.startsWith('/collections/')) && path === '/resources') ||
+      ((currentPath.startsWith('/resources/') || currentPath.startsWith('/collections/')) &&
+        path === '/resources') ||
       (currentPath.startsWith('/services/') && path === '/services');
 
     if (current && !url.hash) {
@@ -144,25 +143,23 @@ document.querySelectorAll('[data-placeholder-link]').forEach(link => {
   const routeSections = {
     '/work': 'work',
     '/experience': 'experience',
-    '/contact': 'contact'
+    '/contact': 'contact',
   };
 
-  const sectionLinks = links.map(link => {
-    const url = new URL(link.href, window.location.origin);
-    const path = cleanPath(url.pathname);
-    const sectionId = url.hash
-      ? decodeURIComponent(url.hash.slice(1))
-      : routeSections[path];
+  const sectionLinks = links
+    .map((link) => {
+      const url = new URL(link.href, window.location.origin);
+      const path = cleanPath(url.pathname);
+      const sectionId = url.hash ? decodeURIComponent(url.hash.slice(1)) : routeSections[path];
 
-    return sectionId
-      ? { link, section: document.getElementById(sectionId) }
-      : null;
-  }).filter(item => item && item.section);
+      return sectionId ? { link, section: document.getElementById(sectionId) } : null;
+    })
+    .filter((item) => item && item.section);
 
   if (!sectionLinks.length) return;
 
-  const activate = activeItem => {
-    sectionLinks.forEach(item => {
+  const activate = (activeItem) => {
+    sectionLinks.forEach((item) => {
       const active = item === activeItem;
       item.link.classList.toggle('is-active', active);
       if (active) item.link.setAttribute('aria-current', 'location');
@@ -174,15 +171,14 @@ document.querySelectorAll('[data-placeholder-link]').forEach(link => {
   const updateActiveSection = () => {
     ticking = false;
     const header = document.querySelector('.site-header');
-    const activationLine = window.scrollY +
-      (header ? header.offsetHeight : 0) +
-      window.innerHeight * 0.28;
+    const activationLine =
+      window.scrollY + (header ? header.offsetHeight : 0) + window.innerHeight * 0.28;
 
     // Highlight a navigation item only while its matching section is
     // currently under the activation line. Clear the navigation between
     // tracked sections instead of leaving the last item active.
     let activeItem = null;
-    sectionLinks.forEach(item => {
+    sectionLinks.forEach((item) => {
       const rect = item.section.getBoundingClientRect();
       const sectionTop = rect.top + window.scrollY;
       const sectionBottom = sectionTop + rect.height;
@@ -193,10 +189,11 @@ document.querySelectorAll('[data-placeholder-link]').forEach(link => {
     });
 
     if (activeItem) activate(activeItem);
-    else sectionLinks.forEach(item => {
-      item.link.classList.remove('is-active');
-      item.link.removeAttribute('aria-current');
-    });
+    else
+      sectionLinks.forEach((item) => {
+        item.link.classList.remove('is-active');
+        item.link.removeAttribute('aria-current');
+      });
   };
 
   const requestUpdate = () => {

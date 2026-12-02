@@ -11,7 +11,7 @@ const FALLBACK_HANDLERS = {
     image.hidden = false;
     const fallback = image.previousElementSibling;
     if (fallback) fallback.hidden = true;
-  }
+  },
 };
 
 function applyImageFallback(event) {

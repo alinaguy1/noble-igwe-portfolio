@@ -28,7 +28,7 @@ This package keeps the existing static HTML/CSS/vanilla-JavaScript site, Supabas
 6. From the project root, deploy the two Edge Functions:
    - `supabase functions deploy notify-inquiry`
    - `supabase functions deploy sitemap`
-   The included `supabase/config.toml` disables JWT verification for these public endpoints; the notification function still verifies the inquiry UUID against the database and sends only to the private configured recipient.
+     The included `supabase/config.toml` disables JWT verification for these public endpoints; the notification function still verifies the inquiry UUID against the database and sends only to the private configured recipient.
 7. Configure function secrets in Supabase:
    - `RESEND_API_KEY` — required for email alerts.
    - `RESEND_FROM_EMAIL` — optional verified sender, e.g. `Noble Igwe Website <notifications@yourdomain.com>`.

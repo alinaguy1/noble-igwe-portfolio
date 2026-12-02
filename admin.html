@@ -1,544 +1,583 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#000000">
-
-  <title>Portfolio Admin — Noble Igwe</title>
-
-  <!-- Fonts: matching the main website -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Main and admin styles -->
-  <link rel="stylesheet" href="css/style.css?v=20261201-css-audit">
-  <link rel="stylesheet" href="admin/admin.css?v=20261201-css-audit">
-<link rel="stylesheet" href="/css/platform.css?v=20261201-period-hover-fix">
-</head>
-
-<body class="admin-body">
-
-  <main class="admin-shell">
-
-    <!-- ADMIN HEADER -->
-    <header class="admin-header">
-
-      <!-- Same logo used on index.html -->
-      <a class="wordmark" href="index.html" aria-label="Noble Igwe home">
-      <span class="wm-text">NI<span>.</span></span><img class="logo-img" src="/assets/images/logo.svg" alt="Noble Igwe logo" hidden>
-    </a>
-
-      <div>
-        PRIVATE ADMIN AREA
-      </div>
-
-      <a href="index.html" class="admin-back">
-        View website ↗
-      </a>
-
-    </header>
-
-
-    <!-- LOGIN PANEL -->
-    <section class="admin-login" id="login-panel">
-
-      <p class="eyebrow">CONTENT MANAGEMENT</p>
-
-      <h1>Your portfolio,<br><em>your control.</em></h1>
-
-      <p class="admin-muted">
-        Sign in with the administrator account you create in Supabase.
-        Public visitors cannot access this dashboard.
-      </p>
-
-      <form id="login-form" class="admin-form">
-
-        <label>
-          Email address
-          <input
-            type="email"
-            id="login-email"
-            autocomplete="username"
-            required
-          >
-        </label>
-
-        <label>
-          Password
-          <input
-            type="password"
-            id="login-password"
-            autocomplete="current-password"
-            required
-          >
-        </label>
-
-        <button class="button button-dark" type="submit">
-          Sign in <span>↗</span>
-        </button>
-
-        <p class="form-message" id="login-message" role="status"></p>
-
-      </form>
-
-    </section>
-
-
-    <!-- ADMIN WORKSPACE -->
-    <section class="admin-workspace" id="workspace" hidden>
-
-      <!-- WELCOME -->
-      <div class="admin-welcome">
-
-        <div>
-          <p class="eyebrow">CONTENT MANAGEMENT</p>
-
-          <h1>
-            Manage your site<span class="period">.</span>
-          </h1>
-
-          <p class="admin-muted">
-            Everything on your website can be changed from here.
-          </p>
-        </div>
-
-        <button class="admin-logout" id="logout-button">
-          Sign out ↗
-        </button>
-
-      </div>
-
-
-      <!-- DASHBOARD NAVIGATION -->
-      <nav class="admin-tabs" aria-label="Dashboard sections">
-
-        <button type="button" data-tab="overview">Overview</button>
-        <button type="button" class="active" data-tab="work">
-          Work
-        </button>
-
-        <button type="button" data-tab="categories">
-          Categories
-        </button>
-
-        <button type="button" data-tab="experience">
-          Experience
-        </button>
-
-        <button type="button" data-tab="skills">
-          Skills &amp; tools
-        </button>
-
-        <button type="button" data-tab="websites">Websites</button>
-        <button type="button" data-tab="products">Products</button>
-        <button type="button" data-tab="tutorials">Tutorials</button>
-        <button type="button" data-tab="content">Content library</button>
-        <button type="button" data-tab="inquiries">Inquiries</button>
-        <button type="button" data-tab="feedback">Feedback</button>
-        <button type="button" data-tab="analytics">Analytics</button>
-        <button type="button" data-tab="site">
-          Site content
-        </button>
-
-      </nav>
-
-
-      <section class="admin-tab platform-admin" id="tab-overview" hidden><p class="admin-muted admin-intro">A quick view of your published content and incoming messages.</p><div id="platform-overview"></div></section>
-
-      <!-- WORK -->
-      <section class="admin-tab" id="tab-work">
-
-        <div class="admin-stats">
-
-          <div>
-            <span id="total-count">0</span>
-            <small>TOTAL PROJECTS</small>
-          </div>
-
-          <div>
-            <span id="published-count">0</span>
-            <small>PUBLISHED</small>
-          </div>
-
-        </div>
-
-
-        <div class="admin-columns">
-
-          <!-- ADD NEW WORK -->
-          <section class="admin-panel">
-
-            <p class="eyebrow">NEW WORK</p>
-
-            <h2>Add to your portfolio</h2>
-
-            <form id="project-form" class="admin-form">
-
-              <label>
-                Project / brand name
-                <small class="admin-muted">The name visitors see on this work item.</small>
-
-                <input
-                  id="project-title"
-                  maxlength="90"
-                  placeholder="e.g. Reaput logo"
-                >
-              </label>
-
-
-              <div class="admin-two">
-
-                <label>
-                  Category
-                  <select id="project-category" required></select>
-                </label>
-
-                <label>
-                  Year
-                  <input
-                    id="project-year"
-                    type="number"
-                    min="2000"
-                    max="2100"
-                    placeholder="2026"
-                  >
-                </label>
-
-              </div>
-
-
-              <label>
-                Client / brand
-                <input
-                  id="project-client"
-                  maxlength="90"
-                  placeholder="Client or brand name"
-                >
-              </label>
-
-
-              <label>
-                How should this project open?
-                <select id="project-display-mode">
-                  <option value="image">Normal image — open the artwork directly</option>
-                  <option value="folder">Folder — open grouped project contents</option>
-                </select>
-                <small class="admin-muted">Choose Folder for projects such as ASAP that contain several groups of assets. Choose Normal image for individual logos, flyers and posters.</small>
-              </label>
-
-              <label>
-                Display order
-                <input id="project-sort-order" type="number" value="0">
-              </label>
-
-              <label>
-                Short description
-                <textarea
-                  id="project-description"
-                  rows="3"
-                  maxlength="600"
-                  placeholder="What was the brief, and what did you create?"
-                ></textarea>
-              </label>
-
-
-              <label>
-                My role (optional)
-                <input id="project-role" maxlength="120" placeholder="e.g. Brand identity and art direction">
-              </label>
-
-              <label>
-                Tools and technologies (comma-separated)
-                <input id="project-tools" maxlength="300" placeholder="e.g. Illustrator, Photoshop, Figma">
-              </label>
-
-              <label>
-                Project URL (optional)
-                <input id="project-url" type="url" placeholder="https://...">
-              </label>
-
-              <label>
-                Case study overview (optional)
-                <textarea id="project-overview" rows="3" maxlength="2000" placeholder="Background and project objectives"></textarea>
-              </label>
-
-              <label>
-                Creative challenge
-                <textarea id="project-challenge" rows="3" maxlength="2000"></textarea>
-              </label>
-
-              <label>
-                Creative approach
-                <textarea id="project-approach" rows="3" maxlength="2000"></textarea>
-              </label>
-
-              <label>
-                Design process
-                <textarea id="project-process" rows="3" maxlength="3000"></textarea>
-              </label>
-
-              <label>
-                Final outcome
-                <textarea id="project-outcome" rows="3" maxlength="2000"></textarea>
-              </label>
-
-              <label class="admin-check">
-                <input id="project-selected" type="checkbox">
-                Include in Selected Projects
-              </label>
-
-              <label class="admin-check">
-                <input id="project-case-study" type="checkbox">
-                Publish a detailed case study
-              </label>
-
-              <label>
-                Cover image and optional starter images
-                <input
-                  id="project-image"
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  multiple
-                  required
-                >
-              </label>
-
-
-              <p class="upload-hint">
-                JPG, PNG or WebP, under 5 MB each.
-                All selected images go into the chosen category with
-                the same client, year and description.
-                Use work you own or have permission to publish.
-              </p>
-
-
-              <label class="admin-check">
-                <input id="project-published" type="checkbox" checked>
-                Publish on my website
-              </label>
-
-
-              <label class="admin-check">
-                <input id="project-featured" type="checkbox">
-                Feature on the category card (shows in the rotating cover)
-              </label>
-
-
-              <button class="button button-dark" type="submit" id="save-project">
-                Upload <span>↑</span>
-              </button>
-
-              <p class="form-message" id="project-message" role="status"></p>
-
-            </form>
-
-          </section>
-
-
-          <!-- EXISTING WORK -->
-          <section class="admin-panel">
-
-            <p class="eyebrow">YOUR CONTENT</p>
-
-            <h2>Existing work</h2>
-
-            <label class="admin-filter">
-              Show
-              <select id="work-filter"></select>
-            </label>
-
-            <div id="project-list" class="admin-project-list">
-              <p class="admin-muted">Sign in to load your work.</p>
-            </div>
-
-          </section>
-
-        </div>
-
-      </section>
-
-
-      <!-- CATEGORIES -->
-      <section class="admin-tab" id="tab-categories" hidden>
-
-        <p class="admin-muted admin-intro">
-          Categories are the cards on your homepage.
-          Add a new one and it appears there straight away.
-          Use the arrows to change the order.
-          A category can only be deleted once it has no work in it.
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#000000" />
+
+    <title>Portfolio Admin — Noble Igwe</title>
+
+    <!-- Fonts: matching the main website -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main and admin styles -->
+    <link rel="stylesheet" href="css/style.css?v=20261201-css-audit" />
+    <link rel="stylesheet" href="admin/admin.css?v=20261201-css-audit" />
+    <link rel="stylesheet" href="/css/platform.css?v=20261201-period-hover-fix" />
+  </head>
+
+  <body class="admin-body">
+    <main class="admin-shell">
+      <!-- ADMIN HEADER -->
+      <header class="admin-header">
+        <!-- Same logo used on index.html -->
+        <a class="wordmark" href="index.html" aria-label="Noble Igwe home">
+          <span class="wm-text">
+            NI
+            <span>.</span>
+          </span>
+          <img class="logo-img" src="/assets/images/logo.svg" alt="Noble Igwe logo" hidden />
+        </a>
+
+        <div>PRIVATE ADMIN AREA</div>
+
+        <a href="index.html" class="admin-back">View website ↗</a>
+      </header>
+
+      <!-- LOGIN PANEL -->
+      <section class="admin-login" id="login-panel">
+        <p class="eyebrow">CONTENT MANAGEMENT</p>
+
+        <h1>
+          Your portfolio,
+          <br />
+          <em>your control.</em>
+        </h1>
+
+        <p class="admin-muted">
+          Sign in with the administrator account you create in Supabase. Public visitors cannot
+          access this dashboard.
         </p>
 
-        <div id="crud-categories"></div>
+        <form id="login-form" class="admin-form">
+          <label>
+            Email address
+            <input type="email" id="login-email" autocomplete="username" required />
+          </label>
 
-      </section>
+          <label>
+            Password
+            <input type="password" id="login-password" autocomplete="current-password" required />
+          </label>
 
-
-      <!-- EXPERIENCE -->
-      <section class="admin-tab" id="tab-experience" hidden>
-
-        <p class="admin-muted admin-intro">
-          Your work history, shown on the homepage in this order.
-        </p>
-
-        <div id="crud-experience"></div>
-
-      </section>
-
-
-      <!-- SKILLS AND TOOLS -->
-      <section class="admin-tab" id="tab-skills" hidden>
-
-        <p class="admin-muted admin-intro">
-          “Capabilities” are the numbered rows under
-          “What I bring to the table”. Select all tools for each expertise in its editor and save them together. Tools remain linked to that expertise and appear beneath it on your website.
-        </p>
-
-        <div id="crud-capabilities"></div>
-
-      </section>
-
-
-      <section class="admin-tab" id="tab-websites" hidden><p class="admin-muted admin-intro">Add live websites, screenshots, tech tags and featured status.</p><div id="crud-websites"></div></section>
-      <section class="admin-tab" id="tab-products" hidden><p class="admin-muted admin-intro">Add books, paid assets and free downloads. Leave the price blank for a free asset; paste its Google Drive or download link in the purchase / download link field.</p><div id="crud-products"></div></section>
-      <section class="admin-tab" id="tab-tutorials" hidden><p class="admin-muted admin-intro">Paste a YouTube link to let visitors watch inside the Library. The thumbnail is fetched from YouTube automatically unless you upload a custom one.</p><div id="crud-tutorials"></div></section>
-
-      <section class="admin-tab platform-admin" id="tab-content" hidden>
-        <p class="admin-muted admin-intro">Manage Resources, Collections, Services, Testimonials, Achievements, Creative Experiments and Currently Exploring items from one place.</p>
-        <div id="platform-content-manager"></div>
-      </section>
-      <section class="admin-tab platform-admin" id="tab-inquiries" hidden><p class="admin-muted admin-intro">Project enquiries submitted by visitors. Contact details are visible only to the administrator.</p><div id="platform-inquiries"></div></section>
-      <section class="admin-tab platform-admin" id="tab-feedback" hidden><p class="admin-muted admin-intro">Review public feedback before it appears on the website.</p><div id="platform-feedback"></div></section>
-      <section class="admin-tab platform-admin" id="tab-analytics" hidden><p class="admin-muted admin-intro">Privacy-conscious, first-party events recorded by the website. Counts reflect tracked events only.</p><div id="platform-analytics"></div></section>
-
-      <!-- SITE CONTENT -->
-      <section class="admin-tab" id="tab-site" hidden>
-
-        <p class="admin-muted admin-intro">
-          Change the words, photo, logo, CV and links on your site.
-          Put *asterisks* around a word to highlight it in colour,
-          where a hint says so.
-        </p>
-
-        <div class="admin-panel platform-admin private-inquiry-panel"><label>Private project inquiry notification email<input id="private-inquiry-email" type="email" placeholder="you@example.com"></label><button type="button" id="save-private-inquiry-email">Save private notification email</button><p id="private-email-status" class="platform-status" role="status"></p></div>
-        <form id="site-form" class="admin-form site-form">
-
-          <div id="site-fields"></div>
-
-          <button class="button button-dark" type="submit" id="save-site">
-            Save site content <span>✓</span>
+          <button class="button button-dark" type="submit">
+            Sign in
+            <span>↗</span>
           </button>
 
-          <p class="form-message" id="site-message" role="status"></p>
-
+          <p class="form-message" id="login-message" role="status"></p>
         </form>
-
       </section>
 
+      <!-- ADMIN WORKSPACE -->
+      <section class="admin-workspace" id="workspace" hidden>
+        <!-- WELCOME -->
+        <div class="admin-welcome">
+          <div>
+            <p class="eyebrow">CONTENT MANAGEMENT</p>
 
-      <!-- FOOTNOTE -->
-      <p class="admin-footnote">
-        This dashboard stores everything in your own Supabase project.
-        Access is controlled by Supabase authentication and
-        database/storage policies.
-        Changes appear on the website the next time a page is loaded.
-      </p>
+            <h1>
+              Manage your site
+              <span class="period">.</span>
+            </h1>
 
-    </section>
+            <p class="admin-muted">Everything on your website can be changed from here.</p>
+          </div>
 
-  </main>
+          <button class="admin-logout" id="logout-button">Sign out ↗</button>
+        </div>
 
+        <!-- DASHBOARD NAVIGATION -->
+        <nav class="admin-tabs" aria-label="Dashboard sections">
+          <button type="button" data-tab="overview">Overview</button>
+          <button type="button" class="active" data-tab="work">Work</button>
 
-  <!-- EDIT PROJECT DIALOG -->
-  <dialog class="admin-dialog" id="project-edit">
+          <button type="button" data-tab="categories">Categories</button>
 
-    <form method="dialog" class="admin-form" id="project-edit-form">
+          <button type="button" data-tab="experience">Experience</button>
 
-      <p class="eyebrow">EDIT WORK</p>
+          <button type="button" data-tab="skills">Skills &amp; tools</button>
 
-      <label>
-        Title
-        <input name="title" maxlength="90" required>
-      </label>
+          <button type="button" data-tab="websites">Websites</button>
+          <button type="button" data-tab="products">Products</button>
+          <button type="button" data-tab="tutorials">Tutorials</button>
+          <button type="button" data-tab="content">Content library</button>
+          <button type="button" data-tab="inquiries">Inquiries</button>
+          <button type="button" data-tab="feedback">Feedback</button>
+          <button type="button" data-tab="analytics">Analytics</button>
+          <button type="button" data-tab="site">Site content</button>
+        </nav>
 
+        <section class="admin-tab platform-admin" id="tab-overview" hidden>
+          <p class="admin-muted admin-intro">
+            A quick view of your published content and incoming messages.
+          </p>
+          <div id="platform-overview"></div>
+        </section>
 
-      <div class="admin-two">
+        <!-- WORK -->
+        <section class="admin-tab" id="tab-work">
+          <div class="admin-stats">
+            <div>
+              <span id="total-count">0</span>
+              <small>TOTAL PROJECTS</small>
+            </div>
+
+            <div>
+              <span id="published-count">0</span>
+              <small>PUBLISHED</small>
+            </div>
+          </div>
+
+          <div class="admin-columns">
+            <!-- ADD NEW WORK -->
+            <section class="admin-panel">
+              <p class="eyebrow">NEW WORK</p>
+
+              <h2>Add to your portfolio</h2>
+
+              <form id="project-form" class="admin-form">
+                <label>
+                  Project / brand name
+                  <small class="admin-muted">The name visitors see on this work item.</small>
+
+                  <input id="project-title" maxlength="90" placeholder="e.g. Reaput logo" />
+                </label>
+
+                <div class="admin-two">
+                  <label>
+                    Category
+                    <select id="project-category" required></select>
+                  </label>
+
+                  <label>
+                    Year
+                    <input
+                      id="project-year"
+                      type="number"
+                      min="2000"
+                      max="2100"
+                      placeholder="2026"
+                    />
+                  </label>
+                </div>
+
+                <label>
+                  Client / brand
+                  <input id="project-client" maxlength="90" placeholder="Client or brand name" />
+                </label>
+
+                <label>
+                  How should this project open?
+                  <select id="project-display-mode">
+                    <option value="image">Normal image — open the artwork directly</option>
+                    <option value="folder">Folder — open grouped project contents</option>
+                  </select>
+                  <small class="admin-muted">
+                    Choose Folder for projects such as ASAP that contain several groups of assets.
+                    Choose Normal image for individual logos, flyers and posters.
+                  </small>
+                </label>
+
+                <label>
+                  Display order
+                  <input id="project-sort-order" type="number" value="0" />
+                </label>
+
+                <label>
+                  Short description
+                  <textarea
+                    id="project-description"
+                    rows="3"
+                    maxlength="600"
+                    placeholder="What was the brief, and what did you create?"
+                  ></textarea>
+                </label>
+
+                <label>
+                  My role (optional)
+                  <input
+                    id="project-role"
+                    maxlength="120"
+                    placeholder="e.g. Brand identity and art direction"
+                  />
+                </label>
+
+                <label>
+                  Tools and technologies (comma-separated)
+                  <input
+                    id="project-tools"
+                    maxlength="300"
+                    placeholder="e.g. Illustrator, Photoshop, Figma"
+                  />
+                </label>
+
+                <label>
+                  Project URL (optional)
+                  <input id="project-url" type="url" placeholder="https://..." />
+                </label>
+
+                <label>
+                  Case study overview (optional)
+                  <textarea
+                    id="project-overview"
+                    rows="3"
+                    maxlength="2000"
+                    placeholder="Background and project objectives"
+                  ></textarea>
+                </label>
+
+                <label>
+                  Creative challenge
+                  <textarea id="project-challenge" rows="3" maxlength="2000"></textarea>
+                </label>
+
+                <label>
+                  Creative approach
+                  <textarea id="project-approach" rows="3" maxlength="2000"></textarea>
+                </label>
+
+                <label>
+                  Design process
+                  <textarea id="project-process" rows="3" maxlength="3000"></textarea>
+                </label>
+
+                <label>
+                  Final outcome
+                  <textarea id="project-outcome" rows="3" maxlength="2000"></textarea>
+                </label>
+
+                <label class="admin-check">
+                  <input id="project-selected" type="checkbox" />
+                  Include in Selected Projects
+                </label>
+
+                <label class="admin-check">
+                  <input id="project-case-study" type="checkbox" />
+                  Publish a detailed case study
+                </label>
+
+                <label>
+                  Cover image and optional starter images
+                  <input
+                    id="project-image"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    multiple
+                    required
+                  />
+                </label>
+
+                <p class="upload-hint">
+                  JPG, PNG or WebP, under 5 MB each. All selected images go into the chosen category
+                  with the same client, year and description. Use work you own or have permission to
+                  publish.
+                </p>
+
+                <label class="admin-check">
+                  <input id="project-published" type="checkbox" checked />
+                  Publish on my website
+                </label>
+
+                <label class="admin-check">
+                  <input id="project-featured" type="checkbox" />
+                  Feature on the category card (shows in the rotating cover)
+                </label>
+
+                <button class="button button-dark" type="submit" id="save-project">
+                  Upload
+                  <span>↑</span>
+                </button>
+
+                <p class="form-message" id="project-message" role="status"></p>
+              </form>
+            </section>
+
+            <!-- EXISTING WORK -->
+            <section class="admin-panel">
+              <p class="eyebrow">YOUR CONTENT</p>
+
+              <h2>Existing work</h2>
+
+              <label class="admin-filter">
+                Show
+                <select id="work-filter"></select>
+              </label>
+
+              <div id="project-list" class="admin-project-list">
+                <p class="admin-muted">Sign in to load your work.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="admin-tab" id="tab-categories" hidden>
+          <p class="admin-muted admin-intro">
+            Categories are the cards on your homepage. Add a new one and it appears there straight
+            away. Use the arrows to change the order. A category can only be deleted once it has no
+            work in it.
+          </p>
+
+          <div id="crud-categories"></div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="admin-tab" id="tab-experience" hidden>
+          <p class="admin-muted admin-intro">
+            Your work history, shown on the homepage in this order.
+          </p>
+
+          <div id="crud-experience"></div>
+        </section>
+
+        <!-- SKILLS AND TOOLS -->
+        <section class="admin-tab" id="tab-skills" hidden>
+          <p class="admin-muted admin-intro">
+            “Capabilities” are the numbered rows under “What I bring to the table”. Select all tools
+            for each expertise in its editor and save them together. Tools remain linked to that
+            expertise and appear beneath it on your website.
+          </p>
+
+          <div id="crud-capabilities"></div>
+        </section>
+
+        <section class="admin-tab" id="tab-websites" hidden>
+          <p class="admin-muted admin-intro">
+            Add live websites, screenshots, tech tags and featured status.
+          </p>
+          <div id="crud-websites"></div>
+        </section>
+        <section class="admin-tab" id="tab-products" hidden>
+          <p class="admin-muted admin-intro">
+            Add books, paid assets and free downloads. Leave the price blank for a free asset; paste
+            its Google Drive or download link in the purchase / download link field.
+          </p>
+          <div id="crud-products"></div>
+        </section>
+        <section class="admin-tab" id="tab-tutorials" hidden>
+          <p class="admin-muted admin-intro">
+            Paste a YouTube link to let visitors watch inside the Library. The thumbnail is fetched
+            from YouTube automatically unless you upload a custom one.
+          </p>
+          <div id="crud-tutorials"></div>
+        </section>
+
+        <section class="admin-tab platform-admin" id="tab-content" hidden>
+          <p class="admin-muted admin-intro">
+            Manage Resources, Collections, Services, Testimonials, Achievements, Creative
+            Experiments and Currently Exploring items from one place.
+          </p>
+          <div id="platform-content-manager"></div>
+        </section>
+        <section class="admin-tab platform-admin" id="tab-inquiries" hidden>
+          <p class="admin-muted admin-intro">
+            Project enquiries submitted by visitors. Contact details are visible only to the
+            administrator.
+          </p>
+          <div id="platform-inquiries"></div>
+        </section>
+        <section class="admin-tab platform-admin" id="tab-feedback" hidden>
+          <p class="admin-muted admin-intro">
+            Review public feedback before it appears on the website.
+          </p>
+          <div id="platform-feedback"></div>
+        </section>
+        <section class="admin-tab platform-admin" id="tab-analytics" hidden>
+          <p class="admin-muted admin-intro">
+            Privacy-conscious, first-party events recorded by the website. Counts reflect tracked
+            events only.
+          </p>
+          <div id="platform-analytics"></div>
+        </section>
+
+        <!-- SITE CONTENT -->
+        <section class="admin-tab" id="tab-site" hidden>
+          <p class="admin-muted admin-intro">
+            Change the words, photo, logo, CV and links on your site. Put *asterisks* around a word
+            to highlight it in colour, where a hint says so.
+          </p>
+
+          <div class="admin-panel platform-admin private-inquiry-panel">
+            <label>
+              Private project inquiry notification email
+              <input id="private-inquiry-email" type="email" placeholder="you@example.com" />
+            </label>
+            <button type="button" id="save-private-inquiry-email">
+              Save private notification email
+            </button>
+            <p id="private-email-status" class="platform-status" role="status"></p>
+          </div>
+          <form id="site-form" class="admin-form site-form">
+            <div id="site-fields"></div>
+
+            <button class="button button-dark" type="submit" id="save-site">
+              Save site content
+              <span>✓</span>
+            </button>
+
+            <p class="form-message" id="site-message" role="status"></p>
+          </form>
+        </section>
+
+        <!-- FOOTNOTE -->
+        <p class="admin-footnote">
+          This dashboard stores everything in your own Supabase project. Access is controlled by
+          Supabase authentication and database/storage policies. Changes appear on the website the
+          next time a page is loaded.
+        </p>
+      </section>
+    </main>
+
+    <!-- EDIT PROJECT DIALOG -->
+    <dialog class="admin-dialog" id="project-edit">
+      <form method="dialog" class="admin-form" id="project-edit-form">
+        <p class="eyebrow">EDIT WORK</p>
 
         <label>
-          Category
-          <select name="category" required></select>
+          Title
+          <input name="title" maxlength="90" required />
+        </label>
+
+        <div class="admin-two">
+          <label>
+            Category
+            <select name="category" required></select>
+          </label>
+
+          <label>
+            Year
+            <input name="year" type="number" min="2000" max="2100" />
+          </label>
+        </div>
+
+        <label>
+          Client / brand
+          <input name="client" maxlength="90" />
         </label>
 
         <label>
-          Year
-          <input name="year" type="number" min="2000" max="2100">
+          How should this project open?
+          <select name="display_mode">
+            <option value="image">Normal image — open the artwork directly</option>
+            <option value="folder">Folder — open grouped project contents</option>
+          </select>
+          <small class="admin-muted">
+            Use Folder for a project with grouped contents; use Normal image for an individual
+            piece.
+          </small>
+        </label>
+        <label>
+          Display order
+          <input name="sort_order" type="number" value="0" />
         </label>
 
+        <label>
+          Short description
+          <textarea name="description" rows="4" maxlength="600"></textarea>
+        </label>
+
+        <label>
+          Replace cover image (optional)
+          <input name="cover_file" type="file" accept="image/png,image/jpeg,image/webp" />
+        </label>
+        <label>
+          My role
+          <input name="role" maxlength="120" />
+        </label>
+        <label>
+          Tools and technologies (comma-separated)
+          <input name="tools" maxlength="300" />
+        </label>
+        <label>
+          Project URL
+          <input name="project_url" type="url" />
+        </label>
+        <label>
+          Case study overview
+          <textarea name="case_study_overview" rows="3" maxlength="2000"></textarea>
+        </label>
+        <label>
+          Creative challenge
+          <textarea name="case_study_challenge" rows="3" maxlength="2000"></textarea>
+        </label>
+        <label>
+          Creative approach
+          <textarea name="case_study_approach" rows="3" maxlength="2000"></textarea>
+        </label>
+        <label>
+          Design process
+          <textarea name="case_study_process" rows="3" maxlength="3000"></textarea>
+        </label>
+        <label>
+          Final outcome
+          <textarea name="case_study_outcome" rows="3" maxlength="2000"></textarea>
+        </label>
+        <label class="admin-check">
+          <input name="is_selected" type="checkbox" />
+          Include in Selected Projects
+        </label>
+        <label class="admin-check">
+          <input name="case_study_enabled" type="checkbox" />
+          Publish detailed case study
+        </label>
+
+        <div class="admin-dialog-actions">
+          <button class="button button-dark" type="submit">Save changes</button>
+
+          <button class="admin-logout" type="button" id="project-edit-cancel">Cancel</button>
+        </div>
+
+        <p class="form-message" id="project-edit-message" role="status"></p>
+      </form>
+    </dialog>
+
+    <dialog class="admin-dialog project-assets-dialog" id="project-assets-dialog">
+      <div class="admin-form">
+        <p class="eyebrow">PROJECT FOLDER</p>
+        <h2 id="project-assets-heading">Manage project contents</h2>
+        <p class="admin-muted">
+          Create named groups such as Logo Mark, Logo Variations, Flyers and Brand Applications.
+          Upload multiple images into each group.
+        </p>
+        <form id="asset-group-form" class="admin-form">
+          <label>
+            New group name
+            <input id="asset-group-title" maxlength="80" required placeholder="e.g. Logo Mark" />
+          </label>
+          <label>
+            Images for this group
+            <input
+              id="asset-group-files"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              multiple
+              required
+            />
+          </label>
+          <p class="upload-hint">JPG, PNG or WebP, under 5 MB each.</p>
+          <button class="button button-dark" type="submit" id="asset-group-save">
+            Create group and upload images ↑
+          </button>
+          <p class="form-message" id="asset-group-message" role="status"></p>
+        </form>
+        <div id="project-asset-groups" class="project-asset-groups"></div>
+        <div class="admin-dialog-actions">
+          <button type="button" class="admin-logout" id="project-assets-close">Close</button>
+        </div>
       </div>
+    </dialog>
 
+    <!-- ADMIN JAVASCRIPT -->
+    <script type="module" src="admin/admin.js?v=20261201-dark"></script>
 
-      <label>
-        Client / brand
-        <input name="client" maxlength="90">
-      </label>
-
-
-      <label>How should this project open?
-        <select name="display_mode">
-          <option value="image">Normal image — open the artwork directly</option>
-          <option value="folder">Folder — open grouped project contents</option>
-        </select>
-        <small class="admin-muted">Use Folder for a project with grouped contents; use Normal image for an individual piece.</small>
-      </label>
-      <label>Display order<input name="sort_order" type="number" value="0"></label>
-
-      <label>
-        Short description
-        <textarea name="description" rows="4" maxlength="600"></textarea>
-      </label>
-
-      <label>Replace cover image (optional)<input name="cover_file" type="file" accept="image/png,image/jpeg,image/webp"></label>
-      <label>My role<input name="role" maxlength="120"></label>
-      <label>Tools and technologies (comma-separated)<input name="tools" maxlength="300"></label>
-      <label>Project URL<input name="project_url" type="url"></label>
-      <label>Case study overview<textarea name="case_study_overview" rows="3" maxlength="2000"></textarea></label>
-      <label>Creative challenge<textarea name="case_study_challenge" rows="3" maxlength="2000"></textarea></label>
-      <label>Creative approach<textarea name="case_study_approach" rows="3" maxlength="2000"></textarea></label>
-      <label>Design process<textarea name="case_study_process" rows="3" maxlength="3000"></textarea></label>
-      <label>Final outcome<textarea name="case_study_outcome" rows="3" maxlength="2000"></textarea></label>
-      <label class="admin-check"><input name="is_selected" type="checkbox"> Include in Selected Projects</label>
-      <label class="admin-check"><input name="case_study_enabled" type="checkbox"> Publish detailed case study</label>
-
-      <div class="admin-dialog-actions">
-
-        <button class="button button-dark" type="submit">
-          Save changes
-        </button>
-
-        <button class="admin-logout" type="button" id="project-edit-cancel">
-          Cancel
-        </button>
-
-      </div>
-
-
-      <p class="form-message" id="project-edit-message" role="status"></p>
-
-    </form>
-
-  </dialog>
-
-
-
-  <dialog class="admin-dialog project-assets-dialog" id="project-assets-dialog"><div class="admin-form"><p class="eyebrow">PROJECT FOLDER</p><h2 id="project-assets-heading">Manage project contents</h2><p class="admin-muted">Create named groups such as Logo Mark, Logo Variations, Flyers and Brand Applications. Upload multiple images into each group.</p><form id="asset-group-form" class="admin-form"><label>New group name<input id="asset-group-title" maxlength="80" required placeholder="e.g. Logo Mark"></label><label>Images for this group<input id="asset-group-files" type="file" accept="image/png,image/jpeg,image/webp" multiple required></label><p class="upload-hint">JPG, PNG or WebP, under 5 MB each.</p><button class="button button-dark" type="submit" id="asset-group-save">Create group and upload images ↑</button><p class="form-message" id="asset-group-message" role="status"></p></form><div id="project-asset-groups" class="project-asset-groups"></div><div class="admin-dialog-actions"><button type="button" class="admin-logout" id="project-assets-close">Close</button></div></div></dialog>
-
-  <!-- ADMIN JAVASCRIPT -->
-  <script type="module" src="admin/admin.js?v=20261201-dark"></script>
-
-<script type="module" src="/js/admin-platform.js"></script>
-</body>
+    <script type="module" src="/js/admin-platform.js"></script>
+  </body>
 </html>
