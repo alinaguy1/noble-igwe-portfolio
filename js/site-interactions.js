@@ -168,7 +168,9 @@ function wire(formId, table, kind) {
           p_timeline: payload.timeline,
           p_reference_urls: payload.reference_urls,
         });
-        if (!error) inquiryId = data;
+        if (error) throw error;
+        if (typeof data !== 'string') throw new Error('Inquiry was not saved.');
+        inquiryId = data;
       } else {
         const { error } = await db.from(table).insert(payload);
         if (error) throw error;
