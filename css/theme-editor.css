@@ -52,6 +52,8 @@ body { background-color:var(--theme-page-bg) !important; color:var(--theme-body-
 .site-header .main-nav > a:not(.nav-cta) { color:var(--theme-nav-text) !important; }
 .site-header .main-nav > a:not(.nav-cta):hover,
 .site-header .main-nav > a:not(.nav-cta):focus-visible { color:var(--theme-nav-hover) !important; }
+.site-header .main-nav > a.nav-cta { border-color:var(--theme-nav-hover); color:var(--theme-nav-hover); }
+.site-header .main-nav > a.nav-cta:hover { background-color:var(--theme-nav-hover); color:#ffffff; }
 .hero { background-color:var(--theme-hero-bg); }
 .hero h1,.hero h1 .name-part { color:var(--theme-hero-title) !important; -webkit-text-fill-color:var(--theme-hero-title) !important; }
 .hero-intro,.hero-tagline { color:var(--theme-hero-copy); }
