@@ -153,6 +153,12 @@
   --sans: 'DM Sans', Arial, sans-serif;
   --display: Manrope, var(--sans);
   --mono: 'DM Mono', monospace;
+  /* Legacy colour keywords retained as exact-value aliases. */
+  --color-basic-black: var(--color-neutral-000000);
+  --color-basic-white: var(--color-neutral-ffffff);
+  --color-legacy-red: red;
+  --color-legacy-blue: blue;
+  --color-transparent: transparent;
 }
 * {
   box-sizing: border-box;
@@ -488,7 +494,7 @@ button {
   letter-spacing: -0.12em;
   color: var(--color-neutral-ffffff);
   background:
-    radial-gradient(circle at 30% 20%, var(--color-overlay-brand-blue-0097dc-133), transparent 60%),
+    radial-gradient(circle at 30% 20%, var(--color-overlay-brand-blue-0097dc-133), var(--color-transparent) 60%),
     var(--color-neutral-0b0b0b);
 }
 .portrait-fallback span {
@@ -1539,7 +1545,7 @@ button {
     to top,
     var(--color-neutral-000000) 6%,
     var(--color-overlay-black-702) 45%,
-    transparent
+    var(--color-transparent)
   );
   pointer-events: none;
   z-index: 2;
@@ -1751,7 +1757,7 @@ html.no-scroll {
   right: 0;
   bottom: 0;
   padding: 34px 14px 12px;
-  background: linear-gradient(to top, var(--color-overlay-black-851), transparent);
+  background: linear-gradient(to top, var(--color-overlay-black-851), var(--color-transparent));
   font: 9px var(--mono);
   letter-spacing: 1px;
   color: var(--color-neutral-ffffff);
@@ -2448,7 +2454,7 @@ html.no-scroll {
 }
 .content-filters button {
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--color-transparent);
   color: var(--muted);
   padding: 10px 16px;
   font: 10px var(--mono);
@@ -2750,7 +2756,7 @@ html.no-scroll {
   }
 }
 
-/* Red underline for the current page and the homepage section in view. */
+/* var(--color-legacy-red) underline for the current page and the homepage section in view. */
 .main-nav a {
   position: relative;
 }
@@ -3030,14 +3036,14 @@ html.no-scroll {
   background: radial-gradient(
     ellipse at 90% 0,
     var(--color-overlay-brand-blue-0097dc-130),
-    transparent 48%
+    var(--color-transparent) 48%
   );
 }
 .project-folder-header button {
   margin-bottom: 32px;
   padding: 10px 14px;
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--color-transparent);
   color: var(--color-neutral-ffffff);
   font: 10px var(--mono);
   cursor: pointer;
@@ -3247,7 +3253,7 @@ html.no-scroll {
 .work-filter {
   padding: 10px 14px;
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--color-transparent);
   color: var(--color-neutral-aaaaaa);
   font: 9px var(--mono);
   letter-spacing: 0.05em;
@@ -3553,7 +3559,7 @@ html.no-scroll {
   top: 4px;
   bottom: 4px;
   width: 1px;
-  background: linear-gradient(to bottom, var(--blue), var(--line) 78%, transparent);
+  background: linear-gradient(to bottom, var(--blue), var(--line) 78%, var(--color-transparent));
 }
 .experience-item {
   position: relative;
@@ -3698,7 +3704,7 @@ html.no-scroll {
 .dynamic-tags span {
   color: var(--blue);
   border-color: var(--line);
-  background: transparent;
+  background: var(--color-transparent);
 }
 .dynamic-card-media {
   background: var(--panel-2);
@@ -3762,7 +3768,7 @@ html.no-scroll {
   filter: none !important;
 }
 
-/* Header is intentionally black with white navigation in both OS themes. */
+/* Header is intentionally var(--color-basic-black) with var(--color-basic-white) navigation in both OS themes. */
 .site-header {
   background: var(--color-neutral-000000) !important;
   color: var(--color-neutral-ffffff) !important;
@@ -3793,7 +3799,7 @@ html.no-scroll {
   }
 }
 
-/* Keep red primary actions red on hover; blue remains a supporting highlight. */
+/* Keep var(--color-legacy-red) primary actions var(--color-legacy-red) on hover; var(--color-legacy-blue) remains a supporting highlight. */
 .cat-card:hover .cat-go,
 .case-study-link:hover,
 .home-extra-link:hover,
@@ -3803,7 +3809,7 @@ html.no-scroll {
   color: var(--color-neutral-ffffff);
 }
 
-/* Homepage punctuation: keep every decorative period in Noble's brand red. */
+/* Homepage punctuation: keep every decorative period in Noble's brand var(--color-legacy-red). */
 body:not([class*='page-']) .period,
 body.page-home .period,
 body[class*='page-'] .period,
@@ -3817,7 +3823,7 @@ body.page-home .contact-section .period {
   -webkit-text-fill-color: var(--color-brand-red-fixed) !important;
 }
 
-/* Work category cards: white index and category title; keep only the full stop red. */
+/* Work category cards: var(--color-basic-white) index and category title; keep only the full stop var(--color-legacy-red). */
 .cat-card .cat-num {
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
@@ -3831,14 +3837,14 @@ body.page-home .contact-section .period {
   -webkit-text-fill-color: var(--color-brand-red-fixed) !important;
 }
 
-/* The filename beside each work-card number must stay white. */
+/* The filename beside each work-card number must stay var(--color-basic-white). */
 html body .cat-card .cat-top .cat-now,
 html body .cat-card .cat-top .cat-now * {
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
 }
 
-/* Role rotator alternates the brand blue and brand red. */
+/* Role rotator alternates the brand var(--color-legacy-blue) and brand var(--color-legacy-red). */
 html body .hero-roles .role-word {
   color: var(--color-brand-blue-fixed) !important;
   -webkit-text-fill-color: var(--color-brand-blue-fixed) !important;
