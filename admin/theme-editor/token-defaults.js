@@ -57,7 +57,7 @@ const palette = {
     link: '#0097dc', 'link-hover': '#43baf0',
     'form-bg': '#0b0b0b', 'form-text': '#ffffff', 'form-border': '#262626',
     'footer-bg': '#000000', 'footer-text': '#a3a3a3',
-    'border-subtle': '#262626', 'border-strong': '#555555',
+    'border-subtle': '#262626', 'border-strong': '#0097dc',
   },
   light: {
     'brand-blue': '#0097dc', 'brand-red': '#dd052c',
@@ -76,7 +76,7 @@ const palette = {
     link: '#007bb8', 'link-hover': '#0097dc',
     'form-bg': '#ffffff', 'form-text': '#171717', 'form-border': '#c8c8c4',
     'footer-bg': '#f7f7f5', 'footer-text': '#626262',
-    'border-subtle': '#dededb', 'border-strong': '#aaaaaa',
+    'border-subtle': '#d7d7d2', 'border-strong': '#007bb8',
   },
 };
 

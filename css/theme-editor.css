@@ -40,7 +40,7 @@ html[data-theme='light'] {
   --theme-link:#007bb8; --theme-link-hover:#0097dc;
   --theme-form-bg:#ffffff; --theme-form-text:#171717; --theme-form-border:#c8c8c4;
   --theme-footer-bg:#f7f7f5; --theme-footer-text:#626262;
-  --theme-border-subtle:#dededb; --theme-border-strong:#aaaaaa;
+  --theme-border-subtle:#d7d7d2; --theme-border-strong:#007bb8;
   --theme-brand-blue:#0097dc; --theme-brand-red:#dd052c;
   --bg:var(--theme-page-bg); --panel:var(--theme-surface); --panel-2:var(--theme-surface-raised);
   --ink:var(--theme-text-primary); --muted:var(--theme-text-muted); --line:var(--theme-border);
