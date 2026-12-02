@@ -33,6 +33,7 @@ This package keeps the existing static HTML/CSS/vanilla-JavaScript site, Supabas
 8. Configure function secrets in Supabase:
    - `RESEND_API_KEY` — required for email alerts.
    - `RESEND_FROM_EMAIL` — optional verified sender, e.g. `Noble Igwe Website <notifications@yourdomain.com>`.
+   - `ALLOWED_ORIGINS` — comma-separated browser origins allowed to call `notify-inquiry`; default is `https://nobleigwe.vercel.app,http://localhost:5500,http://127.0.0.1:5500`. Add your verified Vercel domain if it differs. This is an origin restriction, not a substitute for rate limiting.
    - `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_URL` are supplied by the Supabase Edge Functions environment in standard projects; if unavailable, configure them as secrets. Never put the service role key in browser code.
    - `INQUIRY_NOTIFICATION_EMAIL` is an optional fallback. Prefer setting the recipient privately from Admin → Site content → Private project inquiry notification email. This value is stored in the admin-only `admin_settings` table, not public `site_settings`.
 9. Deploy the entire folder to the existing Vercel project. The updated `vercel.json` routes `/journal`, `/resources`, `/collections`, `/services` and their detail URLs to shared static templates, and `/sitemap.xml` to the Supabase sitemap function.
