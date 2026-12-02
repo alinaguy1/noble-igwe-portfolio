@@ -1,4 +1,4 @@
-/* Persistent visitor theme switch shared by all public pages. */
+/* Keep brand assets in sync with the active theme before revealing them. */
 (() => {
   const KEY = 'nobleigwe-theme';
   const root = document.documentElement;
@@ -6,6 +6,7 @@
   const LIGHT_SIGNATURE = '/assets/images/signature-light.svg?v=20261202-supplied';
   const DARK_LOGO = '/assets/images/logo.svg';
   const DARK_SIGNATURE = '/assets/images/signature.svg';
+  const changingSources = new WeakSet();
 
   function preferredMode() {
     try {
@@ -15,42 +16,74 @@
     return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   }
 
-  function updateBrandAssets(light) {
-    document.querySelectorAll('.logo-img').forEach((img) => {
-      if (!img.dataset.darkThemeSrc && img.getAttribute('src') !== LIGHT_LOGO) {
-        img.dataset.darkThemeSrc = img.getAttribute('src') || DARK_LOGO;
+  function revealWhenReady(image, isSignature = false) {
+    const reveal = () => {
+      image.classList.add('is-theme-ready');
+      if (isSignature) {
+        image.hidden = false;
+        const fallback = image.previousElementSibling;
+        if (fallback?.classList.contains('signature-fallback')) fallback.hidden = true;
       }
-      const target = light ? LIGHT_LOGO : img.dataset.darkThemeSrc || DARK_LOGO;
-      if (img.getAttribute('src') !== target) img.setAttribute('src', target);
-    });
-    const signature = document.querySelector('#signature');
-    if (signature) {
-      if (!signature.dataset.darkThemeSrc && signature.getAttribute('src') !== LIGHT_SIGNATURE) {
-        signature.dataset.darkThemeSrc = signature.getAttribute('src') || DARK_SIGNATURE;
-      }
-      const target = light ? LIGHT_SIGNATURE : signature.dataset.darkThemeSrc || DARK_SIGNATURE;
-      if (signature.getAttribute('src') !== target) signature.setAttribute('src', target);
-      const fallback = signature.previousElementSibling;
-      if (fallback?.classList.contains('signature-fallback')) fallback.hidden = true;
+    };
+    if (image.complete && image.naturalWidth > 0) {
+      reveal();
+      return;
     }
+    image.addEventListener('load', reveal, { once: true });
+    image.addEventListener('error', () => {
+      image.classList.add('is-theme-ready');
+      if (isSignature) {
+        image.hidden = true;
+        const fallback = image.previousElementSibling;
+        if (fallback?.classList.contains('signature-fallback')) fallback.hidden = false;
+      }
+    }, { once: true });
+  }
+
+  function setBrandAsset(image, light, kind) {
+    const isSignature = kind === 'signature';
+    const darkSource = image.dataset.darkThemeSrc || (isSignature ? DARK_SIGNATURE : DARK_LOGO);
+    const lightSource = image.dataset.lightThemeSrc || (isSignature ? LIGHT_SIGNATURE : LIGHT_LOGO);
+    const target = light ? lightSource : darkSource;
+    if (image.getAttribute('src') !== target) {
+      image.classList.remove('is-theme-ready');
+      changingSources.add(image);
+      image.setAttribute('src', target);
+      revealWhenReady(image, isSignature);
+      return;
+    }
+    revealWhenReady(image, isSignature);
+  }
+
+  function updateBrandAssets(light) {
+    document.querySelectorAll('.logo-img').forEach((image) => setBrandAsset(image, light, 'logo'));
+    const signature = document.querySelector('#signature');
+    if (signature) setBrandAsset(signature, light, 'signature');
   }
 
   function applyMode(mode, persist = false) {
-    if (mode === 'light') root.dataset.theme = 'light';
+    const light = mode === 'light';
+    if (light) root.dataset.theme = 'light';
     else root.removeAttribute('data-theme');
-    window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { mode } }));
+
+    updateBrandAssets(light);
+    window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { mode: light ? 'light' : 'dark' } }));
+
     if (persist) {
-      try { localStorage.setItem(KEY, mode); } catch {}
+      try { localStorage.setItem(KEY, light ? 'light' : 'dark'); } catch {}
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = mode === 'light' ? '#f7f7f5' : '#000000';
-    updateBrandAssets(mode === 'light');
+    if (meta) meta.content = light ? '#f7f7f5' : '#000000';
   }
 
   function mount() {
     const nav = document.querySelector('.main-nav');
     const host = nav || document.querySelector('.site-header');
-    if (!host) return;
+    if (!host) {
+      applyMode(preferredMode());
+      return;
+    }
+
     let button = host.querySelector('[data-theme-toggle]');
     if (!button) {
       button = document.createElement('button');
@@ -67,29 +100,34 @@
       if (contactLink) contactLink.after(button);
       else host.append(button);
     }
+
     function updateButton() {
       const light = root.dataset.theme === 'light';
       button.querySelector('.theme-toggle-icon').textContent = light ? '☾' : '☼';
       button.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
       button.title = light ? 'Switch to dark mode' : 'Switch to light mode';
     }
+
     applyMode(preferredMode());
     updateButton();
 
     const observer = new MutationObserver((records) => {
       if (root.dataset.theme !== 'light') return;
       for (const record of records) {
-        const img = record.target;
-        const current = img.getAttribute('src');
-        const lightAsset = img.matches('.logo-img') ? LIGHT_LOGO : LIGHT_SIGNATURE;
-        if (current && current !== lightAsset) {
-          img.dataset.darkThemeSrc = current;
-          img.setAttribute('src', lightAsset);
+        const image = record.target;
+        if (changingSources.has(image)) {
+          changingSources.delete(image);
+          continue;
+        }
+        const current = image.getAttribute('src');
+        if (current && current !== image.dataset.lightThemeSrc) {
+          image.dataset.darkThemeSrc = current;
+          setBrandAsset(image, true, image.matches('#signature') ? 'signature' : 'logo');
         }
       }
     });
-    document.querySelectorAll('.logo-img, #signature').forEach((img) => {
-      observer.observe(img, { attributes: true, attributeFilter: ['src'] });
+    document.querySelectorAll('.logo-img, #signature').forEach((image) => {
+      observer.observe(image, { attributes: true, attributeFilter: ['src'] });
     });
   }
 
