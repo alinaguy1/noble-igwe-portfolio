@@ -1161,6 +1161,7 @@ function renderCategoryAppearancePreview(category = categories.find((item) => it
   });
 }
 
+$('#work-category-theme-mode').addEventListener('change', () => renderCategoryAppearance());
 ['work-category-fit','work-category-ratio','work-category-background','work-category-gap','work-category-canvas','work-category-text','work-category-muted','work-category-header','work-category-border','work-category-accent'].forEach((id) => {
   const control = $('#' + id);
   control.addEventListener('input', () => renderCategoryAppearancePreview());
