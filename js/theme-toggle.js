@@ -7,6 +7,7 @@
   const DARK_LOGO = '/assets/images/logo.svg';
   const DARK_SIGNATURE = '/assets/images/signature.svg';
   const changingSources = new WeakSet();
+  const assetRequestIds = new WeakMap();
 
   function preferredMode() {
     try {
@@ -26,28 +27,41 @@
     }
   }
 
-  function revealWhenReady(image, isSignature = false) {
+  function revealWhenReady(image, isSignature = false, expectedSource = image.getAttribute('src')) {
+    const requestId = (assetRequestIds.get(image) || 0) + 1;
+    assetRequestIds.set(image, requestId);
+    const isCurrentRequest = () =>
+      assetRequestIds.get(image) === requestId &&
+      image.getAttribute('src') === expectedSource;
+
     const reveal = () => {
+      if (!isCurrentRequest()) return;
       image.classList.add('is-theme-ready');
+      image.style.visibility = '';
       if (isSignature) {
         image.hidden = false;
         const fallback = image.previousElementSibling;
         if (fallback?.classList.contains('signature-fallback')) fallback.hidden = true;
       }
     };
-    if (image.complete && image.naturalWidth > 0) {
-      reveal();
-      return;
-    }
-    image.addEventListener('load', reveal, { once: true });
-    image.addEventListener('error', () => {
-      image.classList.add('is-theme-ready');
+    const fail = () => {
+      if (!isCurrentRequest()) return;
       if (isSignature) {
         image.hidden = true;
         const fallback = image.previousElementSibling;
         if (fallback?.classList.contains('signature-fallback')) fallback.hidden = false;
+      } else {
+        image.classList.remove('is-theme-ready');
+        image.style.visibility = 'hidden';
       }
-    }, { once: true });
+    };
+    if (image.complete) {
+      if (image.naturalWidth > 0) reveal();
+      else fail();
+      return;
+    }
+    image.addEventListener('load', reveal, { once: true });
+    image.addEventListener('error', fail, { once: true });
   }
 
   function setBrandAsset(image, light, kind) {
@@ -59,12 +73,13 @@
 
     if (image.getAttribute('src') !== target) {
       image.classList.remove('is-theme-ready');
+      image.style.visibility = 'hidden';
       changingSources.add(image);
       image.setAttribute('src', target);
-      revealWhenReady(image, isSignature);
+      revealWhenReady(image, isSignature, target);
       return;
     }
-    revealWhenReady(image, isSignature);
+    revealWhenReady(image, isSignature, target);
   }
 
   function updateBrandAssets(light) {
