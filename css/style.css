@@ -494,7 +494,11 @@ button {
   letter-spacing: -0.12em;
   color: var(--color-neutral-ffffff);
   background:
-    radial-gradient(circle at 30% 20%, var(--color-overlay-brand-blue-0097dc-133), var(--color-transparent) 60%),
+    radial-gradient(
+      circle at 30% 20%,
+      var(--color-overlay-brand-blue-0097dc-133),
+      var(--color-transparent) 60%
+    ),
     var(--color-neutral-0b0b0b);
 }
 .portrait-fallback span {
