@@ -1,5 +1,9 @@
+# Public inquiry notifications are invoked after the inquiry has been stored.
+# The handler enforces an exact origin allowlist, a request-size limit, UUID validation,
+# IP-based rate limiting, and a recoverable atomic notification claim.
 [functions.notify-inquiry]
 verify_jwt = false
 
+# The sitemap is a public, read-only endpoint backed by published content.
 [functions.sitemap]
 verify_jwt = false

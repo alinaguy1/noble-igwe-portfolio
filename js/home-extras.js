@@ -1,7 +1,7 @@
 import { getClient } from './supabase-client.js';
 
 const db = await getClient();
-const $ = selector => document.querySelector(selector);
+const $ = (selector) => document.querySelector(selector);
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -17,7 +17,7 @@ function renderStatus(settings) {
 
   const entries = [
     ['CURRENTLY WORKING ON', settings.current_focus, 'status-focus'],
-    ['CURRENTLY EXPLORING', settings.currently_learning, 'status-learning']
+    ['CURRENTLY EXPLORING', settings.currently_learning, 'status-learning'],
   ].filter(([, value]) => String(value || '').trim());
 
   grid.replaceChildren();
@@ -36,7 +36,7 @@ function renderCards(rootSelector, rows, sectionSelector, emptyText) {
   if (!root || !section) return;
 
   root.replaceChildren();
-  (rows || []).forEach(row => {
+  (rows || []).forEach((row) => {
     const card = element('article', 'platform-card home-extra-card');
     if (row.image_url) {
       const image = element('img');
@@ -62,7 +62,9 @@ function renderCards(rootSelector, rows, sectionSelector, emptyText) {
           link.rel = 'noopener noreferrer';
           meta.append(link);
         }
-      } catch (_) { /* Ignore invalid optional links. */ }
+      } catch {
+        /* Ignore invalid optional links. */
+      }
     }
     card.append(meta);
     root.append(card);
@@ -75,24 +77,45 @@ async function loadHomeExtras() {
   if (!db) return;
   try {
     const [settingsResult, experimentsResult, achievementsResult] = await Promise.all([
-      db.from('site_settings').select('key,value').in('key', ['current_focus', 'currently_learning', 'availability']),
-      db.from('content_items').select('title,excerpt,body,image_url,category,item_date,external_url').eq('content_type', 'experiment').eq('status', 'published').order('sort_order').order('created_at', { ascending: false }).limit(6),
-      db.from('content_items').select('title,excerpt,body,image_url,category,item_date,external_url').eq('content_type', 'milestone').eq('status', 'published').order('sort_order').order('item_date', { ascending: false }).limit(6)
+      db
+        .from('site_settings')
+        .select('key,value')
+        .in('key', ['current_focus', 'currently_learning', 'availability']),
+      db
+        .from('content_items')
+        .select('title,excerpt,body,image_url,category,item_date,external_url')
+        .eq('content_type', 'experiment')
+        .eq('status', 'published')
+        .order('sort_order')
+        .order('created_at', { ascending: false })
+        .limit(6),
+      db
+        .from('content_items')
+        .select('title,excerpt,body,image_url,category,item_date,external_url')
+        .eq('content_type', 'milestone')
+        .eq('status', 'published')
+        .order('sort_order')
+        .order('item_date', { ascending: false })
+        .limit(6),
     ]);
 
     if (!settingsResult.error) {
-      const settings = Object.fromEntries((settingsResult.data || []).map(row => [row.key, row.value || '']));
+      const settings = Object.fromEntries(
+        (settingsResult.data || []).map((row) => [row.key, row.value || '']),
+      );
       renderStatus(settings);
     }
     if (!experimentsResult.error) {
       renderCards('#home-experiments-grid', experimentsResult.data || [], '#experiments-preview');
     }
     if (!achievementsResult.error) {
-      renderCards('#home-achievements-grid', achievementsResult.data || [], '#achievements-preview');
+      renderCards(
+        '#home-achievements-grid',
+        achievementsResult.data || [],
+        '#achievements-preview',
+      );
     }
-  } catch (error) {
-    console.info('Homepage extras are unavailable right now.', error);
-  }
+  } catch {}
 }
 
 loadHomeExtras();

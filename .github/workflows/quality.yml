@@ -1,0 +1,52 @@
+name: Project quality
+
+on:
+  push:
+    branches:
+      - chore/production-readiness
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: project-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  format-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked development tools
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify formatting
+        run: npm run format:check
+
+      - name: Lint JavaScript modules
+        run: npm run lint
+
+  edge-functions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Type-check Supabase Edge Functions
+        run: deno check --no-lock supabase/functions/notify-inquiry/index.ts supabase/functions/sitemap/index.ts

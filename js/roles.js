@@ -1,5 +1,15 @@
 // Rotating role line in the hero: fades and slides between roles, alternating blue and red.
-const DEFAULT_ROLES = ['Graphic Designer', 'Brand Designer', 'Creative Thinker', 'Visual Storyteller', 'Product Designer', 'Video Editor', 'Typography Designer', 'Digital Designer', 'Web Developer'];
+const DEFAULT_ROLES = [
+  'Graphic Designer',
+  'Brand Designer',
+  'Creative Thinker',
+  'Visual Storyteller',
+  'Product Designer',
+  'Video Editor',
+  'Typography Designer',
+  'Digital Designer',
+  'Web Developer',
+];
 const HOLD_MS = 2600;
 const FADE_MS = 450;
 
@@ -23,7 +33,7 @@ function step() {
     word.classList.add('is-below');
     index = (index + 1) % roles.length;
     show(index);
-    void word.offsetWidth;           // restart the transition from below
+    void word.offsetWidth; // restart the transition from below
     word.style.transition = '';
     word.classList.remove('is-below');
   }, FADE_MS);
@@ -36,7 +46,10 @@ function start() {
 
 export function setRoles(list) {
   if (!word) return;
-  const cleaned = list.flatMap(role => String(role).split(/[,;|]+/)).map(role => role.trim()).filter(Boolean);
+  const cleaned = list
+    .flatMap((role) => String(role).split(/[,;|]+/))
+    .map((role) => role.trim())
+    .filter(Boolean);
   // A single saved line (or a legacy comma-separated value) must not freeze the rotator.
   roles = cleaned.length > 1 ? cleaned : [...DEFAULT_ROLES];
   wrap.hidden = false;
@@ -47,4 +60,7 @@ export function setRoles(list) {
 }
 
 // Start when imported by the homepage content module, as in the original setup.
-if (word) { show(0); start(); }
+if (word) {
+  show(0);
+  start();
+}

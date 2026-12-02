@@ -2,7 +2,6 @@ import { getClient } from './supabase-client.js';
 
 const root = document.querySelector('#home-featured-projects');
 const section = document.querySelector('#featured-work');
-const esc = value => String(value ?? '');
 
 function makeCard(project) {
   const link = document.createElement('a');
@@ -40,14 +39,21 @@ async function loadFeatured() {
   }
 
   try {
-    const setting = await db.from('site_settings').select('value').eq('key', 'homepage_show_featured_work').maybeSingle();
+    const setting = await db
+      .from('site_settings')
+      .select('value')
+      .eq('key', 'homepage_show_featured_work')
+      .maybeSingle();
     if (!setting.error && setting.data?.value === 'false') {
       section.hidden = true;
       return;
     }
 
-    let result = await db.from('portfolio_projects')
-      .select('id,title,slug,category,year,description,image_url,is_selected,featured,published,sort_order,created_at')
+    let result = await db
+      .from('portfolio_projects')
+      .select(
+        'id,title,slug,category,year,description,image_url,is_selected,featured,published,sort_order,created_at',
+      )
       .eq('published', true)
       .eq('is_selected', true)
       .order('sort_order', { ascending: true })
@@ -56,8 +62,11 @@ async function loadFeatured() {
 
     // Compatibility fallback for projects flagged as Featured in older admin records.
     if (result.error) {
-      result = await db.from('portfolio_projects')
-        .select('id,title,slug,category,year,description,image_url,featured,published,sort_order,created_at')
+      result = await db
+        .from('portfolio_projects')
+        .select(
+          'id,title,slug,category,year,description,image_url,featured,published,sort_order,created_at',
+        )
         .eq('published', true)
         .eq('featured', true)
         .order('sort_order', { ascending: true })
@@ -68,8 +77,11 @@ async function loadFeatured() {
 
     let projects = result.data || [];
     if (!projects.length) {
-      const fallback = await db.from('portfolio_projects')
-        .select('id,title,slug,category,year,description,image_url,featured,published,sort_order,created_at')
+      const fallback = await db
+        .from('portfolio_projects')
+        .select(
+          'id,title,slug,category,year,description,image_url,featured,published,sort_order,created_at',
+        )
         .eq('published', true)
         .eq('featured', true)
         .order('sort_order', { ascending: true })
@@ -82,11 +94,12 @@ async function loadFeatured() {
     if (!projects.length) {
       const note = document.createElement('p');
       note.className = 'platform-empty';
-      note.textContent = 'Your selected work will appear here. In Admin → Projects, publish a project and choose “Select project”.';
+      note.textContent =
+        'Your selected work will appear here. In Admin → Projects, publish a project and choose “Select project”.';
       root.append(note);
       return;
     }
-    projects.forEach(project => {
+    projects.forEach((project) => {
       if (project.image_url) root.append(makeCard(project));
     });
     if (!root.children.length) {
@@ -95,12 +108,12 @@ async function loadFeatured() {
       note.textContent = 'Selected projects need a cover image before they can appear here.';
       root.append(note);
     }
-  } catch (error) {
-    console.error('Featured work could not be loaded:', error);
+  } catch {
     root.replaceChildren();
     const note = document.createElement('p');
     note.className = 'platform-empty';
-    note.textContent = 'Featured work could not load. Check the Supabase project connection and portfolio table permissions.';
+    note.textContent =
+      'Featured work could not load. Check the Supabase project connection and portfolio table permissions.';
     root.append(note);
   }
 }
