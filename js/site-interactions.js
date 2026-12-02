@@ -1,3 +1,4 @@
+
 import { getClient } from './supabase-client.js';
 
 const db = await getClient();
@@ -13,15 +14,21 @@ async function teaser(type, target) {
 
   let query = db
     .from('content_items')
-    .select('title,slug,excerpt,body,image_url,category,content_type,created_at')
+    .select(
+      'title,slug,excerpt,body,image_url,category,content_type,created_at'
+    )
     .eq('content_type', type)
     .eq('status', 'published')
     .order('featured', { ascending: false })
     .order('sort_order');
 
-  if (type === 'testimonial') query = query.eq('featured', true);
+  if (type === 'testimonial') {
+    query = query.eq('featured', true);
+  }
 
-  const { data, error } = await query.limit(type === 'testimonial' ? 1 : 3);
+  const { data, error } = await query.limit(
+    type === 'testimonial' ? 1 : 3
+  );
 
   if (error || !data?.length) {
     root.closest('section')?.setAttribute('hidden', '');
@@ -29,16 +36,27 @@ async function teaser(type, target) {
   }
 
   root.closest('section')?.removeAttribute('hidden');
+
   root.replaceChildren(
     ...data.map((item) => {
       const element = document.createElement(
-        type === 'testimonial' || type === 'exploring' ? 'article' : 'a',
+        type === 'testimonial' || type === 'exploring'
+          ? 'article'
+          : 'a'
       );
+
       element.className = 'platform-card';
+
       element.href =
         type === 'testimonial' || type === 'exploring'
           ? '#contact'
-          : `/${type === 'journal' ? 'journal' : type === 'service' ? 'services' : 'resources'}/${encodeURIComponent(item.slug)}`;
+          : `/${
+              type === 'journal'
+                ? 'journal'
+                : type === 'service'
+                  ? 'services'
+                  : 'resources'
+            }/${encodeURIComponent(item.slug)}`;
 
       if (item.image_url) {
         const image = document.createElement('img');
@@ -72,8 +90,9 @@ async function teaser(type, target) {
       }
 
       element.append(box);
+
       return element;
-    }),
+    })
   );
 }
 
@@ -90,7 +109,7 @@ async function applyHomepageVisibility() {
   if (error) return;
 
   const settings = Object.fromEntries(
-    (data || []).map((item) => [item.key, item.value]),
+    (data || []).map((item) => [item.key, item.value])
   );
 
   const sectionMap = {
@@ -104,7 +123,10 @@ async function applyHomepageVisibility() {
   Object.entries(sectionMap).forEach(([key, id]) => {
     if (settings[`homepage_show_${key}`] === 'false') {
       const section = document.getElementById(id);
-      if (section) section.hidden = true;
+
+      if (section) {
+        section.hidden = true;
+      }
     }
   });
 }
@@ -117,7 +139,9 @@ applyHomepageVisibility();
   ['resource', '#home-resources-grid'],
   ['exploring', '#home-exploring-grid'],
   ['testimonial', '#home-testimonial-grid'],
-].forEach(([type, target]) => teaser(type, target));
+].forEach(([type, target]) => {
+  teaser(type, target);
+});
 
 // ==========================================
 // ANALYTICS SESSION
@@ -139,7 +163,7 @@ function session() {
 // ==========================================
 
 async function track(eventName, label) {
-  const { error } = await db.from('analytics_events').insert({
+  await db.from('analytics_events').insert({
     event_name: eventName,
     path: location.pathname,
     label,
@@ -151,8 +175,6 @@ async function track(eventName, label) {
         : 'desktop',
     referrer_host: '',
   });
-
-  if (error) throw error;
 }
 
 // ==========================================
@@ -161,6 +183,7 @@ async function track(eventName, label) {
 
 function wire(formId, table, kind) {
   const form = $(formId);
+
   if (!form) return;
 
   form.addEventListener('submit', async (event) => {
@@ -186,12 +209,20 @@ function wire(formId, table, kind) {
         payload = {
           name: String(formData.get('name')).trim(),
           email: String(formData.get('email')).trim(),
-          organisation: String(formData.get('organisation') || '').trim(),
-          project_type: String(formData.get('project_type') || ''),
-          description: String(formData.get('description')).trim(),
+          organisation: String(
+            formData.get('organisation') || ''
+          ).trim(),
+          project_type: String(
+            formData.get('project_type') || ''
+          ),
+          description: String(
+            formData.get('description')
+          ).trim(),
           budget: String(formData.get('budget') || ''),
           timeline: String(formData.get('timeline') || ''),
-          reference_urls: String(formData.get('reference_urls') || ''),
+          reference_urls: String(
+            formData.get('reference_urls') || ''
+          ),
         };
       } else {
         payload = {
@@ -200,7 +231,10 @@ function wire(formId, table, kind) {
         };
       }
 
-      // Open WhatsApp for project inquiries.
+      // ======================================
+      // WHATSAPP REDIRECTION
+      // ======================================
+
       if (kind === 'inquiry') {
         const whatsappLines = [
           'Hello Noble, I would like to discuss a project.',
@@ -215,32 +249,58 @@ function wire(formId, table, kind) {
           `Reference link: ${payload.reference_urls || 'Not provided'}`,
         ];
 
-        const whatsappUrl = `https://wa.me/2349036431940?text=${encodeURIComponent(whatsappLines.join('\n'))}`;
-        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        const whatsappUrl =
+          `https://wa.me/2349036431940?text=${encodeURIComponent(
+            whatsappLines.join('\n')
+          )}`;
+
+        window.open(
+          whatsappUrl,
+          '_blank',
+          'noopener,noreferrer'
+        );
       }
 
-      // Save inquiries through the existing Supabase RPC.
+      // ======================================
+      // SAVE INQUIRY TO SUPABASE
+      // ======================================
+
       if (kind === 'inquiry') {
-        const { data, error } = await db.rpc('submit_project_inquiry', {
-          p_name: payload.name,
-          p_email: payload.email,
-          p_organisation: payload.organisation,
-          p_project_type: payload.project_type,
-          p_description: payload.description,
-          p_budget: payload.budget,
-          p_timeline: payload.timeline,
-          p_reference_urls: payload.reference_urls,
-        });
+        const { data, error } = await db.rpc(
+          'submit_project_inquiry',
+          {
+            p_name: payload.name,
+            p_email: payload.email,
+            p_organisation: payload.organisation,
+            p_project_type: payload.project_type,
+            p_description: payload.description,
+            p_budget: payload.budget,
+            p_timeline: payload.timeline,
+            p_reference_urls: payload.reference_urls,
+          }
+        );
 
         if (error) throw error;
+
         if (typeof data !== 'string') {
           throw new Error('Inquiry was not saved.');
         }
+
       } else {
-        // Save public feedback through the existing table.
-        const { error } = await db.from(table).insert(payload);
+        // ====================================
+        // SAVE FEEDBACK TO SUPABASE
+        // ====================================
+
+        const { error } = await db
+          .from(table)
+          .insert(payload);
+
         if (error) throw error;
       }
+
+      // ======================================
+      // SUCCESS MESSAGE
+      // ======================================
 
       form.reset();
 
@@ -251,16 +311,25 @@ function wire(formId, table, kind) {
             : 'Thank you. Your feedback has been submitted for moderation.';
       }
 
-      // Analytics must never undo a successfully saved submission.
+      // ======================================
+      // TRACK SUBMISSION
+      // ======================================
+
       try {
         await track(
-          kind === 'inquiry' ? 'inquiry_submit' : 'feedback_submit',
-          kind,
+          kind === 'inquiry'
+            ? 'inquiry_submit'
+            : 'feedback_submit',
+          kind
         );
       } catch (analyticsError) {
         // eslint-disable-next-line no-console
-        console.error('Analytics tracking failed:', analyticsError);
+        console.error(
+          'Analytics tracking failed:',
+          analyticsError
+        );
       }
+
     } catch (error) {
       // eslint-disable-next-line no-console
       console.error('Form submission failed:', error);
@@ -279,8 +348,17 @@ function wire(formId, table, kind) {
 // CONNECT FORMS
 // ==========================================
 
-wire('#project-inquiry-form', 'project_inquiries', 'inquiry');
-wire('#public-feedback-form', 'public_feedback', 'feedback');
+wire(
+  '#project-inquiry-form',
+  'project_inquiries',
+  'inquiry'
+);
+
+wire(
+  '#public-feedback-form',
+  'public_feedback',
+  'feedback'
+);
 
 // ==========================================
 // APPROVED PUBLIC FEEDBACK
@@ -298,6 +376,7 @@ if (feedback) {
 
   if (!error && data?.length) {
     const heading = document.createElement('p');
+
     heading.className = 'eyebrow';
     heading.textContent = 'RECENT FEEDBACK';
 
@@ -314,8 +393,9 @@ if (feedback) {
         author.textContent = item.name;
 
         element.append(paragraph, author);
+
         return element;
-      }),
+      })
     );
   }
 }
