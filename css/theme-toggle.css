@@ -40,26 +40,9 @@
 }
 
 /* Shared light palette for all public pages. */
+/* Theme-editor.css owns the shared light palette tokens. */
 html[data-theme='light'] {
   color-scheme: light;
-  --bg: var(--color-neutral-f7f7f5);
-  --panel: var(--color-neutral-f0f0ed);
-  --panel-2: var(--color-neutral-e9e9e6);
-  --ink: var(--color-neutral-171717);
-  --muted: var(--color-neutral-626262);
-  --line: var(--color-neutral-d7d7d2);
-  --black: var(--color-neutral-f7f7f5);
-  --color-canvas: var(--bg);
-  --color-surface: var(--panel);
-  --color-surface-raised: var(--panel-2);
-  --color-overlay: var(--color-overlay-neutral-f7f7f5-970);
-  --color-text-primary: var(--ink);
-  --color-text-muted: var(--muted);
-  --color-text-inverse: var(--color-neutral-ffffff);
-  --color-border: var(--line);
-  --color-focus: var(--blue);
-  --color-brand-blue: var(--blue);
-  --color-brand-red: var(--red);
 }
 html[data-theme='light'] body,
 html[data-theme='light'] body.inner-page,
