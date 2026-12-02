@@ -596,3 +596,12 @@ html body .dynamic-card-actions > a.button.button-dark:focus-visible {
   box-shadow: none !important;
   transform: none !important;
 }
+
+
+/* Keep the Explore my work arrow white inside its red CTA. */
+html body .hero-actions>a.button.button-dark[href="/work"]>span,
+html body .hero-actions>a.button.button-dark[href="/work"]:hover>span,
+html body .hero-actions>a.button.button-dark[href="/work"]:focus-visible>span{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
