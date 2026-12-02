@@ -15,15 +15,27 @@ create policy "Anyone can read published site themes"
   on public.site_themes for select
   using (status = 'published');
 
-drop policy if exists "Admins can manage site themes" on public.site_themes;
-create policy "Admins can manage site themes"
-  on public.site_themes for all
+drop policy if exists "Admins can read all site themes" on public.site_themes;
+create policy "Admins can read all site themes"
+  on public.site_themes for select
+  to authenticated
+  using (public.is_admin());
+
+drop policy if exists "Admins can insert site themes" on public.site_themes;
+create policy "Admins can insert site themes"
+  on public.site_themes for insert
+  to authenticated
+  with check (public.is_admin());
+
+drop policy if exists "Admins can update site themes" on public.site_themes;
+create policy "Admins can update site themes"
+  on public.site_themes for update
   to authenticated
   using (public.is_admin())
   with check (public.is_admin());
 
 grant select on public.site_themes to anon, authenticated;
-grant insert, update, delete on public.site_themes to authenticated;
+grant insert, update on public.site_themes to authenticated;
 
 insert into public.site_themes (mode, status, tokens)
 values
