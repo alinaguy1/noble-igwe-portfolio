@@ -2,8 +2,8 @@
 (() => {
   const KEY = "nobleigwe-theme";
   const root = document.documentElement;
-  const LIGHT_LOGO = "/assets/images/logo-light.svg";
-  const LIGHT_SIGNATURE = "/assets/images/signature-light.svg";
+  const LIGHT_LOGO = "/assets/images/logo-light.svg?v=20261202-supplied";
+  const LIGHT_SIGNATURE = "/assets/images/signature-light.svg?v=20261202-supplied";
   const DARK_LOGO = "/assets/images/logo.svg";
   const DARK_SIGNATURE = "/assets/images/signature.svg";
 
