@@ -8,8 +8,12 @@ on:
     branches:
       - main
 
+concurrency:
+  group: project-quality-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   format-and-lint:
@@ -17,8 +21,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          persist-credentials: true
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -29,25 +31,8 @@ jobs:
       - name: Install locked development tools
         run: npm ci --no-audit --no-fund
 
-      - name: Format supported source files
-        run: npm run format
-
       - name: Verify formatting
         run: npm run format:check
 
       - name: Lint JavaScript modules
         run: npm run lint
-
-      - name: Commit formatting updates on the work branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/chore/production-readiness'
-        run: |
-          if git diff --quiet; then
-            echo "Formatting is already up to date."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --all
-          git commit -m "style: apply Prettier formatting"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push
