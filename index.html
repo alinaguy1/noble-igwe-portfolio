@@ -100,7 +100,7 @@
 <body>
   <div class="page-noise" aria-hidden="true"></div>
   <header class="site-header" id="top">
-    <a class="wordmark" href="/" data-route aria-label="Noble Igwe home"><span class="wm-text" hidden>NI<span>.</span></span><img class="logo-img" src="/assets/images/logo.svg" alt="Noble Igwe logo" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></a>
+    <a class="wordmark" href="/" data-route aria-label="Noble Igwe home"><span class="wm-text" hidden>NI<span>.</span></span><img class="logo-img" src="/assets/images/logo.svg" alt="Noble Igwe logo" data-image-fallback="wordmark"></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
       <span></span><span></span>
     </button>
@@ -135,7 +135,7 @@
         <figure class="hero-portrait reveal">
           <div class="portrait-frame">
             <div class="portrait-fallback js-initials" aria-hidden="true" id="portrait-initials">NI<span>.</span></div>
-            <img id="hero-photo" class="js-photo" src="/assets/images/noble-igwe.jpg" alt="Portrait of Noble Igwe" width="640" height="800" onerror="this.style.visibility='hidden'">
+            <img id="hero-photo" class="js-photo" src="/assets/images/noble-igwe.jpg" alt="Portrait of Noble Igwe" width="640" height="800" data-image-fallback="hide">
           </div>
           <figcaption><span id="caption-name">NOBLE IGWE</span> / GRAPHIC DESIGNER</figcaption>
         </figure>
@@ -242,7 +242,7 @@
   </div></section>
   <footer class="site-footer section-wrap">
     <div class="footer-top">
-      <a class="wordmark" href="/" data-route><span class="wm-text" hidden>NI<span>.</span></span><img class="logo-img" src="/assets/images/logo.svg" alt="Noble Igwe logo" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></a>
+      <a class="wordmark" href="/" data-route><span class="wm-text" hidden>NI<span>.</span></span><img class="logo-img" src="/assets/images/logo.svg" alt="Noble Igwe logo" data-image-fallback="wordmark"></a>
       
 
     <nav class="footer-links" aria-label="Contact and social links">
@@ -354,5 +354,6 @@
 
 
   <script type="module" src="/js/theme-toggle.js?v=20261202-prepaint-nav-order"></script>
+  <script type="module" src="/js/image-fallbacks.js"></script>
 </body>
 </html>
