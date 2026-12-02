@@ -3563,7 +3563,12 @@ html.no-scroll {
   top: 4px;
   bottom: 4px;
   width: 1px;
-  background: linear-gradient(to bottom, var(--color-brand-blue), var(--color-border) 78%, var(--color-transparent));
+  background: linear-gradient(
+    to bottom,
+    var(--color-brand-blue),
+    var(--color-border) 78%,
+    var(--color-transparent)
+  );
 }
 .experience-item {
   position: relative;
