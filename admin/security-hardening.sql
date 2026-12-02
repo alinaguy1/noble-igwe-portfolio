@@ -16,7 +16,9 @@ begin
     from pg_policies
     where schemaname = 'public'
       and tablename = any (array[
-        'site_settings','skills','tools','websites','tech_stack','products','tutorials'
+        'site_settings','skills','tools','websites','tech_stack','products','tutorials',
+        'categories','portfolio_projects','content_items','public_feedback',
+        'portfolio_asset_groups','portfolio_assets','analytics_events','project_inquiries','admin_settings'
       ])
       and cmd = 'SELECT'
   loop
@@ -53,6 +55,36 @@ create policy "Public can view approved site settings"
     or left(key, 8) = 'library_'
     or left(key, 14) = 'homepage_show_'
   );
+
+-- Restore the intended published/approved visibility rules for the other
+-- public-facing tables. Existing FOR ALL admin policies are retained.
+create policy "Public can view categories"
+  on public.categories for select to anon, authenticated using (true);
+create policy "Public can view published portfolio projects"
+  on public.portfolio_projects for select to anon, authenticated using (published = true);
+create policy content_items_public_read
+  on public.content_items for select to anon, authenticated using (status = 'published');
+create policy feedback_public_approved
+  on public.public_feedback for select to anon, authenticated using (status = 'approved');
+create policy portfolio_asset_groups_public_read
+  on public.portfolio_asset_groups for select to anon, authenticated
+  using (exists (
+    select 1 from public.portfolio_projects p
+    where p.id = project_id and p.published = true
+  ));
+create policy portfolio_assets_public_read
+  on public.portfolio_assets for select to anon, authenticated
+  using (exists (
+    select 1
+    from public.portfolio_asset_groups g
+    join public.portfolio_projects p on p.id = g.project_id
+    where g.id = group_id and p.published = true
+  ));
+create policy analytics_admin_read
+  on public.analytics_events for select to authenticated using (public.is_admin());
+
+-- No visitor SELECT policy is recreated for project_inquiries or admin_settings.
+-- Their existing FOR ALL administrator policies remain the only read access.
 
 -- Public listings expose visible records only. The existing FOR ALL admin
 -- policies continue to grant the designated administrator full management access.
