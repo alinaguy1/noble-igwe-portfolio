@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="css/style.css?v=20261202-production-ready-tokens" />
     <link rel="stylesheet" href="admin/admin.css?v=20261202-production-ready-tokens" />
     <link rel="stylesheet" href="/css/platform.css?v=20261202-production-ready-tokens" />
+    <link rel="stylesheet" href="/admin/theme-editor/editor.css" />
   </head>
 
   <body class="admin-body">
@@ -113,6 +114,7 @@
           <button type="button" data-tab="feedback">Feedback</button>
           <button type="button" data-tab="analytics">Analytics</button>
           <button type="button" data-tab="site">Site content</button>
+          <button type="button" data-tab="themes">Site Contents</button>
         </nav>
 
         <section class="admin-tab platform-admin" id="tab-overview" hidden>
@@ -427,6 +429,41 @@
           </form>
         </section>
 
+        <section class="admin-tab" id="tab-themes" hidden>
+          <p class="admin-muted admin-intro">Adjust your portfolio colors in Light and Dark modes. Changes are saved as drafts and only become public when you publish.</p>
+          <div class="theme-editor-toolbar">
+            <div class="theme-editor-modes">
+              <label for="theme-mode" class="admin-muted">Editing mode</label>
+              <select id="theme-mode" class="theme-editor-preview-select"><option value="dark">Dark</option><option value="light">Light</option></select>
+              <button type="button" id="duplicate-light-dark">Duplicate Light → Dark</button>
+              <button type="button" id="duplicate-dark-light">Duplicate Dark → Light</button>
+            </div>
+            <div class="theme-editor-actions">
+              <button type="button" id="theme-undo">Undo</button><button type="button" id="theme-redo">Redo</button>
+              <button type="button" id="theme-reset">Reset theme</button><button type="button" id="theme-publish">Publish</button>
+            </div>
+          </div>
+          <div class="theme-editor-layout">
+            <aside class="theme-editor-panel"><h2>Color controls</h2><div id="theme-token-groups" class="theme-editor-token-groups"></div></aside>
+            <section class="theme-editor-stage" aria-label="Live site preview">
+              <div class="theme-editor-toolbar">
+                <select id="theme-page" class="theme-editor-preview-select" aria-label="Preview page">
+                  <option value="home">Home</option><option value="work">Work</option><option value="experience">Experience</option><option value="contact">Contact</option><option value="about">About</option><option value="library">Library</option>
+                </select>
+                <div class="theme-editor-devices">
+                  <label for="theme-device" class="admin-muted">Device</label>
+                  <select id="theme-device" class="theme-editor-preview-select"><option value="desktop">Desktop</option><option value="tablet">Tablet</option><option value="mobile">Mobile</option></select>
+                  <label for="theme-zoom" class="admin-muted">Zoom</label><input id="theme-zoom" type="range" min="50" max="100" value="100" />
+                  <button type="button" id="theme-preview-reload">Reload preview</button>
+                </div>
+              </div>
+              <div class="theme-editor-canvas"><div class="theme-editor-frame-wrap"><iframe id="theme-preview-frame" class="theme-editor-frame" title="Live portfolio preview" loading="lazy" referrerpolicy="same-origin"></iframe></div></div>
+            </section>
+            <aside class="theme-editor-panel theme-editor-inspector-panel"><h2>Inspector</h2><div id="theme-editor-inspector" class="theme-editor-inspector"></div><p id="theme-contrast-warning" class="theme-editor-warning" role="status"></p></aside>
+          </div>
+          <p id="theme-editor-status" class="theme-editor-status" role="status"></p>
+        </section>
+
         <!-- FOOTNOTE -->
         <p class="admin-footnote">
           This dashboard stores everything in your own Supabase project. Access is controlled by
@@ -579,5 +616,6 @@
     <script type="module" src="admin/admin.js?v=20261201-dark"></script>
 
     <script type="module" src="/js/admin-platform.js"></script>
+    <script type="module" src="/admin/theme-editor/index.js"></script>
   </body>
 </html>
