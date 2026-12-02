@@ -16,6 +16,16 @@
     return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   }
 
+  function configuredLogo(mode) {
+    try {
+      const themes = JSON.parse(localStorage.getItem('nobleigwe-published-themes') || '{}');
+      const value = themes[mode]?.logo_url;
+      return typeof value === 'string' && value.trim() ? value.trim() : '';
+    } catch {
+      return '';
+    }
+  }
+
   function revealWhenReady(image, isSignature = false) {
     const reveal = () => {
       image.classList.add('is-theme-ready');
@@ -44,7 +54,12 @@
     const isSignature = kind === 'signature';
     const darkSource = image.dataset.darkThemeSrc || (isSignature ? DARK_SIGNATURE : DARK_LOGO);
     const lightSource = image.dataset.lightThemeSrc || (isSignature ? LIGHT_SIGNATURE : LIGHT_LOGO);
-    const target = light ? lightSource : darkSource;
+    const customLogo = !isSignature ? configuredLogo(light ? 'light' : 'dark') : '';
+    const target = customLogo || (light ? lightSource : darkSource);
+    if (customLogo) {
+      if (light) image.dataset.lightThemeSrc = customLogo;
+      else image.dataset.darkThemeSrc = customLogo;
+    }
     if (image.getAttribute('src') !== target) {
       image.classList.remove('is-theme-ready');
       changingSources.add(image);
@@ -57,9 +72,12 @@
 
   function updateBrandAssets(light) {
     document.querySelectorAll('.logo-img').forEach((image) => setBrandAsset(image, light, 'logo'));
+    document.querySelectorAll('.site-preloader-logo').forEach((image) => setBrandAsset(image, light, 'logo'));
     const signature = document.querySelector('#signature');
     if (signature) setBrandAsset(signature, light, 'signature');
   }
+
+  window.addEventListener('site-theme-assets-refresh', () => updateBrandAssets(root.dataset.theme === 'light'));
 
   function applyMode(mode, persist = false) {
     const light = mode === 'light';
