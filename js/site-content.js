@@ -67,14 +67,6 @@ function setText(selector, settings, key) {
   element.hidden = !value.trim();
 }
 
-const initials = (name) =>
-  name
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((word) => word[0].toUpperCase())
-    .join('');
-
 function applyName(name) {
   const words = name.trim().split(/\s+/).filter(Boolean);
   const [first = '', ...rest] = words;
