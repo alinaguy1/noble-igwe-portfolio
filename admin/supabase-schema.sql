@@ -110,7 +110,9 @@ create policy "Public can view site settings" on public.site_settings
       'photo_url','logo_url','signature_url','signature_style','cv_url',
       'current_focus','currently_learning','homepage_show_featured_work','nav_order'
     )
-    or left(key, 5) in ('page_','nav__','nav_','palette')
+    or left(key, 5) = 'page_'
+    or left(key, 4) = 'nav_'
+    or left(key, 7) = 'palette'
     or left(key, 8) = 'library_'
   );
 create policy "Admin can manage site settings" on public.site_settings for all using (public.is_admin()) with check (public.is_admin());
