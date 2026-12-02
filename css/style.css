@@ -787,3 +787,15 @@ body.page-home .contact-section .period {
 .cat-card .cat-num{color:#fff!important;-webkit-text-fill-color:#fff!important}
 .cat-card .cat-info h3{color:#fff!important;-webkit-text-fill-color:#fff!important}
 .cat-card .cat-info h3 .period{color:#dd052c!important;-webkit-text-fill-color:#dd052c!important}
+
+
+/* The filename beside each work-card number must stay white. */
+html body .cat-card .cat-top .cat-now,
+html body .cat-card .cat-top .cat-now *{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+
+/* Role rotator alternates the brand blue and brand red. */
+html body .hero-roles .role-word{color:#0097dc!important;-webkit-text-fill-color:#0097dc!important;}
+html body .hero-roles .role-word.is-red{color:#dd052c!important;-webkit-text-fill-color:#dd052c!important;}
