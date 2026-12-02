@@ -1,4 +1,3 @@
-
 :root {
   /* Primitive colour tokens — grouped by brand, neutral, accent and overlays. */
   --color-neutral-000000: #000;
@@ -3869,16 +3868,21 @@ html body .hero-roles .role-word.is-red {
   visibility: hidden;
 }
 
-.site-preloader {
+ .site-preloader {
   position: fixed;
   inset: 0;
   z-index: 10000;
   display: grid;
   place-items: center;
   background: var(--color-canvas, #000);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+.js:not(.is-ready) .site-preloader {
   opacity: 1;
   visibility: visible;
-  transition: opacity 180ms ease, visibility 180ms ease;
 }
 
 .site-preloader-mark {
