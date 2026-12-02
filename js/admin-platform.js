@@ -10,7 +10,6 @@ const types = [
   ['exploring', 'Currently exploring'],
   ['experiment', 'Creative experiment'],
 ];
-const esc = (s) => String(s ?? '');
 const slugify = (s) =>
   s
     .toLowerCase()
