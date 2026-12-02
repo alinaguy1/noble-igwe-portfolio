@@ -15,6 +15,7 @@ create policy "Anyone can read published site themes"
   on public.site_themes for select
   using (status = 'published');
 
+drop policy if exists "Admins can manage site themes" on public.site_themes;
 drop policy if exists "Admins can read all site themes" on public.site_themes;
 create policy "Admins can read all site themes"
   on public.site_themes for select
@@ -34,6 +35,7 @@ create policy "Admins can update site themes"
   using (public.is_admin())
   with check (public.is_admin());
 
+revoke delete on public.site_themes from anon, authenticated;
 grant select on public.site_themes to anon, authenticated;
 grant insert, update on public.site_themes to authenticated;
 
