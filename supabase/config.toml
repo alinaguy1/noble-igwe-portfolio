@@ -1,5 +1,9 @@
+# Public inquiry notifications are triggered after anonymous form submissions.
+# The handler enforces an origin allowlist, validates the inquiry UUID, and atomically
+# claims each notification to prevent duplicate email sends. Configure ALLOWED_ORIGINS.
 [functions.notify-inquiry]
 verify_jwt = false
 
+# The sitemap is a public, read-only endpoint backed by published content.
 [functions.sitemap]
 verify_jwt = false
