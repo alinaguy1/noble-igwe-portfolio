@@ -119,7 +119,10 @@ html[data-theme="light"] body :is(h1,h2,h3,h4,h5,h6,p,li,span,strong,small,label
   -webkit-text-fill-color:#171717!important;
 }
 html[data-theme="light"] body .period,
-html[data-theme="light"] body .period *,
+html[data-theme="light"] body .period *{
+  color:#dd052c!important;
+  -webkit-text-fill-color:#dd052c!important;
+}
 html[data-theme="light"] body .eyebrow,
 html[data-theme="light"] body .platform-kicker,
 html[data-theme="light"] body .platform-card-meta small,
@@ -130,8 +133,8 @@ html[data-theme="light"] body .about-page-copy h1 em,
 html[data-theme="light"] body .platform-title em,
 html[data-theme="light"] body .phase-heading em,
 html[data-theme="light"] body .case-study-process-heading h2 em{
-  color:#dd052c!important;
-  -webkit-text-fill-color:#dd052c!important;
+  color:#0097dc!important;
+  -webkit-text-fill-color:#0097dc!important;
 }
 html[data-theme="light"] body .hero-actions>a.text-link>span,
 html[data-theme="light"] body .about-page .hero-actions>a.text-link>span{color:#0097dc!important;-webkit-text-fill-color:#0097dc!important}
