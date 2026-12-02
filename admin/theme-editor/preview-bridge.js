@@ -56,6 +56,9 @@ export class PreviewBridge {
 
   navigate(page) {
     this.page = page;
+    this.selected?.classList.remove('theme-editor-selected');
+    this.selected = null;
+    this.onSelect(null);
     this.iframe.src = PAGE_URLS[page] || PAGE_URLS.home;
   }
 
