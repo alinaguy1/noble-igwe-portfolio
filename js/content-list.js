@@ -193,6 +193,6 @@ try {
       window.__libraryHashChangeBound = true;
     }
   }
-} catch (error) { grid.textContent = 'This section is temporarily unavailable. Please try again later.'; console.error(error); }
+} catch { grid.textContent = 'This section is temporarily unavailable. Please try again later.'; }
 search.addEventListener('input', render);
 category.addEventListener('change', render);
