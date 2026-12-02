@@ -16,8 +16,10 @@ function rgbToHex(value) {
 }
 
 function elementName(element) {
-  const label = element.getAttribute('aria-label') || element.getAttribute('id') ||
-    element.getAttribute('data-theme-key') || element.classList?.[0] || element.tagName.toLowerCase();
+  const tag = element.tagName.toLowerCase();
+  const classes = Array.from(element.classList || []).slice(0, 2).join('.');
+  const label = element.getAttribute('aria-label') || element.getAttribute('title') ||
+    element.id || (classes ? `${tag}.${classes}` : tag) || element.dataset.themeKey;
   return String(label).replace(/[-_]/g, ' ').slice(0, 52);
 }
 
