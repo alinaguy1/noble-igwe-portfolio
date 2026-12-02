@@ -313,17 +313,17 @@ function applySettings(s) {
         const arrow = link.querySelector('span');
         if (arrow) {
           const value = arrow.textContent;
-          link.textContent = label.trim().replace(/\\bLibrary\\b/gi, 'Resources') + ' ';
+          link.textContent = label.trim().replace(/Library/gi, 'Resources') + ' ';
           const next = document.createElement('span');
           next.textContent = value;
           link.append(next);
-        } else link.textContent = label.trim().replace(/\\bLibrary\\b/gi, 'Resources');
+        } else link.textContent = label.trim().replace(/Library/gi, 'Resources');
       });
   });
   if ($('#listing-kicker') && has(s, 'library_kicker'))
     $('#listing-kicker').textContent = s.library_kicker;
   if ($('#listing-title') && has(s, 'library_title'))
-    $('#listing-title').textContent = String(s.library_title).replace(/\\bLibrary\\b/gi, 'Resources');
+    $('#listing-title').textContent = String(s.library_title).replace(/Library/gi, 'Resources');
   if ($('#listing-intro') && has(s, 'library_intro'))
     $('#listing-intro').textContent = s.library_intro;
   const root = document.documentElement;
