@@ -4028,3 +4028,45 @@ html:not([data-theme='light']) .category-view .cv-grid .cv-item img {
 html:not([data-theme='light']) .category-view::backdrop {
   background: var(--color-overlay);
 }
+
+
+/* Light-mode refinements: keep skill tools outlined and hover surfaces readable. */
+html[data-theme='light'] .capability-tool {
+  border: 1px solid #333333;
+  background: transparent;
+  color: #202020;
+}
+
+html[data-theme='light'] .capability-row {
+  color: #202020;
+}
+
+html[data-theme='light'] .capability-row h3 {
+  color: #171717;
+}
+
+html[data-theme='light'] .capability-row:hover,
+html[data-theme='light'] .capability-row:focus-within {
+  background: #eeeeec;
+  color: #171717;
+}
+
+html[data-theme='light'] .capability-row:hover h3,
+html[data-theme='light'] .capability-row:focus-within h3 {
+  color: #171717;
+}
+
+html[data-theme='light'] .capability-row:hover > span,
+html[data-theme='light'] .capability-row:focus-within > span {
+  color: #007bb8;
+}
+
+html[data-theme='light'] .capability-row:hover > b,
+html[data-theme='light'] .capability-row:focus-within > b {
+  color: #dd052c;
+}
+
+html[data-theme='light'] .hero h1 em {
+  color: #0097dc !important;
+  -webkit-text-fill-color: #0097dc !important;
+}
