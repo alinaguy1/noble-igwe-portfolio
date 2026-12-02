@@ -20,25 +20,27 @@ This package keeps the existing static HTML/CSS/vanilla-JavaScript site, Supabas
 
 ## Deployment order
 
-1. Keep a copy of the current live website and database before deployment. The ZIP does not contain live database records.
-2. In Supabase SQL Editor, run the existing setup scripts if not already applied: `admin/supabase-schema.sql`, then `admin/portfolio-upgrades.sql`.
-3. Run `admin/full-platform.sql`. It is additive and re-runnable. It adds `content_items`, `public_feedback`, `project_inquiries`, `analytics_events`, `admin_settings`, `portfolio_projects.gallery_urls`, inquiry RPC, and the `site-downloads` storage bucket with policies. It does not drop existing tables or records.
-4. Run `admin/security-hardening.sql` after all schema migrations. It removes legacy broad public SELECT policies on `site_settings`, restores the explicit public-settings allowlist, and restricts public platform listings to visible records. It does not delete content or change administrator write permissions.
-5. After all existing schema and optional appearance/library migrations have been applied, run `admin/security-hardening.sql` last. It removes older permissive public-read policies on `site_settings`, limits visitor reads to approved public settings, and ensures hidden skills/tools/platform entries are visible only to the administrator. It does not delete content or change the existing admin account.
-6. Confirm your existing `public.is_admin()` function points to the correct Auth user UUID. Do not change it unless you have verified the actual admin UUID.
-7. Confirm the existing `portfolio-images` bucket is available for project and cover imagery. The migration creates a separate public-read `site-downloads` bucket (20 MB limit) for PDFs, ZIPs and office documents; writes remain admin-only.
-8. From the project root, deploy the two Edge Functions:
+1. Keep a copy of the current live website and database before deployment.
+2. Inspect the existing Supabase tables, administrator function and Auth user before applying SQL. Use the read-only checks in `admin/security-audit.sql`.
+3. Apply only missing schema migrations, in this order: `admin/supabase-schema.sql`, `admin/portfolio-upgrades.sql`, then `admin/full-platform.sql`. Do not rerun the initial schema blindly against a live database; check its prerequisites and existing records first.
+4. Apply any optional appearance, library or logo settings migrations that your site uses.
+5. Run `admin/security-hardening.sql` **last**, after all other site-settings and platform migrations. It removes standalone permissive SELECT policies on `site_settings`, `skills`, `tools`, `websites`, `tech_stack`, `products` and `tutorials`, then recreates the intended public-visible and admin-read policies. It retains existing `FOR ALL` administrator policies and does not delete rows.
+6. Confirm that `public.is_admin()` points to the intended Auth user UUID. The UUID is an account identifier, not a credential; do not replace it with a guessed value. The current function deliberately preserves the existing single-admin access model.
+7. Confirm the existing `portfolio-images` bucket is available. Do not delete or recreate it. `full-platform.sql` creates a separate public-read `site-downloads` bucket (20 MB limit); writes remain admin-only.
+8. Deploy the Edge Functions from the project root:
    - `supabase functions deploy notify-inquiry`
    - `supabase functions deploy sitemap`
-     The included `supabase/config.toml` disables JWT verification for these public endpoints; the notification function still verifies the inquiry UUID against the database and sends only to the private configured recipient.
+
+   Both endpoints have JWT verification disabled because they serve public visitor flows. The notification endpoint checks the request origin, accepts only a small JSON body containing an inquiry UUID, verifies that inquiry exists, and sends only to the private configured recipient. An Origin allowlist is not authentication and does not stop scripted clients from forging an Origin header.
 9. Configure function secrets in Supabase:
    - `RESEND_API_KEY` — required for email alerts.
-   - `RESEND_FROM_EMAIL` — optional verified sender, e.g. `Noble Igwe Website <notifications@yourdomain.com>`.
-   - `ALLOWED_ORIGINS` — comma-separated browser origins allowed to call `notify-inquiry`; default is `https://nobleigwe.vercel.app,http://localhost:5500,http://127.0.0.1:5500`. Add your verified Vercel domain if it differs. This is an origin restriction, not a substitute for rate limiting.
-   - `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_URL` are supplied by the Supabase Edge Functions environment in standard projects; if unavailable, configure them as secrets. Never put the service role key in browser code.
-   - `INQUIRY_NOTIFICATION_EMAIL` is an optional fallback. Prefer setting the recipient privately from Admin → Site content → Private project inquiry notification email. This value is stored in the admin-only `admin_settings` table, not public `site_settings`.
-10. Deploy the entire folder to the existing Vercel project. The updated `vercel.json` routes `/journal`, `/resources`, `/collections`, `/services` and their detail URLs to shared static templates, and `/sitemap.xml` to the Supabase sitemap function.
-11. Test `/admin.html`, sign in, and use the new Overview, Content library, Inquiries, Feedback and Analytics tabs.
+   - `RESEND_FROM_EMAIL` — optional verified sender.
+   - `ALLOWED_ORIGINS` — comma-separated browser origins allowed to call `notify-inquiry`; default is `https://nobleigwe.vercel.app,http://localhost:5500,http://127.0.0.1:5500`. Add the production origin if it differs.
+   - `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_URL` are normally injected by Supabase Edge Functions. If unavailable, configure them as function secrets only. Never put the service-role key in browser code, SQL committed to Git, or Vercel client-side variables.
+   - `INQUIRY_NOTIFICATION_EMAIL` is an optional fallback. Prefer the private Admin → Site content setting stored in the admin-only `admin_settings` table.
+10. Deploy the static site to the existing Vercel project and confirm the deployment completes. The existing `vercel.json` contains security headers, route rewrites and the sitemap proxy.
+11. Run the live security checks in `admin/security-audit.sql`, then test public reads, hidden records, admin CRUD, storage uploads/updates/deletes, inquiry submission and notification delivery. Do not treat the SQL migration as applied until it has been run successfully in the intended Supabase project.
+
 
 ## Admin content types
 
@@ -63,7 +65,9 @@ Analytics are first-party and event-based. “Unique sessions” are distinct br
 - Admin-only writes use the existing `public.is_admin()` function.
 - The notification recipient is stored in `admin_settings`, which has no public read policy.
 - Browser code uses only the Supabase publishable/anon key. Never expose a service-role key.
-- Client-side honeypot and database constraints provide baseline spam resistance, not enterprise-grade rate limiting or CAPTCHA. For a high-volume public launch, add Cloudflare Turnstile or equivalent edge rate limiting.
+- Client-side honeypot and database constraints provide baseline spam resistance, not enterprise-grade rate limiting or CAPTCHA. The notification function's Origin allowlist is a browser CORS control, not authentication. Before a high-volume public launch, add Cloudflare Turnstile or equivalent edge rate limiting.
+- `admin/security-hardening.sql` is a migration file in the repository; it does not change the live database until an administrator runs it in the correct Supabase project.
+- `admin/security-audit.sql` is read-only. Use its results to confirm RLS is enabled and inspect every table/storage policy after migrations.
 
 ## Known deployment checks
 
