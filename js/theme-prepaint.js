@@ -14,7 +14,7 @@ try {
   const tokens = themes[mode];
   if (tokens && typeof tokens === 'object') {
     Object.entries(tokens).forEach(([key, value]) => {
-      if (key !== 'elements' && !key.endsWith('-opacity') && typeof value === 'string') {
+      if (key !== 'elements' && key !== 'logo_url' && !key.endsWith('-opacity') && typeof value === 'string') {
         const opacity = Number(tokens[`${key}-opacity`] ?? 100);
         const match = /^#([\da-f]{6})$/i.exec(value);
         let color = value;
