@@ -1103,9 +1103,57 @@ async function refreshProjects() {
   renderProjects();
 }
 
+function renderCategoryAppearance() {
+  const panel = $('#work-category-appearance');
+  const slug = $('#work-filter').value || 'all';
+  const category = categories.find((item) => item.slug === slug);
+  if (!panel || !category || slug === 'all') {
+    if (panel) panel.hidden = true;
+    return;
+  }
+  panel.hidden = false;
+  $('#work-category-appearance-title').textContent = `${category.name} appearance`;
+  $('#work-category-fit').value = category.fit || 'cover';
+  const settings = category.design_settings || {};
+  $('#work-category-ratio').value = settings.tileAspectRatio || 'auto';
+  $('#work-category-background').value = /^#[0-9a-f]{6}$/i.test(settings.tileBackground || '') ? settings.tileBackground : '#0b0b0b';
+  $('#work-category-gap').value = String(Math.min(36, Math.max(8, Number(settings.tileGap) || 18)));
+  $('#work-category-gap-value').textContent = `${$('#work-category-gap').value} px`;
+}
+
+$('#work-category-gap').addEventListener('input', (event) => {
+  $('#work-category-gap-value').textContent = `${event.target.value} px`;
+});
+
+$('#save-work-category-appearance').addEventListener('click', async () => {
+  const slug = $('#work-filter').value || 'all';
+  const category = categories.find((item) => item.slug === slug);
+  if (!category) return;
+  const button = $('#save-work-category-appearance');
+  const message = $('#work-category-appearance-message');
+  button.disabled = true;
+  showMessage(message, 'Saving category appearance…');
+  const design_settings = {
+    ...(category.design_settings || {}),
+    tileAspectRatio: $('#work-category-ratio').value,
+    tileBackground: $('#work-category-background').value,
+    tileGap: Number($('#work-category-gap').value) || 18,
+  };
+  const fit = $('#work-category-fit').value;
+  const { error } = await supabase.from('categories').update({ fit, design_settings }).eq('slug', slug);
+  if (error) {
+    showMessage(message, error.message, true);
+  } else {
+    Object.assign(category, { fit, design_settings });
+    showMessage(message, 'Category appearance saved.');
+  }
+  button.disabled = false;
+});
+
 function renderProjects() {
   const filter = $('#work-filter').value || 'all';
   const shown = projects.filter((p) => filter === 'all' || p.category === filter);
+  renderCategoryAppearance();
   projectList.replaceChildren();
   if (!shown.length) {
     projectList.append(
@@ -1232,6 +1280,22 @@ const editDialog = $('#project-edit');
 const editForm = $('#project-edit-form');
 const editMessage = $('#project-edit-message');
 let editingProject = null;
+function updateProjectAppearancePreview() {
+  const preview = $('#project-edit-appearance-preview');
+  if (!preview || !editingProject) return;
+  const form = editForm.elements;
+  preview.src = editingProject.image_url || '';
+  preview.style.objectFit = form.design_image_fit.value;
+  preview.style.objectPosition = form.design_image_position.value;
+  preview.style.aspectRatio = form.design_image_aspect_ratio.value === 'auto' ? 'auto' : form.design_image_aspect_ratio.value;
+  preview.style.backgroundColor = form.design_image_background.value;
+  preview.style.transform = `scale(${Number(form.design_image_scale.value || 100) / 100})`;
+  $('#project-edit-scale-value').textContent = `${form.design_image_scale.value}%`;
+}
+['design_image_fit','design_image_position','design_image_aspect_ratio','design_image_background','design_image_scale'].forEach((name) => {
+  editForm.elements[name]?.addEventListener('input', updateProjectAppearancePreview);
+  editForm.elements[name]?.addEventListener('change', updateProjectAppearancePreview);
+});
 function openEdit(project) {
   editingProject = project;
   editForm.elements.title.value = project.title || '';
@@ -1254,6 +1318,14 @@ function openEdit(project) {
     editForm.elements[key].value = project[key] || '';
   editForm.elements.is_selected.checked = Boolean(project.is_selected);
   editForm.elements.case_study_enabled.checked = Boolean(project.case_study_enabled);
+  const appearance = project.design_settings || {};
+  editForm.elements.design_image_fit.value = appearance.imageFit || 'cover';
+  editForm.elements.design_image_position.value = appearance.imagePosition || 'center';
+  editForm.elements.design_image_aspect_ratio.value = appearance.imageAspectRatio || 'auto';
+  editForm.elements.design_image_background.value = /^#[0-9a-f]{6}$/i.test(appearance.imageBackground || '') ? appearance.imageBackground : '#0b0b0b';
+  editForm.elements.design_image_scale.value = String(appearance.imageScale || 100);
+  $('#project-edit-scale-value').textContent = `${editForm.elements.design_image_scale.value}%`;
+  updateProjectAppearancePreview();
   showMessage(editMessage, '');
   editDialog.showModal();
 }
@@ -1278,6 +1350,14 @@ editForm.addEventListener('submit', async (event) => {
     case_study_outcome: editForm.elements.case_study_outcome.value.trim(),
     is_selected: editForm.elements.is_selected.checked,
     case_study_enabled: editForm.elements.case_study_enabled.checked,
+    design_settings: {
+      ...(editingProject.design_settings || {}),
+      imageFit: editForm.elements.design_image_fit.value,
+      imagePosition: editForm.elements.design_image_position.value,
+      imageAspectRatio: editForm.elements.design_image_aspect_ratio.value,
+      imageBackground: editForm.elements.design_image_background.value,
+      imageScale: Number(editForm.elements.design_image_scale.value) || 100,
+    },
     slug: `${slugify(editForm.elements.title.value.trim())}-${editingProject.id}`,
   };
   const coverFile = editForm.elements.cover_file?.files?.[0];
@@ -1345,6 +1425,13 @@ projectForm.addEventListener('submit', async (event) => {
     case_study_approach: $('#project-approach').value.trim(),
     case_study_process: $('#project-process').value.trim(),
     case_study_outcome: $('#project-outcome').value.trim(),
+    design_settings: {
+      imageFit: 'cover',
+      imagePosition: 'center',
+      imageAspectRatio: 'auto',
+      imageBackground: '#0b0b0b',
+      imageScale: 100,
+    },
   };
 
   submit.disabled = true;
