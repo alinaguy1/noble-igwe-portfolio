@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
   /* Primitive colour tokens — grouped by brand, neutral, accent and overlays. */
@@ -138,7 +138,7 @@
   --color-brand-red: var(--red);
   --font-body: var(--sans);
   --font-display: var(--display);
-  --font-editorial: var(--serif);
+  --font-editorial: var(--sans);
   --font-monospace: var(--mono);
   color-scheme: dark;
   --bg: var(--color-neutral-000000);
@@ -149,9 +149,9 @@
   --line: var(--color-neutral-262626);
   --blue: var(--color-brand-blue-fixed);
   --red: var(--color-brand-red-fixed);
-  --serif: Georgia, 'Times New Roman', serif;
+  --serif: 'DM Sans', Arial, sans-serif;
   --sans: 'DM Sans', Arial, sans-serif;
-  --display: Manrope, var(--sans);
+  --display: var(--sans);
   --mono: 'DM Mono', monospace;
   /* Legacy colour keywords retained as exact-value aliases. */
   --color-basic-black: var(--color-neutral-000000);
@@ -312,9 +312,10 @@ button {
 .hero h1 em,
 .about-copy h2 em,
 .contact-section h2 em {
-  font-family: var(--font-editorial);
-  font-weight: 400;
-  letter-spacing: -0.05em;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.04em;
   color: var(--color-brand-blue);
 }
 .hero-tagline {
@@ -324,7 +325,7 @@ button {
   color: var(--color-neutral-ffffff);
 }
 .hero-tagline b {
-  font: italic 400 1em var(--font-editorial);
+  font: 500 1em var(--font-display);
   color: var(--color-brand-red);
 }
 .hero-bottom {
@@ -1958,9 +1959,9 @@ html.no-scroll {
   color: var(--color-neutral-d8d8d8);
 }
 .hero h1 .name-part:first-child {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
   letter-spacing: -0.05em;
   color: var(--color-neutral-ffffff);
 }
@@ -2144,7 +2145,7 @@ html.no-scroll {
   filter: invert(1);
 }
 .signature-fallback {
-  font: italic 400 clamp(40px, 5vw, 62px)/1 var(--font-editorial);
+  font: 500 clamp(40px, 5vw, 62px)/1 var(--font-display);
   letter-spacing: -0.03em;
   color: var(--color-neutral-ffffff);
   transform: rotate(-4deg);
@@ -3861,4 +3862,44 @@ html body .hero-roles .role-word {
 html body .hero-roles .role-word.is-red {
   color: var(--color-brand-red-fixed) !important;
   -webkit-text-fill-color: var(--color-brand-red-fixed) !important;
+}
+
+
+/* Keep theme-specific brand artwork hidden until the active asset has loaded. */
+.js .logo-img:not(.is-theme-ready) {
+  visibility: hidden;
+}
+
+.site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: var(--color-canvas, #000);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+.site-preloader-mark {
+  color: var(--color-text-primary, #fff);
+  font: 800 24px/1 var(--font-display, Arial, sans-serif);
+  letter-spacing: -0.08em;
+}
+
+.site-preloader-mark span {
+  color: var(--color-brand-red, #dd052c);
+}
+
+html.is-ready .site-preloader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader {
+    transition-duration: 0.01ms;
+  }
 }
