@@ -288,3 +288,44 @@ html[data-theme="light"] body .platform-search-dialog .platform-search-head butt
   background: #fff !important;
   border-color: #ccc !important;
 }
+
+
+/* Category detail screen: white canvas with readable dark content. */
+html body dialog.category-view,
+html body .category-view {
+  background: #fff !important;
+  color: #171717 !important;
+}
+html body .category-view .cv-header {
+  background: rgba(255,255,255,.96) !important;
+  color: #171717 !important;
+  border-bottom-color: #dedede !important;
+}
+html body .category-view .cv-intro h2,
+html body .category-view .cv-header .wordmark,
+html body .category-view .cv-header .wordmark .wm-text {
+  color: #171717 !important;
+  -webkit-text-fill-color: #171717 !important;
+}
+html body .category-view .cv-intro #cv-blurb,
+html body .category-view .cv-empty {
+  color: #555 !important;
+}
+html body .category-view .cv-back {
+  color: #171717 !important;
+  border-color: #171717 !important;
+  background: #fff !important;
+}
+html body .category-view .cv-back:hover,
+html body .category-view .cv-back:focus-visible {
+  color: #fff !important;
+  background: #171717 !important;
+  border-color: #171717 !important;
+}
+html body .category-view .cv-item {
+  background: #f4f4f4;
+  border-color: #dedede;
+}
+html body .category-view .cv-grid {
+  color: #171717 !important;
+}
