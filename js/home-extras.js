@@ -62,7 +62,7 @@ function renderCards(rootSelector, rows, sectionSelector, emptyText) {
           link.rel = 'noopener noreferrer';
           meta.append(link);
         }
-      } catch (_) {
+      } catch {
         /* Ignore invalid optional links. */
       }
     }
