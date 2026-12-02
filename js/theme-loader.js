@@ -104,8 +104,11 @@ async function start() {
   }
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', start, { once: true });
-} else {
-  start();
+const isEditorPreview = new URLSearchParams(window.location.search).has('theme-editor-preview');
+if (!isEditorPreview) {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
 }

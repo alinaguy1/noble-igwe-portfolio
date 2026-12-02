@@ -1,10 +1,10 @@
 const PAGE_URLS = {
-  home: '/index.html',
-  work: '/index.html#work',
-  experience: '/index.html#experience',
-  contact: '/index.html#contact',
-  about: '/about.html',
-  library: '/resources.html',
+  home: '/index.html?theme-editor-preview=1',
+  work: '/index.html?theme-editor-preview=1#work',
+  experience: '/index.html?theme-editor-preview=1#experience',
+  contact: '/index.html?theme-editor-preview=1#contact',
+  about: '/about.html?theme-editor-preview=1',
+  library: '/resources.html?theme-editor-preview=1',
 };
 
 const KEY_STYLE_ID = 'noble-theme-preview-styles';
@@ -84,6 +84,17 @@ export class PreviewBridge {
       event.stopPropagation();
       this.select(target);
     }, true);
+    document.addEventListener('submit', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    const observer = new MutationObserver((records) => records.forEach((record) => {
+      record.addedNodes.forEach((node) => {
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+        assignThemeKeys({ querySelectorAll: () => [node, ...node.querySelectorAll('*')] });
+      });
+    }));
+    observer.observe(document.body, { childList: true, subtree: true });
   }
 
   injectEditorStyles(document) {
