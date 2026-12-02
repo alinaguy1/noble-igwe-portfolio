@@ -18,8 +18,10 @@ function applyImageFallback(event) {
   const image = event.target;
   if (!(image instanceof HTMLImageElement)) return;
 
-  const handler = FALLBACK_HANDLERS[image.dataset.imageFallback];
-  if (handler) handler(image);
+  const fallbackName = image.dataset.imageFallback;
+  if (Object.hasOwn(FALLBACK_HANDLERS, fallbackName)) {
+    FALLBACK_HANDLERS[fallbackName](image);
+  }
 }
 
 document.addEventListener('error', applyImageFallback, true);
