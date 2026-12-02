@@ -111,3 +111,42 @@ html[data-theme="light"] .case-study-cover,
 html[data-theme="light"] .case-study-cover img{background:#e9e9e6!important}
 html[data-theme="light"] .process-rail span{background:#f7f7f5!important;color:#171717!important}
 html[data-theme="light"] .signature-img{filter:none!important}
+
+/* Final contrast guard: default all ordinary page copy to dark ink in light mode.
+   Brand accents and intentionally white-on-colour actions are restored below. */
+html[data-theme="light"] body :is(h1,h2,h3,h4,h5,h6,p,li,span,strong,small,label,figcaption,a,button){
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+}
+html[data-theme="light"] body .period,
+html[data-theme="light"] body .period *,
+html[data-theme="light"] body .eyebrow,
+html[data-theme="light"] body .platform-kicker,
+html[data-theme="light"] body .platform-card-meta small,
+html[data-theme="light"] body .selected-project-meta>span,
+html[data-theme="light"] body .case-study-hero>.eyebrow,
+html[data-theme="light"] body .about-stat-number span,
+html[data-theme="light"] body .about-page-copy h1 em,
+html[data-theme="light"] body .platform-title em,
+html[data-theme="light"] body .phase-heading em,
+html[data-theme="light"] body .case-study-process-heading h2 em{
+  color:#dd052c!important;
+  -webkit-text-fill-color:#dd052c!important;
+}
+html[data-theme="light"] body .hero-actions>a.text-link>span,
+html[data-theme="light"] body .about-page .hero-actions>a.text-link>span{color:#0097dc!important;-webkit-text-fill-color:#0097dc!important}
+html[data-theme="light"] body a.button,
+html[data-theme="light"] body button.button,
+html[data-theme="light"] body .nav-cta,
+html[data-theme="light"] body .library-card .library-action,
+html[data-theme="light"] body .platform-form button,
+html[data-theme="light"] body button[type="submit"],
+html[data-theme="light"] body .dynamic-card-actions>a.button.button-dark{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html[data-theme="light"] body .site-header .main-nav .site-search-trigger:hover,
+html[data-theme="light"] body .site-header .main-nav .site-search-trigger:focus-visible{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html[data-theme="light"] body .theme-toggle{color:#171717!important;-webkit-text-fill-color:#171717!important}
