@@ -9,7 +9,7 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   format-and-lint:
@@ -17,9 +17,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -30,19 +27,8 @@ jobs:
       - name: Install locked development tools
         run: npm ci --no-audit --no-fund
 
-      - name: Format supported source files
-        run: npm run format
+      - name: Check formatting
+        run: npm run format:check
 
       - name: Lint JavaScript modules
         run: npm run lint
-
-      - name: Commit formatting changes
-        if: github.event_name == 'push'
-        run: |
-          if ! git diff --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "style: format project source files"
-            git push origin "${GITHUB_REF_NAME}"
-          fi
