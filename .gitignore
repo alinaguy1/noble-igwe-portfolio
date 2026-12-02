@@ -34,3 +34,15 @@ Desktop.ini
 # Local test and browser artifacts
 playwright-report/
 test-results/
+
+# Local archives, database exports and scratch directories
+*.zip
+*.dump
+*.backup
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+/tmp/
+/temp/
+/screenshots/
