@@ -417,18 +417,14 @@ if (supabase) {
     if (!cats.error && cats.data) {
       categories = cats.data;
       categories.forEach(c => { byCategory[c.slug] = []; });
-      if (projects.error) {
-        console.warn('Could not load published work items; showing category filters while the work data is unavailable.', projects.error);
-      } else {
+      if (!projects.error) {
         (projects.data || []).forEach(project => {
           if (byCategory[project.category]) byCategory[project.category].push(project);
         });
       }
       loaded = true;
     }
-  } catch (error) {
-    console.warn('Could not load published portfolio projects.', error);
-  }
+  } catch { }
 }
 
 if (loaded) {
@@ -471,8 +467,6 @@ if (loaded) {
           else openLightbox(projectIndex);
         });
       }
-    } else {
-      console.warn('The requested portfolio project was not found in the published categories:', requestedId);
     }
   }
 } else {
