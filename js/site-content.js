@@ -67,14 +67,6 @@ function setText(selector, settings, key) {
   element.hidden = !value.trim();
 }
 
-const initials = (name) =>
-  name
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((word) => word[0].toUpperCase())
-    .join('');
-
 function applyName(name) {
   const words = name.trim().split(/\s+/).filter(Boolean);
   const [first = '', ...rest] = words;
@@ -100,20 +92,6 @@ function applyName(name) {
 
     h1.append(firstName, document.createTextNode(' '), otherNames, dot);
   }
-
-  const mark = initials(name);
-
-  [...$$('.wm-text'), ...$$('.js-initials')].forEach((node) => {
-    node.replaceChildren(document.createTextNode(mark));
-
-    const period = document.createElement('span');
-    period.className = 'period';
-    period.textContent = '.';
-    period.style.color = '#dd052c';
-    period.style.webkitTextFillColor = '#dd052c';
-
-    node.append(period);
-  });
 
   $$('.js-name, #footer-name').forEach((node) => {
     node.textContent = name.toUpperCase();
@@ -421,14 +399,21 @@ function applySettings(s) {
   });
   animateAboutCounters();
 
-  // Use one signature asset on the site's permanent dark theme.
+  // Keep the CMS-provided signature as the dark asset; the theme controller
+  // selects the black/light-mode artwork before displaying it.
   const signature = $('#signature');
   const signatureUrl = String(s.signature_url || '').trim() || '/assets/images/signature.svg';
   if (signature) {
-    signature.hidden = !signatureUrl;
-    if (signatureUrl) signature.src = signatureUrl;
+    signature.dataset.darkThemeSrc = signatureUrl;
     const fallback = $('.signature-fallback');
-    if (fallback) fallback.hidden = Boolean(signatureUrl);
+    if (!signatureUrl) {
+      signature.hidden = true;
+      if (fallback) fallback.hidden = false;
+    } else {
+      signature.hidden = true;
+      if (fallback) fallback.hidden = true;
+      window.dispatchEvent(new CustomEvent('site-theme-assets-refresh'));
+    }
   }
 
   // Contact

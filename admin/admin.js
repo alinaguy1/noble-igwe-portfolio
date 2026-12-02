@@ -1117,6 +1117,13 @@ function renderCategoryAppearance() {
   const settings = category.design_settings || {};
   $('#work-category-ratio').value = settings.tileAspectRatio || 'auto';
   $('#work-category-background').value = /^#[0-9a-f]{6}$/i.test(settings.tileBackground || '') ? settings.tileBackground : '#0b0b0b';
+  const mode = $('#work-category-theme-mode').value || 'dark';
+  const defaults = mode === 'light'
+    ? { canvas: '#f7f7f5', text: '#171717', muted: '#666666', header: '#f7f7f5', border: '#dededb', accent: '#0097dc' }
+    : { canvas: '#050505', text: '#f7f7f5', muted: '#a3a3a3', header: '#050505', border: '#292929', accent: '#0097dc' };
+  const colors = { ...defaults, ...(settings.themeColors?.[mode] || {}) };
+  Object.entries({ canvas: 'work-category-canvas', text: 'work-category-text', muted: 'work-category-muted', header: 'work-category-header', border: 'work-category-border', accent: 'work-category-accent' })
+    .forEach(([key, id]) => { $('#' + id).value = colors[key]; });
   $('#work-category-gap').value = String(Math.min(36, Math.max(8, Number(settings.tileGap) || 18)));
   $('#work-category-gap-value').textContent = `${$('#work-category-gap').value} px`;
   renderCategoryAppearancePreview(category);
@@ -1129,9 +1136,13 @@ function renderCategoryAppearancePreview(category = categories.find((item) => it
   const fit = $('#work-category-fit').value || category.fit || 'cover';
   const ratio = $('#work-category-ratio').value || 'auto';
   const background = $('#work-category-background').value || '#0b0b0b';
+  const pageBackground = $('#work-category-canvas').value || '#050505';
+  const headingColor = $('#work-category-text').value || '#f7f7f5';
   const gap = Number($('#work-category-gap').value) || 18;
   preview.replaceChildren();
   preview.style.gap = `${gap}px`;
+  preview.style.background = pageBackground;
+  preview.style.color = headingColor;
   if (!items.length) {
     preview.append(h('p', { class: 'admin-muted', text: 'Add a project to this category to preview its artwork layout.' }));
     return;
@@ -1150,7 +1161,8 @@ function renderCategoryAppearancePreview(category = categories.find((item) => it
   });
 }
 
-['work-category-fit','work-category-ratio','work-category-background','work-category-gap'].forEach((id) => {
+$('#work-category-theme-mode').addEventListener('change', () => renderCategoryAppearance());
+['work-category-fit','work-category-ratio','work-category-background','work-category-gap','work-category-canvas','work-category-text','work-category-muted','work-category-header','work-category-border','work-category-accent'].forEach((id) => {
   const control = $('#' + id);
   control.addEventListener('input', () => renderCategoryAppearancePreview());
   control.addEventListener('change', () => renderCategoryAppearancePreview());
@@ -1169,11 +1181,23 @@ $('#save-work-category-appearance').addEventListener('click', async () => {
   const message = $('#work-category-appearance-message');
   button.disabled = true;
   showMessage(message, 'Saving category appearance…');
+  const mode = $('#work-category-theme-mode').value || 'dark';
   const design_settings = {
     ...(category.design_settings || {}),
     tileAspectRatio: $('#work-category-ratio').value,
     tileBackground: $('#work-category-background').value,
     tileGap: Number($('#work-category-gap').value) || 18,
+    themeColors: {
+      ...(category.design_settings?.themeColors || {}),
+      [mode]: {
+        canvas: $('#work-category-canvas').value,
+        text: $('#work-category-text').value,
+        muted: $('#work-category-muted').value,
+        header: $('#work-category-header').value,
+        border: $('#work-category-border').value,
+        accent: $('#work-category-accent').value,
+      },
+    },
   };
   const fit = $('#work-category-fit').value;
   const { error } = await supabase.from('categories').update({ fit, design_settings }).eq('slug', slug);

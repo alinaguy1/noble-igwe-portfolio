@@ -185,6 +185,13 @@ a,
 button {
   color: inherit;
 }
+
+/* Icon glyphs and inline SVGs inherit the contrast of their surrounding control. */
+.fa-solid,
+.fa-regular,
+.fa-brands {
+  color: currentColor;
+}
 a {
   cursor: pointer;
   text-decoration: none;
@@ -193,8 +200,8 @@ button {
   font: inherit;
 }
 ::selection {
-  background: var(--color-brand-blue);
-  color: var(--color-neutral-ffffff);
+  background: var(--category-accent, var(--color-brand-blue));
+  color: #ffffff;
 }
 .page-noise {
   display: none;
@@ -241,8 +248,8 @@ button {
   color: var(--color-brand-blue);
 }
 .nav-cta {
-  border: 1px solid var(--color-brand-blue);
-  color: var(--color-brand-blue);
+  border: 1px solid var(--category-accent, var(--color-brand-blue));
+  color: var(--category-accent, var(--color-brand-blue));
   padding: 12px 17px;
   border-radius: 2px;
   transition:
@@ -485,26 +492,6 @@ button {
   object-position: center top;
   display: block;
   z-index: 1;
-}
-.portrait-fallback {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font: 800 clamp(90px, 14vw, 190px)/1 var(--font-display);
-  letter-spacing: -0.12em;
-  color: var(--color-neutral-ffffff);
-  background:
-    radial-gradient(
-      circle at 30% 20%,
-      var(--color-overlay-brand-blue-0097dc-133),
-      var(--color-transparent) 60%
-    ),
-    var(--color-neutral-0b0b0b);
-}
-.portrait-fallback span {
-  color: var(--color-brand-red);
 }
 .hero-portrait figcaption {
   margin-top: 34px;
@@ -1496,8 +1483,8 @@ button {
   width: 100%;
   aspect-ratio: 4 / 5;
   padding: 0;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface-raised);
+  border: 1px solid var(--category-border, var(--color-border));
+  background: var(--category-tile-background, var(--color-surface-raised));
   overflow: hidden;
   text-align: left;
   cursor: pointer;
@@ -1637,9 +1624,16 @@ html.no-scroll {
   margin: 0;
   padding: 0;
   border: 0;
-  background: var(--color-neutral-000000);
-  color: var(--color-neutral-ffffff);
+  background: var(--category-canvas, var(--color-neutral-000000));
+  color: var(--category-text, var(--color-neutral-ffffff));
   overflow: hidden;
+  --category-canvas: var(--color-neutral-000000);
+  --category-text: var(--color-neutral-ffffff);
+  --category-muted: var(--color-neutral-a3a3a3);
+  --category-header: var(--color-overlay-black-900);
+  --category-border: var(--color-neutral-292929);
+  --category-accent: var(--color-brand-blue-fixed);
+  --category-tile-background: var(--category-canvas);
 }
 .category-view[open] {
   display: block;
@@ -1651,7 +1645,7 @@ html.no-scroll {
   display: none;
 }
 .category-view::backdrop {
-  background: var(--color-neutral-000000);
+  background: var(--category-canvas, var(--color-neutral-000000));
 }
 .cv-scroll {
   height: 100%;
@@ -1667,9 +1661,9 @@ html.no-scroll {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--color-overlay-black-900);
+  background: var(--category-header, var(--color-overlay-black-900));
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--category-border, var(--color-border));
 }
 .cv-back {
   border: 1px solid var(--color-brand-blue);
@@ -1699,13 +1693,13 @@ html.no-scroll {
   font: 700 clamp(56px, 9vw, 128px)/0.9 var(--font-display);
   letter-spacing: -0.07em;
   margin: 16px 0 0;
-  color: var(--color-neutral-ffffff);
+  color: var(--category-text, var(--color-neutral-ffffff));
 }
 .cv-intro #cv-blurb {
   max-width: 340px;
   font-size: 13px;
   line-height: 1.8;
-  color: var(--color-text-muted);
+  color: var(--category-muted, var(--color-text-muted));
   margin: 0;
 }
 .cv-grid {
@@ -1741,8 +1735,8 @@ html.no-scroll {
 .is-contain .cv-item {
   aspect-ratio: 1;
   /* Use the active theme surface; never force a white tile in dark mode. */
-  background: var(--color-surface-raised);
-  color: var(--color-text-primary);
+  background: var(--category-tile-background, var(--color-surface-raised));
+  color: var(--category-text, var(--color-text-primary));
 }
 .is-contain .cv-item img {
   width: 100%;
@@ -1768,7 +1762,7 @@ html.no-scroll {
   background: linear-gradient(to top, var(--color-overlay-black-851), var(--color-transparent));
   font: 9px var(--font-monospace);
   letter-spacing: 1px;
-  color: var(--color-neutral-ffffff);
+  color: var(--category-text, var(--color-neutral-ffffff));
   text-align: left;
   opacity: 0;
   transition: opacity 0.25s;
@@ -2604,13 +2598,10 @@ html.no-scroll {
 }
 
 .dynamic-placeholder {
+  min-height: 180px;
   height: 100%;
-  display: grid;
-  place-items: center;
-  color: var(--color-neutral-202020);
-  font: 800 76px var(--font-display);
-  letter-spacing: -0.08em;
-  background: var(--color-neutral-0b0b0b);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
 }
 
 /* Tools are displayed directly beneath the skill they belong to. */
@@ -4004,27 +3995,21 @@ html.is-ready .site-preloader {
 }
 
 
-/* Category detail view follows the active site theme, including dark mode. */
-html:not([data-theme='light']) .category-view {
-  background: var(--color-canvas);
-  color: var(--color-text-primary);
+/* Category details inherit the same Site Contents tokens as the rest of the site.
+   Inline values are only added by the Work editor when a category has its own override. */
+.category-view {
+  --category-canvas: var(--theme-work-bg, var(--color-canvas));
+  --category-text: var(--theme-text-primary, var(--color-text-primary));
+  --category-muted: var(--theme-text-muted, var(--color-text-muted));
+  --category-header: var(--theme-nav-bg, var(--color-overlay));
+  --category-border: var(--theme-border, var(--color-border));
+  --category-accent: var(--theme-brand-blue, var(--color-brand-blue));
+  --category-tile-background: var(--theme-work-card, var(--color-surface-raised));
 }
-html:not([data-theme='light']) .category-view .cv-header {
-  background: var(--color-overlay);
-  border-bottom-color: var(--color-border);
-}
-html:not([data-theme='light']) .category-view .cv-intro h2,
-html:not([data-theme='light']) .category-view .cv-back,
-html:not([data-theme='light']) .category-view .cv-item {
-  color: var(--color-text-primary);
-}
-html:not([data-theme='light']) .category-view .cv-grid .cv-item {
-  background: var(--color-surface-raised);
-  border-color: var(--color-border);
-}
-html:not([data-theme='light']) .category-view .cv-grid .cv-item img {
-  background-color: var(--color-surface-raised);
-}
-html:not([data-theme='light']) .category-view::backdrop {
-  background: var(--color-overlay);
-}
+.category-view .cv-intro h2,
+.category-view .cv-item { color: var(--category-text); }
+.category-view .cv-back { border-color: var(--category-accent); color: var(--category-accent); }
+.category-view .cv-back:hover { background: var(--category-accent); color: var(--theme-button-text, var(--color-text-inverse)); }
+.category-view .cv-grid .cv-item { background: var(--category-tile-background); border-color: var(--category-border); }
+.category-view .cv-grid .cv-item img { background-color: var(--category-tile-background); }
+.category-view::backdrop { background: var(--category-canvas); }

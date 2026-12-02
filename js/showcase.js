@@ -67,7 +67,7 @@ function cardImage(url, alt) {
     img.loading = 'lazy';
     img.decoding = 'async';
     media.append(img);
-  } else media.append(node('div', 'dynamic-placeholder', 'NI.'));
+  } else media.append(node('div', 'dynamic-placeholder'));
   return media;
 }
 function makeCard({ image, title, description, tags, actions }) {

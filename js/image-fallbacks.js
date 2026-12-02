@@ -2,11 +2,6 @@ const FALLBACK_HANDLERS = {
   hide(image) {
     image.hidden = true;
   },
-  wordmark(image) {
-    image.hidden = true;
-    const fallback = image.previousElementSibling;
-    if (fallback) fallback.hidden = false;
-  },
   signature(image, eventType) {
     const fallback = image.previousElementSibling;
     const loaded = eventType === 'load';
