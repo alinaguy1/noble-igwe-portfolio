@@ -237,12 +237,10 @@ function contentManager() {
         if (downloadFile.size > 20 * 1024 * 1024)
           throw new Error('Download files must be 20 MB or smaller.');
         const path = `downloads/${crypto.randomUUID()}-${downloadFile.name.replace(/[^a-z0-9.-]/gi, '-')}`;
-        const up = await db.storage
-          .from('site-downloads')
-          .upload(path, downloadFile, {
-            upsert: false,
-            contentType: downloadFile.type || 'application/octet-stream',
-          });
+        const up = await db.storage.from('site-downloads').upload(path, downloadFile, {
+          upsert: false,
+          contentType: downloadFile.type || 'application/octet-stream',
+        });
         if (up.error) throw up.error;
         download = db.storage.from('site-downloads').getPublicUrl(path).data.publicUrl;
       }

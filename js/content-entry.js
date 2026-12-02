@@ -118,12 +118,10 @@ try {
       b.disabled = true;
       try {
         const fd = new FormData(form);
-        const { error } = await db
-          .from('public_feedback')
-          .insert({
-            name: String(fd.get('name')).trim(),
-            message: String(fd.get('message')).trim(),
-          });
+        const { error } = await db.from('public_feedback').insert({
+          name: String(fd.get('name')).trim(),
+          message: String(fd.get('message')).trim(),
+        });
         if (error) throw error;
         form.reset();
         status.textContent = 'Thank you. Your response has been submitted for moderation.';

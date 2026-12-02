@@ -95,20 +95,18 @@ function session() {
   return id;
 }
 async function track(event_name, label) {
-  await db
-    .from('analytics_events')
-    .insert({
-      event_name,
-      path: location.pathname,
-      label,
-      session_id: session(),
-      device: /ipad|tablet/i.test(navigator.userAgent)
-        ? 'tablet'
-        : /mobile|android|iphone/i.test(navigator.userAgent)
-          ? 'mobile'
-          : 'desktop',
-      referrer_host: '',
-    });
+  await db.from('analytics_events').insert({
+    event_name,
+    path: location.pathname,
+    label,
+    session_id: session(),
+    device: /ipad|tablet/i.test(navigator.userAgent)
+      ? 'tablet'
+      : /mobile|android|iphone/i.test(navigator.userAgent)
+        ? 'mobile'
+        : 'desktop',
+    referrer_host: '',
+  });
 }
 function wire(formId, table, kind) {
   const form = $(formId);

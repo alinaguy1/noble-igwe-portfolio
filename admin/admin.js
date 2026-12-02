@@ -1003,15 +1003,13 @@ async function loadProjectAssetGroups() {
               )
                 throw new Error(file.name + ' must be JPG, PNG or WebP under 5 MB.');
               const uploaded = await uploadFile(file, 'project-assets/');
-              const { error } = await supabase
-                .from('portfolio_assets')
-                .insert({
-                  group_id: group.id,
-                  title: file.name.replace(/\.[^.]+$/, ''),
-                  image_url: uploaded.url,
-                  image_path: uploaded.path,
-                  sort_order: (assets || []).length,
-                });
+              const { error } = await supabase.from('portfolio_assets').insert({
+                group_id: group.id,
+                title: file.name.replace(/\.[^.]+$/, ''),
+                image_url: uploaded.url,
+                image_path: uploaded.path,
+                sort_order: (assets || []).length,
+              });
               if (error) {
                 await supabase.storage.from(BUCKET).remove([uploaded.path]);
                 throw error;
@@ -1068,15 +1066,13 @@ assetGroupForm.addEventListener('submit', async (event) => {
       )
         throw new Error(file.name + ' must be JPG, PNG or WebP under 5 MB.');
       const uploaded = await uploadFile(file, 'project-assets/');
-      const { error: insertError } = await supabase
-        .from('portfolio_assets')
-        .insert({
-          group_id: group.id,
-          title: file.name.replace(/\.[^.]+$/, ''),
-          image_url: uploaded.url,
-          image_path: uploaded.path,
-          sort_order: index,
-        });
+      const { error: insertError } = await supabase.from('portfolio_assets').insert({
+        group_id: group.id,
+        title: file.name.replace(/\.[^.]+$/, ''),
+        image_url: uploaded.url,
+        image_path: uploaded.path,
+        sort_order: index,
+      });
       if (insertError) {
         await supabase.storage.from(BUCKET).remove([uploaded.path]);
         throw insertError;
