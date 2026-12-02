@@ -53,6 +53,16 @@ function scheduleSave() {
   }, 650);
 }
 
+async function saveBothDrafts() {
+  clearTimeout(saveTimer);
+  try {
+    await Promise.all(['light', 'dark'].map((mode) => saveThemeDraft(mode, store.themes[mode])));
+    setStatus('Light and Dark drafts saved.');
+  } catch (error) {
+    setStatus(`Draft could not be saved: ${error.message}`, true);
+  }
+}
+
 function refresh(tokens, mode) {
   frame.dataset.mode = mode;
   bridge.apply(tokens, mode);
@@ -161,10 +171,10 @@ async function initialize() {
   $('#theme-zoom').addEventListener('input', (event) => {
     $('.theme-editor-frame-wrap').style.transform = `scale(${Number(event.target.value) / 100})`;
   });
-  $('#theme-undo').addEventListener('click', () => { store.undo(); renderTokens(); renderSelected(); });
-  $('#theme-redo').addEventListener('click', () => { store.redo(); renderTokens(); renderSelected(); });
-  $('#duplicate-light-dark').addEventListener('click', () => { store.duplicate('light', 'dark'); renderTokens(); });
-  $('#duplicate-dark-light').addEventListener('click', () => { store.duplicate('dark', 'light'); renderTokens(); });
+  $('#theme-undo').addEventListener('click', async () => { store.undo(); renderTokens(); renderSelected(); await saveBothDrafts(); });
+  $('#theme-redo').addEventListener('click', async () => { store.redo(); renderTokens(); renderSelected(); await saveBothDrafts(); });
+  $('#duplicate-light-dark').addEventListener('click', async () => { store.duplicate('light', 'dark'); renderTokens(); await saveBothDrafts(); });
+  $('#duplicate-dark-light').addEventListener('click', async () => { store.duplicate('dark', 'light'); renderTokens(); await saveBothDrafts(); });
   $('#theme-reset').addEventListener('click', () => {
     if (window.confirm(`Reset the ${store.mode} theme to its original defaults?`)) { store.resetMode(createDefaultThemes()[store.mode]); renderTokens(); }
   });
