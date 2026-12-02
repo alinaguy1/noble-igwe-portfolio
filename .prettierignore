@@ -1,5 +1,6 @@
 node_modules/
 .vercel/
+supabase/functions/
 assets/
 *.sql
 *.svg
