@@ -3888,14 +3888,21 @@ html body .hero-roles .role-word.is-red {
   visibility: visible;
 }
 
-.site-preloader-mark {
-  color: var(--color-text-primary, #fff);
-  font: 800 24px/1 var(--font-display, Arial, sans-serif);
-  letter-spacing: -0.08em;
+.site-preloader-logo {
+  display: block;
+  width: clamp(116px, 18vw, 176px);
+  max-height: 96px;
+  object-fit: contain;
+  opacity: 0;
+  transform: translateY(9px) scale(.94);
+  animation: noble-logo-arrive 460ms cubic-bezier(.2,.75,.25,1) 40ms forwards;
+  filter: drop-shadow(0 8px 24px rgba(0, 151, 220, .12));
 }
 
-.site-preloader-mark span {
-  color: var(--color-brand-red, #dd052c);
+@keyframes noble-logo-arrive {
+  0% { opacity: 0; transform: translateY(9px) scale(.94); clip-path: inset(0 100% 0 0); }
+  65% { opacity: 1; transform: translateY(-2px) scale(1.015); clip-path: inset(0 0 0 0); }
+  100% { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0 0); }
 }
 
 html.is-ready .site-preloader {
@@ -3909,3 +3916,9 @@ html.is-ready .site-preloader {
     transition-duration: 0.01ms;
   }
 }
+  .site-preloader-logo {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
