@@ -35,7 +35,7 @@
 }
 .project-tools input {
   width: min(100%, 320px);
-  background: transparent;
+  background: var(--color-transparent);
   border: 0;
   border-bottom: 1px solid var(--line);
   padding: 13px 0;
