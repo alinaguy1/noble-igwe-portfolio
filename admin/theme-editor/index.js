@@ -153,7 +153,10 @@ function renderTokens() {
       reset.type = 'button';
       reset.className = 'theme-token-reset';
       reset.textContent = 'Reset';
-      reset.addEventListener('click', () => store.resetToken(key, baseDefaults[store.mode][key], baseDefaults[store.mode][`${key}-opacity`] ?? 100));
+      reset.addEventListener('click', () => {
+        store.resetToken(key, baseDefaults[store.mode][key], baseDefaults[store.mode][`${key}-opacity`] ?? 100);
+        renderTokens();
+      });
       row.append(name, picker, hex, opacityLabel, opacity, opacityValue, reset);
       section.append(row);
     });
