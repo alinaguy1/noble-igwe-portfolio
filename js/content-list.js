@@ -362,10 +362,7 @@ try {
     };
 
     requestAnimationFrame(openFromHash);
-    if (!window.__libraryHashChangeBound) {
-      window.addEventListener('hashchange', openFromHash);
-      window.__libraryHashChangeBound = true;
-    }
+    window.addEventListener('hashchange', openFromHash);
   }
 } catch {
   grid.textContent = 'This section is temporarily unavailable. Please try again later.';
