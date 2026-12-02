@@ -78,11 +78,11 @@ async function readLimitedBody(request: Request): Promise<string> {
 }
 
 function clientIp(request: Request): string | null {
-  const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  const forwarded = request.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim();
   return (
     request.headers.get('cf-connecting-ip')?.trim() ||
-    forwarded ||
     request.headers.get('x-real-ip')?.trim() ||
+    forwarded ||
     null
   );
 }
