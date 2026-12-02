@@ -9,6 +9,12 @@ const PAGE_URLS = {
 
 const KEY_STYLE_ID = 'noble-theme-preview-styles';
 
+function rgbToHex(value) {
+  const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+  if (!match) return '#000000';
+  return `#${match.slice(1, 4).map((part) => Number(part).toString(16).padStart(2, '0')).join('')}`;
+}
+
 function elementName(element) {
   const label = element.getAttribute('aria-label') || element.getAttribute('id') ||
     element.getAttribute('data-theme-key') || element.classList?.[0] || element.tagName.toLowerCase();
@@ -108,9 +114,9 @@ export class PreviewBridge {
     this.onSelect({
       key: element.dataset.themeKey,
       name: elementName(element),
-      text: getComputedStyle(element).color,
-      background: getComputedStyle(element).backgroundColor,
-      border: getComputedStyle(element).borderColor,
+      text: rgbToHex(getComputedStyle(element).color),
+      background: rgbToHex(getComputedStyle(element).backgroundColor),
+      border: rgbToHex(getComputedStyle(element).borderColor),
     });
   }
 
@@ -122,8 +128,8 @@ export class PreviewBridge {
     const root = document.documentElement;
     root.dataset.theme = this.mode;
     Object.entries(this.tokens).forEach(([key, value]) => {
-      if (key === 'elements' || !value) return;
-      root.style.setProperty(`--theme-${key}`, value);
+      if (key === 'elements' || key.endsWith('-opacity') || !value) return;
+      root.style.setProperty(`--theme-${key}`, colorWithOpacity(value, this.tokens[`${key}-opacity`] ?? 100));
     });
     this.applyElementStyles(document);
   }

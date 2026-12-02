@@ -91,12 +91,20 @@ function renderTokens() {
       hex.addEventListener('change', () => {
         if (/^#[\da-f]{6}$/i.test(hex.value)) { picker.value = hex.value; store.updateToken(key, hex.value); }
       });
+      const opacity = document.createElement('input');
+      opacity.type = 'range';
+      opacity.min = '0';
+      opacity.max = '100';
+      opacity.value = String(store.current[`${key}-opacity`] ?? 100);
+      opacity.className = 'theme-editor-opacity';
+      opacity.setAttribute('aria-label', `${TOKEN_LABELS[key]} opacity`);
+      opacity.addEventListener('input', () => store.updateToken(`${key}-opacity`, Number(opacity.value)));
       const reset = document.createElement('button');
       reset.type = 'button';
       reset.className = 'theme-token-reset';
       reset.textContent = 'Reset';
       reset.addEventListener('click', () => store.resetToken(key, defaults[store.mode][key]));
-      row.append(name, picker, hex, reset);
+      row.append(name, picker, hex, opacity, reset);
       section.append(row);
     });
     tokenList.append(section);

@@ -79,6 +79,6 @@ const palette = {
 export function createDefaultThemes() {
   return Object.fromEntries(THEME_MODES.map((mode) => [
     mode,
-    { ...palette[mode], elements: {} },
+    { ...palette[mode], ...Object.fromEntries(Object.keys(palette[mode]).map((key) => [`${key}-opacity`, 100])), elements: {} },
   ]));
 }

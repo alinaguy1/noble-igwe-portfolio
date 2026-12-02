@@ -17,12 +17,20 @@ function assignThemeKeys() {
   });
 }
 
+function colorWithOpacity(color, opacity = 100) {
+  if (opacity >= 100) return color;
+  const match = /^#([\\da-f]{6})$/i.exec(color || '');
+  if (!match) return color;
+  const value = Number.parseInt(match[1], 16);
+  return `rgba(${value >> 16}, ${(value >> 8) & 255}, ${value & 255}, ${opacity / 100})`;
+}
+
 function applyTheme(theme) {
   if (!theme || typeof theme !== 'object') return;
   const root = document.documentElement;
   Object.entries(theme).forEach(([key, value]) => {
-    if (key === 'elements' || typeof value !== 'string' || !value) return;
-    root.style.setProperty(`--theme-${key}`, value);
+    if (key === 'elements' || key.endsWith('-opacity') || typeof value !== 'string' || !value) return;
+    root.style.setProperty(`--theme-${key}`, colorWithOpacity(value, theme[`${key}-opacity`] ?? 100));
   });
   const elements = theme.elements || {};
   let style = document.getElementById('published-theme-element-overrides');
@@ -53,6 +61,13 @@ async function loadPublishedThemes() {
   return themes;
 }
 
+let cachedThemes = {};
+
+window.addEventListener('site-theme-change', (event) => {
+  const mode = event.detail?.mode;
+  if (mode && cachedThemes[mode]) applyTheme(cachedThemes[mode]);
+});
+
 async function start() {
   assignThemeKeys();
   let themes = {};
@@ -60,15 +75,17 @@ async function start() {
     const cached = localStorage.getItem(CACHE_KEY);
     if (cached) themes = JSON.parse(cached);
   } catch {}
+  cachedThemes = themes;
   const mode = selectedMode();
   if (themes[mode]) applyTheme(themes[mode]);
   try {
     const fresh = await loadPublishedThemes();
     themes = { ...themes, ...fresh };
+    cachedThemes = themes;
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(themes)); } catch {}
     if (themes[mode]) applyTheme(themes[mode]);
-  } catch (error) {
-    console.warn('Published theme could not be refreshed; using the cached or CSS theme.', error);
+  } catch {
+    // Keep the cached or CSS theme when Supabase is unavailable.
   }
 }
 

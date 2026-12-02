@@ -31,15 +31,15 @@ export class TokenStore {
 
   replaceMode(mode, tokens) {
     this.mode = mode;
-    this.commit(() => { this.themes[mode] = structuredClone(tokens); });
+    this.commit((_current, themes) => { themes[mode] = structuredClone(tokens); });
   }
 
   duplicate(from, to) {
-    this.commit(() => { this.themes[to] = structuredClone(this.themes[from]); });
+    this.commit((_current, themes) => { themes[to] = structuredClone(themes[from]); });
   }
 
   resetMode(defaults) {
-    this.commit(() => { this.themes[this.mode] = structuredClone(defaults); });
+    this.commit((_current, themes) => { themes[this.mode] = structuredClone(defaults); });
   }
 
   resetToken(key, value) {

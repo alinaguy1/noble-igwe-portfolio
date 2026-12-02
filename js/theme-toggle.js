@@ -37,6 +37,7 @@
 
   function applyMode(mode, persist = false) {
     root.dataset.theme = mode;
+    window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { mode } }));
     if (persist) {
       try { localStorage.setItem(KEY, mode); } catch {}
     }
