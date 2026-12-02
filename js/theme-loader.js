@@ -38,7 +38,7 @@ function applyTheme(theme) {
   if (!theme || typeof theme !== 'object') return;
   const root = document.documentElement;
   Object.entries(theme).forEach(([key, value]) => {
-    if (key === 'elements' || key.endsWith('-opacity') || typeof value !== 'string' || !value) return;
+    if (key === 'elements' || key === 'logo_url' || key.endsWith('-opacity') || typeof value !== 'string' || !value) return;
     root.style.setProperty(`--theme-${key}`, colorWithOpacity(value, theme[`${key}-opacity`] ?? 100));
   });
   const elements = theme.elements || {};
@@ -103,6 +103,7 @@ async function start() {
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(themes)); } catch {}
     const activeMode = selectedMode();
     if (themes[activeMode]) applyTheme(themes[activeMode]);
+    window.dispatchEvent(new CustomEvent('site-theme-assets-refresh', { detail: { mode: activeMode } }));
     window.dispatchEvent(new CustomEvent('site-theme-assets-refresh', { detail: { mode: activeMode } }));
   } catch {
     // Keep the cached or CSS theme when Supabase is unavailable.
