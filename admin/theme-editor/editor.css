@@ -35,3 +35,55 @@
 
 .theme-token-opacity-label,.theme-token-opacity-value { font-size:9px; color:var(--muted); }
 .theme-token-opacity-value { justify-self:end; font-family:var(--mono); }
+
+
+.theme-logo-controls {
+  display: grid;
+  gap: 9px;
+  padding-top: 14px;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.theme-logo-controls h3 {
+  margin: 0;
+  color: #fff;
+  font: 10px var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.theme-logo-controls p,
+.theme-logo-controls small {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.theme-logo-preview {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 82px;
+  max-height: 110px;
+  padding: 12px;
+  object-fit: contain;
+  background: #0b0b0b;
+  border: 1px solid var(--line);
+}
+.theme-logo-controls input[type=file] {
+  width: 100%;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+.theme-logo-controls button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: #fff;
+  padding: 9px 10px;
+  font: 10px var(--mono);
+  cursor: pointer;
+}
+.theme-logo-controls button:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
