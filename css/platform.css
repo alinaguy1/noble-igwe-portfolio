@@ -21,7 +21,7 @@
 }
 .platform-title em {
   font-style: normal;
-  color: var(--accent, var(--color-brand-red-e34b43));
+  color: var(--accent, var(--color-brand-var(--color-legacy-red)-e34b43));
 }
 .platform-intro {
   max-width: 620px;
@@ -45,7 +45,7 @@
 .platform-admin textarea {
   font: inherit;
   border: 1px solid var(--color-overlay-neutral-7f7f7f-350);
-  background: transparent;
+  background: var(--color-transparent);
   color: inherit;
   padding: 13px 15px;
   border-radius: 2px;
@@ -120,7 +120,7 @@
 .platform-entry .entry-body {
   font-size: 1.08rem;
   line-height: 1.9;
-  white-space: pre-wrap;
+  var(--color-neutral-ffffff)-space: pre-wrap;
 }
 .platform-entry .entry-body p {
   margin: 0 0 1.4em;
@@ -200,7 +200,7 @@
   padding: 9px 11px;
 }
 .platform-admin .danger {
-  background: var(--color-brand-red-9e2f2a);
+  background: var(--color-brand-var(--color-legacy-red)-9e2f2a);
 }
 .platform-admin .form-grid {
   display: grid;
@@ -268,7 +268,7 @@
   margin-top: 22px;
 }
 .platform-feedback-item {
-  border-left: 2px solid var(--accent, var(--color-brand-red-e34b43));
+  border-left: 2px solid var(--accent, var(--color-brand-var(--color-legacy-red)-e34b43));
   padding: 8px 0 8px 16px;
 }
 .platform-feedback-item p {
@@ -282,7 +282,7 @@
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
+  var(--color-neutral-ffffff)-space: nowrap;
   border: 0;
 }
 @media (max-width: 850px) {
@@ -362,7 +362,7 @@
 }
 .site-search-trigger {
   border: 0;
-  background: transparent;
+  background: var(--color-transparent);
   color: inherit;
   font:
     11px 'DM Mono',
@@ -380,7 +380,7 @@
   color: var(--color-neutral-171717);
 }
 .platform-search-dialog::backdrop {
-  background: var(--color-overlay-black-650);
+  background: var(--color-overlay-var(--color-neutral-000000)-650);
 }
 .platform-search-head {
   display: flex;
@@ -391,7 +391,7 @@
 .platform-search-head button {
   font-size: 1.5rem;
   border: 0;
-  background: transparent;
+  background: var(--color-transparent);
 }
 .platform-search-dialog > input {
   width: 100%;
@@ -418,14 +418,14 @@
   font-size: 0.9rem;
 }
 .site-search-trigger {
-  white-space: nowrap;
+  var(--color-neutral-ffffff)-space: nowrap;
 }
 .skills-expand-toggle {
   display: inline-block;
   margin-top: 22px;
   padding: 12px 18px;
   border: 1px solid currentColor;
-  background: transparent;
+  background: var(--color-transparent);
   color: inherit;
   font:
     11px 'DM Mono',
@@ -443,7 +443,7 @@
   bottom: 22px;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--color-overlay-white-300);
+  border: 1px solid var(--color-overlay-var(--color-neutral-ffffff)-300);
   background: var(--color-neutral-171717);
   color: var(--color-neutral-ffffff);
   font-size: 22px;
@@ -511,7 +511,7 @@
 .analytics-fill {
   display: block;
   height: 100%;
-  background: var(--accent, var(--color-brand-red-e34b43));
+  background: var(--accent, var(--color-brand-var(--color-legacy-red)-e34b43));
 }
 
 /* Accessible form controls: readable options on light and dark browsers. */
@@ -521,7 +521,7 @@
   width: 100%;
   color: var(--color-neutral-f7f7f7);
   background: var(--color-neutral-171717);
-  border: 1px solid var(--color-overlay-white-350);
+  border: 1px solid var(--color-overlay-var(--color-neutral-ffffff)-350);
   color-scheme: dark;
 }
 .platform-form select option {
@@ -554,16 +554,16 @@
   color: inherit;
   text-decoration: none;
   padding: 7px 0;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--color-transparent);
 }
 .featured-category-nav a:hover,
 .featured-category-nav a:focus-visible {
-  border-color: var(--accent, var(--color-brand-red-e34b43));
-  color: var(--accent, var(--color-brand-red-e34b43));
+  border-color: var(--accent, var(--color-brand-var(--color-legacy-red)-e34b43));
+  color: var(--accent, var(--color-brand-var(--color-legacy-red)-e34b43));
 }
 .featured-category-nav .featured-all-link {
   margin-left: auto;
-  color: var(--accent, var(--color-brand-red-e34b43));
+  color: var(--accent, var(--color-brand-var(--color-legacy-red)-e34b43));
 }
 @media (max-width: 600px) {
   .featured-category-nav {
@@ -609,16 +609,16 @@
   transform: translate(-50%, -50%);
   width: 58px;
   height: 58px;
-  border: 1px solid var(--color-overlay-white-800);
+  border: 1px solid var(--color-overlay-var(--color-neutral-ffffff)-800);
   border-radius: 50%;
-  background: var(--color-overlay-black-720);
+  background: var(--color-overlay-var(--color-neutral-000000)-720);
   color: var(--color-neutral-ffffff);
   font-size: 20px;
   cursor: pointer;
 }
 .library-play-button:hover,
 .library-play-button:focus-visible {
-  background: var(--accent, var(--color-brand-red-e34b43));
+  background: var(--accent, var(--color-brand-var(--color-legacy-red)-e34b43));
   outline: 2px solid var(--color-neutral-ffffff);
   outline-offset: 3px;
 }
@@ -661,8 +661,8 @@
 }
 .library-purchase-row .library-action {
   margin: 0;
-  background: var(--color-brand-red-fixed);
-  border: 1px solid var(--color-brand-red-fixed);
+  background: var(--color-brand-var(--color-legacy-red)-fixed);
+  border: 1px solid var(--color-brand-var(--color-legacy-red)-fixed);
   color: var(--color-neutral-ffffff) !important;
   transition:
     background 0.2s ease,
@@ -672,11 +672,11 @@
 }
 .library-purchase-row .library-action:hover,
 .library-purchase-row .library-action:focus-visible {
-  background: var(--color-brand-red-b90425);
-  border-color: var(--color-brand-red-b90425);
+  background: var(--color-brand-var(--color-legacy-red)-b90425);
+  border-color: var(--color-brand-var(--color-legacy-red)-b90425);
   transform: translateY(-2px);
-  box-shadow: 0 5px 16px var(--color-overlay-brand-red-dd052c-220);
-  outline: 2px solid var(--color-brand-red-fixed);
+  box-shadow: 0 5px 16px var(--color-overlay-brand-var(--color-legacy-red)-dd052c-220);
+  outline: 2px solid var(--color-brand-var(--color-legacy-red)-fixed);
   outline-offset: 3px;
 }
 .library-price-box {
@@ -685,7 +685,7 @@
   justify-content: center;
   min-height: 40px;
   padding: 10px 14px;
-  border: 1px solid var(--color-brand-blue-fixed);
+  border: 1px solid var(--color-brand-var(--color-legacy-blue)-fixed);
   color: var(--color-neutral-ffffff);
   font:
     600 11px 'DM Mono',
@@ -697,9 +697,9 @@
     box-shadow 0.2s ease;
 }
 .library-price-box:hover {
-  background: var(--color-overlay-brand-blue-0097dc-120);
-  border-color: var(--color-brand-blue-35baff);
-  box-shadow: 0 0 14px var(--color-overlay-brand-blue-0097dc-160);
+  background: var(--color-overlay-brand-var(--color-legacy-blue)-0097dc-120);
+  border-color: var(--color-brand-var(--color-legacy-blue)-35baff);
+  box-shadow: 0 0 14px var(--color-overlay-brand-var(--color-legacy-blue)-0097dc-160);
 }
 .library-action {
   display: inline-flex;
@@ -722,13 +722,13 @@
 }
 .library-action:hover,
 .library-action:focus-visible {
-  background: var(--accent, var(--color-brand-red-e34b43));
-  border-color: var(--accent, var(--color-brand-red-e34b43));
+  background: var(--accent, var(--color-brand-var(--color-legacy-red)-e34b43));
+  border-color: var(--accent, var(--color-brand-var(--color-legacy-red)-e34b43));
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 .library-action-secondary {
-  background: transparent;
+  background: var(--color-transparent);
   color: inherit !important;
   border-color: var(--color-overlay-neutral-7f7f7f-450);
 }
@@ -750,7 +750,7 @@
   border: 1px solid var(--line, var(--color-neutral-333333));
   background: var(--panel, var(--color-neutral-111111));
   color: var(--ink, var(--color-neutral-f5f5f5));
-  box-shadow: 0 12px 36px var(--color-overlay-black-080);
+  box-shadow: 0 12px 36px var(--color-overlay-var(--color-neutral-000000)-080);
 }
 .platform-panel h2 {
   color: var(--ink, var(--color-neutral-f5f5f5));
@@ -769,7 +769,7 @@
   border-radius: 2px;
   background: var(--bg, var(--color-neutral-080808));
   color: var(--ink, var(--color-neutral-f5f5f5));
-  caret-color: var(--blue, var(--color-brand-blue-fixed));
+  caret-color: var(--var(--color-legacy-blue), var(--color-brand-var(--color-legacy-blue)-fixed));
   outline: none;
   transition:
     border-color 0.18s,
@@ -788,8 +788,8 @@
 .platform-form input:focus,
 .platform-form textarea:focus,
 .platform-form select:focus {
-  border-color: var(--blue, var(--color-brand-blue-fixed));
-  box-shadow: 0 0 0 3px var(--color-overlay-brand-blue-0097dc-150);
+  border-color: var(--var(--color-legacy-blue), var(--color-brand-var(--color-legacy-blue)-fixed));
+  box-shadow: 0 0 0 3px var(--color-overlay-brand-var(--color-legacy-blue)-0097dc-150);
 }
 .platform-form select option {
   background: var(--panel, var(--color-neutral-111111));
@@ -800,8 +800,8 @@
   max-width: 100%;
   min-height: 48px;
   padding: 14px 20px;
-  background: var(--red, var(--color-brand-red-fixed));
-  border: 1px solid var(--red, var(--color-brand-red-fixed));
+  background: var(--var(--color-legacy-red), var(--color-brand-var(--color-legacy-red)-fixed));
+  border: 1px solid var(--var(--color-legacy-red), var(--color-brand-var(--color-legacy-red)-fixed));
   color: var(--color-neutral-ffffff);
   transition:
     background 0.18s,
@@ -809,12 +809,12 @@
     transform 0.18s;
 }
 .platform-form button:hover {
-  background: var(--color-brand-red-b90425);
-  border-color: var(--color-brand-red-b90425);
+  background: var(--color-brand-var(--color-legacy-red)-b90425);
+  border-color: var(--color-brand-var(--color-legacy-red)-b90425);
   transform: translateY(-1px);
 }
 .platform-form button:focus-visible {
-  outline: 2px solid var(--blue, var(--color-brand-blue-fixed));
+  outline: 2px solid var(--var(--color-legacy-blue), var(--color-brand-var(--color-legacy-blue)-fixed));
   outline-offset: 3px;
 }
 .platform-status {
@@ -822,7 +822,7 @@
   line-height: 1.55;
 }
 .platform-feedback-item {
-  border-left-color: var(--red, var(--color-brand-red-fixed));
+  border-left-color: var(--var(--color-legacy-red), var(--color-brand-var(--color-legacy-red)-fixed));
 }
 
 .platform-panel {
@@ -844,8 +844,8 @@
   color: var(--color-neutral-ededed);
 }
 .platform-form button {
-  background: var(--color-brand-red-fixed);
-  border-color: var(--color-brand-red-fixed);
+  background: var(--color-brand-var(--color-legacy-red)-fixed);
+  border-color: var(--color-brand-var(--color-legacy-red)-fixed);
   color: var(--color-neutral-ffffff);
 }
 
@@ -903,8 +903,8 @@
   line-height: 1.2;
 }
 .platform-card .library-action {
-  border-color: var(--blue);
-  background: var(--blue);
+  border-color: var(--var(--color-legacy-blue));
+  background: var(--var(--color-legacy-blue));
   color: var(--color-neutral-ffffff);
 }
 .platform-card .library-price-box {
@@ -944,7 +944,7 @@
   min-height: 70vh;
 }
 .platform-kicker {
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
   font: 500 10px var(--mono);
   letter-spacing: 1.5px;
 }
@@ -976,7 +976,7 @@
 }
 .platform-controls input:focus,
 .platform-controls select:focus {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--var(--color-legacy-blue));
   outline-offset: 2px;
 }
 .platform-grid {
@@ -997,7 +997,7 @@
   color: var(--muted);
 }
 .platform-grid a {
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
 }
 .platform-empty {
   color: var(--muted);
@@ -1047,7 +1047,7 @@
 }
 .platform-controls input:focus-visible,
 .platform-controls select:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--var(--color-legacy-blue));
   outline-offset: 3px;
 }
 .platform-grid {
@@ -1067,9 +1067,9 @@
     box-shadow 0.25s ease;
 }
 .platform-grid > .library-card:hover {
-  border-color: var(--blue);
+  border-color: var(--var(--color-legacy-blue));
   transform: translateY(-3px);
-  box-shadow: 0 14px 34px var(--color-overlay-black-080);
+  box-shadow: 0 14px 34px var(--color-overlay-var(--color-neutral-000000)-080);
 }
 .library-card > img,
 .library-card > .library-video-poster,
@@ -1095,9 +1095,9 @@
   padding: 20px;
 }
 .library-type-label {
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
   border-color: var(--line);
-  background: transparent;
+  background: var(--color-transparent);
   font-size: 9px;
   letter-spacing: 0.12em;
 }
@@ -1120,21 +1120,21 @@
   margin-top: auto;
   min-height: 42px;
   padding: 12px 15px;
-  background: var(--blue);
-  border: 1px solid var(--blue);
+  background: var(--var(--color-legacy-blue));
+  border: 1px solid var(--var(--color-legacy-blue));
   color: var(--color-neutral-ffffff) !important;
   font: 10px var(--mono);
   letter-spacing: 0.08em;
 }
 .library-card .library-purchase-row .library-action {
   margin: 0;
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--var(--color-legacy-red));
+  border-color: var(--var(--color-legacy-red));
 }
 .library-card .library-action:hover,
 .library-card .library-action:focus-visible {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--var(--color-legacy-red));
+  border-color: var(--var(--color-legacy-red));
   color: var(--color-neutral-ffffff) !important;
 }
 .library-card .library-price-box {
@@ -1145,14 +1145,14 @@
 }
 .library-card .library-action-secondary {
   margin-top: auto;
-  background: transparent;
+  background: var(--color-transparent);
   border-color: var(--line);
   color: var(--ink) !important;
 }
 .library-card .library-action-secondary:hover,
 .library-card .library-action-secondary:focus-visible {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--var(--color-legacy-blue));
+  border-color: var(--var(--color-legacy-blue));
   color: var(--color-neutral-ffffff) !important;
 }
 .library-play-button {
@@ -1205,10 +1205,10 @@
   color: var(--ink);
 }
 .library-page .platform-title em {
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
 }
 .library-page .platform-kicker {
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
 }
 .library-page .platform-intro {
   color: var(--muted);
@@ -1256,7 +1256,7 @@
   color: var(--ink);
 }
 .library-page .site-header {
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  background: color-mix(in srgb, var(--bg) 90%, var(--color-transparent));
   border-bottom-color: var(--line);
 }
 .library-page .wordmark,
@@ -1266,7 +1266,7 @@
 .library-page .main-nav > a:hover,
 .library-page .main-nav > a.is-active,
 .library-page .main-nav > a.is-current {
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
 }
 .library-page .menu-toggle span {
   background: var(--ink);
@@ -1281,7 +1281,7 @@
 }
 .library-page .platform-kicker,
 .library-page .platform-title em {
-  color: var(--blue);
+  color: var(--var(--color-legacy-blue));
 }
 .library-page .platform-intro,
 .library-page .library-card .library-card-description,
@@ -1305,16 +1305,16 @@
   border-color: var(--line);
 }
 .library-page .library-card .library-action {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--var(--color-legacy-blue));
+  border-color: var(--var(--color-legacy-blue));
   color: var(--color-neutral-ffffff) !important;
 }
 .library-page .library-card .library-purchase-row .library-action {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--var(--color-legacy-red));
+  border-color: var(--var(--color-legacy-red));
 }
 .library-page .library-card .library-action-secondary {
-  background: transparent;
+  background: var(--color-transparent);
   border-color: var(--line);
 }
 
@@ -1327,7 +1327,7 @@
 }
 .platform-controls input[type='search']:focus,
 .platform-search-dialog > input[type='search']:focus {
-  outline: 2px solid var(--blue, var(--color-brand-blue-fixed));
+  outline: 2px solid var(--var(--color-legacy-blue), var(--color-brand-var(--color-legacy-blue)-fixed));
   outline-offset: 2px;
 }
 
@@ -1350,9 +1350,9 @@ body[class*='page-'] .platform-search-dialog {
 }
 /* Keep page accent settings on intentional highlight elements only.
    Do not apply the page accent to every link hover: that overrides original
-   component colours, including elements that are meant to turn brand red. */
+   component colours, including elements that are meant to turn brand var(--color-legacy-red). */
 body[class*='page-'] .platform-title em {
-  color: var(--page-accent, var(--blue));
+  color: var(--page-accent, var(--var(--color-legacy-blue)));
 }
 body[class*='page-'] {
   background-repeat: no-repeat;
@@ -1366,20 +1366,20 @@ body[class*='page-'] {
   }
 }
 
-/* Consistent black outline for every site search field, including modal searches. */
+/* Consistent var(--color-neutral-000000) outline for every site search field, including modal searches. */
 input[type='search'] {
   border: 1px solid var(--color-neutral-000000) !important;
   box-shadow: inset 0 0 0 1px var(--color-neutral-000000);
   border-radius: 2px;
 }
 input[type='search']:focus {
-  outline: 2px solid var(--blue, var(--color-brand-blue-fixed));
+  outline: 2px solid var(--var(--color-legacy-blue), var(--color-brand-var(--color-legacy-blue)-fixed));
   outline-offset: 2px;
 }
 
 /* Fine-grained page controls: navigation, supporting copy, dividers, actions and fields. */
 body[class*='page-'] .site-header {
-  background-color: var(--page-header, var(--color-overlay-black-920));
+  background-color: var(--page-header, var(--color-overlay-var(--color-neutral-000000)-920));
   border-color: var(--page-border, var(--line));
 }
 body[class*='page-'] .platform-kicker,
@@ -1398,8 +1398,8 @@ body[class*='page-'] .platform-quote-card {
 body[class*='page-'] .button,
 body[class*='page-'] .platform-form button,
 body[class*='page-'] .library-action {
-  background-color: var(--page-button-bg, var(--red, var(--color-brand-red-fixed)));
-  border-color: var(--page-button-bg, var(--red, var(--color-brand-red-fixed)));
+  background-color: var(--page-button-bg, var(--var(--color-legacy-red), var(--color-brand-var(--color-legacy-red)-fixed)));
+  border-color: var(--page-button-bg, var(--var(--color-legacy-red), var(--color-brand-var(--color-legacy-red)-fixed)));
   color: var(--page-button-text, var(--color-neutral-ffffff)) !important;
 }
 body[class*='page-'] input:not([type='checkbox']):not([type='radio']),
@@ -1413,7 +1413,7 @@ body[class*='page-'] select {
 /* Library readability: explicitly set readable foregrounds for every content state. */
 .library-page .platform-kicker,
 .library-page .library-type-label {
-  color: var(--blue) !important;
+  color: var(--var(--color-legacy-blue)) !important;
 }
 .library-page .platform-title,
 .library-page .library-card h2,
@@ -1455,7 +1455,7 @@ body[class*='page-'] select {
 }
 .library-page .platform-kicker,
 .library-page .library-type-label {
-  color: var(--color-brand-blue-43baf0) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-43baf0) !important;
 }
 
 /* The Library's Watch Tutorial control must stay readable.
@@ -1474,10 +1474,10 @@ body[class*='page-'] select {
 }
 .library-page .library-card .library-action-secondary:hover,
 .library-page .library-card .library-action-secondary:focus-visible {
-  background: var(--color-brand-blue-006b9e) !important;
-  border-color: var(--color-brand-blue-006b9e) !important;
+  background: var(--color-brand-var(--color-legacy-blue)-006b9e) !important;
+  border-color: var(--color-brand-var(--color-legacy-blue)-006b9e) !important;
   color: var(--color-neutral-ffffff) !important;
-  outline: 2px solid var(--color-brand-blue-006b9e);
+  outline: 2px solid var(--color-brand-var(--color-legacy-blue)-006b9e);
   outline-offset: 3px;
 }
 
@@ -1496,7 +1496,7 @@ body[class*='page-'] select {
 }
 .library-page .site-header .main-nav > a:hover,
 .library-page .site-header .main-nav > a:focus-visible {
-  color: var(--color-brand-blue-43baf0) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-43baf0) !important;
 }
 .library-page .site-header .menu-toggle span {
   background: var(--color-neutral-ffffff) !important;
@@ -1508,21 +1508,21 @@ body[class*='page-'] select {
   width: max-content !important;
   min-height: 42px !important;
   padding: 12px 16px !important;
-  background: var(--color-brand-blue-006b9e) !important;
-  background-color: var(--color-brand-blue-006b9e) !important;
+  background: var(--color-brand-var(--color-legacy-blue)-006b9e) !important;
+  background-color: var(--color-brand-var(--color-legacy-blue)-006b9e) !important;
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
-  border: 1px solid var(--color-brand-blue-006b9e) !important;
+  border: 1px solid var(--color-brand-var(--color-legacy-blue)-006b9e) !important;
   opacity: 1 !important;
 }
 .library-page .library-tutorial-card span.library-action-secondary:hover,
 .library-page .library-tutorial-card span.library-action-secondary:focus-visible {
-  background: var(--color-brand-red-fixed) !important;
-  background-color: var(--color-brand-red-fixed) !important;
+  background: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  background-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
-  border-color: var(--color-brand-red-fixed) !important;
-  outline: 2px solid var(--color-brand-red-fixed) !important;
+  border-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  outline: 2px solid var(--color-brand-var(--color-legacy-red)-fixed) !important;
   outline-offset: 3px !important;
 }
 @media (max-width: 600px) {
@@ -1551,10 +1551,10 @@ body:has(.about-page) .main-nav .nav-cta {
   min-height: 42px;
   padding: 12px 17px;
   line-height: 1.2;
-  white-space: nowrap;
+  var(--color-neutral-ffffff)-space: nowrap;
 }
 .site-header .main-nav .site-search-trigger {
-  background: transparent;
+  background: var(--color-transparent);
   border: 1px solid var(--color-neutral-ffffff);
   outline: 0;
   box-shadow: none;
@@ -1563,7 +1563,7 @@ body:has(.about-page) .main-nav .nav-cta {
 }
 .site-header .main-nav .site-search-trigger:hover,
 .site-header .main-nav .site-search-trigger:focus-visible {
-  background: transparent;
+  background: var(--color-transparent);
   border-color: var(--color-neutral-ffffff);
   color: var(--color-neutral-ffffff);
   -webkit-text-fill-color: var(--color-neutral-ffffff);
@@ -1571,7 +1571,7 @@ body:has(.about-page) .main-nav .nav-cta {
   outline-offset: 2px;
 }
 
-/* Search dialog: requested white surface, dark text and readable controls. */
+/* Search dialog: requested var(--color-neutral-ffffff) surface, dark text and readable controls. */
 .platform-search-dialog {
   box-sizing: border-box;
   width: min(720px, 92vw);
@@ -1583,10 +1583,10 @@ body:has(.about-page) .main-nav .nav-cta {
   background: var(--color-neutral-ffffff);
   color: var(--color-neutral-171717);
   color-scheme: light;
-  box-shadow: 0 24px 90px var(--color-overlay-black-350);
+  box-shadow: 0 24px 90px var(--color-overlay-var(--color-neutral-000000)-350);
 }
 .platform-search-dialog::backdrop {
-  background: var(--color-overlay-black-720);
+  background: var(--color-overlay-var(--color-neutral-000000)-720);
 }
 .platform-search-head {
   display: flex;
@@ -1644,9 +1644,9 @@ body:has(.about-page) .main-nav .nav-cta {
   opacity: 1;
 }
 .platform-search-dialog > input[type='search']:focus {
-  outline: 2px solid var(--color-brand-blue-fixed);
+  outline: 2px solid var(--color-brand-var(--color-legacy-blue)-fixed);
   outline-offset: 2px;
-  border-color: var(--color-brand-blue-fixed);
+  border-color: var(--color-brand-var(--color-legacy-blue)-fixed);
 }
 .platform-search-dialog #platform-search-results {
   display: grid;
@@ -1665,7 +1665,7 @@ body:has(.about-page) .main-nav .nav-cta {
 .platform-search-dialog #platform-search-results > a:hover,
 .platform-search-dialog #platform-search-results > a:focus-visible {
   background: var(--color-neutral-eeeeee);
-  border-left: 3px solid var(--color-brand-blue-fixed);
+  border-left: 3px solid var(--color-brand-var(--color-legacy-blue)-fixed);
   outline: none;
 }
 .platform-search-dialog #platform-search-results strong {
@@ -1698,7 +1698,7 @@ body:has(.about-page) .main-nav .nav-cta {
 }
 .library-page .site-header .main-nav > a:hover,
 .library-page .site-header .main-nav > a:focus-visible {
-  color: var(--color-brand-blue-43baf0) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-43baf0) !important;
 }
 .library-page .site-header .menu-toggle span {
   background: var(--color-neutral-ffffff) !important;
@@ -1716,10 +1716,10 @@ body:has(.about-page) .main-nav .nav-cta {
 }
 .library-page .library-card .library-action-secondary:hover,
 .library-page .library-card .library-action-secondary:focus-visible {
-  background: var(--color-brand-blue-006b9e);
-  border-color: var(--color-brand-blue-006b9e);
+  background: var(--color-brand-var(--color-legacy-blue)-006b9e);
+  border-color: var(--color-brand-var(--color-legacy-blue)-006b9e);
   color: var(--color-neutral-ffffff) !important;
-  outline: 2px solid var(--color-brand-blue-006b9e);
+  outline: 2px solid var(--color-brand-var(--color-legacy-blue)-006b9e);
   outline-offset: 3px;
 }
 .library-page .library-tutorial-card span.library-action-secondary {
@@ -1729,21 +1729,21 @@ body:has(.about-page) .main-nav .nav-cta {
   width: max-content !important;
   min-height: 42px !important;
   padding: 12px 16px !important;
-  background: var(--color-brand-blue-006b9e) !important;
-  background-color: var(--color-brand-blue-006b9e) !important;
+  background: var(--color-brand-var(--color-legacy-blue)-006b9e) !important;
+  background-color: var(--color-brand-var(--color-legacy-blue)-006b9e) !important;
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
-  border: 1px solid var(--color-brand-blue-006b9e) !important;
+  border: 1px solid var(--color-brand-var(--color-legacy-blue)-006b9e) !important;
   opacity: 1 !important;
 }
 .library-page .library-tutorial-card span.library-action-secondary:hover,
 .library-page .library-tutorial-card span.library-action-secondary:focus-visible {
-  background: var(--color-brand-red-fixed) !important;
-  background-color: var(--color-brand-red-fixed) !important;
+  background: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  background-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
-  border-color: var(--color-brand-red-fixed) !important;
-  outline: 2px solid var(--color-brand-red-fixed) !important;
+  border-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  outline: 2px solid var(--color-brand-var(--color-legacy-red)-fixed) !important;
   outline-offset: 3px !important;
 }
 @media (max-width: 600px) {
@@ -1765,7 +1765,7 @@ body:has(.about-page) .main-nav .nav-cta {
   }
 }
 
-/* Primary Library and page action buttons use the brand red, not the blue highlight. */
+/* Primary Library and page action buttons use the brand var(--color-legacy-red), not the var(--color-legacy-blue) highlight. */
 .library-page .library-card .library-action,
 .library-page .library-card .library-purchase-row .library-action,
 .library-page .library-card .library-action:hover,
@@ -1773,23 +1773,23 @@ body:has(.about-page) .main-nav .nav-cta {
 .library-page .library-card .library-purchase-row .library-action:hover,
 .library-page .library-card .library-purchase-row .library-action:focus-visible,
 .library-page .library-card .library-action {
-  background-color: var(--red, var(--color-brand-red-fixed)) !important;
-  border-color: var(--red, var(--color-brand-red-fixed)) !important;
+  background-color: var(--var(--color-legacy-red), var(--color-brand-var(--color-legacy-red)-fixed)) !important;
+  border-color: var(--var(--color-legacy-red), var(--color-brand-var(--color-legacy-red)-fixed)) !important;
   color: var(--color-neutral-ffffff) !important;
 }
 .library-page .library-card .library-action-secondary,
 .library-page .library-card .library-action-secondary:hover,
 .library-page .library-card .library-action-secondary:focus-visible {
-  background: transparent !important;
+  background: var(--color-transparent) !important;
   border-color: var(--line) !important;
   color: var(--ink) !important;
 }
 
-/* Final brand details: punctuation stays red, and Search matches the Contact CTA dimensions. */
+/* Final brand details: punctuation stays var(--color-legacy-red), and Search matches the Contact CTA dimensions. */
 .period,
 body[class*='page-'] .period,
 body[class*='page-'] .platform-title .period {
-  color: var(--color-brand-red-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
 }
 .main-nav .site-search-trigger,
 .main-nav .nav-cta {
@@ -1800,59 +1800,59 @@ body[class*='page-'] .platform-title .period {
   min-height: 42px;
   padding: 12px 17px;
   line-height: 1.2;
-  white-space: nowrap;
+  var(--color-neutral-ffffff)-space: nowrap;
 }
 /* Keep Search as an outline-only control, including on the About page. */
 body:has(.about-page) .main-nav .site-search-trigger:hover,
 body:has(.about-page) .main-nav .site-search-trigger:focus-visible {
   color: var(--color-neutral-ffffff) !important;
-  background: transparent !important;
+  background: var(--color-transparent) !important;
   border-color: var(--color-neutral-ffffff) !important;
   outline: 2px solid var(--color-neutral-ffffff);
   outline-offset: 3px;
 }
 
-/* Brand punctuation is consistently red on every page. */
+/* Brand punctuation is consistently var(--color-legacy-red) on every page. */
 .period,
 body[class*='page-'] .period,
 body[class*='page-'] .platform-title .period {
-  color: var(--color-brand-red-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-red-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
 }
 
-/* Search navigation hover: make the outline control visibly respond in brand red. */
+/* Search navigation hover: make the outline control visibly respond in brand var(--color-legacy-red). */
 .site-header .main-nav .site-search-trigger:hover,
 .site-header .main-nav .site-search-trigger:focus-visible,
 body:has(.about-page) .site-header .main-nav .site-search-trigger:hover,
 body:has(.about-page) .site-header .main-nav .site-search-trigger:focus-visible {
-  background: var(--color-brand-red-fixed) !important;
-  background-color: var(--color-brand-red-fixed) !important;
-  border-color: var(--color-brand-red-fixed) !important;
+  background: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  background-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  border-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
-  outline: 2px solid var(--color-brand-red-fixed) !important;
+  outline: 2px solid var(--color-brand-var(--color-legacy-red)-fixed) !important;
   outline-offset: 3px;
   transform: translateY(-1px);
-  box-shadow: 0 5px 18px var(--color-overlay-brand-red-dd052c-220) !important;
+  box-shadow: 0 5px 18px var(--color-overlay-brand-var(--color-legacy-red)-dd052c-220) !important;
 }
 
 /* Final safeguard for punctuation against late-loaded page settings. */
 html body .period,
 html body[class*='page-'] .period,
 html body .platform-title .period {
-  color: var(--color-brand-red-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-red-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
 }
 
 /* Stable homepage CTA colours.
-   No colour animation: prevent the red controls from flashing or shifting shades
+   No colour animation: prevent the var(--color-legacy-red) controls from flashing or shifting shades
    while settings load or when the pointer moves over them. */
 html body a.button.button-dark,
 html body button.button.button-dark,
 html body .dynamic-card-actions > button.text-link {
-  background: var(--color-brand-red-fixed) !important;
-  background-color: var(--color-brand-red-fixed) !important;
-  border-color: var(--color-brand-red-fixed) !important;
+  background: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  background-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  border-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
   box-shadow: none !important;
@@ -1868,50 +1868,50 @@ html body button.button.button-dark:focus-visible,
 html body .dynamic-card-actions > button.text-link:hover,
 html body .dynamic-card-actions > button.text-link:focus,
 html body .dynamic-card-actions > button.text-link:focus-visible {
-  background: var(--color-brand-red-fixed) !important;
-  background-color: var(--color-brand-red-fixed) !important;
-  border-color: var(--color-brand-red-fixed) !important;
+  background: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  background-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  border-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
   box-shadow: none !important;
   transform: none !important;
 }
 html body .hero-actions > a.text-link {
-  background: transparent !important;
+  background: var(--color-transparent) !important;
   border: 0 !important;
-  border-bottom: 1px solid var(--color-brand-red-fixed) !important;
+  border-bottom: 1px solid var(--color-brand-var(--color-legacy-red)-fixed) !important;
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
   animation: none !important;
   transition: none !important;
 }
 html body .hero-actions > a.text-link > span {
-  color: var(--color-brand-red-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-red-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
 }
 html body .hero-actions > a.text-link:hover,
 html body .hero-actions > a.text-link:focus-visible,
 html body .hero-actions > a.text-link:hover > span,
 html body .hero-actions > a.text-link:focus-visible > span {
-  color: var(--color-brand-red-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-red-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-red)-fixed) !important;
 }
 
-/* Blue accents requested for the homepage conversation link and live-site action. */
+/* var(--color-legacy-blue) accents requested for the homepage conversation link and live-site action. */
 html body .hero-actions > a.text-link {
-  border-bottom: 1px solid var(--color-brand-blue-fixed) !important;
-  text-decoration-color: var(--color-brand-blue-fixed) !important;
+  border-bottom: 1px solid var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  text-decoration-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 html body .hero-actions > a.text-link > span,
 html body .hero-actions > a.text-link:hover > span,
 html body .hero-actions > a.text-link:focus-visible > span {
-  color: var(--color-brand-blue-fixed) !important;
-  -webkit-text-fill-color: var(--color-brand-blue-fixed) !important;
+  color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
 }
 html body .dynamic-card-actions > a.button.button-dark {
-  background: var(--color-brand-blue-fixed) !important;
-  background-color: var(--color-brand-blue-fixed) !important;
-  border: 1px solid var(--color-brand-blue-fixed) !important;
+  background: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  background-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  border: 1px solid var(--color-brand-var(--color-legacy-blue)-fixed) !important;
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
   box-shadow: none !important;
@@ -1921,16 +1921,16 @@ html body .dynamic-card-actions > a.button.button-dark {
 html body .dynamic-card-actions > a.button.button-dark:hover,
 html body .dynamic-card-actions > a.button.button-dark:focus,
 html body .dynamic-card-actions > a.button.button-dark:focus-visible {
-  background: var(--color-brand-blue-fixed) !important;
-  background-color: var(--color-brand-blue-fixed) !important;
-  border-color: var(--color-brand-blue-fixed) !important;
+  background: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  background-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
+  border-color: var(--color-brand-var(--color-legacy-blue)-fixed) !important;
   color: var(--color-neutral-ffffff) !important;
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
   box-shadow: none !important;
   transform: none !important;
 }
 
-/* Keep the Explore my work arrow white inside its red CTA. */
+/* Keep the Explore my work arrow var(--color-neutral-ffffff) inside its var(--color-legacy-red) CTA. */
 html body .hero-actions > a.button.button-dark[href='/work'] > span,
 html body .hero-actions > a.button.button-dark[href='/work']:hover > span,
 html body .hero-actions > a.button.button-dark[href='/work']:focus-visible > span {
@@ -1938,7 +1938,7 @@ html body .hero-actions > a.button.button-dark[href='/work']:focus-visible > spa
   -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
 }
 
-/* Keep the search dialog close × black, including native dialog button states. */
+/* Keep the search dialog close × var(--color-neutral-000000), including native dialog button states. */
 .platform-search-dialog .platform-search-head button[aria-label='Close search'],
 .platform-search-dialog .platform-search-head button[aria-label='Close search']:hover,
 .platform-search-dialog .platform-search-head button[aria-label='Close search']:active,
