@@ -118,7 +118,7 @@ Deno.serve(async (request) => {
     return jsonResponse({ error: 'Method not allowed.' }, 405, origin, { Allow: 'POST, OPTIONS' });
   }
 
-  let admin: ReturnType<typeof createClient> | null = null;
+  let admin: any = null;
   let inquiryId: string | null = null;
   let claimedAt: string | null = null;
 
@@ -172,7 +172,7 @@ Deno.serve(async (request) => {
       return jsonResponse({ error: 'Notification service is not configured.' }, 503, origin);
     }
 
-    admin = createClient(supabaseUrl, serviceRoleKey, {
+    admin = createClient<any>(supabaseUrl, serviceRoleKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
