@@ -1,4 +1,5 @@
 import { supabase } from '../../js/lib/supabase.js';
+import { optimizeImageFile } from '../../js/image-optimizer.js';
 
 export async function loadThemeRows() {
   const { data, error } = await supabase
@@ -51,12 +52,13 @@ export async function uploadThemeLogo(file) {
   const allowed = ['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'];
   if (!allowed.includes(mime)) throw new Error('Use an SVG, PNG, JPG or WebP logo file.');
   if (file.size > 5 * 1024 * 1024) throw new Error('Logo files must be smaller than 5 MB.');
+  file = await optimizeImageFile(file, { maxDimension: 1400, quality: 0.9 });
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
   const path = `logos/${crypto.randomUUID()}-${safeName}`;
   const { error } = await supabase.storage.from(LOGO_BUCKET).upload(path, file, {
     cacheControl: '31536000',
     upsert: false,
-    contentType: mime,
+    contentType: file.type || mime,
   });
   if (error) throw error;
   return supabase.storage.from(LOGO_BUCKET).getPublicUrl(path).data.publicUrl;
