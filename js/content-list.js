@@ -264,7 +264,7 @@ try {
     const [c, p, t] = await Promise.all([
       db
         .from('content_items')
-        .select('id,title,slug,excerpt,body,image_url,category,content_type,created_at,item_date,external_url,download_url,price_text,metadata,featured,sort_order')
+        .select('id,title,slug,excerpt,body,image_url,category,content_type,created_at,item_date,external_url,download_url,price_text,metadata')
         .in('content_type', ['resource', 'collection'])
         .eq('status', 'published')
         .order('featured', { ascending: false })
