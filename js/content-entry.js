@@ -16,7 +16,7 @@ const type = ['journal', 'resource', 'collection', 'service'].includes(requested
 try {
   const { data, error } = await db
     .from('content_items')
-    .select('*')
+    .select('title,slug,category,excerpt,body,image_url,created_at,item_date')
     .eq('content_type', type)
     .eq('slug', slug)
     .eq('status', 'published')
