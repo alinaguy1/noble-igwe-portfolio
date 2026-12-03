@@ -19,7 +19,7 @@ export async function saveThemeDraft(mode, tokens) {
       updated_at: new Date().toISOString(),
       updated_by: (await supabase.auth.getUser()).data.user?.id || null,
     }, { onConflict: 'mode,status' })
-    .select()
+    .select('mode,status,tokens,updated_at')
     .single();
   if (error) throw error;
   return data;
