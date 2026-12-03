@@ -1027,7 +1027,7 @@ async function loadProjectAssetGroups() {
                 !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
                 file.size > 20 * 1024 * 1024
               )
-                throw new Error(file.name + ' must be JPG, PNG or WebP under 5 MB.');
+                throw new Error(file.name + ' must be JPG, PNG or WebP under 20 MB before automatic resizing.');
               const uploaded = await uploadFile(file, 'project-assets/');
               const { error } = await supabase.from('portfolio_assets').insert({
                 group_id: group.id,
@@ -1088,7 +1088,7 @@ assetGroupForm.addEventListener('submit', async (event) => {
       showMessage(assetGroupMessage, 'Uploading ' + (index + 1) + ' of ' + files.length + '…');
       if (
         !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
-        file.size > 5 * 1024 * 1024
+        file.size > 20 * 1024 * 1024
       )
         throw new Error(file.name + ' must be JPG, PNG or WebP under 5 MB.');
       const uploaded = await uploadFile(file, 'project-assets/');
@@ -1454,7 +1454,7 @@ editForm.addEventListener('submit', async (event) => {
       !['image/jpeg', 'image/png', 'image/webp'].includes(coverFile.type) ||
       coverFile.size > 20 * 1024 * 1024
     )
-      return showMessage(editMessage, 'Cover image must be JPG, PNG or WebP under 5 MB.', true);
+      return showMessage(editMessage, 'Cover image must be JPG, PNG or WebP under 20 MB before automatic resizing.', true);
     const replacement = await uploadFile(coverFile);
     patch.image_url = replacement.url;
     patch.image_path = replacement.path;
@@ -1465,9 +1465,9 @@ editForm.addEventListener('submit', async (event) => {
     for (const file of galleryFiles) {
       if (
         !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
-        file.size > 5 * 1024 * 1024
+        file.size > 20 * 1024 * 1024
       )
-        return showMessage(editMessage, `${file.name}: use JPG, PNG or WebP under 5 MB.`, true);
+        return showMessage(editMessage, `${file.name}: use JPG, PNG or WebP under 20 MB before automatic resizing.`, true);
       const uploaded = await uploadFile(file, 'gallery/');
       uploadedUrls.push(uploaded.url);
     }
@@ -1525,8 +1525,8 @@ projectForm.addEventListener('submit', async (event) => {
       failures.push(`${file.name}: not a JPG, PNG or WebP`);
       continue;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      failures.push(`${file.name}: larger than 5 MB`);
+    if (file.size > 20 * 1024 * 1024) {
+      failures.push(`${file.name}: larger than 20 MB before automatic resizing`);
       continue;
     }
     try {
