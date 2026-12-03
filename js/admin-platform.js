@@ -295,7 +295,7 @@ function moderationManager(table, rootSelector, mode) {
     root.replaceChildren(el('p', { text: 'Loading…' }));
     const columns =
       mode === 'inquiries'
-        ? 'id,name,email,organisation,project_type,description,budget,timeline,reference_urls,status,created_at'
+        ? 'id,name,email,organisation,project_type,description,status,created_at'
         : 'id,name,message,status,created_at';
     const { data, error } = await db
       .from(table)
@@ -398,7 +398,7 @@ async function analytics() {
     const { start, end } = range();
     const { data, error } = await db
       .from('analytics_events')
-      .select('event_name,path,session_id,device,created_at')
+      .select('event_name,path,session_id,device,created_at,label,referrer_host')
       .gte('created_at', start.toISOString())
       .lte('created_at', end.toISOString());
     if (error) {
