@@ -92,7 +92,7 @@ async function loadProject() {
   }
   const { data: project, error } = await db
     .from('portfolio_projects')
-    .select('*')
+    .select('id,title,category,year,client,description,image_url,role,tools,project_url,design_settings,case_study_overview,case_study_challenge,case_study_process,case_study_approach,case_study_outcome,gallery_urls')
     .eq('id', id)
     .eq('published', true)
     .maybeSingle();
