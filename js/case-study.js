@@ -158,15 +158,17 @@ async function loadProject() {
       .eq('project_id', project.id)
       .order('sort_order')
       .order('created_at');
-    for (const group of groups || []) {
+    const groupRows = groups || [];
+    if (groupRows.length) {
       const { data: assets } = await db
         .from('portfolio_assets')
-        .select('title,image_url,sort_order')
-        .eq('group_id', group.id)
+        .select('group_id,title,image_url,sort_order')
+        .in('group_id', groupRows.map((group) => group.id))
         .order('sort_order')
         .order('created_at');
+      const titles = new Map(groupRows.map((group) => [group.id, group.title]));
       (assets || []).forEach((asset) =>
-        addGalleryImage(gallery, asset.image_url, asset.title || group.title || title),
+        addGalleryImage(gallery, asset.image_url, asset.title || titles.get(asset.group_id) || title),
       );
     }
   } catch {}
