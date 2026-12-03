@@ -100,7 +100,7 @@ export async function optimizeImageFile(
   }
 
   const baseName = file.name.replace(/\.[^.]+$/, '') || 'image';
-  const extension = blob.type === 'image/jpeg' ? '.jpg' : '.webp';
+  const extension = blob.type === 'image/jpeg' ? '.jpg' : blob.type === 'image/png' ? '.png' : '.webp';
   return new File([blob], baseName + extension, {
     type: blob.type || 'image/webp',
     lastModified: Date.now(),
