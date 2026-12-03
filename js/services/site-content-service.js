@@ -17,7 +17,7 @@ export async function fetchPublicSiteContent() {
 
     supabase
       .from(CONTENT_TABLES.tools)
-      .select('name,skill_category,sort_order,is_visible')
+      .select('name,skill_category,is_visible')
       .eq('is_visible', true)
       .order('sort_order', { ascending: true }),
   ]);
