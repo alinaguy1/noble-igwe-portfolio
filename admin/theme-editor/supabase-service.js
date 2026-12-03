@@ -36,7 +36,7 @@ export async function publishTheme(mode, tokens) {
       updated_at: new Date().toISOString(),
       updated_by: (await supabase.auth.getUser()).data.user?.id || null,
     }, { onConflict: 'mode,status' })
-    .select()
+    .select('mode,status')
     .single();
   if (error) throw error;
   return data;
