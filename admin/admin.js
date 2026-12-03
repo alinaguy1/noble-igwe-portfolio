@@ -1118,7 +1118,7 @@ assetGroupForm.addEventListener('submit', async (event) => {
 async function refreshProjects() {
   const { data, error } = await supabase
     .from('portfolio_projects')
-    .select('id,title,slug,category,year,client,description,image_url,image_path,gallery_urls,featured,is_selected,published,sort_order,created_at,role,tools,project_url,display_mode,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome,design_settings')
+    .select('id,title,slug,category,year,client,description,image_url,image_path,gallery_urls,featured,is_selected,published,sort_order,role,tools,project_url,display_mode,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome,design_settings')
     .order('sort_order', { ascending: true })
     .order('created_at', { ascending: false });
   if (error) {
