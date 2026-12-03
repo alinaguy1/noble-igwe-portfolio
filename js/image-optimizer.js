@@ -37,7 +37,7 @@ export async function optimizeImageFile(
 ) {
   if (!file || !String(file.type || '').startsWith('image/')) return file;
   if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
-    if (file.size > maxUploadBytes) throw new Error('Image files must be 5 MB or smaller.');
+    if (file.size > maxUploadBytes) throw new Error(`Image files must be ${Math.ceil(maxUploadBytes / (1024 * 1024))} MB or smaller.`);
     return file;
   }
   if (file.size > maxSourceBytes) {
@@ -64,7 +64,7 @@ export async function optimizeImageFile(
 
   const longestSide = Math.max(width, height);
   const needsResize = longestSide > maxDimension;
-  const needsCompression = file.size > 450 * 1024;
+  const needsCompression = file.size > Math.min(450 * 1024, maxUploadBytes);
   if (!needsResize && !needsCompression) {
     bitmap.close?.();
     return file;
@@ -96,7 +96,7 @@ export async function optimizeImageFile(
     blob = await canvasBlob(canvas, blob.type || 'image/webp', 0.68);
   }
   if (blob.size > maxUploadBytes) {
-    throw new Error('The resized image is still larger than 5 MB. Choose a smaller image.');
+    throw new Error(`The resized image is still larger than ${Math.ceil(maxUploadBytes / (1024 * 1024))} MB. Choose a smaller image.`);
   }
 
   const baseName = file.name.replace(/\.[^.]+$/, '') || 'image';
