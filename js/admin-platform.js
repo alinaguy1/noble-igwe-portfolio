@@ -135,7 +135,7 @@ function contentManager() {
     try {
       const { data, error } = await db
         .from('content_items')
-        .select('*')
+        .select('id,content_type,title,slug,category,excerpt,body,image_url,external_url,download_url,price_text,item_date,tags,sort_order,status,featured,metadata,created_at')
         .eq('content_type', selector.value)
         .order('sort_order')
         .order('created_at', { ascending: false });
