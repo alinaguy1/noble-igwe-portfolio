@@ -830,13 +830,27 @@ async function loadProjectAssetGroups() {
     assetGroupsList.append(
       h('p', { class: 'admin-muted', text: 'No groups yet. Add your first group above.' }),
     );
-  for (const group of groups) {
-    const { data: assets, error: assetError } = await supabase
+  let assetsByGroup = new Map();
+  let assetError = null;
+  if (groups.length) {
+    const { data: allAssets, error: assetsError } = await supabase
       .from('portfolio_assets')
-      .select('id,title,image_url,image_path,sort_order')
-      .eq('group_id', group.id)
+      .select('id,group_id,title,image_url,image_path,sort_order')
+      .in('group_id', groups.map((group) => group.id))
       .order('sort_order')
       .order('created_at');
+    assetError = assetsError;
+    if (!assetError) {
+      assetsByGroup = new Map();
+      (allAssets || []).forEach((asset) => {
+        const rows = assetsByGroup.get(asset.group_id) || [];
+        rows.push(asset);
+        assetsByGroup.set(asset.group_id, rows);
+      });
+    }
+  }
+  for (const group of groups) {
+    const assets = assetsByGroup.get(group.id) || [];
     const groupIndex = groups.findIndex((item) => item.id === group.id);
     const heading = h(
       'div',
