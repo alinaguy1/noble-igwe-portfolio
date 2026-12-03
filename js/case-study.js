@@ -92,7 +92,7 @@ async function loadProject() {
   }
   const { data: project, error } = await db
     .from('portfolio_projects')
-    .select('*')
+    .select('id,title,category,year,client,description,image_url,role,tools,project_url,design_settings,case_study_overview,case_study_challenge,case_study_process,case_study_approach,case_study_outcome,gallery_urls')
     .eq('id', id)
     .eq('published', true)
     .maybeSingle();
@@ -158,15 +158,17 @@ async function loadProject() {
       .eq('project_id', project.id)
       .order('sort_order')
       .order('created_at');
-    for (const group of groups || []) {
+    const groupRows = groups || [];
+    if (groupRows.length) {
       const { data: assets } = await db
         .from('portfolio_assets')
-        .select('title,image_url,sort_order')
-        .eq('group_id', group.id)
+        .select('group_id,title,image_url,sort_order')
+        .in('group_id', groupRows.map((group) => group.id))
         .order('sort_order')
         .order('created_at');
+      const titles = new Map(groupRows.map((group) => [group.id, group.title]));
       (assets || []).forEach((asset) =>
-        addGalleryImage(gallery, asset.image_url, asset.title || group.title || title),
+        addGalleryImage(gallery, asset.image_url, asset.title || titles.get(asset.group_id) || title),
       );
     }
   } catch {}

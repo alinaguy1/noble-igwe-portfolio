@@ -315,13 +315,20 @@ async function openProjectFolder(index) {
     section.append(grid);
     folderGroups.append(section);
   } else {
+    const { data: allAssets, error: assetError } = await supabase
+      .from('portfolio_assets')
+      .select('id,group_id,title,image_url')
+      .in('group_id', groups.map((group) => group.id))
+      .order('sort_order')
+      .order('created_at');
+    const assetsByGroup = new Map();
+    (allAssets || []).forEach((asset) => {
+      const rows = assetsByGroup.get(asset.group_id) || [];
+      rows.push(asset);
+      assetsByGroup.set(asset.group_id, rows);
+    });
     for (const group of groups) {
-      const { data: assets, error: assetError } = await supabase
-        .from('portfolio_assets')
-        .select('id,title,image_url')
-        .eq('group_id', group.id)
-        .order('sort_order')
-        .order('created_at');
+      const assets = assetsByGroup.get(group.id) || [];
       const section = el('section', 'project-folder-group');
       section.append(el('p', 'eyebrow', 'PROJECT ASSETS'), el('h3', '', group.title));
       if (assetError)

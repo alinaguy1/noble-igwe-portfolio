@@ -24,6 +24,7 @@ if (header) {
   const results = dialog.querySelector('#platform-search-results');
   let timer;
   let requestId = 0;
+  let activeController = null;
 
   trigger.addEventListener('click', () => {
     if (typeof dialog.showModal === 'function') dialog.showModal();
@@ -33,7 +34,15 @@ if (header) {
 
   input.addEventListener('input', () => {
     clearTimeout(timer);
-    timer = setTimeout(runSearch, 180);
+    requestId += 1;
+    activeController?.abort();
+    timer = setTimeout(runSearch, 320);
+  });
+  dialog.addEventListener('close', () => {
+    clearTimeout(timer);
+    requestId += 1;
+    activeController?.abort();
+    activeController = null;
   });
 
   function addResult(item) {
@@ -55,6 +64,9 @@ if (header) {
   async function runSearch() {
     const q = input.value.trim();
     const currentRequest = ++requestId;
+    activeController?.abort();
+    const controller = new AbortController();
+    activeController = controller;
     results.replaceChildren();
     if (q.length < 2) {
       results.textContent = 'Type at least two characters to search.';
@@ -79,25 +91,29 @@ if (header) {
           .eq('status', 'published')
           .neq('content_type', 'journal')
           .or(`title.ilike.${pattern},excerpt.ilike.${pattern},body.ilike.${pattern}`)
-          .limit(20),
+          .limit(20)
+          .abortSignal(controller.signal),
         db
           .from('portfolio_projects')
           .select('id,title,description,category')
           .eq('published', true)
           .or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`)
-          .limit(20),
+          .limit(20)
+          .abortSignal(controller.signal),
         db
           .from('products')
           .select('id,title,description,product_type,price_text')
           .eq('is_visible', true)
           .or(`title.ilike.${pattern},description.ilike.${pattern},product_type.ilike.${pattern}`)
-          .limit(20),
+          .limit(20)
+          .abortSignal(controller.signal),
         db
           .from('tutorials')
           .select('id,title,description,category')
           .eq('is_visible', true)
           .or(`title.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern}`)
-          .limit(20),
+          .limit(20)
+          .abortSignal(controller.signal),
       ]);
       if (currentRequest !== requestId) return;
 

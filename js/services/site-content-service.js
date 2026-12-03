@@ -11,13 +11,13 @@ export async function fetchPublicSiteContent() {
   const [settings, experience, skills, tools] = await Promise.all([
     supabase.from(CONTENT_TABLES.settings).select('key,value'),
 
-    supabase.from(CONTENT_TABLES.experience).select('*').order('sort_order', { ascending: true }),
+    supabase.from(CONTENT_TABLES.experience).select('company,role,period_label,description,tag').order('sort_order', { ascending: true }),
 
-    supabase.from(CONTENT_TABLES.skills).select('*').order('sort_order', { ascending: true }),
+    supabase.from(CONTENT_TABLES.skills).select('title,description,kind,is_visible').order('sort_order', { ascending: true }),
 
     supabase
       .from(CONTENT_TABLES.tools)
-      .select('name,skill_category,sort_order,is_visible')
+      .select('name,skill_category,is_visible')
       .eq('is_visible', true)
       .order('sort_order', { ascending: true }),
   ]);

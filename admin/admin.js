@@ -1,4 +1,5 @@
 import { supabase } from '../js/lib/supabase.js';
+import { optimizeImageFile } from '../js/image-optimizer.js';
 
 const BUCKET = 'portfolio-images';
 const $ = (selector) => document.querySelector(selector);
@@ -79,7 +80,9 @@ const EXPERTISE_TOOL_LIBRARY = [
   'Meta Ads Manager',
 ];
 
-async function uploadFile(file, prefix = '') {
+async function uploadFile(file, prefix = '', maxBytes = 5 * 1024 * 1024) {
+  file = await optimizeImageFile(file, { maxUploadBytes: maxBytes });
+  if (file.size > maxBytes) throw new Error(`Files must be ${Math.ceil(maxBytes / (1024 * 1024))} MB or smaller.`);
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
   const path = `${prefix}${crypto.randomUUID()}-${safeName}`;
   const { error } = await supabase.storage
@@ -91,6 +94,8 @@ async function uploadFile(file, prefix = '') {
 
 async function uploadToBucket(file, bucket) {
   if (!file) return '';
+  file = await optimizeImageFile(file);
+  if (file.size > 5 * 1024 * 1024) throw new Error('Images must be 5 MB or smaller after optimization.');
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
   const path = `${crypto.randomUUID()}-${safeName}`;
   const { error } = await supabase.storage.from(bucket).upload(path, file, {
@@ -133,6 +138,7 @@ function makeCrud({
   eyebrow,
   noun,
   fields,
+  columns,
   filter = {},
   defaults = {},
   summary,
@@ -284,6 +290,8 @@ function makeCrud({
     ),
   );
 
+  if (!columns) throw new Error(`Missing selected columns for ${table}.`);
+
   async function syncExpertiseTools(previousTitle, nextTitle) {
     const selected = [...selectedExpertiseTools];
     const categoriesToRead = [...new Set([previousTitle, nextTitle].filter(Boolean))];
@@ -291,7 +299,7 @@ function makeCrud({
     if (categoriesToRead.length) {
       const { data, error } = await supabase
         .from('tools')
-        .select('*')
+        .select('id,name,skill_category')
         .in('skill_category', categoriesToRead);
       if (error) throw error;
       existing = data || [];
@@ -389,7 +397,7 @@ function makeCrud({
   }
 
   async function load() {
-    let query = supabase.from(table).select('*').order('sort_order', { ascending: true });
+    let query = supabase.from(table).select(columns).order('sort_order', { ascending: true });
     Object.entries(filter).forEach(([key, value]) => {
       query = query.eq(key, value);
     });
@@ -580,6 +588,7 @@ function fillCategorySelects() {
 const categoryCrud = makeCrud({
   root: $('#crud-categories'),
   table: 'categories',
+  columns: 'id,slug,name,blurb,fit,sort_order,design_settings',
   eyebrow: 'NEW CATEGORY',
   noun: 'category',
   fields: [
@@ -636,6 +645,7 @@ const categoryCrud = makeCrud({
 const experienceCrud = makeCrud({
   root: $('#crud-experience'),
   table: 'experience',
+  columns: 'id,company,role,period_label,description,tag,sort_order',
   eyebrow: 'NEW ROLE',
   noun: 'role',
   fields: [
@@ -669,6 +679,7 @@ const experienceCrud = makeCrud({
 const capabilityCrud = makeCrud({
   root: $('#crud-capabilities'),
   table: 'skills',
+  columns: 'id,title,description,is_visible,kind,sort_order',
   eyebrow: 'CAPABILITIES',
   noun: 'capability',
   filter: { kind: 'capability' },
@@ -691,6 +702,7 @@ const capabilityCrud = makeCrud({
 const websitesCrud = makeCrud({
   root: $('#crud-websites'),
   table: 'websites',
+  columns: 'id,title,description,url,image_url,tech_tags,is_featured,is_visible,sort_order',
   eyebrow: 'WEB PROJECT',
   noun: 'website',
   fields: [
@@ -725,6 +737,7 @@ const websitesCrud = makeCrud({
 const productsCrud = makeCrud({
   root: $('#crud-products'),
   table: 'products',
+  columns: 'id,title,description,cover_url,product_type,price_text,buy_url,is_visible,sort_order',
   eyebrow: 'SHOP PRODUCT',
   noun: 'product',
   fields: [
@@ -761,6 +774,7 @@ const productsCrud = makeCrud({
 const tutorialsCrud = makeCrud({
   root: $('#crud-tutorials'),
   table: 'tutorials',
+  columns: 'id,title,description,video_url,thumbnail_url,category,is_visible,sort_order',
   eyebrow: 'TUTORIAL LINK',
   noun: 'tutorial',
   fields: [
@@ -806,7 +820,7 @@ async function loadProjectAssetGroups() {
   assetGroupsList.replaceChildren();
   const { data: groups, error } = await supabase
     .from('portfolio_asset_groups')
-    .select('*')
+    .select('id,title,sort_order')
     .eq('project_id', assetProject.id)
     .order('sort_order')
     .order('created_at');
@@ -818,13 +832,27 @@ async function loadProjectAssetGroups() {
     assetGroupsList.append(
       h('p', { class: 'admin-muted', text: 'No groups yet. Add your first group above.' }),
     );
-  for (const group of groups) {
-    const { data: assets, error: assetError } = await supabase
+  let assetsByGroup = new Map();
+  let assetError = null;
+  if (groups.length) {
+    const { data: allAssets, error: assetsError } = await supabase
       .from('portfolio_assets')
-      .select('*')
-      .eq('group_id', group.id)
+      .select('id,group_id,title,image_url,image_path,sort_order')
+      .in('group_id', groups.map((group) => group.id))
       .order('sort_order')
       .order('created_at');
+    assetError = assetsError;
+    if (!assetError) {
+      assetsByGroup = new Map();
+      (allAssets || []).forEach((asset) => {
+        const rows = assetsByGroup.get(asset.group_id) || [];
+        rows.push(asset);
+        assetsByGroup.set(asset.group_id, rows);
+      });
+    }
+  }
+  for (const group of groups) {
+    const assets = assetsByGroup.get(group.id) || [];
     const groupIndex = groups.findIndex((item) => item.id === group.id);
     const heading = h(
       'div',
@@ -999,9 +1027,9 @@ async function loadProjectAssetGroups() {
             for (const file of files) {
               if (
                 !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
-                file.size > 5 * 1024 * 1024
+                file.size > 20 * 1024 * 1024
               )
-                throw new Error(file.name + ' must be JPG, PNG or WebP under 5 MB.');
+                throw new Error(file.name + ' must be JPG, PNG or WebP under 20 MB before automatic resizing.');
               const uploaded = await uploadFile(file, 'project-assets/');
               const { error } = await supabase.from('portfolio_assets').insert({
                 group_id: group.id,
@@ -1055,14 +1083,14 @@ assetGroupForm.addEventListener('submit', async (event) => {
     const { data: group, error } = await supabase
       .from('portfolio_asset_groups')
       .insert({ project_id: assetProject.id, title, sort_order: existing.length })
-      .select()
+      .select('id')
       .single();
     if (error) throw error;
     for (const [index, file] of files.entries()) {
       showMessage(assetGroupMessage, 'Uploading ' + (index + 1) + ' of ' + files.length + '…');
       if (
         !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
-        file.size > 5 * 1024 * 1024
+        file.size > 20 * 1024 * 1024
       )
         throw new Error(file.name + ' must be JPG, PNG or WebP under 5 MB.');
       const uploaded = await uploadFile(file, 'project-assets/');
@@ -1090,7 +1118,7 @@ assetGroupForm.addEventListener('submit', async (event) => {
 async function refreshProjects() {
   const { data, error } = await supabase
     .from('portfolio_projects')
-    .select('*')
+    .select('id,title,slug,category,year,client,description,image_url,image_path,gallery_urls,featured,is_selected,published,sort_order,role,tools,project_url,display_mode,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome,design_settings')
     .order('sort_order', { ascending: true })
     .order('created_at', { ascending: false });
   if (error) {
@@ -1426,9 +1454,9 @@ editForm.addEventListener('submit', async (event) => {
   if (coverFile) {
     if (
       !['image/jpeg', 'image/png', 'image/webp'].includes(coverFile.type) ||
-      coverFile.size > 5 * 1024 * 1024
+      coverFile.size > 20 * 1024 * 1024
     )
-      return showMessage(editMessage, 'Cover image must be JPG, PNG or WebP under 5 MB.', true);
+      return showMessage(editMessage, 'Cover image must be JPG, PNG or WebP under 20 MB before automatic resizing.', true);
     const replacement = await uploadFile(coverFile);
     patch.image_url = replacement.url;
     patch.image_path = replacement.path;
@@ -1439,9 +1467,9 @@ editForm.addEventListener('submit', async (event) => {
     for (const file of galleryFiles) {
       if (
         !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
-        file.size > 5 * 1024 * 1024
+        file.size > 20 * 1024 * 1024
       )
-        return showMessage(editMessage, `${file.name}: use JPG, PNG or WebP under 5 MB.`, true);
+        return showMessage(editMessage, `${file.name}: use JPG, PNG or WebP under 20 MB before automatic resizing.`, true);
       const uploaded = await uploadFile(file, 'gallery/');
       uploadedUrls.push(uploaded.url);
     }
@@ -1499,8 +1527,8 @@ projectForm.addEventListener('submit', async (event) => {
       failures.push(`${file.name}: not a JPG, PNG or WebP`);
       continue;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      failures.push(`${file.name}: larger than 5 MB`);
+    if (file.size > 20 * 1024 * 1024) {
+      failures.push(`${file.name}: larger than 20 MB before automatic resizing`);
       continue;
     }
     try {
@@ -2506,10 +2534,10 @@ $('#site-form').addEventListener('submit', async (event) => {
         if (!file) continue;
         if (!field.types.includes(file.type))
           throw new Error(`${field.label}: unsupported file type.`);
-        if (file.size > field.maxMb * 1024 * 1024)
-          throw new Error(`${field.label}: must be ${field.maxMb} MB or smaller.`);
-        showMessage(message, `Uploading ${field.label.toLowerCase()}…`);
-        siteValues[field.key] = (await uploadFile(file, 'site/')).url;
+        if (file.size > 20 * 1024 * 1024)
+          throw new Error(`${field.label}: choose a file smaller than 20 MB before image compression.`);
+        showMessage(message, `Optimizing and uploading ${field.label.toLowerCase()}…`);
+        siteValues[field.key] = (await uploadFile(file, 'site/', field.maxMb * 1024 * 1024)).url;
         delete pendingFiles[field.key];
         fileViews[field.key].input.value = '';
       }

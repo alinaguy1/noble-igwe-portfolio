@@ -236,9 +236,9 @@ async function loadShowcase() {
         .select('name,sort_order,is_visible')
         .eq('is_visible', true)
         .order('sort_order'),
-      db.from('websites').select('*').eq('is_visible', true).order('sort_order'),
-      db.from('products').select('*').eq('is_visible', true).order('sort_order'),
-      db.from('tutorials').select('*').eq('is_visible', true).order('sort_order'),
+      db.from('websites').select('title,description,url,image_url,tech_tags,is_featured').eq('is_visible', true).order('sort_order'),
+      db.from('products').select('title,description,cover_url,product_type,price_text,buy_url').eq('is_visible', true).order('sort_order'),
+      db.from('tutorials').select('title,description,video_url,thumbnail_url,category').eq('is_visible', true).order('sort_order'),
     ]);
     const skillLabels = (skills.data || []).map((x) => x.title).filter(Boolean);
     const toolLabels = (tools.data || []).map((x) => x.name).filter(Boolean);

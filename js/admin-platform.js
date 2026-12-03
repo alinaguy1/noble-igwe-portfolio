@@ -1,4 +1,5 @@
 import { getClient } from './supabase-client.js';
+import { optimizeImageFile } from './image-optimizer.js';
 const db = await getClient();
 const $ = (s) => document.querySelector(s);
 const types = [
@@ -135,7 +136,7 @@ function contentManager() {
     try {
       const { data, error } = await db
         .from('content_items')
-        .select('*')
+        .select('id,content_type,title,slug,category,excerpt,body,image_url,external_url,download_url,price_text,item_date,tags,sort_order,status,featured,metadata')
         .eq('content_type', selector.value)
         .order('sort_order')
         .order('created_at', { ascending: false });
@@ -217,12 +218,13 @@ function contentManager() {
       let image = fields.image_url.value.trim();
       const file = fields.file.files[0];
       if (file) {
-        if (!file.type.startsWith('image/') || file.size > 8 * 1024 * 1024)
-          throw new Error('Choose an image smaller than 8 MB.');
-        const path = `content/${crypto.randomUUID()}-${file.name.replace(/[^a-z0-9.-]/gi, '-')}`;
+        if (!file.type.startsWith('image/'))
+          throw new Error('Choose a JPG, PNG or WebP image.');
+        const optimizedFile = await optimizeImageFile(file);
+        const path = `content/${crypto.randomUUID()}-${optimizedFile.name.replace(/[^a-z0-9.-]/gi, '-')}`;
         const up = await db.storage
           .from('portfolio-images')
-          .upload(path, file, { upsert: false, contentType: file.type });
+          .upload(path, optimizedFile, { upsert: false, contentType: optimizedFile.type });
         if (up.error) throw up.error;
         image = db.storage.from('portfolio-images').getPublicUrl(path).data.publicUrl;
       }
@@ -293,7 +295,7 @@ function moderationManager(table, rootSelector, mode) {
     root.replaceChildren(el('p', { text: 'Loading…' }));
     const columns =
       mode === 'inquiries'
-        ? 'id,name,email,organisation,project_type,description,budget,timeline,reference_urls,status,created_at'
+        ? 'id,name,email,organisation,project_type,description,status,created_at'
         : 'id,name,message,status,created_at';
     const { data, error } = await db
       .from(table)
@@ -396,7 +398,7 @@ async function analytics() {
     const { start, end } = range();
     const { data, error } = await db
       .from('analytics_events')
-      .select('event_name,path,session_id,device,created_at')
+      .select('event_name,path,session_id,device,created_at,label,referrer_host')
       .gte('created_at', start.toISOString())
       .lte('created_at', end.toISOString());
     if (error) {

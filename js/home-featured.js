@@ -52,7 +52,7 @@ async function loadFeatured() {
     let result = await db
       .from('portfolio_projects')
       .select(
-        'id,title,slug,category,year,description,image_url,is_selected,featured,published,sort_order,created_at',
+        'id,title,slug,category,year,description,image_url',
       )
       .eq('published', true)
       .eq('is_selected', true)
@@ -65,7 +65,7 @@ async function loadFeatured() {
       result = await db
         .from('portfolio_projects')
         .select(
-          'id,title,slug,category,year,description,image_url,featured,published,sort_order,created_at',
+          'id,title,slug,category,year,description,image_url',
         )
         .eq('published', true)
         .eq('featured', true)
@@ -80,7 +80,7 @@ async function loadFeatured() {
       const fallback = await db
         .from('portfolio_projects')
         .select(
-          'id,title,slug,category,year,description,image_url,featured,published,sort_order,created_at',
+          'id,title,slug,category,year,description,image_url',
         )
         .eq('published', true)
         .eq('featured', true)

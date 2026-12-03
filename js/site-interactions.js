@@ -15,7 +15,7 @@ async function teaser(type, target) {
   let query = db
     .from('content_items')
     .select(
-      'title,slug,excerpt,body,image_url,category,content_type,created_at'
+      'title,slug,excerpt,body,image_url,category,content_type'
     )
     .eq('content_type', type)
     .eq('status', 'published')
