@@ -494,3 +494,112 @@ html body dialog.category-view .lightbox .lb-close:focus-visible {
   border-color: var(--color-transparent) !important;
   outline-color: var(--color-neutral-ffffff) !important;
 }
+
+/* Search pop-up in Dark mode: platform.css hardcodes dark text (#171717) for a white dialog, which
+   is unreadable on the dark surface. Use the theme tokens so the text is white here. Light mode
+   keeps its own white-dialog rules above. */
+html:not([data-theme='light']) body .platform-search-dialog {
+  background: var(--theme-surface, var(--color-surface)) !important;
+  color: var(--theme-text-primary, var(--color-text-primary)) !important;
+  border-color: var(--theme-border, var(--color-border)) !important;
+  color-scheme: dark;
+}
+html:not([data-theme='light']) body .platform-search-dialog .platform-search-head,
+html:not([data-theme='light']) body .platform-search-dialog .platform-search-head label,
+html:not([data-theme='light']) body .platform-search-dialog #platform-search-results strong {
+  color: var(--theme-text-primary, var(--color-text-primary)) !important;
+  -webkit-text-fill-color: var(--theme-text-primary, var(--color-text-primary)) !important;
+}
+html:not([data-theme='light']) body .platform-search-dialog > input[type='search'] {
+  background: var(--theme-form-bg, var(--color-surface)) !important;
+  color: var(--theme-text-primary, var(--color-text-primary)) !important;
+  -webkit-text-fill-color: var(--theme-text-primary, var(--color-text-primary)) !important;
+  border-color: var(--theme-border-strong, var(--color-border)) !important;
+  box-shadow: none;
+}
+html:not([data-theme='light']) body .platform-search-dialog > input[type='search']::placeholder {
+  color: var(--theme-text-muted, var(--color-text-muted));
+  -webkit-text-fill-color: var(--theme-text-muted, var(--color-text-muted));
+}
+html:not([data-theme='light']) body .platform-search-dialog #platform-search-results > a {
+  color: var(--theme-text-primary, var(--color-text-primary)) !important;
+  border-color: var(--theme-border, var(--color-border)) !important;
+}
+html:not([data-theme='light']) body .platform-search-dialog #platform-search-results p {
+  color: var(--theme-text-muted, var(--color-text-muted)) !important;
+}
+
+/* Light mode: the highlighted phrase in section headings ("what it makes possible.") is brand blue.
+   Needed because the light-mode heading rule above forces every heading descendant to dark text. */
+html[data-theme='light'] body .about-copy h2 em,
+html[data-theme='light'] body .contact-section h2 em {
+  color: var(--theme-brand-blue, var(--color-brand-blue-fixed)) !important;
+  -webkit-text-fill-color: var(--theme-brand-blue, var(--color-brand-blue-fixed)) !important;
+}
+
+/* Case study pop-up (opens from a category / project): style.css only defines a dark panel with
+   light text. In Light mode give it a light panel with dark text, using the theme tokens. */
+html[data-theme='light'] body .case-study-overlay {
+  background: rgba(23, 23, 23, 0.45) !important;
+}
+html[data-theme='light'] body .case-study-panel {
+  background: var(--theme-card-bg, var(--color-neutral-ffffff)) !important;
+  border-color: var(--theme-border, var(--color-neutral-dededb)) !important;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.25) !important;
+  color: var(--theme-text-primary, var(--color-neutral-171717)) !important;
+}
+html[data-theme='light'] body .case-study-panel h2,
+html[data-theme='light'] body .case-study-panel .case-study-title {
+  color: var(--theme-heading-text, var(--color-neutral-171717)) !important;
+  -webkit-text-fill-color: var(--theme-heading-text, var(--color-neutral-171717)) !important;
+}
+html[data-theme='light'] body .case-study-copy,
+html[data-theme='light'] body .case-study-tag {
+  color: var(--theme-text-muted, var(--color-neutral-626262)) !important;
+  -webkit-text-fill-color: var(--theme-text-muted, var(--color-neutral-626262)) !important;
+}
+html[data-theme='light'] body .case-study-tag,
+html[data-theme='light'] body .case-study-content,
+html[data-theme='light'] body .case-study-section {
+  border-color: var(--theme-border, var(--color-neutral-d7d7d2)) !important;
+}
+html[data-theme='light'] body .case-study-close {
+  background: var(--theme-surface, var(--color-neutral-f0f0ed)) !important;
+  color: var(--theme-text-primary, var(--color-neutral-171717)) !important;
+  border-color: var(--theme-border, var(--color-neutral-d7d7d2)) !important;
+}
+html[data-theme='light'] body .case-study-close:hover,
+html[data-theme='light'] body .case-study-close:focus-visible {
+  color: var(--theme-brand-red, var(--color-brand-red)) !important;
+  border-color: var(--theme-brand-red, var(--color-brand-red)) !important;
+}
+/* The red action button keeps white text in both modes. */
+html[data-theme='light'] body .case-study-link {
+  color: var(--color-neutral-ffffff) !important;
+  -webkit-text-fill-color: var(--color-neutral-ffffff) !important;
+}
+
+/* Light mode: outlined back-to-top button (transparent fill, ink border and arrow). */
+html[data-theme='light'] .platform-back-top {
+  background: transparent !important;
+  border: 1px solid var(--color-neutral-171717) !important;
+  color: var(--color-neutral-171717) !important;
+  -webkit-text-fill-color: var(--color-neutral-171717) !important;
+}
+html[data-theme='light'] .platform-back-top:hover,
+html[data-theme='light'] .platform-back-top:focus-visible {
+  background: transparent !important;
+  border-color: var(--color-brand-blue-fixed) !important;
+  color: var(--color-brand-blue-fixed) !important;
+  -webkit-text-fill-color: var(--color-brand-blue-fixed) !important;
+}
+html[data-theme='light'] .platform-back-top:focus-visible {
+  outline: 2px solid var(--color-brand-blue-fixed);
+  outline-offset: 3px;
+}
+
+/* Light mode: expertise rows keep a light hover (a faint tint) instead of the dark fill. */
+html[data-theme='light'] .capability-row:hover,
+html[data-theme='light'] .capability-row:focus-within {
+  background: rgba(23, 23, 23, 0.045) !important;
+}

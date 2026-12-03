@@ -1,4 +1,5 @@
 import { getClient } from './supabase-client.js';
+import { fetchSiteSettings } from './services/site-content-service.js';
 
 const db = await getClient();
 const $ = (selector) => document.querySelector(selector);
@@ -77,10 +78,7 @@ async function loadHomeExtras() {
   if (!db) return;
   try {
     const [settingsResult, experimentsResult, achievementsResult] = await Promise.all([
-      db
-        .from('site_settings')
-        .select('key,value')
-        .in('key', ['current_focus', 'currently_learning', 'availability']),
+      fetchSiteSettings(),
       db
         .from('content_items')
         .select('title,excerpt,body,image_url,category,item_date,external_url')
@@ -101,7 +99,9 @@ async function loadHomeExtras() {
 
     if (!settingsResult.error) {
       const settings = Object.fromEntries(
-        (settingsResult.data || []).map((row) => [row.key, row.value || '']),
+        (settingsResult.data || [])
+          .filter((row) => ['current_focus', 'currently_learning', 'availability'].includes(row.key))
+          .map((row) => [row.key, row.value || '']),
       );
       renderStatus(settings);
     }

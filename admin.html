@@ -18,10 +18,10 @@
     />
 
     <!-- Main and admin styles -->
-    <link rel="stylesheet" href="css/style.css?v=20261202-production-ready-tokens" />
-    <link rel="stylesheet" href="admin/admin.css?v=20261202-production-ready-tokens" />
-    <link rel="stylesheet" href="/css/platform.css?v=20261202-production-ready-tokens" />
-    <link rel="stylesheet" href="/admin/theme-editor/editor.css" />
+    <link rel="stylesheet" href="css/style.css?v=20261203-light-fixes" />
+    <link rel="stylesheet" href="admin/admin.css?v=20261203-light-fixes" />
+    <link rel="stylesheet" href="/css/platform.css?v=20261203-light-fixes" />
+    <link rel="stylesheet" href="/admin/theme-editor/editor.css?v=20261203-light-fixes" />
   </head>
 
   <body class="admin-body">
@@ -274,7 +274,7 @@
                 </label>
 
                 <p class="upload-hint">
-                  JPG, PNG or WebP, under 5 MB each. All selected images go into the chosen category
+                  JPG, PNG or WebP. Large images are resized and compressed automatically (final size under 5 MB each). All selected images go into the chosen category
                   with the same client, year and description. Use work you own or have permission to
                   publish.
                 </p>
@@ -702,7 +702,7 @@
               required
             />
           </label>
-          <p class="upload-hint">JPG, PNG or WebP, under 5 MB each.</p>
+          <p class="upload-hint">JPG, PNG or WebP. Large images are resized and compressed automatically.</p>
           <button class="button button-dark" type="submit" id="asset-group-save">
             Create group and upload images ↑
           </button>
@@ -716,9 +716,9 @@
     </dialog>
 
     <!-- ADMIN JAVASCRIPT -->
-    <script type="module" src="admin/admin.js?v=20261201-dark"></script>
+    <script type="module" src="admin/admin.js?v=20261203-light-fixes"></script>
 
-    <script type="module" src="/js/admin-platform.js"></script>
-    <script type="module" src="/admin/theme-editor/index.js"></script>
+    <script type="module" src="/js/admin-platform.js?v=20261203-light-fixes"></script>
+    <script type="module" src="/admin/theme-editor/index.js?v=20261203-light-fixes"></script>
   </body>
 </html>

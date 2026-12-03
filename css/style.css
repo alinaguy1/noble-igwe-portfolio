@@ -186,11 +186,17 @@ button {
   color: inherit;
 }
 
-/* Icon glyphs and inline SVGs inherit the contrast of their surrounding control. */
-.fa-solid,
-.fa-regular,
-.fa-brands {
-  color: currentColor;
+/* Icons are inline SVGs painted with currentColor, so they always take the colour of the control
+   they sit in (and its theme/hover colour). No icon font or CDN is involved.
+   Icon artwork: Font Awesome Free 6 (CC BY 4.0), https://fontawesome.com/license/free */
+.icon {
+  display: block;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  color: inherit;
+  flex: none;
+  overflow: visible;
 }
 a {
   cursor: pointer;
@@ -1470,6 +1476,23 @@ button {
 .site-footer .logo-img {
   height: 30px;
 }
+/* Two logos are in the markup; the theme attribute on <html> decides which one is shown.
+   logo-for-dark-bg.svg = light artwork for dark pages, logo-for-light-bg.svg = dark artwork for
+   light pages. Pure CSS, so there is no swap, no flash and no placeholder. */
+.logo-img.logo-for-light {
+  display: none;
+}
+html[data-theme='light'] .logo-img.logo-for-dark {
+  display: none;
+}
+html[data-theme='light'] .logo-img.logo-for-light {
+  display: block;
+}
+/* Only while a custom (admin-uploaded) logo is being swapped in. Never hidden for longer than
+   the 3 s failsafe in theme-prepaint.js. */
+html.has-custom-logo:not(.logos-ready) .logo-img {
+  visibility: hidden;
+}
 
 /* ===== Category showcase ===== */
 .cat-grid {
@@ -1627,13 +1650,7 @@ html.no-scroll {
   background: var(--category-canvas, var(--color-neutral-000000));
   color: var(--category-text, var(--color-neutral-ffffff));
   overflow: hidden;
-  --category-canvas: var(--color-neutral-000000);
-  --category-text: var(--color-neutral-ffffff);
-  --category-muted: var(--color-neutral-a3a3a3);
-  --category-header: var(--color-overlay-black-900);
-  --category-border: var(--color-neutral-292929);
-  --category-accent: var(--color-brand-blue-fixed);
-  --category-tile-background: var(--category-canvas);
+  /* --category-* are defined once, from the theme tokens, in the block near the end of this file. */
 }
 .category-view[open] {
   display: block;
@@ -1955,11 +1972,13 @@ html.no-scroll {
   margin: 0 0 14px;
   color: var(--color-neutral-d8d8d8);
 }
-.hero h1 .name-part:first-child {
-  font-family: var(--font-display);
-  font-style: normal;
+.hero h1 .name-part:first-child,
+.hero h1 .name-part.noble-serif-italic {
+  font-family: " DisplayPlayfair", Georgia, "Times New Roman", serif;
+  font-style: italic;
   font-weight: 500;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
+  padding-right: 0.06em;
   color: var(--color-neutral-ffffff);
 }
 .hero-roles {
@@ -3859,63 +3878,6 @@ html body .hero-roles .role-word.is-red {
 }
 
 
-/* Keep theme-specific brand artwork hidden until the active asset has loaded. */
-.js .logo-img:not(.is-theme-ready) {
-  visibility: hidden;
-}
-
- .site-preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  display: grid;
-  place-items: center;
-  background: var(--color-canvas, #000);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 180ms ease, visibility 180ms ease;
-}
-
-.js:not(.is-ready) .site-preloader {
-  opacity: 1;
-  visibility: visible;
-}
-
-.site-preloader-logo {
-  display: block;
-  width: clamp(116px, 18vw, 176px);
-  max-height: 96px;
-  object-fit: contain;
-  opacity: 0;
-  transform: translateY(9px) scale(.94);
-  animation: noble-logo-arrive 460ms cubic-bezier(.2,.75,.25,1) 40ms forwards;
-  filter: drop-shadow(0 8px 24px rgba(0, 151, 220, .12));
-}
-
-@keyframes noble-logo-arrive {
-  0% { opacity: 0; transform: translateY(9px) scale(.94); clip-path: inset(0 100% 0 0); }
-  65% { opacity: 1; transform: translateY(-2px) scale(1.015); clip-path: inset(0 0 0 0); }
-  100% { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0 0); }
-}
-
-html.is-ready .site-preloader {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-preloader {
-    transition-duration: 0.01ms;
-  }
-}
-  .site-preloader-logo {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    clip-path: none;
-  }
-
 
 /* Work appearance settings saved from the admin editor. */
 .cv-grid .cv-item {
@@ -4013,3 +3975,10 @@ html.is-ready .site-preloader {
 .category-view .cv-grid .cv-item { background: var(--category-tile-background); border-color: var(--category-border); }
 .category-view .cv-grid .cv-item img { background-color: var(--category-tile-background); }
 .category-view::backdrop { background: var(--category-canvas); }
+
+/* Capability tool tags — Light Mode */
+html[data-theme='light'] .capability-tool {
+  border: 1px solid #171717 !important;
+  background: transparent !important;
+  color: #171717 !important;
+}

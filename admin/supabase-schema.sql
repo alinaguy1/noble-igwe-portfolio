@@ -161,7 +161,7 @@ insert into public.site_settings (key, value) values
   ('signature_url',''),('signature_style',''),
   ('contact_heading',E'Let’s make\n*something matter*'),
   ('contact_text','For freelance projects, design roles or a good creative conversation, my inbox is open.'),
-  ('email','hello@nobleigwe.com'),
+  ('email','inoblechibueze@gmail.com'),
   ('linkedin_url',''),('instagram_url',''),('facebook_url',''),('pinterest_url',''),('x_url',''),('whatsapp_url',''),
   ('photo_url',''),('logo_url',''),('cv_url','')
 on conflict (key) do nothing;

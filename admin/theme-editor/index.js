@@ -179,8 +179,8 @@ function renderLogoControls() {
   picker.className = 'theme-editor-preview-select';
   picker.setAttribute('aria-label', 'Choose an uploaded logo');
   picker.add(new Option('Choose a logo…', ''));
-  picker.add(new Option('Use the existing dark logo', '/assets/images/logo.svg'));
-  picker.add(new Option('Use the existing light logo', '/assets/images/logo-light.svg?v=20261202-supplied'));
+  picker.add(new Option('Built-in logo for DARK backgrounds', '/assets/images/logo-for-dark-bg.svg'));
+  picker.add(new Option('Built-in logo for LIGHT backgrounds', '/assets/images/logo-for-light-bg.svg'));
   const upload = document.createElement('input');
   upload.type = 'file';
   upload.accept = '.svg,image/svg+xml,image/png,image/jpeg,image/webp';

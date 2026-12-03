@@ -1,4 +1,5 @@
 import { supabase } from '../../js/lib/supabase.js';
+import { prepareImageForUpload, MB } from '../../js/lib/image-optimizer.js';
 
 export async function loadThemeRows() {
   const { data, error } = await supabase
@@ -19,7 +20,7 @@ export async function saveThemeDraft(mode, tokens) {
       updated_at: new Date().toISOString(),
       updated_by: (await supabase.auth.getUser()).data.user?.id || null,
     }, { onConflict: 'mode,status' })
-    .select()
+    .select('mode,tokens,status,updated_at')
     .single();
   if (error) throw error;
   return data;
@@ -35,7 +36,7 @@ export async function publishTheme(mode, tokens) {
       updated_at: new Date().toISOString(),
       updated_by: (await supabase.auth.getUser()).data.user?.id || null,
     }, { onConflict: 'mode,status' })
-    .select()
+    .select('mode,tokens,status,updated_at')
     .single();
   if (error) throw error;
   return data;
@@ -44,19 +45,24 @@ export async function publishTheme(mode, tokens) {
 
 const LOGO_BUCKET = 'portfolio-images';
 
-export async function uploadThemeLogo(file) {
-  if (!file) throw new Error('Choose a logo file first.');
-  const extension = file.name.split('.').pop()?.toLowerCase() || '';
-  const mime = file.type || (extension === 'svg' ? 'image/svg+xml' : '');
+export async function uploadThemeLogo(chosenFile) {
+  if (!chosenFile) throw new Error('Choose a logo file first.');
+  const extension = chosenFile.name.split('.').pop()?.toLowerCase() || '';
+  const mime = chosenFile.type || (extension === 'svg' ? 'image/svg+xml' : '');
   const allowed = ['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'];
   if (!allowed.includes(mime)) throw new Error('Use an SVG, PNG, JPG or WebP logo file.');
-  if (file.size > 5 * 1024 * 1024) throw new Error('Logo files must be smaller than 5 MB.');
+  // Logos keep more detail than photos: 1400 px maximum at higher quality. SVG stays SVG.
+  const { file } = await prepareImageForUpload(chosenFile, {
+    profile: 'logo',
+    maxBytes: 5 * MB,
+    label: 'Logo file',
+  });
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
   const path = `logos/${crypto.randomUUID()}-${safeName}`;
   const { error } = await supabase.storage.from(LOGO_BUCKET).upload(path, file, {
     cacheControl: '31536000',
     upsert: false,
-    contentType: mime,
+    contentType: file.type || mime,
   });
   if (error) throw error;
   return supabase.storage.from(LOGO_BUCKET).getPublicUrl(path).data.publicUrl;

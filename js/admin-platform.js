@@ -1,4 +1,5 @@
 import { getClient } from './supabase-client.js';
+import { prepareImageForUpload, MB } from './lib/image-optimizer.js';
 const db = await getClient();
 const $ = (s) => document.querySelector(s);
 const types = [
@@ -135,7 +136,9 @@ function contentManager() {
     try {
       const { data, error } = await db
         .from('content_items')
-        .select('*')
+        .select(
+          'id,title,slug,category,excerpt,body,image_url,external_url,download_url,price_text,item_date,tags,sort_order,status,featured,metadata',
+        )
         .eq('content_type', selector.value)
         .order('sort_order')
         .order('created_at', { ascending: false });
@@ -217,12 +220,16 @@ function contentManager() {
       let image = fields.image_url.value.trim();
       const file = fields.file.files[0];
       if (file) {
-        if (!file.type.startsWith('image/') || file.size > 8 * 1024 * 1024)
-          throw new Error('Choose an image smaller than 8 MB.');
-        const path = `content/${crypto.randomUUID()}-${file.name.replace(/[^a-z0-9.-]/gi, '-')}`;
+        if (!file.type.startsWith('image/')) throw new Error('Choose an image file.');
+        // Resize / compress in the browser; the 8 MB limit is checked on the optimised file.
+        const { file: optimized } = await prepareImageForUpload(file, {
+          maxBytes: 8 * MB,
+          label: 'Cover image',
+        });
+        const path = `content/${crypto.randomUUID()}-${optimized.name.replace(/[^a-z0-9.-]/gi, '-')}`;
         const up = await db.storage
           .from('portfolio-images')
-          .upload(path, file, { upsert: false, contentType: file.type });
+          .upload(path, optimized, { upsert: false, contentType: optimized.type });
         if (up.error) throw up.error;
         image = db.storage.from('portfolio-images').getPublicUrl(path).data.publicUrl;
       }
@@ -565,9 +572,11 @@ async function analytics() {
   run.addEventListener('click', load);
   load();
 }
+let lastOverviewAt = 0;
 async function overview() {
   const root = $('#platform-overview');
   if (!root) return;
+  lastOverviewAt = Date.now();
   const queries = [
     ['Projects', db.from('portfolio_projects').select('id', { count: 'exact', head: true })],
     [
@@ -652,7 +661,8 @@ db.auth.onAuthStateChange((_event, session) => {
 document.querySelectorAll('.admin-tabs button[data-tab]').forEach((b) =>
   b.addEventListener('click', () => {
     if (['overview', 'content', 'inquiries', 'feedback', 'analytics'].includes(b.dataset.tab)) {
-      if (b.dataset.tab === 'overview') overview();
+      // Re-count only if the numbers are older than 30 s; switching tabs should not hammer the API.
+      if (b.dataset.tab === 'overview' && Date.now() - lastOverviewAt > 30_000) overview();
       init();
     }
   }),

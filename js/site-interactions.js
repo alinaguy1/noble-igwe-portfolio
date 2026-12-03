@@ -1,5 +1,6 @@
 
 import { getClient } from './supabase-client.js';
+import { fetchSiteSettings } from './services/site-content-service.js';
 
 const db = await getClient();
 const $ = (selector) => document.querySelector(selector);
@@ -101,15 +102,14 @@ async function teaser(type, target) {
 // ==========================================
 
 async function applyHomepageVisibility() {
-  const { data, error } = await db
-    .from('site_settings')
-    .select('key,value')
-    .like('key', 'homepage_show_%');
+  const { data, error } = await fetchSiteSettings();
 
   if (error) return;
 
   const settings = Object.fromEntries(
-    (data || []).map((item) => [item.key, item.value])
+    (data || [])
+      .filter((item) => item.key.startsWith('homepage_show_'))
+      .map((item) => [item.key, item.value])
   );
 
   const sectionMap = {

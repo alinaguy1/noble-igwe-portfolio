@@ -1,111 +1,66 @@
-/* Keep brand assets in sync with the active theme before revealing them. */
+/* Theme switch button + brand assets. The mode itself is owned by theme-prepaint.js (NobleTheme). */
 (() => {
-  const KEY = 'nobleigwe-theme';
-  const root = document.documentElement;
-  const LIGHT_LOGO = '/assets/images/logo-light.svg?v=20261202-supplied';
-  const LIGHT_SIGNATURE = '/assets/images/signature-light.svg?v=20261202-supplied';
-  const DARK_LOGO = '/assets/images/logo.svg';
+  const theme = window.NobleTheme;
+  if (!theme) return;
+
+  // The signature is a single <img>, so it still swaps its source per mode.
+  // (Logos are different: both are in the markup and CSS shows the right one.)
   const DARK_SIGNATURE = '/assets/images/signature.svg';
-  const assetRequestIds = new WeakMap();
+  const LIGHT_SIGNATURE = '/assets/images/signature-light.svg?v=20261202-supplied';
 
-  // theme-prepaint.js is the single source of truth for the initial mode.
-  const initialMode = root.dataset.theme === 'light' ? 'light' : 'dark';
-
-  function configuredLogo(mode) {
-    try {
-      const themes = JSON.parse(localStorage.getItem('nobleigwe-published-themes') || '{}');
-      const value = themes[mode]?.logo_url;
-      return typeof value === 'string' && value.trim() ? value.trim() : '';
-    } catch {
-      return '';
-    }
-  }
-
-  function revealWhenReady(image, isSignature = false, expectedSource = image.getAttribute('src')) {
-    const requestId = (assetRequestIds.get(image) || 0) + 1;
-    assetRequestIds.set(image, requestId);
-    const isCurrentRequest = () =>
-      assetRequestIds.get(image) === requestId &&
-      image.getAttribute('src') === expectedSource;
-
-    const reveal = () => {
-      if (!isCurrentRequest()) return;
-      image.classList.add('is-theme-ready');
-      image.style.visibility = '';
-      if (isSignature) {
-        image.hidden = false;
-        const fallback = image.previousElementSibling;
-        if (fallback?.classList.contains('signature-fallback')) fallback.hidden = true;
-      }
+  function updateSignature() {
+    const image = document.querySelector('#signature');
+    if (!image) return;
+    const light = theme.currentMode() === 'light';
+    const target = light
+      ? image.dataset.lightThemeSrc || LIGHT_SIGNATURE
+      : image.dataset.darkThemeSrc || DARK_SIGNATURE;
+    const sibling = image.previousElementSibling;
+    const fallback = sibling?.classList.contains('signature-fallback') ? sibling : null;
+    const show = () => {
+      if (image.getAttribute('src') !== target) return;
+      image.hidden = false;
+      if (fallback) fallback.hidden = true;
     };
     const fail = () => {
-      if (!isCurrentRequest()) return;
-      if (isSignature) {
-        image.hidden = true;
-        const fallback = image.previousElementSibling;
-        if (fallback?.classList.contains('signature-fallback')) fallback.hidden = false;
-      } else {
-        image.classList.remove('is-theme-ready');
-        image.style.visibility = 'hidden';
-      }
+      if (image.getAttribute('src') !== target) return;
+      image.hidden = true;
+      if (fallback) fallback.hidden = false;
     };
+    if (image.getAttribute('src') !== target) image.setAttribute('src', target);
     if (image.complete) {
-      if (image.naturalWidth > 0) reveal();
+      if (image.naturalWidth > 0) show();
       else fail();
       return;
     }
-    image.addEventListener('load', reveal, { once: true });
+    image.addEventListener('load', show, { once: true });
     image.addEventListener('error', fail, { once: true });
   }
 
-  function setBrandAsset(image, light, kind) {
-    const isSignature = kind === 'signature';
-    const darkSource = image.dataset.darkThemeSrc || (isSignature ? DARK_SIGNATURE : DARK_LOGO);
-    const lightSource = image.dataset.lightThemeSrc || (isSignature ? LIGHT_SIGNATURE : LIGHT_LOGO);
-    const customLogo = !isSignature ? configuredLogo(light ? 'light' : 'dark') : '';
-    const target = customLogo || (light ? lightSource : darkSource);
-
-    if (image.getAttribute('src') !== target) {
-      image.classList.remove('is-theme-ready');
-      image.style.visibility = 'hidden';
-      image.setAttribute('src', target);
-      revealWhenReady(image, isSignature, target);
-      return;
-    }
-    revealWhenReady(image, isSignature, target);
-  }
-
-  function updateBrandAssets(light) {
-    // The preloader image also has .logo-img, so process every logo exactly once.
-    document.querySelectorAll('.logo-img').forEach((image) => setBrandAsset(image, light, 'logo'));
-    const signature = document.querySelector('#signature');
-    if (signature) setBrandAsset(signature, light, 'signature');
-  }
-
-  window.addEventListener('site-theme-assets-refresh', () => updateBrandAssets(root.dataset.theme === 'light'));
+  let syncButton = () => {};
 
   function applyMode(mode, persist = false) {
-    const light = mode === 'light';
-    root.dataset.theme = light ? 'light' : 'dark';
-    root.style.colorScheme = light ? 'light' : 'dark';
-
-    updateBrandAssets(light);
-    window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { mode: light ? 'light' : 'dark' } }));
-
-    if (persist) {
-      try { localStorage.setItem(KEY, light ? 'light' : 'dark'); } catch {}
-    }
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = light ? '#f7f7f5' : '#000000';
+    const next = theme.setMode(mode, persist);
+    // Re-apply the published tokens of THIS mode and drop the other mode's, even when this mode
+    // has none (then the stylesheet defaults apply). The admin preview drives its own tokens.
+    if (!theme.isEditorPreview) theme.applyTokens(theme.getThemes()[next], next);
+    updateSignature();
+    syncButton();
+    window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { mode: next } }));
+    return next;
   }
 
+  window.addEventListener('site-theme-assets-refresh', () => {
+    theme.applyLogos();
+    updateSignature();
+  });
+
   function mount() {
+    theme.applyLogos();
     const nav = document.querySelector('.main-nav');
     const host = nav || document.querySelector('.site-header');
-    if (!host) {
-      applyMode(initialMode);
-      return;
-    }
+    applyMode(theme.currentMode());
+    if (!host) return;
 
     let button = host.querySelector('[data-theme-toggle]');
     if (!button) {
@@ -114,27 +69,29 @@
       button.className = 'theme-toggle';
       button.setAttribute('data-theme-toggle', '');
       button.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true"></span>';
-      button.addEventListener('click', () => {
-        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-        applyMode(next, true);
-        updateButton();
-      });
       const contactLink = nav && nav.querySelector('.nav-cta');
       if (contactLink) contactLink.after(button);
       else host.append(button);
     }
 
-    function updateButton() {
-      const light = root.dataset.theme === 'light';
+    syncButton = () => {
+      const light = theme.currentMode() === 'light';
       button.querySelector('.theme-toggle-icon').textContent = light ? '☾' : '☼';
-      button.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-      button.title = light ? 'Switch to dark mode' : 'Switch to light mode';
-    }
-
-    applyMode(initialMode);
-    updateButton();
-
+      const label = light ? 'Switch to dark mode' : 'Switch to light mode';
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    };
+    button.addEventListener('click', () => {
+      applyMode(theme.currentMode() === 'light' ? 'dark' : 'light', true);
+    });
+    syncButton();
   }
+
+  // Keep every open tab on the same mode when it is changed in another one.
+  window.addEventListener('storage', (event) => {
+    if (event.key !== 'nobleigwe-theme' || !event.newValue) return;
+    applyMode(event.newValue);
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
   else mount();

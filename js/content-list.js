@@ -1,5 +1,9 @@
 import { getClient } from './supabase-client.js';
+import { fetchSiteSettings } from './services/site-content-service.js';
 const db = await getClient();
+// Only the content_items columns the listing cards, filters and search actually read.
+const LIST_COLUMNS =
+  'id,content_type,title,slug,excerpt,body,image_url,category,featured,sort_order,external_url,download_url,price_text,item_date,metadata,created_at';
 const configs = {
   journal: {
     title: 'The Journal.',
@@ -34,19 +38,7 @@ const isLibrary = type === 'resources' || type === 'collections';
 let pageCopy = cfg;
 if (isLibrary) {
   try {
-    const { data, error } = await db
-      .from('site_settings')
-      .select('key,value')
-      .in('key', [
-        'library_kicker',
-        'library_title',
-        'library_intro',
-        'library_search_placeholder',
-        'library_category_label',
-        'library_empty_message',
-        'library_footer_text',
-        'library_footer_link',
-      ]);
+    const { data, error } = await fetchSiteSettings();
     if (!error) {
       const saved = Object.fromEntries((data || []).map((row) => [row.key, row.value || '']));
       pageCopy = {
@@ -264,7 +256,7 @@ try {
     const [c, p, t] = await Promise.all([
       db
         .from('content_items')
-        .select('*')
+        .select(LIST_COLUMNS)
         .in('content_type', ['resource', 'collection'])
         .eq('status', 'published')
         .order('featured', { ascending: false })
@@ -318,7 +310,7 @@ try {
   } else {
     const { data, error } = await db
       .from('content_items')
-      .select('*')
+      .select(LIST_COLUMNS)
       .eq('content_type', type === 'services' ? 'service' : 'journal')
       .eq('status', 'published')
       .order('featured', { ascending: false })

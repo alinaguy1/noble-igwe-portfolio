@@ -36,14 +36,6 @@ function assignThemeKeys(document) {
   return assign;
 }
 
-function colorWithOpacity(color, opacity = 100) {
-  if (opacity >= 100) return color;
-  const match = /^#([\da-f]{6})$/i.exec(color || '');
-  if (!match) return color;
-  const value = Number.parseInt(match[1], 16);
-  return `rgba(${value >> 16}, ${(value >> 8) & 255}, ${value & 255}, ${opacity / 100})`;
-}
-
 export class PreviewBridge {
   constructor(iframe, onSelect) {
     this.iframe = iframe;
@@ -68,8 +60,6 @@ export class PreviewBridge {
     const document = this.iframe.contentDocument;
     if (!document) return;
     const assignNewThemeKey = assignThemeKeys(document);
-    if (this.mode === 'light') document.documentElement.dataset.theme = 'light';
-    else document.documentElement.removeAttribute('data-theme');
     this.injectEditorStyles(document);
     this.apply(this.tokens, this.mode);
     document.addEventListener('pointerover', (event) => {
@@ -164,44 +154,17 @@ export class PreviewBridge {
     this.tokens = tokens || {};
     this.mode = mode || 'dark';
     const document = this.iframe.contentDocument;
-    if (!document?.documentElement) return;
-    const root = document.documentElement;
-    if (this.mode === 'light') root.dataset.theme = 'light';
-    else root.removeAttribute('data-theme');
-    Object.entries(this.tokens).forEach(([key, value]) => {
-      if (key === 'elements' || key === 'logo_url' || key.endsWith('-opacity') || !value) return;
-      root.style.setProperty(`--theme-${key}`, colorWithOpacity(value, this.tokens[`${key}-opacity`] ?? 100));
+    const theme = this.iframe.contentWindow?.NobleTheme;
+    if (!document?.documentElement || !theme) return;
+    // Same runtime as the live site: sets the mode, clears the previous mode's tokens first.
+    theme.setMode(this.mode);
+    theme.applyTokens(this.tokens, this.mode);
+    const own = () => (typeof this.tokens.logo_url === 'string' ? this.tokens.logo_url.trim() : '');
+    // The draft logo belongs to the mode being edited; the other slot keeps its built-in artwork.
+    theme.applyLogos({
+      dark: this.mode === 'dark' ? own() : '',
+      light: this.mode === 'light' ? own() : '',
     });
-    const logoUrl = typeof this.tokens.logo_url === 'string' ? this.tokens.logo_url.trim() : '';
-    document.querySelectorAll('.logo-img').forEach((image) => {
-      const fallback = this.mode === 'light'
-        ? (image.dataset.lightThemeSrc || '/assets/images/logo-light.svg')
-        : (image.dataset.darkThemeSrc || '/assets/images/logo.svg');
-      const target = logoUrl || fallback;
-      if (image.getAttribute('src') !== target) image.setAttribute('src', target);
-      image.classList.add('is-theme-ready');
-    });
-    this.applyElementStyles(document);
-  }
-
-  applyElementStyles(document) {
-    let style = document.getElementById('theme-editor-element-overrides');
-    if (!style) {
-      style = document.createElement('style');
-      style.id = 'theme-editor-element-overrides';
-      document.head.append(style);
-    }
-    const rules = [];
-    Object.entries(this.tokens.elements || {}).forEach(([key, colors]) => {
-      const themeSelector = this.mode === 'light' ? "html[data-theme='light']" : "html:not([data-theme='light'])";
-      const selector = `${themeSelector} body [data-theme-key="${key.replace(/[^a-zA-Z0-9_-]/g, '')}"]`;
-      if (colors.text) rules.push(`${selector}{--theme-element-text:${colors.text};color:var(--theme-element-text) !important;-webkit-text-fill-color:var(--theme-element-text) !important;}`);
-      if (colors.background) rules.push(`${selector}{--theme-element-background:${colors.background};background-color:var(--theme-element-background) !important;}`);
-      if (colors.border) rules.push(`${selector}{--theme-element-border:${colors.border};border-color:var(--theme-element-border) !important;}`);
-      if (colors.hover) rules.push(`${selector}{--theme-element-hover:${colors.hover};}${selector}:hover{color:var(--theme-element-hover) !important;border-color:var(--theme-element-hover) !important;}`);
-      if (colors.hoverBackground) rules.push(`${selector}{--theme-element-hover-background:${colors.hoverBackground};}${selector}:hover{background-color:var(--theme-element-hover-background) !important;}`);
-    });
-    style.textContent = rules.join('\n');
   }
 }
 

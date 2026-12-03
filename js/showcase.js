@@ -1,4 +1,5 @@
 import { getClient } from './supabase-client.js';
+import { fetchSkills, fetchVisibleTools } from './services/site-content-service.js';
 
 const $ = (s) => document.querySelector(s);
 const node = (tag, cls, text) => {
@@ -224,23 +225,30 @@ async function loadShowcase() {
   const db = await getClient();
   if (!db) return;
   try {
+    // Skills and tools are shared with site-content.js, so they are requested once per page.
     const [skills, tools, websites, products, tutorials] = await Promise.all([
+      fetchSkills(),
+      fetchVisibleTools(),
       db
-        .from('skills')
-        .select('title,sort_order,is_visible,kind')
-        .eq('kind', 'capability')
+        .from('websites')
+        .select('title,description,url,image_url,tech_tags,is_featured')
         .eq('is_visible', true)
         .order('sort_order'),
       db
-        .from('tools')
-        .select('name,sort_order,is_visible')
+        .from('products')
+        .select('title,description,cover_url,product_type,price_text,buy_url')
         .eq('is_visible', true)
         .order('sort_order'),
-      db.from('websites').select('*').eq('is_visible', true).order('sort_order'),
-      db.from('products').select('*').eq('is_visible', true).order('sort_order'),
-      db.from('tutorials').select('*').eq('is_visible', true).order('sort_order'),
+      db
+        .from('tutorials')
+        .select('title,description,video_url,thumbnail_url,category')
+        .eq('is_visible', true)
+        .order('sort_order'),
     ]);
-    const skillLabels = (skills.data || []).map((x) => x.title).filter(Boolean);
+    const skillLabels = (skills.data || [])
+      .filter((x) => x.kind === 'capability' && x.is_visible === true)
+      .map((x) => x.title)
+      .filter(Boolean);
     const toolLabels = (tools.data || []).map((x) => x.name).filter(Boolean);
     if (skillLabels.length) renderTicker('#skills-ticker', skillLabels);
     if (toolLabels.length) renderTicker('#tools-ticker', toolLabels);

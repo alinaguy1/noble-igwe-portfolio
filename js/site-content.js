@@ -77,7 +77,7 @@ function applyName(name) {
     h1.replaceChildren();
 
     const firstName = document.createElement('span');
-    firstName.className = 'name-part';
+    firstName.className = 'name-part noble-serif-italic';
     firstName.textContent = first;
 
     const otherNames = document.createElement('span');
@@ -456,17 +456,19 @@ function applySettings(s) {
   }
 
   // Footer and social links
-  // Hidden until a URL is saved in the admin dashboard.
+  // A URL saved in the admin wins. With nothing saved, the link already written in the HTML stays;
+  // only an empty or placeholder ("#") link is hidden.
   $$('[data-social]').forEach((link) => {
     const url = String(s[link.dataset.social] || '').trim();
-
-    link.hidden = !url;
-
     if (url) {
       link.href = url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
+      link.hidden = false;
+      return;
     }
+    const existing = (link.getAttribute('href') || '').trim();
+    link.hidden = !existing || existing === '#';
   });
 
   // CV link
@@ -487,30 +489,12 @@ function applySettings(s) {
     });
   }
 
-  // Use one uploaded logo asset on the site's permanent dark theme.
-  const logoUrl = String(s.logo_url || '').trim() || '/assets/images/logo.svg';
-  document.querySelectorAll('.logo-img').forEach((img) => {
-    const fallback = img.previousElementSibling;
-    img.alt = String(s.site_name || 'Noble Igwe') + ' logo';
-    img.hidden = false;
-    if (fallback) fallback.hidden = true;
-    img.onerror = () => {
-      if (logoUrl !== '/assets/images/logo.svg' && img.dataset.localFallback !== 'true') {
-        img.dataset.localFallback = 'true';
-        img.src = '/assets/images/logo.svg';
-        return;
-      }
-      img.hidden = true;
-      if (fallback) fallback.hidden = false;
-    };
-    img.onload = () => {
-      img.hidden = false;
-      img.dataset.localFallback = 'false';
-      if (fallback) fallback.hidden = true;
-    };
-    const failedBeforeHandler = img.complete && img.naturalWidth === 0;
-    if (img.getAttribute('src') !== logoUrl || failedBeforeHandler || img.hidden) img.src = logoUrl;
-  });
+  // The website logo saved in the admin is the artwork for DARK backgrounds. Hand it to the
+  // theme runtime, which puts it only into the dark-mode logo slot (a per-mode logo chosen in the
+  // Site Contents editor takes priority). This file never writes to a logo <img> itself, so it
+  // cannot overwrite the light-mode logo with the dark one.
+  window.NobleTheme?.saveSiteLogo(String(s.logo_url || '').trim());
+  window.dispatchEvent(new CustomEvent('site-theme-assets-refresh'));
 }
 
 // Creates HTML elements safely.

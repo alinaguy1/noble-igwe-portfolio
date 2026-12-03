@@ -1,4 +1,5 @@
 import { getClient } from './supabase-client.js';
+import { fetchSiteSettings } from './services/site-content-service.js';
 
 const root = document.querySelector('#home-featured-projects');
 const section = document.querySelector('#featured-work');
@@ -39,12 +40,11 @@ async function loadFeatured() {
   }
 
   try {
-    const setting = await db
-      .from('site_settings')
-      .select('value')
-      .eq('key', 'homepage_show_featured_work')
-      .maybeSingle();
-    if (!setting.error && setting.data?.value === 'false') {
+    const setting = await fetchSiteSettings();
+    const featuredSetting = (setting.data || []).find(
+      (row) => row.key === 'homepage_show_featured_work',
+    );
+    if (!setting.error && featuredSetting?.value === 'false') {
       section.hidden = true;
       return;
     }

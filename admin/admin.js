@@ -1,4 +1,5 @@
 import { supabase } from '../js/lib/supabase.js';
+import { prepareImageForUpload, MB } from '../js/lib/image-optimizer.js';
 
 const BUCKET = 'portfolio-images';
 const $ = (selector) => document.querySelector(selector);
@@ -79,7 +80,15 @@ const EXPERTISE_TOOL_LIBRARY = [
   'Meta Ads Manager',
 ];
 
-async function uploadFile(file, prefix = '') {
+// Every image goes through the shared optimiser (resize, WebP, size check) before it is uploaded.
+// SVG, animated images and non-image files pass through unchanged.
+const IMAGE_UPLOAD_LIMIT = 5 * MB;
+
+async function uploadFile(rawFile, prefix = '', imageOptions = {}) {
+  const { file } = await prepareImageForUpload(rawFile, {
+    maxBytes: IMAGE_UPLOAD_LIMIT,
+    ...imageOptions,
+  });
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
   const path = `${prefix}${crypto.randomUUID()}-${safeName}`;
   const { error } = await supabase.storage
@@ -89,8 +98,9 @@ async function uploadFile(file, prefix = '') {
   return { path, url: supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl };
 }
 
-async function uploadToBucket(file, bucket) {
-  if (!file) return '';
+async function uploadToBucket(rawFile, bucket) {
+  if (!rawFile) return '';
+  const { file } = await prepareImageForUpload(rawFile, { maxBytes: IMAGE_UPLOAD_LIMIT });
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
   const path = `${crypto.randomUUID()}-${safeName}`;
   const { error } = await supabase.storage.from(bucket).upload(path, file, {
@@ -139,10 +149,20 @@ function makeCrud({
   beforeInsert,
   beforeDelete,
   onChange,
+  extraColumns = [],
 }) {
   let rows = [];
   let editing = null;
   let selectedExpertiseTools = new Set();
+  // Only the columns this list renders, edits and saves (plus any `extraColumns` a table needs).
+  const selectColumns = [
+    ...new Set([
+      'id',
+      'sort_order',
+      ...fields.filter((f) => f.type !== 'tool-picker').map((f) => f.name),
+      ...extraColumns,
+    ]),
+  ].join(',');
 
   const form = h('form', { class: 'admin-form' });
   const controls = {};
@@ -291,7 +311,7 @@ function makeCrud({
     if (categoriesToRead.length) {
       const { data, error } = await supabase
         .from('tools')
-        .select('*')
+        .select('id,name,skill_category')
         .in('skill_category', categoriesToRead);
       if (error) throw error;
       existing = data || [];
@@ -389,7 +409,7 @@ function makeCrud({
   }
 
   async function load() {
-    let query = supabase.from(table).select('*').order('sort_order', { ascending: true });
+    let query = supabase.from(table).select(selectColumns).order('sort_order', { ascending: true });
     Object.entries(filter).forEach(([key, value]) => {
       query = query.eq(key, value);
     });
@@ -561,7 +581,7 @@ function makeCrud({
     submit.disabled = false;
   });
 
-  return { load };
+  return { load, render };
 }
 
 // ---------- categories ----------
@@ -582,6 +602,7 @@ const categoryCrud = makeCrud({
   table: 'categories',
   eyebrow: 'NEW CATEGORY',
   noun: 'category',
+  extraColumns: ['slug', 'design_settings'],
   fields: [
     { name: 'name', label: 'Name', required: true, maxlength: 40, placeholder: 'e.g. Packaging' },
     {
@@ -806,7 +827,7 @@ async function loadProjectAssetGroups() {
   assetGroupsList.replaceChildren();
   const { data: groups, error } = await supabase
     .from('portfolio_asset_groups')
-    .select('*')
+    .select('id,title,sort_order')
     .eq('project_id', assetProject.id)
     .order('sort_order')
     .order('created_at');
@@ -818,13 +839,29 @@ async function loadProjectAssetGroups() {
     assetGroupsList.append(
       h('p', { class: 'admin-muted', text: 'No groups yet. Add your first group above.' }),
     );
-  for (const group of groups) {
-    const { data: assets, error: assetError } = await supabase
+  // One query for the images of every group, instead of one query per group.
+  const assetsByGroup = new Map();
+  if (groups.length) {
+    const { data: allAssets, error: assetsError } = await supabase
       .from('portfolio_assets')
-      .select('*')
-      .eq('group_id', group.id)
+      .select('id,group_id,title,image_url,image_path,sort_order')
+      .in(
+        'group_id',
+        groups.map((group) => group.id),
+      )
       .order('sort_order')
       .order('created_at');
+    if (assetsError) {
+      assetGroupsList.textContent = assetsError.message;
+      return;
+    }
+    (allAssets || []).forEach((asset) => {
+      if (!assetsByGroup.has(asset.group_id)) assetsByGroup.set(asset.group_id, []);
+      assetsByGroup.get(asset.group_id).push(asset);
+    });
+  }
+  for (const group of groups) {
+    const assets = assetsByGroup.get(group.id) || [];
     const groupIndex = groups.findIndex((item) => item.id === group.id);
     const heading = h(
       'div',
@@ -905,7 +942,6 @@ async function loadProjectAssetGroups() {
       ),
     );
     const cards = h('div', { class: 'project-asset-admin-grid' });
-    if (assetError) cards.textContent = assetError.message;
     (assets || []).forEach((asset, assetIndex) =>
       cards.append(
         h(
@@ -997,11 +1033,8 @@ async function loadProjectAssetGroups() {
           event.target.disabled = true;
           try {
             for (const file of files) {
-              if (
-                !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
-                file.size > 5 * 1024 * 1024
-              )
-                throw new Error(file.name + ' must be JPG, PNG or WebP under 5 MB.');
+              if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type))
+                throw new Error(file.name + ' must be a JPG, PNG or WebP image.');
               const uploaded = await uploadFile(file, 'project-assets/');
               const { error } = await supabase.from('portfolio_assets').insert({
                 group_id: group.id,
@@ -1055,16 +1088,13 @@ assetGroupForm.addEventListener('submit', async (event) => {
     const { data: group, error } = await supabase
       .from('portfolio_asset_groups')
       .insert({ project_id: assetProject.id, title, sort_order: existing.length })
-      .select()
+      .select('id')
       .single();
     if (error) throw error;
     for (const [index, file] of files.entries()) {
       showMessage(assetGroupMessage, 'Uploading ' + (index + 1) + ' of ' + files.length + '…');
-      if (
-        !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
-        file.size > 5 * 1024 * 1024
-      )
-        throw new Error(file.name + ' must be JPG, PNG or WebP under 5 MB.');
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type))
+        throw new Error(file.name + ' must be a JPG, PNG or WebP image.');
       const uploaded = await uploadFile(file, 'project-assets/');
       const { error: insertError } = await supabase.from('portfolio_assets').insert({
         group_id: group.id,
@@ -1087,10 +1117,14 @@ assetGroupForm.addEventListener('submit', async (event) => {
   button.disabled = false;
 });
 
+// Columns the Work tab renders, edits, reorders and publishes (no unused fields).
+const PROJECT_COLUMNS =
+  'id,title,slug,category,year,client,description,image_url,image_path,gallery_urls,published,featured,is_selected,sort_order,display_mode,role,tools,project_url,case_study_enabled,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome,design_settings,created_at';
+
 async function refreshProjects() {
   const { data, error } = await supabase
     .from('portfolio_projects')
-    .select('*')
+    .select(PROJECT_COLUMNS)
     .order('sort_order', { ascending: true })
     .order('created_at', { ascending: false });
   if (error) {
@@ -1424,26 +1458,29 @@ editForm.addEventListener('submit', async (event) => {
   };
   const coverFile = editForm.elements.cover_file?.files?.[0];
   if (coverFile) {
-    if (
-      !['image/jpeg', 'image/png', 'image/webp'].includes(coverFile.type) ||
-      coverFile.size > 5 * 1024 * 1024
-    )
-      return showMessage(editMessage, 'Cover image must be JPG, PNG or WebP under 5 MB.', true);
-    const replacement = await uploadFile(coverFile);
-    patch.image_url = replacement.url;
-    patch.image_path = replacement.path;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(coverFile.type))
+      return showMessage(editMessage, 'Cover image must be a JPG, PNG or WebP image.', true);
+    try {
+      showMessage(editMessage, 'Optimising and uploading cover image…');
+      const replacement = await uploadFile(coverFile, '', { label: 'Cover image' });
+      patch.image_url = replacement.url;
+      patch.image_path = replacement.path;
+    } catch (error) {
+      return showMessage(editMessage, error.message, true);
+    }
   }
   const galleryFiles = [...(editForm.elements.gallery_files?.files || [])];
   if (galleryFiles.length) {
     const uploadedUrls = [];
     for (const file of galleryFiles) {
-      if (
-        !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
-        file.size > 5 * 1024 * 1024
-      )
-        return showMessage(editMessage, `${file.name}: use JPG, PNG or WebP under 5 MB.`, true);
-      const uploaded = await uploadFile(file, 'gallery/');
-      uploadedUrls.push(uploaded.url);
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type))
+        return showMessage(editMessage, `${file.name}: use a JPG, PNG or WebP image.`, true);
+      try {
+        const uploaded = await uploadFile(file, 'gallery/', { label: file.name });
+        uploadedUrls.push(uploaded.url);
+      } catch (error) {
+        return showMessage(editMessage, error.message, true);
+      }
     }
     patch.gallery_urls = [...(editingProject.gallery_urls || []), ...uploadedUrls];
   }
@@ -1499,12 +1536,11 @@ projectForm.addEventListener('submit', async (event) => {
       failures.push(`${file.name}: not a JPG, PNG or WebP`);
       continue;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      failures.push(`${file.name}: larger than 5 MB`);
-      continue;
-    }
     try {
-      uploadedFiles.push({ file, uploaded: await uploadFile(file, index ? 'gallery/' : '') });
+      uploadedFiles.push({
+        file,
+        uploaded: await uploadFile(file, index ? 'gallery/' : '', { label: file.name }),
+      });
     } catch (error) {
       failures.push(`${file.name}: ${error.message}`);
     }
@@ -2506,10 +2542,14 @@ $('#site-form').addEventListener('submit', async (event) => {
         if (!file) continue;
         if (!field.types.includes(file.type))
           throw new Error(`${field.label}: unsupported file type.`);
-        if (file.size > field.maxMb * 1024 * 1024)
-          throw new Error(`${field.label}: must be ${field.maxMb} MB or smaller.`);
-        showMessage(message, `Uploading ${field.label.toLowerCase()}…`);
-        siteValues[field.key] = (await uploadFile(file, 'site/')).url;
+        showMessage(message, `Optimising and uploading ${field.label.toLowerCase()}…`);
+        siteValues[field.key] = (
+          await uploadFile(file, 'site/', {
+            maxBytes: field.maxMb * MB,
+            label: field.label,
+            profile: /logo|signature/i.test(field.key) ? 'logo' : 'standard',
+          })
+        ).url;
         delete pendingFiles[field.key];
         fileViews[field.key].input.value = '';
       }
@@ -2551,7 +2591,7 @@ async function loadAll() {
     tutorialsCrud.load(),
     loadSite(),
   ]);
-  await categoryCrud.load(); // refresh piece counts now that projects are loaded
+  categoryCrud.render(); // refresh piece counts from the projects already loaded (no new request)
 }
 
 $('#login-form').addEventListener('submit', async (event) => {

@@ -35,7 +35,13 @@ export class TokenStore {
   }
 
   duplicate(from, to) {
-    this.commit((_current, themes) => { themes[to] = structuredClone(themes[from]); });
+    // Colours only: a logo is artwork for one background, so it must never be copied across modes.
+    this.commit((_current, themes) => {
+      const copy = structuredClone(themes[from]);
+      delete copy.logo_url;
+      if (themes[to]?.logo_url) copy.logo_url = themes[to].logo_url;
+      themes[to] = copy;
+    });
   }
 
   resetMode(defaults) {

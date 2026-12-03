@@ -92,7 +92,9 @@ async function loadProject() {
   }
   const { data: project, error } = await db
     .from('portfolio_projects')
-    .select('*')
+    .select(
+      'id,title,category,year,client,description,image_url,gallery_urls,role,tools,project_url,case_study_overview,case_study_challenge,case_study_approach,case_study_process,case_study_outcome,design_settings',
+    )
     .eq('id', id)
     .eq('published', true)
     .maybeSingle();
@@ -158,16 +160,24 @@ async function loadProject() {
       .eq('project_id', project.id)
       .order('sort_order')
       .order('created_at');
-    for (const group of groups || []) {
-      const { data: assets } = await db
+    if (groups?.length) {
+      // One request for every group's images instead of one request per group.
+      const { data: allAssets } = await db
         .from('portfolio_assets')
-        .select('title,image_url,sort_order')
-        .eq('group_id', group.id)
+        .select('group_id,title,image_url')
+        .in(
+          'group_id',
+          groups.map((group) => group.id),
+        )
         .order('sort_order')
         .order('created_at');
-      (assets || []).forEach((asset) =>
-        addGalleryImage(gallery, asset.image_url, asset.title || group.title || title),
-      );
+      for (const group of groups) {
+        (allAssets || [])
+          .filter((asset) => asset.group_id === group.id)
+          .forEach((asset) =>
+            addGalleryImage(gallery, asset.image_url, asset.title || group.title || title),
+          );
+      }
     }
   } catch {}
   if (gallery.children.length) $('#case-study-gallery-block').hidden = false;

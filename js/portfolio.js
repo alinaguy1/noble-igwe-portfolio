@@ -247,6 +247,47 @@ const folderGroups = document.querySelector('#project-folder-groups');
 const folderPreview = document.querySelector('#folder-image-preview');
 const folderPreviewImage = document.querySelector('#folder-preview-img');
 const folderPreviewCaption = document.querySelector('#folder-preview-caption');
+// Folder contents are cached per project (a visitor often reopens the same folder) and every
+// group's images come from one query instead of one query per group.
+const folderContentsCache = new Map();
+function loadFolderContents(projectId) {
+  if (!folderContentsCache.has(projectId)) {
+    const request = (async () => {
+      const { data: groups, error } = await supabase
+        .from('portfolio_asset_groups')
+        .select('id,title,sort_order')
+        .eq('project_id', projectId)
+        .order('sort_order')
+        .order('created_at');
+      if (error) return { error };
+      const assetsByGroup = new Map();
+      if (groups.length) {
+        const { data: assets, error: assetError } = await supabase
+          .from('portfolio_assets')
+          .select('group_id,id,title,image_url')
+          .in(
+            'group_id',
+            groups.map((group) => group.id),
+          )
+          .order('sort_order')
+          .order('created_at');
+        if (assetError) return { error: assetError };
+        (assets || []).forEach((asset) => {
+          if (!assetsByGroup.has(asset.group_id)) assetsByGroup.set(asset.group_id, []);
+          assetsByGroup.get(asset.group_id).push(asset);
+        });
+      }
+      return { groups, assetsByGroup, error: null };
+    })();
+    folderContentsCache.set(projectId, request);
+    // Do not remember failures: the next open should try the network again.
+    request.then((result) => {
+      if (result.error) folderContentsCache.delete(projectId);
+    });
+  }
+  return folderContentsCache.get(projectId);
+}
+
 async function openProjectFolder(index) {
   const project = (byCategory[current] || [])[index];
   if (!project) return;
@@ -264,12 +305,7 @@ async function openProjectFolder(index) {
   document.querySelector('#project-folder-description').textContent = project.description || '';
   folderGroups.replaceChildren(el('p', 'project-folder-loading', 'Loading project contents…'));
   folderDialog.showModal();
-  const { data: groups, error } = await supabase
-    .from('portfolio_asset_groups')
-    .select('id,title,sort_order')
-    .eq('project_id', project.id)
-    .order('sort_order')
-    .order('created_at');
+  const { groups, assetsByGroup, error } = await loadFolderContents(project.id);
   if (error) {
     folderGroups.replaceChildren(
       el(
@@ -316,17 +352,10 @@ async function openProjectFolder(index) {
     folderGroups.append(section);
   } else {
     for (const group of groups) {
-      const { data: assets, error: assetError } = await supabase
-        .from('portfolio_assets')
-        .select('id,title,image_url')
-        .eq('group_id', group.id)
-        .order('sort_order')
-        .order('created_at');
+      const assets = assetsByGroup.get(group.id) || [];
       const section = el('section', 'project-folder-group');
       section.append(el('p', 'eyebrow', 'PROJECT ASSETS'), el('h3', '', group.title));
-      if (assetError)
-        section.append(el('p', 'project-folder-empty', 'Images could not be loaded.'));
-      else if (!assets.length)
+      if (!assets.length)
         section.append(el('p', 'project-folder-empty', 'No images in this group yet.'));
       else {
         const grid = el('div', 'project-folder-grid');
