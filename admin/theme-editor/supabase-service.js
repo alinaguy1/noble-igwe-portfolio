@@ -4,7 +4,7 @@ import { optimizeImageFile } from '../../js/image-optimizer.js';
 export async function loadThemeRows() {
   const { data, error } = await supabase
     .from('site_themes')
-    .select('mode,tokens,status,updated_at')
+    .select('mode,tokens,status')
     .in('status', ['draft', 'published']);
   if (error) throw error;
   return data || [];
@@ -35,11 +35,8 @@ export async function publishTheme(mode, tokens) {
       tokens,
       updated_at: new Date().toISOString(),
       updated_by: (await supabase.auth.getUser()).data.user?.id || null,
-    }, { onConflict: 'mode,status' })
-    .select('mode,status')
-    .single();
+    }, { onConflict: 'mode,status' });
   if (error) throw error;
-  return data;
 }
 
 
