@@ -51,8 +51,8 @@ export async function uploadThemeLogo(file) {
   const mime = file.type || (extension === 'svg' ? 'image/svg+xml' : '');
   const allowed = ['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'];
   if (!allowed.includes(mime)) throw new Error('Use an SVG, PNG, JPG or WebP logo file.');
-  if (file.size > 5 * 1024 * 1024) throw new Error('Logo files must be smaller than 5 MB.');
   file = await optimizeImageFile(file, { maxDimension: 1400, quality: 0.9 });
+  if (file.size > 5 * 1024 * 1024) throw new Error('Logo files must be 5 MB or smaller after optimization.');
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
   const path = `logos/${crypto.randomUUID()}-${safeName}`;
   const { error } = await supabase.storage.from(LOGO_BUCKET).upload(path, file, {
