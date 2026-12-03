@@ -82,6 +82,7 @@ const EXPERTISE_TOOL_LIBRARY = [
 
 async function uploadFile(file, prefix = '', maxBytes = 5 * 1024 * 1024) {
   file = await optimizeImageFile(file, { maxUploadBytes: maxBytes });
+  if (file.size > maxBytes) throw new Error(`Files must be ${Math.ceil(maxBytes / (1024 * 1024))} MB or smaller.`);
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
   const path = `${prefix}${crypto.randomUUID()}-${safeName}`;
   const { error } = await supabase.storage
@@ -94,6 +95,7 @@ async function uploadFile(file, prefix = '', maxBytes = 5 * 1024 * 1024) {
 async function uploadToBucket(file, bucket) {
   if (!file) return '';
   file = await optimizeImageFile(file);
+  if (file.size > 5 * 1024 * 1024) throw new Error('Images must be 5 MB or smaller after optimization.');
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
   const path = `${crypto.randomUUID()}-${safeName}`;
   const { error } = await supabase.storage.from(bucket).upload(path, file, {
