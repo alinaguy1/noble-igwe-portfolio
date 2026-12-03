@@ -33,11 +33,11 @@ function canvasBlob(canvas, type, quality) {
  */
 export async function optimizeImageFile(
   file,
-  { maxDimension = 1920, quality = 0.82, maxSourceBytes = MAX_SOURCE_BYTES } = {},
+  { maxDimension = 1920, quality = 0.82, maxSourceBytes = MAX_SOURCE_BYTES, maxUploadBytes = MAX_UPLOAD_BYTES } = {},
 ) {
   if (!file || !String(file.type || '').startsWith('image/')) return file;
   if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
-    if (file.size > MAX_UPLOAD_BYTES) throw new Error('Image files must be 5 MB or smaller.');
+    if (file.size > maxUploadBytes) throw new Error('Image files must be 5 MB or smaller.');
     return file;
   }
   if (file.size > maxSourceBytes) {
@@ -58,7 +58,7 @@ export async function optimizeImageFile(
       height = bitmap.naturalHeight;
     }
   } catch {
-    if (file.size <= MAX_UPLOAD_BYTES) return file;
+    if (file.size <= maxUploadBytes) return file;
     throw new Error('This image could not be resized. Please use JPG, PNG or WebP.');
   }
 
@@ -79,7 +79,7 @@ export async function optimizeImageFile(
   const context = canvas.getContext('2d', { alpha: true });
   if (!context) {
     bitmap.close?.();
-    if (file.size <= MAX_UPLOAD_BYTES) return file;
+    if (file.size <= maxUploadBytes) return file;
     throw new Error('Your browser could not prepare this image for upload.');
   }
   context.drawImage(bitmap, 0, 0, targetWidth, targetHeight);
@@ -90,12 +90,12 @@ export async function optimizeImageFile(
     blob = await canvasBlob(canvas, 'image/jpeg', quality);
   }
   if (blob.size >= file.size && !needsResize) {
-    if (file.size <= MAX_UPLOAD_BYTES) return file;
+    if (file.size <= maxUploadBytes) return file;
   }
-  if (blob.size > MAX_UPLOAD_BYTES) {
+  if (blob.size > maxUploadBytes) {
     blob = await canvasBlob(canvas, blob.type || 'image/webp', 0.68);
   }
-  if (blob.size > MAX_UPLOAD_BYTES) {
+  if (blob.size > maxUploadBytes) {
     throw new Error('The resized image is still larger than 5 MB. Choose a smaller image.');
   }
 
