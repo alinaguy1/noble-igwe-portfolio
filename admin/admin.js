@@ -80,8 +80,8 @@ const EXPERTISE_TOOL_LIBRARY = [
   'Meta Ads Manager',
 ];
 
-async function uploadFile(file, prefix = '') {
-  file = await optimizeImageFile(file);
+async function uploadFile(file, prefix = '', maxBytes = 5 * 1024 * 1024) {
+  file = await optimizeImageFile(file, { maxUploadBytes: maxBytes });
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
   const path = `${prefix}${crypto.randomUUID()}-${safeName}`;
   const { error } = await supabase.storage
@@ -2533,9 +2533,9 @@ $('#site-form').addEventListener('submit', async (event) => {
         if (!field.types.includes(file.type))
           throw new Error(`${field.label}: unsupported file type.`);
         if (file.size > 20 * 1024 * 1024)
-          throw new Error(`${field.label}: must be 20 MB or smaller before image compression.`);
-        showMessage(message, `Uploading ${field.label.toLowerCase()}…`);
-        siteValues[field.key] = (await uploadFile(file, 'site/')).url;
+          throw new Error(`${field.label}: choose a file smaller than 20 MB before image compression.`);
+        showMessage(message, `Optimizing and uploading ${field.label.toLowerCase()}…`);
+        siteValues[field.key] = (await uploadFile(file, 'site/', field.maxMb * 1024 * 1024)).url;
         delete pendingFiles[field.key];
         fileViews[field.key].input.value = '';
       }
