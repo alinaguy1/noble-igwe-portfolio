@@ -11,7 +11,7 @@ export async function loadThemeRows() {
 }
 
 export async function saveThemeDraft(mode, tokens) {
-  const { data, error } = await supabase
+  const { error } = await supabase
     .from('site_themes')
     .upsert({
       mode,
@@ -27,7 +27,7 @@ export async function saveThemeDraft(mode, tokens) {
 }
 
 export async function publishTheme(mode, tokens) {
-  const { data, error } = await supabase
+  const { error } = await supabase
     .from('site_themes')
     .upsert({
       mode,
