@@ -677,7 +677,7 @@ const experienceCrud = makeCrud({
 const capabilityCrud = makeCrud({
   root: $('#crud-capabilities'),
   table: 'skills',
-  columns: 'id,title,description,tools,is_visible,kind,sort_order',
+  columns: 'id,title,description,is_visible,kind,sort_order',
   eyebrow: 'CAPABILITIES',
   noun: 'capability',
   filter: { kind: 'capability' },
