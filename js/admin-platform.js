@@ -1,4 +1,5 @@
 import { getClient } from './supabase-client.js';
+import { optimizeImageFile } from './image-optimizer.js';
 const db = await getClient();
 const $ = (s) => document.querySelector(s);
 const types = [
@@ -217,12 +218,13 @@ function contentManager() {
       let image = fields.image_url.value.trim();
       const file = fields.file.files[0];
       if (file) {
-        if (!file.type.startsWith('image/') || file.size > 8 * 1024 * 1024)
-          throw new Error('Choose an image smaller than 8 MB.');
-        const path = `content/${crypto.randomUUID()}-${file.name.replace(/[^a-z0-9.-]/gi, '-')}`;
+        if (!file.type.startsWith('image/'))
+          throw new Error('Choose a JPG, PNG or WebP image.');
+        const optimizedFile = await optimizeImageFile(file);
+        const path = `content/${crypto.randomUUID()}-${optimizedFile.name.replace(/[^a-z0-9.-]/gi, '-')}`;
         const up = await db.storage
           .from('portfolio-images')
-          .upload(path, file, { upsert: false, contentType: file.type });
+          .upload(path, optimizedFile, { upsert: false, contentType: optimizedFile.type });
         if (up.error) throw up.error;
         image = db.storage.from('portfolio-images').getPublicUrl(path).data.publicUrl;
       }
