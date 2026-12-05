@@ -5,17 +5,13 @@
   padding: 90px 5vw 110px;
 }
 .platform-kicker {
-  font:
-    11px 'DM Mono',
-    monospace;
+  font: 11px var(--font-body);
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--muted, var(--color-neutral-777777));
 }
 .platform-title {
-  font:
-    800 clamp(3.2rem, 9vw, 7.5rem)/0.94 Manrope,
-    sans-serif;
+  font: 800 clamp(3.2rem, 9vw, 7.5rem)/0.94 var(--font-heading);
   letter-spacing: -0.075em;
   margin: 28px 0;
 }
@@ -80,17 +76,13 @@
   padding: 16px 0;
 }
 .platform-card small {
-  font:
-    10px 'DM Mono',
-    monospace;
+  font: 10px var(--font-body);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted, var(--color-neutral-777777));
 }
 .platform-card h2 {
-  font:
-    700 clamp(1.15rem, 2vw, 1.55rem) Manrope,
-    sans-serif;
+  font: 700 clamp(1.15rem, 2vw, 1.55rem) var(--font-heading);
   margin: 8px 0;
 }
 .platform-card p {
@@ -105,9 +97,7 @@
   padding: 90px 5vw 120px;
 }
 .platform-entry h1 {
-  font:
-    800 clamp(2.8rem, 8vw, 6rem)/0.98 Manrope,
-    sans-serif;
+  font: 800 clamp(2.8rem, 8vw, 6rem)/0.98 var(--font-heading);
   letter-spacing: -0.07em;
   margin: 24px 0;
 }
@@ -136,9 +126,7 @@
   padding: clamp(20px, 4vw, 38px);
 }
 .platform-panel h2 {
-  font:
-    700 1.8rem Manrope,
-    sans-serif;
+  font: 700 1.8rem var(--font-heading);
   margin: 0 0 20px;
 }
 .platform-form {
@@ -161,9 +149,7 @@
   color: var(--color-neutral-ffffff);
   padding: 13px 18px;
   cursor: pointer;
-  font:
-    600 0.8rem 'DM Mono',
-    monospace;
+  font: 600 0.8rem var(--font-body);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -229,12 +215,10 @@
 }
 .platform-stat strong {
   display: block;
-  font: 700 2rem Manrope;
+  font: 700 2rem var(--font-heading);
 }
 .platform-stat span {
-  font:
-    10px 'DM Mono',
-    monospace;
+  font: 10px var(--font-body);
   letter-spacing: 0.1em;
   color: var(--muted, var(--color-neutral-777777));
 }
@@ -249,9 +233,7 @@
   gap: 18px;
   flex-wrap: wrap;
   margin: 25px 0;
-  font:
-    11px 'DM Mono',
-    monospace;
+  font: 11px var(--font-body);
   text-transform: uppercase;
 }
 .platform-nav-links a {
@@ -338,7 +320,7 @@
 }
 .related-projects h2 {
   grid-column: 1/-1;
-  font: 700 1.7rem Manrope;
+  font: 700 1.7rem var(--font-heading);
 }
 .related-projects a {
   color: inherit;
@@ -364,9 +346,7 @@
   border: 0;
   background: var(--color-transparent);
   color: inherit;
-  font:
-    11px 'DM Mono',
-    monospace;
+  font: 11px var(--font-body);
   letter-spacing: 0.08em;
   cursor: pointer;
   padding: 8px;
@@ -386,7 +366,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font: 700 1.1rem Manrope;
+  font: 700 1.1rem var(--font-heading);
 }
 .platform-search-head button {
   font-size: 1.5rem;
@@ -427,9 +407,7 @@
   border: 1px solid currentColor;
   background: var(--color-transparent);
   color: inherit;
-  font:
-    11px 'DM Mono',
-    monospace;
+  font: 11px var(--font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -476,9 +454,7 @@
   font-size: 1.05rem;
 }
 .platform-quote-card p {
-  font:
-    600 clamp(1.1rem, 2.2vw, 1.6rem)/1.5 Manrope,
-    sans-serif;
+  font: 600 clamp(1.1rem, 2.2vw, 1.6rem)/1.5 var(--font-heading);
   color: inherit;
 }
 .analytics-chart {
@@ -497,9 +473,7 @@
 }
 .analytics-chart-row > span {
   text-align: right;
-  font:
-    11px 'DM Mono',
-    monospace;
+  font: 11px var(--font-body);
   color: var(--muted, var(--color-neutral-777777));
 }
 .analytics-track {
@@ -540,9 +514,7 @@
   border-top: 1px solid var(--color-overlay-neutral-7f7f7f-280);
   margin-top: 34px;
   padding-top: 20px;
-  font:
-    11px 'DM Mono',
-    monospace;
+  font: 11px var(--font-body);
   text-transform: uppercase;
 }
 .featured-category-nav > span {
@@ -639,9 +611,7 @@
   max-width: 100%;
   padding: 6px 9px;
   border: 1px solid var(--color-overlay-neutral-7f7f7f-420);
-  font:
-    10px 'DM Mono',
-    monospace;
+  font: 10px var(--font-body);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted, var(--color-neutral-777777));
@@ -687,9 +657,7 @@
   padding: 10px 14px;
   border: 1px solid var(--color-brand-blue-fixed);
   color: var(--color-neutral-ffffff);
-  font:
-    600 11px 'DM Mono',
-    monospace;
+  font: 600 11px var(--font-body);
   letter-spacing: 0.04em;
   transition:
     background 0.2s ease,
@@ -712,9 +680,7 @@
   background: var(--color-neutral-171717);
   color: var(--color-neutral-ffffff) !important;
   text-decoration: none;
-  font:
-    600 10px 'DM Mono',
-    monospace;
+  font: 600 10px var(--font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border: 1px solid var(--color-neutral-171717);
@@ -1594,9 +1560,7 @@ body:has(.about-page) .main-nav .nav-cta {
   align-items: center;
   gap: 20px;
   color: var(--color-neutral-171717);
-  font:
-    700 1.1rem Manrope,
-    sans-serif;
+  font: 700 1.1rem var(--font-heading);
 }
 .platform-search-head label {
   display: block;
@@ -1634,9 +1598,7 @@ body:has(.about-page) .main-nav .nav-cta {
   color: var(--color-neutral-171717);
   -webkit-text-fill-color: var(--color-neutral-171717);
   box-shadow: inset 0 0 0 1px var(--color-neutral-171717);
-  font:
-    14px 'DM Sans',
-    sans-serif;
+  font: 14px var(--font-body);
   color-scheme: light;
 }
 .platform-search-dialog > input[type='search']::placeholder {
@@ -1952,4 +1914,24 @@ html body .hero-actions > a.button.button-dark[href='/work']:focus-visible > spa
 
 .entry-feedback {
   margin-top: 65px;
+}
+
+/* Listing pages: hold the heading copy back until content-list.js has applied the final text,
+   so it never visibly swaps. If scripts fail, it appears anyway after 1.8s. */
+.platform-page #listing-kicker,
+.platform-page #listing-title,
+.platform-page #listing-intro {
+  opacity: 0;
+  animation: listing-copy-fallback 0s 1.8s forwards;
+}
+html.listing-copy-ready .platform-page #listing-kicker,
+html.listing-copy-ready .platform-page #listing-title,
+html.listing-copy-ready .platform-page #listing-intro {
+  opacity: 1;
+  animation: none;
+}
+@keyframes listing-copy-fallback {
+  to {
+    opacity: 1;
+  }
 }

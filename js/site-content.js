@@ -81,16 +81,10 @@ function applyName(name) {
     firstName.textContent = first;
 
     const otherNames = document.createElement('span');
-    otherNames.className = 'name-part';
+    otherNames.className = 'name-part name-accent';
     otherNames.textContent = rest.join(' ');
 
-    const dot = document.createElement('span');
-    dot.className = 'period';
-    dot.textContent = '.';
-    dot.style.color = '#dd052c';
-    dot.style.webkitTextFillColor = '#dd052c';
-
-    h1.append(firstName, document.createTextNode(' '), otherNames, dot);
+    h1.append(firstName, document.createTextNode(' '), otherNames);
   }
 
   $$('.js-name, #footer-name').forEach((node) => {
@@ -298,11 +292,11 @@ function applySettings(s) {
         } else link.textContent = label.trim().replace(/Library/gi, 'Resources');
       });
   });
-  if ($('#listing-kicker') && has(s, 'library_kicker'))
+  if ($('#listing-kicker') && has(s, 'library_kicker') && String(s.library_kicker).trim())
     $('#listing-kicker').textContent = String(s.library_kicker).replace(/Library/gi, 'Resources');
-  if ($('#listing-title') && has(s, 'library_title'))
+  if ($('#listing-title') && has(s, 'library_title') && String(s.library_title).trim())
     $('#listing-title').textContent = String(s.library_title).replace(/The Library/gi, 'Resources').replace(/Library/gi, 'Resources');
-  if ($('#listing-intro') && has(s, 'library_intro'))
+  if ($('#listing-intro') && has(s, 'library_intro') && String(s.library_intro).trim())
     $('#listing-intro').textContent = String(s.library_intro).replace(/Library/gi, 'Resources');
   const root = document.documentElement;
   // Red is a fixed brand colour. Older dashboard settings sometimes saved

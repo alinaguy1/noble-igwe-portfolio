@@ -11,12 +11,12 @@ const configs = {
     intro: 'A personal space for ideas, observations, questions and things worth keeping.',
   },
   resources: {
-    title: 'The Library.',
+    title: 'Resources.',
     kicker: 'BOOKS / ASSETS / TUTORIALS',
     intro: 'Books, useful assets, tutorials and resources gathered in one place.',
   },
   collections: {
-    title: 'The Library.',
+    title: 'Resources.',
     kicker: 'BOOKS / ASSETS / TUTORIALS',
     intro: 'Books, useful assets, tutorials and resources gathered in one place.',
   },
@@ -34,6 +34,11 @@ const pathType =
     ?.replace(/\.html$/i, '') || 'journal';
 const type = new URLSearchParams(location.search).get('type') || pathType;
 const cfg = configs[type] || configs.journal;
+// "The Library" is now called "Resources", including any older text saved in the admin.
+const renameLibrary = (text) =>
+  String(text || '')
+    .replace(/The Library/gi, 'Resources')
+    .replace(/Library/gi, 'Resources');
 const isLibrary = type === 'resources' || type === 'collections';
 let pageCopy = cfg;
 if (isLibrary) {
@@ -43,9 +48,9 @@ if (isLibrary) {
       const saved = Object.fromEntries((data || []).map((row) => [row.key, row.value || '']));
       pageCopy = {
         ...cfg,
-        kicker: saved.library_kicker || cfg.kicker,
-        title: saved.library_title || cfg.title,
-        intro: saved.library_intro || cfg.intro,
+        kicker: renameLibrary(saved.library_kicker) || cfg.kicker,
+        title: renameLibrary(saved.library_title) || cfg.title,
+        intro: renameLibrary(saved.library_intro) || cfg.intro,
         searchPlaceholder: saved.library_search_placeholder || 'Search this collection…',
         categoryLabel: saved.library_category_label || 'All categories',
         emptyMessage: saved.library_empty_message || 'Nothing here matches your search yet.',
@@ -59,6 +64,8 @@ document.title = `${pageCopy.title.replace('.', '')} | Noble Igwe`;
 document.querySelector('#listing-title').textContent = pageCopy.title;
 document.querySelector('#listing-kicker').textContent = pageCopy.kicker;
 document.querySelector('#listing-intro').textContent = pageCopy.intro;
+// The heading copy is hidden by CSS until this point, so visitors never see it change.
+document.documentElement.classList.add('listing-copy-ready');
 if (isLibrary) {
   const footerText = document.querySelector('.site-footer p');
   const footerLink = document.querySelector('.site-footer .back-top');
