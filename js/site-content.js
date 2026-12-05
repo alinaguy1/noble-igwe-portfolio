@@ -81,16 +81,10 @@ function applyName(name) {
     firstName.textContent = first;
 
     const otherNames = document.createElement('span');
-    otherNames.className = 'name-part';
+    otherNames.className = 'name-part name-accent';
     otherNames.textContent = rest.join(' ');
 
-    const dot = document.createElement('span');
-    dot.className = 'period';
-    dot.textContent = '.';
-    dot.style.color = '#dd052c';
-    dot.style.webkitTextFillColor = '#dd052c';
-
-    h1.append(firstName, document.createTextNode(' '), otherNames, dot);
+    h1.append(firstName, document.createTextNode(' '), otherNames);
   }
 
   $$('.js-name, #footer-name').forEach((node) => {

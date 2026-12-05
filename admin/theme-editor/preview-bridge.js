@@ -104,7 +104,7 @@ export class PreviewBridge {
       [data-theme-key] { cursor: crosshair !important; }
       .theme-editor-hover { outline: 1px solid #0097dc !important; outline-offset: 2px !important; }
       .theme-editor-selected { outline: 2px solid #dd052c !important; outline-offset: 2px !important; }
-      #theme-editor-hover-label { position:fixed; z-index:2147483647; padding:6px 9px; border:1px solid #0097dc; background:#050505; color:#fff; font:11px/1.2 'DM Mono',monospace; pointer-events:none; max-width:170px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      #theme-editor-hover-label { position:fixed; z-index:2147483647; padding:6px 9px; border:1px solid #0097dc; background:#050505; color:#fff; font:11px/1.2 'JetBrains Mono',monospace; pointer-events:none; max-width:170px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       #theme-editor-hover-label[hidden] { display:none; }
     `;
     document.head.append(style);
