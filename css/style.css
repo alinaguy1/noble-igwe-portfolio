@@ -4044,3 +4044,22 @@ html[data-theme='light'] .capability-tool {
   background: transparent !important;
   color: #171717 !important;
 }
+/* Hero role line: static blue title, then "&" and a rotating role. */
+html body .hero-roles#hero-roles {
+  font-size: clamp(16px, 1.7vw, 22px);
+}
+html body .hero-roles#hero-roles .role-main {
+  color: #0097dc !important;
+  -webkit-text-fill-color: #0097dc !important;
+}
+html body .hero-roles#hero-roles .role-amp,
+html body .hero-roles#hero-roles .role-word {
+  display: inline-block;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html[data-theme='light'] body .hero-roles#hero-roles .role-amp,
+html[data-theme='light'] body .hero-roles#hero-roles .role-word {
+  color: #171717 !important;
+  -webkit-text-fill-color: #171717 !important;
+}

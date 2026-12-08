@@ -4,7 +4,7 @@
 // If Supabase is not configured, the built-in HTML content stays unchanged.
 
 import { fetchPublicSiteContent } from './services/site-content-service.js';
-import { setRoles } from './roles.js';
+import { setRoles } from './roles.js?v=20261208-engineer';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -68,6 +68,9 @@ function setText(selector, settings, key) {
 }
 
 function applyName(name) {
+  // Browser tab titles on every page follow the saved name.
+  document.title = document.title.replace(/Noble Igwe/gi, () => name.trim());
+
   const words = name.trim().split(/\s+/).filter(Boolean);
   const [first = '', ...rest] = words;
 
@@ -166,7 +169,7 @@ function applySettings(s) {
       ? 'home'
       : route === '/about'
         ? 'about'
-        : route === '/work' || route === '/collections'
+        : route === '/work' || route === '/collections' || route.includes('case-study')
           ? 'work'
           : route === '/resources' || route.startsWith('/resources/')
             ? 'library'

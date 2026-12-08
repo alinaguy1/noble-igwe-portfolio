@@ -1610,7 +1610,7 @@ const SITE_GROUPS = [
       },
       {
         key: 'hero_roles',
-        label: 'Rotating roles (one per line)',
+        label: 'Rotating roles after “&” (one per line)',
         type: 'textarea',
         rows: 9,
         hint: 'These change one after another under your name, switching between blue and red.',
