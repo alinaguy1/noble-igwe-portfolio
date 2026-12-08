@@ -17,7 +17,11 @@ html[data-theme='light'] .pl-root {
   color: #000;
 }
 .pl-word {
-  font: 500 clamp(2.25rem, 8vw, 4.5rem) / 1.5 'Space Grotesk', 'Noto Sans', system-ui, sans-serif;
+  font:
+    500 clamp(2.25rem, 8vw, 4.5rem) / 1.5 'Space Grotesk',
+    'Noto Sans',
+    system-ui,
+    sans-serif;
   white-space: nowrap;
 }
 .pl-word::before {

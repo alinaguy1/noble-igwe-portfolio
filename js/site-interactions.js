@@ -1,4 +1,3 @@
-
 import { getClient } from './supabase-client.js';
 import { fetchSiteSettings } from './services/site-content-service.js';
 
@@ -15,9 +14,7 @@ async function teaser(type, target) {
 
   let query = db
     .from('content_items')
-    .select(
-      'title,slug,excerpt,body,image_url,category,content_type,created_at'
-    )
+    .select('title,slug,excerpt,body,image_url,category,content_type,created_at')
     .eq('content_type', type)
     .eq('status', 'published')
     .order('featured', { ascending: false })
@@ -27,9 +24,7 @@ async function teaser(type, target) {
     query = query.eq('featured', true);
   }
 
-  const { data, error } = await query.limit(
-    type === 'testimonial' ? 1 : 3
-  );
+  const { data, error } = await query.limit(type === 'testimonial' ? 1 : 3);
 
   if (error || !data?.length) {
     root.closest('section')?.setAttribute('hidden', '');
@@ -41,9 +36,7 @@ async function teaser(type, target) {
   root.replaceChildren(
     ...data.map((item) => {
       const element = document.createElement(
-        type === 'testimonial' || type === 'exploring'
-          ? 'article'
-          : 'a'
+        type === 'testimonial' || type === 'exploring' ? 'article' : 'a',
       );
 
       element.className = 'platform-card';
@@ -52,11 +45,7 @@ async function teaser(type, target) {
         type === 'testimonial' || type === 'exploring'
           ? '#contact'
           : `/${
-              type === 'journal'
-                ? 'journal'
-                : type === 'service'
-                  ? 'services'
-                  : 'resources'
+              type === 'journal' ? 'journal' : type === 'service' ? 'services' : 'resources'
             }/${encodeURIComponent(item.slug)}`;
 
       if (item.image_url) {
@@ -93,7 +82,7 @@ async function teaser(type, target) {
       element.append(box);
 
       return element;
-    })
+    }),
   );
 }
 
@@ -109,7 +98,7 @@ async function applyHomepageVisibility() {
   const settings = Object.fromEntries(
     (data || [])
       .filter((item) => item.key.startsWith('homepage_show_'))
-      .map((item) => [item.key, item.value])
+      .map((item) => [item.key, item.value]),
   );
 
   const sectionMap = {
@@ -209,20 +198,12 @@ function wire(formId, table, kind) {
         payload = {
           name: String(formData.get('name')).trim(),
           email: String(formData.get('email')).trim(),
-          organisation: String(
-            formData.get('organisation') || ''
-          ).trim(),
-          project_type: String(
-            formData.get('project_type') || ''
-          ),
-          description: String(
-            formData.get('description')
-          ).trim(),
+          organisation: String(formData.get('organisation') || '').trim(),
+          project_type: String(formData.get('project_type') || ''),
+          description: String(formData.get('description')).trim(),
           budget: String(formData.get('budget') || ''),
           timeline: String(formData.get('timeline') || ''),
-          reference_urls: String(
-            formData.get('reference_urls') || ''
-          ),
+          reference_urls: String(formData.get('reference_urls') || ''),
         };
       } else {
         payload = {
@@ -249,16 +230,11 @@ function wire(formId, table, kind) {
           `Reference link: ${payload.reference_urls || 'Not provided'}`,
         ];
 
-        const whatsappUrl =
-          `https://wa.me/2349036431940?text=${encodeURIComponent(
-            whatsappLines.join('\n')
-          )}`;
+        const whatsappUrl = `https://wa.me/2349036431940?text=${encodeURIComponent(
+          whatsappLines.join('\n'),
+        )}`;
 
-        window.open(
-          whatsappUrl,
-          '_blank',
-          'noopener,noreferrer'
-        );
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       }
 
       // ======================================
@@ -266,34 +242,28 @@ function wire(formId, table, kind) {
       // ======================================
 
       if (kind === 'inquiry') {
-        const { data, error } = await db.rpc(
-          'submit_project_inquiry',
-          {
-            p_name: payload.name,
-            p_email: payload.email,
-            p_organisation: payload.organisation,
-            p_project_type: payload.project_type,
-            p_description: payload.description,
-            p_budget: payload.budget,
-            p_timeline: payload.timeline,
-            p_reference_urls: payload.reference_urls,
-          }
-        );
+        const { data, error } = await db.rpc('submit_project_inquiry', {
+          p_name: payload.name,
+          p_email: payload.email,
+          p_organisation: payload.organisation,
+          p_project_type: payload.project_type,
+          p_description: payload.description,
+          p_budget: payload.budget,
+          p_timeline: payload.timeline,
+          p_reference_urls: payload.reference_urls,
+        });
 
         if (error) throw error;
 
         if (typeof data !== 'string') {
           throw new Error('Inquiry was not saved.');
         }
-
       } else {
         // ====================================
         // SAVE FEEDBACK TO SUPABASE
         // ====================================
 
-        const { error } = await db
-          .from(table)
-          .insert(payload);
+        const { error } = await db.from(table).insert(payload);
 
         if (error) throw error;
       }
@@ -316,27 +286,17 @@ function wire(formId, table, kind) {
       // ======================================
 
       try {
-        await track(
-          kind === 'inquiry'
-            ? 'inquiry_submit'
-            : 'feedback_submit',
-          kind
-        );
+        await track(kind === 'inquiry' ? 'inquiry_submit' : 'feedback_submit', kind);
       } catch (analyticsError) {
         // eslint-disable-next-line no-console
-        console.error(
-          'Analytics tracking failed:',
-          analyticsError
-        );
+        console.error('Analytics tracking failed:', analyticsError);
       }
-
     } catch (error) {
       // eslint-disable-next-line no-console
       console.error('Form submission failed:', error);
 
       if (status) {
-        status.textContent =
-          'Your submission could not be saved. Please try again later.';
+        status.textContent = 'Your submission could not be saved. Please try again later.';
       }
     } finally {
       if (button) button.disabled = false;
@@ -348,17 +308,9 @@ function wire(formId, table, kind) {
 // CONNECT FORMS
 // ==========================================
 
-wire(
-  '#project-inquiry-form',
-  'project_inquiries',
-  'inquiry'
-);
+wire('#project-inquiry-form', 'project_inquiries', 'inquiry');
 
-wire(
-  '#public-feedback-form',
-  'public_feedback',
-  'feedback'
-);
+wire('#public-feedback-form', 'public_feedback', 'feedback');
 
 // ==========================================
 // APPROVED PUBLIC FEEDBACK
@@ -395,7 +347,7 @@ if (feedback) {
         element.append(paragraph, author);
 
         return element;
-      })
+      }),
     );
   }
 }

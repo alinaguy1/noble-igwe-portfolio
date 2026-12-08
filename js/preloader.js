@@ -5,10 +5,14 @@ const finish = () => {
 };
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
-    else window.setTimeout(() => requestAnimationFrame(finish), 280);
-  }, { once: true });
+  document.addEventListener(
+    'DOMContentLoaded',
+    () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+      else window.setTimeout(() => requestAnimationFrame(finish), 280);
+    },
+    { once: true },
+  );
 } else {
   finish();
 }
