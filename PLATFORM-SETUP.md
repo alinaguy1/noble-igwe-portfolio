@@ -33,17 +33,19 @@ This package keeps the existing static HTML/CSS/vanilla-JavaScript site, Supabas
    - `supabase functions deploy sitemap`
 
    Both endpoints have JWT verification disabled because they serve public visitor flows. The notification endpoint checks the request origin, accepts only a small JSON body containing an inquiry UUID, verifies that inquiry exists, applies a per-IP rate limit, and sends only to the private configured recipient. Notification claims expire after ten minutes if an invocation crashes; Resend idempotency keys reduce duplicate delivery if a send succeeds but the database acknowledgement fails. An Origin allowlist is a browser CORS control, not authentication, and does not stop scripted clients from forging an Origin header.
+
 10. Configure function secrets in Supabase:
-   - `RESEND_API_KEY` — required for email alerts.
-   - `RESEND_FROM_EMAIL` — optional verified sender.
-   - `ALLOWED_ORIGINS` — comma-separated browser origins allowed to call `notify-inquiry`; default is `https://nobleigwe.vercel.app,http://localhost:5500,http://127.0.0.1:5500`. Add the production origin if it differs.
-   - `RATE_LIMIT_SALT` — required, randomly generated secret of at least 32 characters used to HMAC-hash caller IPs before rate-limit storage. Generate it in a password manager; never commit it or paste it into chat.
-   - `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_URL` are normally injected by Supabase Edge Functions. If unavailable, configure them as function secrets only. Never put the service-role key in browser code, SQL committed to Git, or Vercel client-side variables.
-   - `SITEMAP_SITE_URL` is optional; set it only if the canonical website URL differs from `https://nobleigwe.vercel.app`.
-   - `INQUIRY_NOTIFICATION_EMAIL` is an optional fallback. Prefer the private Admin → Site content setting stored in the admin-only `admin_settings` table.
+
+- `RESEND_API_KEY` — required for email alerts.
+- `RESEND_FROM_EMAIL` — optional verified sender.
+- `ALLOWED_ORIGINS` — comma-separated browser origins allowed to call `notify-inquiry`; default is `https://nobleigwe.vercel.app,http://localhost:5500,http://127.0.0.1:5500`. Add the production origin if it differs.
+- `RATE_LIMIT_SALT` — required, randomly generated secret of at least 32 characters used to HMAC-hash caller IPs before rate-limit storage. Generate it in a password manager; never commit it or paste it into chat.
+- `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_URL` are normally injected by Supabase Edge Functions. If unavailable, configure them as function secrets only. Never put the service-role key in browser code, SQL committed to Git, or Vercel client-side variables.
+- `SITEMAP_SITE_URL` is optional; set it only if the canonical website URL differs from `https://nobleigwe.vercel.app`.
+- `INQUIRY_NOTIFICATION_EMAIL` is an optional fallback. Prefer the private Admin → Site content setting stored in the admin-only `admin_settings` table.
+
 11. Deploy the static site to the existing Vercel project and confirm the deployment completes. The existing `vercel.json` contains security headers, route rewrites and the sitemap proxy.
 12. Run the live security checks in `admin/security-audit.sql`, then test public reads, hidden records, admin CRUD, storage uploads/updates/deletes, inquiry submission and notification delivery. Do not treat the SQL migration as applied until it has been run successfully in the intended Supabase project.
-
 
 ## Admin content types
 

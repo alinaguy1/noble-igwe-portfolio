@@ -22,7 +22,10 @@ if (!new URLSearchParams(location.search).has('theme-editor-preview')) {
   })();
   const base = { path: location.pathname, session_id: sid, device, referrer_host: host };
   const send = (event_name, label = '') =>
-    db.from('analytics_events').insert({ ...base, event_name, label }).then(() => {});
+    db
+      .from('analytics_events')
+      .insert({ ...base, event_name, label })
+      .then(() => {});
   send('page_view', document.title);
   window.nobleTrack = send;
   document.addEventListener('click', (event) => {
@@ -31,7 +34,10 @@ if (!new URLSearchParams(location.search).has('theme-editor-preview')) {
     const url = new URL(anchor.href, location.href);
     if (url.origin !== location.origin) send('external_click', url.hostname);
     if (/download/i.test(anchor.textContent) || anchor.hasAttribute('download')) {
-      send('resource_download', anchor.dataset.analyticsLabel || anchor.textContent.trim().slice(0, 120));
+      send(
+        'resource_download',
+        anchor.dataset.analyticsLabel || anchor.textContent.trim().slice(0, 120),
+      );
     }
   });
 

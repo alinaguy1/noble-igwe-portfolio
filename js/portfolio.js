@@ -163,7 +163,8 @@ function makeTile(item, indexInCategory) {
   img.loading = 'lazy';
   img.decoding = 'async';
   const appearance = item.design_settings || {};
-  img.style.objectFit = appearance.imageFit || (meta(current)?.fit === 'contain' ? 'contain' : 'cover');
+  img.style.objectFit =
+    appearance.imageFit || (meta(current)?.fit === 'contain' ? 'contain' : 'cover');
   img.style.objectPosition = appearance.imagePosition || 'center';
   img.style.backgroundColor = appearance.imageBackground || 'transparent';
   if (Number(appearance.imageScale) && Number(appearance.imageScale) !== 100)
@@ -218,7 +219,8 @@ function openCategory(slug) {
     if (value) view.style.setProperty(property, value);
     else view.style.removeProperty(property);
   });
-  if (categoryAppearance.tileBackground) view.style.setProperty('--category-tile-background', categoryAppearance.tileBackground);
+  if (categoryAppearance.tileBackground)
+    view.style.setProperty('--category-tile-background', categoryAppearance.tileBackground);
   else view.style.removeProperty('--category-tile-background');
   grid.style.gap = `${Math.min(36, Math.max(8, Number(categoryAppearance.tileGap) || 18))}px`;
   if (categoryAppearance.tileAspectRatio && categoryAppearance.tileAspectRatio !== 'auto')
@@ -491,7 +493,8 @@ function showLightbox() {
   img.src = item.image_url;
   img.alt = item.title;
   const appearance = item.design_settings || {};
-  img.style.objectFit = appearance.imageFit || (meta(current).fit === 'contain' ? 'contain' : 'cover');
+  img.style.objectFit =
+    appearance.imageFit || (meta(current).fit === 'contain' ? 'contain' : 'cover');
   img.style.objectPosition = appearance.imagePosition || 'center';
   img.style.backgroundColor = appearance.imageBackground || 'transparent';
   img.style.transform = `scale(${Math.min(120, Math.max(80, Number(appearance.imageScale) || 100)) / 100})`;

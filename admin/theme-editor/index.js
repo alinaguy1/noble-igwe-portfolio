@@ -2,7 +2,13 @@ import { createDefaultThemes, TOKEN_GROUPS, TOKEN_LABELS } from './token-default
 import { TokenStore } from './token-store.js';
 import { PreviewBridge } from './preview-bridge.js';
 import { renderInspector } from './inspector.js';
-import { loadThemeRows, saveThemeDraft, publishTheme, uploadThemeLogo, listThemeLogos } from './supabase-service.js';
+import {
+  loadThemeRows,
+  saveThemeDraft,
+  publishTheme,
+  uploadThemeLogo,
+  listThemeLogos,
+} from './supabase-service.js';
 
 const root = document.querySelector('#tab-themes');
 if (!root) throw new Error('Site Contents editor markup is missing.');
@@ -25,12 +31,16 @@ function setStatus(message, isError = false) {
 
 function contrastRatio(first, second) {
   const luminance = (hex) => {
-    const values = hex.replace('#', '').match(/.{2}/g).map((part) => parseInt(part, 16) / 255)
-      .map((value) => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
-    return .2126 * values[0] + .7152 * values[1] + .0722 * values[2];
+    const values = hex
+      .replace('#', '')
+      .match(/.{2}/g)
+      .map((part) => parseInt(part, 16) / 255)
+      .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2];
   };
-  const a = luminance(first), b = luminance(second);
-  return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+  const a = luminance(first),
+    b = luminance(second);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
 function updateContrast(tokens, selection = null) {
@@ -52,7 +62,8 @@ function updateContrast(tokens, selection = null) {
   const failures = pairs.flatMap(([label, foreground, background]) => {
     const textColor = tokens[foreground];
     const backgroundColor = tokens[background];
-    if (!/^#[\da-f]{6}$/i.test(textColor || '') || !/^#[\da-f]{6}$/i.test(backgroundColor || '')) return [];
+    if (!/^#[\da-f]{6}$/i.test(textColor || '') || !/^#[\da-f]{6}$/i.test(backgroundColor || ''))
+      return [];
     const ratio = contrastRatio(textColor, backgroundColor);
     return ratio < 4.5 ? [`${label} ${ratio.toFixed(2)}:1`] : [];
   });
@@ -128,9 +139,15 @@ function renderTokens() {
       hex.value = store.current[key] || '';
       hex.maxLength = 7;
       hex.setAttribute('aria-label', `${TOKEN_LABELS[key]} hex value`);
-      picker.addEventListener('input', () => { hex.value = picker.value; store.updateToken(key, picker.value); });
+      picker.addEventListener('input', () => {
+        hex.value = picker.value;
+        store.updateToken(key, picker.value);
+      });
       hex.addEventListener('change', () => {
-        if (/^#[\da-f]{6}$/i.test(hex.value)) { picker.value = hex.value; store.updateToken(key, hex.value); }
+        if (/^#[\da-f]{6}$/i.test(hex.value)) {
+          picker.value = hex.value;
+          store.updateToken(key, hex.value);
+        }
       });
       const opacity = document.createElement('input');
       opacity.type = 'range';
@@ -154,7 +171,11 @@ function renderTokens() {
       reset.className = 'theme-token-reset';
       reset.textContent = 'Reset';
       reset.addEventListener('click', () => {
-        store.resetToken(key, baseDefaults[store.mode][key], baseDefaults[store.mode][`${key}-opacity`] ?? 100);
+        store.resetToken(
+          key,
+          baseDefaults[store.mode][key],
+          baseDefaults[store.mode][`${key}-opacity`] ?? 100,
+        );
         renderTokens();
       });
       row.append(name, picker, hex, opacityLabel, opacity, opacityValue, reset);
@@ -170,7 +191,8 @@ function renderLogoControls() {
   const heading = document.createElement('h3');
   heading.textContent = `${store.mode === 'light' ? 'Light' : 'Dark'} mode logo`;
   const help = document.createElement('p');
-  help.textContent = 'Choose an existing uploaded logo or upload the exact logo artwork you want used in this mode.';
+  help.textContent =
+    'Choose an existing uploaded logo or upload the exact logo artwork you want used in this mode.';
   const preview = document.createElement('img');
   preview.className = 'theme-logo-preview';
   preview.alt = 'Selected logo preview';
@@ -179,8 +201,12 @@ function renderLogoControls() {
   picker.className = 'theme-editor-preview-select';
   picker.setAttribute('aria-label', 'Choose an uploaded logo');
   picker.add(new Option('Choose a logo…', ''));
-  picker.add(new Option('Built-in logo for DARK backgrounds', '/assets/images/logo-for-dark-bg.svg'));
-  picker.add(new Option('Built-in logo for LIGHT backgrounds', '/assets/images/logo-for-light-bg.svg'));
+  picker.add(
+    new Option('Built-in logo for DARK backgrounds', '/assets/images/logo-for-dark-bg.svg'),
+  );
+  picker.add(
+    new Option('Built-in logo for LIGHT backgrounds', '/assets/images/logo-for-light-bg.svg'),
+  );
   const upload = document.createElement('input');
   upload.type = 'file';
   upload.accept = '.svg,image/svg+xml,image/png,image/jpeg,image/webp';
@@ -218,14 +244,16 @@ function renderLogoControls() {
   });
   section.append(heading, help, preview, picker, upload, reset);
   inspector.append(section);
-  listThemeLogos().then((logos) => {
-    logos.forEach((logo) => picker.add(new Option(logo.name, logo.url)));
-    if (store.current.logo_url) picker.value = store.current.logo_url;
-  }).catch((error) => {
-    const note = document.createElement('small');
-    note.textContent = `Uploaded logo library unavailable: ${error.message}`;
-    section.append(note);
-  });
+  listThemeLogos()
+    .then((logos) => {
+      logos.forEach((logo) => picker.add(new Option(logo.name, logo.url)));
+      if (store.current.logo_url) picker.value = store.current.logo_url;
+    })
+    .catch((error) => {
+      const note = document.createElement('small');
+      note.textContent = `Uploaded logo library unavailable: ${error.message}`;
+      section.append(note);
+    });
 }
 
 function renderSelected() {
@@ -252,7 +280,10 @@ async function initialize() {
   try {
     const rows = await loadThemeRows();
     rows
-      .sort((first, second) => (first.status === 'published' ? -1 : 1) - (second.status === 'published' ? -1 : 1))
+      .sort(
+        (first, second) =>
+          (first.status === 'published' ? -1 : 1) - (second.status === 'published' ? -1 : 1),
+      )
       .forEach((row) => {
         if (!row.tokens || !defaults[row.mode]) return;
         const merged = { ...baseDefaults[row.mode], ...row.tokens };
@@ -280,12 +311,33 @@ async function initialize() {
   $('#theme-zoom').addEventListener('input', (event) => {
     $('.theme-editor-frame-wrap').style.transform = `scale(${Number(event.target.value) / 100})`;
   });
-  $('#theme-undo').addEventListener('click', async () => { store.undo(); renderTokens(); renderSelected(); await saveBothDrafts(); });
-  $('#theme-redo').addEventListener('click', async () => { store.redo(); renderTokens(); renderSelected(); await saveBothDrafts(); });
-  $('#duplicate-light-dark').addEventListener('click', async () => { store.duplicate('light', 'dark'); renderTokens(); await saveBothDrafts(); });
-  $('#duplicate-dark-light').addEventListener('click', async () => { store.duplicate('dark', 'light'); renderTokens(); await saveBothDrafts(); });
+  $('#theme-undo').addEventListener('click', async () => {
+    store.undo();
+    renderTokens();
+    renderSelected();
+    await saveBothDrafts();
+  });
+  $('#theme-redo').addEventListener('click', async () => {
+    store.redo();
+    renderTokens();
+    renderSelected();
+    await saveBothDrafts();
+  });
+  $('#duplicate-light-dark').addEventListener('click', async () => {
+    store.duplicate('light', 'dark');
+    renderTokens();
+    await saveBothDrafts();
+  });
+  $('#duplicate-dark-light').addEventListener('click', async () => {
+    store.duplicate('dark', 'light');
+    renderTokens();
+    await saveBothDrafts();
+  });
   $('#theme-reset').addEventListener('click', () => {
-    if (window.confirm(`Reset the ${store.mode} theme to its original defaults?`)) { store.resetMode(createDefaultThemes()[store.mode]); renderTokens(); }
+    if (window.confirm(`Reset the ${store.mode} theme to its original defaults?`)) {
+      store.resetMode(createDefaultThemes()[store.mode]);
+      renderTokens();
+    }
   });
   $('#theme-publish').addEventListener('click', async () => {
     const button = $('#theme-publish');
@@ -294,14 +346,18 @@ async function initialize() {
       clearTimeout(saveTimer);
       await saveThemeDraft(store.mode, store.current);
       await publishTheme(store.mode, store.current);
-      setStatus(`${store.mode[0].toUpperCase() + store.mode.slice(1)} theme published. New page loads will use these colors.`);
+      setStatus(
+        `${store.mode[0].toUpperCase() + store.mode.slice(1)} theme published. New page loads will use these colors.`,
+      );
     } catch (error) {
       setStatus(`Publish failed: ${error.message}`, true);
     } finally {
       button.disabled = false;
     }
   });
-  $('#theme-preview-reload').addEventListener('click', () => bridge.navigate($('#theme-page').value));
+  $('#theme-preview-reload').addEventListener('click', () =>
+    bridge.navigate($('#theme-page').value),
+  );
   renderInspector(inspector, null, {}, () => {});
 }
 

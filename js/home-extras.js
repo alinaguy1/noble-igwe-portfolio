@@ -100,7 +100,9 @@ async function loadHomeExtras() {
     if (!settingsResult.error) {
       const settings = Object.fromEntries(
         (settingsResult.data || [])
-          .filter((row) => ['current_focus', 'currently_learning', 'availability'].includes(row.key))
+          .filter((row) =>
+            ['current_focus', 'currently_learning', 'availability'].includes(row.key),
+          )
           .map((row) => [row.key, row.value || '']),
       );
       renderStatus(settings);

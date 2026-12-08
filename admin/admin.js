@@ -1150,20 +1150,47 @@ function renderCategoryAppearance() {
   $('#work-category-fit').value = category.fit || 'cover';
   const settings = category.design_settings || {};
   $('#work-category-ratio').value = settings.tileAspectRatio || 'auto';
-  $('#work-category-background').value = /^#[0-9a-f]{6}$/i.test(settings.tileBackground || '') ? settings.tileBackground : '#0b0b0b';
+  $('#work-category-background').value = /^#[0-9a-f]{6}$/i.test(settings.tileBackground || '')
+    ? settings.tileBackground
+    : '#0b0b0b';
   const mode = $('#work-category-theme-mode').value || 'dark';
-  const defaults = mode === 'light'
-    ? { canvas: '#f7f7f5', text: '#171717', muted: '#666666', header: '#f7f7f5', border: '#dededb', accent: '#0097dc' }
-    : { canvas: '#050505', text: '#f7f7f5', muted: '#a3a3a3', header: '#050505', border: '#292929', accent: '#0097dc' };
+  const defaults =
+    mode === 'light'
+      ? {
+          canvas: '#f7f7f5',
+          text: '#171717',
+          muted: '#666666',
+          header: '#f7f7f5',
+          border: '#dededb',
+          accent: '#0097dc',
+        }
+      : {
+          canvas: '#050505',
+          text: '#f7f7f5',
+          muted: '#a3a3a3',
+          header: '#050505',
+          border: '#292929',
+          accent: '#0097dc',
+        };
   const colors = { ...defaults, ...(settings.themeColors?.[mode] || {}) };
-  Object.entries({ canvas: 'work-category-canvas', text: 'work-category-text', muted: 'work-category-muted', header: 'work-category-header', border: 'work-category-border', accent: 'work-category-accent' })
-    .forEach(([key, id]) => { $('#' + id).value = colors[key]; });
+  Object.entries({
+    canvas: 'work-category-canvas',
+    text: 'work-category-text',
+    muted: 'work-category-muted',
+    header: 'work-category-header',
+    border: 'work-category-border',
+    accent: 'work-category-accent',
+  }).forEach(([key, id]) => {
+    $('#' + id).value = colors[key];
+  });
   $('#work-category-gap').value = String(Math.min(36, Math.max(8, Number(settings.tileGap) || 18)));
   $('#work-category-gap-value').textContent = `${$('#work-category-gap').value} px`;
   renderCategoryAppearancePreview(category);
 }
 
-function renderCategoryAppearancePreview(category = categories.find((item) => item.slug === ($('#work-filter').value || 'all'))) {
+function renderCategoryAppearancePreview(
+  category = categories.find((item) => item.slug === ($('#work-filter').value || 'all')),
+) {
   const preview = $('#work-category-appearance-preview');
   if (!preview || !category) return;
   const items = projects.filter((item) => item.category === category.slug).slice(0, 3);
@@ -1178,7 +1205,12 @@ function renderCategoryAppearancePreview(category = categories.find((item) => it
   preview.style.background = pageBackground;
   preview.style.color = headingColor;
   if (!items.length) {
-    preview.append(h('p', { class: 'admin-muted', text: 'Add a project to this category to preview its artwork layout.' }));
+    preview.append(
+      h('p', {
+        class: 'admin-muted',
+        text: 'Add a project to this category to preview its artwork layout.',
+      }),
+    );
     return;
   }
   items.forEach((project) => {
@@ -1188,7 +1220,10 @@ function renderCategoryAppearancePreview(category = categories.find((item) => it
     image.style.backgroundColor = project.design_settings?.imageBackground || background;
     const tile = h('article', { class: 'work-category-preview-tile' }, image);
     tile.style.backgroundColor = project.design_settings?.imageBackground || background;
-    if (project.design_settings?.imageAspectRatio && project.design_settings.imageAspectRatio !== 'auto')
+    if (
+      project.design_settings?.imageAspectRatio &&
+      project.design_settings.imageAspectRatio !== 'auto'
+    )
       tile.style.aspectRatio = project.design_settings.imageAspectRatio;
     else if (ratio !== 'auto') tile.style.aspectRatio = ratio;
     preview.append(tile);
@@ -1196,7 +1231,18 @@ function renderCategoryAppearancePreview(category = categories.find((item) => it
 }
 
 $('#work-category-theme-mode').addEventListener('change', () => renderCategoryAppearance());
-['work-category-fit','work-category-ratio','work-category-background','work-category-gap','work-category-canvas','work-category-text','work-category-muted','work-category-header','work-category-border','work-category-accent'].forEach((id) => {
+[
+  'work-category-fit',
+  'work-category-ratio',
+  'work-category-background',
+  'work-category-gap',
+  'work-category-canvas',
+  'work-category-text',
+  'work-category-muted',
+  'work-category-header',
+  'work-category-border',
+  'work-category-accent',
+].forEach((id) => {
   const control = $('#' + id);
   control.addEventListener('input', () => renderCategoryAppearancePreview());
   control.addEventListener('change', () => renderCategoryAppearancePreview());
@@ -1234,7 +1280,10 @@ $('#save-work-category-appearance').addEventListener('click', async () => {
     },
   };
   const fit = $('#work-category-fit').value;
-  const { error } = await supabase.from('categories').update({ fit, design_settings }).eq('slug', slug);
+  const { error } = await supabase
+    .from('categories')
+    .update({ fit, design_settings })
+    .eq('slug', slug);
   if (error) {
     showMessage(message, error.message, true);
   } else {
@@ -1381,12 +1430,19 @@ function updateProjectAppearancePreview() {
   preview.src = editingProject.image_url || '';
   preview.style.objectFit = form.design_image_fit.value;
   preview.style.objectPosition = form.design_image_position.value;
-  preview.style.aspectRatio = form.design_image_aspect_ratio.value === 'auto' ? 'auto' : form.design_image_aspect_ratio.value;
+  preview.style.aspectRatio =
+    form.design_image_aspect_ratio.value === 'auto' ? 'auto' : form.design_image_aspect_ratio.value;
   preview.style.backgroundColor = form.design_image_background.value;
   preview.style.transform = `scale(${Number(form.design_image_scale.value || 100) / 100})`;
   $('#project-edit-scale-value').textContent = `${form.design_image_scale.value}%`;
 }
-['design_image_fit','design_image_position','design_image_aspect_ratio','design_image_background','design_image_scale'].forEach((name) => {
+[
+  'design_image_fit',
+  'design_image_position',
+  'design_image_aspect_ratio',
+  'design_image_background',
+  'design_image_scale',
+].forEach((name) => {
   editForm.elements[name]?.addEventListener('input', updateProjectAppearancePreview);
   editForm.elements[name]?.addEventListener('change', updateProjectAppearancePreview);
 });
@@ -1418,7 +1474,11 @@ function openEdit(project) {
   editForm.elements.design_image_position.value = appearance.imagePosition || 'center';
   editForm.elements.design_image_aspect_ratio.value = appearance.imageAspectRatio || 'auto';
   const categoryBackground = projectCategory?.design_settings?.tileBackground || '#0b0b0b';
-  editForm.elements.design_image_background.value = /^#[0-9a-f]{6}$/i.test(appearance.imageBackground || '') ? appearance.imageBackground : categoryBackground;
+  editForm.elements.design_image_background.value = /^#[0-9a-f]{6}$/i.test(
+    appearance.imageBackground || '',
+  )
+    ? appearance.imageBackground
+    : categoryBackground;
   editForm.elements.design_image_scale.value = String(appearance.imageScale || 100);
   $('#project-edit-scale-value').textContent = `${editForm.elements.design_image_scale.value}%`;
   updateProjectAppearancePreview();

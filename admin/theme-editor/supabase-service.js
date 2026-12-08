@@ -13,13 +13,16 @@ export async function loadThemeRows() {
 export async function saveThemeDraft(mode, tokens) {
   const { data, error } = await supabase
     .from('site_themes')
-    .upsert({
-      mode,
-      status: 'draft',
-      tokens,
-      updated_at: new Date().toISOString(),
-      updated_by: (await supabase.auth.getUser()).data.user?.id || null,
-    }, { onConflict: 'mode,status' })
+    .upsert(
+      {
+        mode,
+        status: 'draft',
+        tokens,
+        updated_at: new Date().toISOString(),
+        updated_by: (await supabase.auth.getUser()).data.user?.id || null,
+      },
+      { onConflict: 'mode,status' },
+    )
     .select('mode,tokens,status,updated_at')
     .single();
   if (error) throw error;
@@ -29,19 +32,21 @@ export async function saveThemeDraft(mode, tokens) {
 export async function publishTheme(mode, tokens) {
   const { data, error } = await supabase
     .from('site_themes')
-    .upsert({
-      mode,
-      status: 'published',
-      tokens,
-      updated_at: new Date().toISOString(),
-      updated_by: (await supabase.auth.getUser()).data.user?.id || null,
-    }, { onConflict: 'mode,status' })
+    .upsert(
+      {
+        mode,
+        status: 'published',
+        tokens,
+        updated_at: new Date().toISOString(),
+        updated_by: (await supabase.auth.getUser()).data.user?.id || null,
+      },
+      { onConflict: 'mode,status' },
+    )
     .select('mode,tokens,status,updated_at')
     .single();
   if (error) throw error;
   return data;
 }
-
 
 const LOGO_BUCKET = 'portfolio-images';
 
@@ -78,6 +83,9 @@ export async function listThemeLogos() {
     .filter((file) => file.name && !file.name.startsWith('.'))
     .map((file) => {
       const path = `logos/${file.name}`;
-      return { name: file.name, url: supabase.storage.from(LOGO_BUCKET).getPublicUrl(path).data.publicUrl };
+      return {
+        name: file.name,
+        url: supabase.storage.from(LOGO_BUCKET).getPublicUrl(path).data.publicUrl,
+      };
     });
 }
