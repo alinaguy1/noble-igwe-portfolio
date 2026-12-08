@@ -5,21 +5,9 @@
   const STEP = 400; // ms per greeting
   const REVEAL = 1200;
   const GREETINGS = [
-    ['en', 'Hello'],
-    ['ig', 'Ndewo'],
-    ['yo', 'Ẹ káàbọ̀'],
-    ['ha', 'Sannu'],
-    ['fr', 'Bonjour'],
-    ['es', 'Hola'],
-    ['pt', 'Olá'],
-    ['de', 'Hallo'],
-    ['it', 'Ciao'],
-    ['ja', 'こんにちは'],
-    ['ko', '안녕하세요'],
-    ['zh', '你好'],
-    ['ar', 'مرحباً'],
-    ['sw', 'Jambo'],
-    ['hi', 'नमस्ते'],
+    ['en', 'Hello'], ['ig', 'Ndewo'], ['yo', 'Ẹ káàbọ̀'], ['ha', 'Sannu'], ['fr', 'Bonjour'],
+    ['es', 'Hola'], ['pt', 'Olá'], ['de', 'Hallo'], ['it', 'Ciao'], ['ja', 'こんにちは'],
+    ['ko', '안녕하세요'], ['zh', '你好'], ['ar', 'مرحباً'], ['sw', 'Jambo'], ['hi', 'नमस्ते'],
   ];
   const root = document.documentElement;
   if (!['/', '/index.html'].includes(location.pathname)) return; // home page only

@@ -295,9 +295,7 @@ function applySettings(s) {
   if ($('#listing-kicker') && has(s, 'library_kicker') && String(s.library_kicker).trim())
     $('#listing-kicker').textContent = String(s.library_kicker).replace(/Library/gi, 'Resources');
   if ($('#listing-title') && has(s, 'library_title') && String(s.library_title).trim())
-    $('#listing-title').textContent = String(s.library_title)
-      .replace(/The Library/gi, 'Resources')
-      .replace(/Library/gi, 'Resources');
+    $('#listing-title').textContent = String(s.library_title).replace(/The Library/gi, 'Resources').replace(/Library/gi, 'Resources');
   if ($('#listing-intro') && has(s, 'library_intro') && String(s.library_intro).trim())
     $('#listing-intro').textContent = String(s.library_intro).replace(/Library/gi, 'Resources');
   const root = document.documentElement;

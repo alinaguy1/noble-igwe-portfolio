@@ -113,9 +113,7 @@
       if (background) rules.push(`${selector}{background-color:${background} !important;}`);
       if (border) rules.push(`${selector}{border-color:${border} !important;}`);
       if (hover)
-        rules.push(
-          `${selector}:hover{color:${hover} !important;border-color:${hover} !important;}`,
-        );
+        rules.push(`${selector}:hover{color:${hover} !important;border-color:${hover} !important;}`);
       if (hoverBackground)
         rules.push(`${selector}:hover{background-color:${hoverBackground} !important;}`);
     });

@@ -136,8 +136,7 @@ async function loadProject() {
   const appearance = project.design_settings || {};
   cover.style.objectFit = appearance.imageFit || category?.fit || 'cover';
   cover.style.objectPosition = appearance.imagePosition || 'center';
-  cover.style.backgroundColor =
-    appearance.imageBackground || category?.design_settings?.tileBackground || 'transparent';
+  cover.style.backgroundColor = appearance.imageBackground || category?.design_settings?.tileBackground || 'transparent';
   if (appearance.imageAspectRatio && appearance.imageAspectRatio !== 'auto') {
     cover.style.aspectRatio = appearance.imageAspectRatio;
   }

@@ -93,7 +93,6 @@
     applyMode(event.newValue);
   });
 
-  if (document.readyState === 'loading')
-    document.addEventListener('DOMContentLoaded', mount, { once: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
   else mount();
 })();

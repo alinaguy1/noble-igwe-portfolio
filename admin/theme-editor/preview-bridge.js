@@ -12,23 +12,14 @@ const KEY_STYLE_ID = 'noble-theme-preview-styles';
 function rgbToHex(value) {
   const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
   if (!match) return '#000000';
-  return `#${match
-    .slice(1, 4)
-    .map((part) => Number(part).toString(16).padStart(2, '0'))
-    .join('')}`;
+  return `#${match.slice(1, 4).map((part) => Number(part).toString(16).padStart(2, '0')).join('')}`;
 }
 
 function elementName(element) {
   const tag = element.tagName.toLowerCase();
-  const classes = Array.from(element.classList || [])
-    .slice(0, 2)
-    .join('.');
-  const label =
-    element.getAttribute('aria-label') ||
-    element.getAttribute('title') ||
-    element.id ||
-    (classes ? `${tag}.${classes}` : tag) ||
-    element.dataset.themeKey;
+  const classes = Array.from(element.classList || []).slice(0, 2).join('.');
+  const label = element.getAttribute('aria-label') || element.getAttribute('title') ||
+    element.id || (classes ? `${tag}.${classes}` : tag) || element.dataset.themeKey;
   return String(label).replace(/[-_]/g, ' ').slice(0, 52);
 }
 
@@ -84,34 +75,24 @@ export class PreviewBridge {
       target.classList.remove('theme-editor-hover');
       this.hideOutline();
     });
-    document.addEventListener(
-      'click',
-      (event) => {
-        const target = event.target.closest('[data-theme-key]');
-        if (!target) return;
-        event.preventDefault();
-        event.stopPropagation();
-        this.select(target);
-      },
-      true,
-    );
-    document.addEventListener(
-      'submit',
-      (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-      },
-      true,
-    );
-    const observer = new MutationObserver((records) =>
-      records.forEach((record) => {
-        record.addedNodes.forEach((node) => {
-          if (node.nodeType !== Node.ELEMENT_NODE) return;
-          assignNewThemeKey(node);
-          node.querySelectorAll('*').forEach(assignNewThemeKey);
-        });
-      }),
-    );
+    document.addEventListener('click', (event) => {
+      const target = event.target.closest('[data-theme-key]');
+      if (!target) return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.select(target);
+    }, true);
+    document.addEventListener('submit', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    const observer = new MutationObserver((records) => records.forEach((record) => {
+      record.addedNodes.forEach((node) => {
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+        assignNewThemeKey(node);
+        node.querySelectorAll('*').forEach(assignNewThemeKey);
+      });
+    }));
     observer.observe(document.body, { childList: true, subtree: true });
   }
 

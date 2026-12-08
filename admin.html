@@ -30,7 +30,7 @@
       <header class="admin-header">
         <!-- Same logo used on index.html -->
         <a class="wordmark" href="index.html" aria-label="Noble Igwe home">
-          <img class="logo-img" src="/assets/images/logo.svg" alt="Noble Igwe logo" />
+<img class="logo-img" src="/assets/images/logo.svg" alt="Noble Igwe logo" />
         </a>
 
         <div>PRIVATE ADMIN AREA</div>
@@ -274,9 +274,9 @@
                 </label>
 
                 <p class="upload-hint">
-                  JPG, PNG or WebP. Large images are resized and compressed automatically (final
-                  size under 5 MB each). All selected images go into the chosen category with the
-                  same client, year and description. Use work you own or have permission to publish.
+                  JPG, PNG or WebP. Large images are resized and compressed automatically (final size under 5 MB each). All selected images go into the chosen category
+                  with the same client, year and description. Use work you own or have permission to
+                  publish.
                 </p>
 
                 <label class="admin-check">
@@ -315,27 +315,18 @@
             </section>
           </div>
 
-          <section
-            class="admin-panel work-category-appearance"
-            id="work-category-appearance"
-            hidden
-          >
+          <section class="admin-panel work-category-appearance" id="work-category-appearance" hidden>
             <p class="eyebrow">CATEGORY APPEARANCE</p>
             <h2 id="work-category-appearance-title">Choose a category</h2>
-            <p class="admin-muted">
-              These settings affect the selected category's project grid. Individual projects can
-              have their own appearance settings too.
-            </p>
+            <p class="admin-muted">These settings affect the selected category's project grid. Individual projects can have their own appearance settings too.</p>
             <div class="admin-two">
-              <label>
-                Artwork fitting
+              <label>Artwork fitting
                 <select id="work-category-fit">
                   <option value="cover">Fill the tile</option>
                   <option value="contain">Show the full artwork</option>
                 </select>
               </label>
-              <label>
-                Tile proportions
+              <label>Tile proportions
                 <select id="work-category-ratio">
                   <option value="auto">Natural / original</option>
                   <option value="1 / 1">Square</option>
@@ -346,61 +337,46 @@
               </label>
             </div>
             <div class="admin-two">
-              <label>
-                Theme to edit
+              <label>Theme to edit
                 <select id="work-category-theme-mode">
                   <option value="dark">Dark mode</option>
                   <option value="light">Light mode</option>
                 </select>
               </label>
-              <label>
-                Page background
+              <label>Page background
                 <input id="work-category-canvas" type="color" value="#050505" />
               </label>
             </div>
             <div class="admin-two">
-              <label>
-                Heading / main text
+              <label>Heading / main text
                 <input id="work-category-text" type="color" value="#f7f7f5" />
               </label>
-              <label>
-                Secondary text
+              <label>Secondary text
                 <input id="work-category-muted" type="color" value="#a3a3a3" />
               </label>
             </div>
             <div class="admin-two">
-              <label>
-                Header background
+              <label>Header background
                 <input id="work-category-header" type="color" value="#050505" />
               </label>
-              <label>
-                Accent / link colour
+              <label>Accent / link colour
                 <input id="work-category-accent" type="color" value="#0097dc" />
               </label>
             </div>
             <div class="admin-two">
-              <label>
-                Tile border
+              <label>Tile border
                 <input id="work-category-border" type="color" value="#292929" />
               </label>
-              <label>
-                Tile background
+              <label>Tile background
                 <input id="work-category-background" type="color" value="#0b0b0b" />
               </label>
-              <label>
-                Space between tiles
+              <label>Space between tiles
                 <input id="work-category-gap" type="range" min="8" max="36" step="2" value="18" />
                 <output id="work-category-gap-value">18 px</output>
               </label>
             </div>
-            <div
-              id="work-category-appearance-preview"
-              class="work-category-preview"
-              aria-label="Live category appearance preview"
-            ></div>
-            <button class="button button-dark" type="button" id="save-work-category-appearance">
-              Save category appearance
-            </button>
+            <div id="work-category-appearance-preview" class="work-category-preview" aria-label="Live category appearance preview"></div>
+            <button class="button button-dark" type="button" id="save-work-category-appearance">Save category appearance</button>
             <p class="form-message" id="work-category-appearance-message" role="status"></p>
           </section>
         </section>
@@ -515,77 +491,36 @@
         </section>
 
         <section class="admin-tab" id="tab-themes" hidden>
-          <p class="admin-muted admin-intro">
-            Adjust your portfolio colors in Light and Dark modes. Changes are saved as drafts and
-            only become public when you publish.
-          </p>
+          <p class="admin-muted admin-intro">Adjust your portfolio colors in Light and Dark modes. Changes are saved as drafts and only become public when you publish.</p>
           <div class="theme-editor-toolbar">
             <div class="theme-editor-modes">
               <button type="button" id="duplicate-light-dark">Duplicate Light → Dark</button>
               <button type="button" id="duplicate-dark-light">Duplicate Dark → Light</button>
             </div>
             <div class="theme-editor-actions">
-              <button type="button" id="theme-undo">Undo</button>
-              <button type="button" id="theme-redo">Redo</button>
-              <button type="button" id="theme-reset">Reset theme</button>
-              <button type="button" id="theme-publish">Publish</button>
+              <button type="button" id="theme-undo">Undo</button><button type="button" id="theme-redo">Redo</button>
+              <button type="button" id="theme-reset">Reset theme</button><button type="button" id="theme-publish">Publish</button>
             </div>
           </div>
           <div class="theme-editor-layout">
             <aside class="theme-editor-panel">
-              <div class="theme-editor-modes">
-                <label for="theme-mode" class="admin-muted">Theme mode</label>
-                <select id="theme-mode" class="theme-editor-preview-select">
-                  <option value="dark">Dark</option>
-                  <option value="light">Light</option>
-                </select>
-              </div>
-              <h2>Color controls</h2>
-              <div id="theme-token-groups" class="theme-editor-token-groups"></div>
-            </aside>
+              <div class="theme-editor-modes"><label for="theme-mode" class="admin-muted">Theme mode</label><select id="theme-mode" class="theme-editor-preview-select"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+              <h2>Color controls</h2><div id="theme-token-groups" class="theme-editor-token-groups"></div></aside>
             <section class="theme-editor-stage" aria-label="Live site preview">
               <div class="theme-editor-toolbar">
-                <select
-                  id="theme-page"
-                  class="theme-editor-preview-select"
-                  aria-label="Preview page"
-                >
-                  <option value="home">Home</option>
-                  <option value="work">Work</option>
-                  <option value="experience">Experience</option>
-                  <option value="contact">Contact</option>
-                  <option value="about">About</option>
-                  <option value="library">Resources</option>
+                <select id="theme-page" class="theme-editor-preview-select" aria-label="Preview page">
+                  <option value="home">Home</option><option value="work">Work</option><option value="experience">Experience</option><option value="contact">Contact</option><option value="about">About</option><option value="library">Resources</option>
                 </select>
                 <div class="theme-editor-devices">
                   <label for="theme-device" class="admin-muted">Device</label>
-                  <select id="theme-device" class="theme-editor-preview-select">
-                    <option value="desktop">Desktop</option>
-                    <option value="tablet">Tablet</option>
-                    <option value="mobile">Mobile</option>
-                  </select>
-                  <label for="theme-zoom" class="admin-muted">Zoom</label>
-                  <input id="theme-zoom" type="range" min="50" max="100" value="100" />
+                  <select id="theme-device" class="theme-editor-preview-select"><option value="desktop">Desktop</option><option value="tablet">Tablet</option><option value="mobile">Mobile</option></select>
+                  <label for="theme-zoom" class="admin-muted">Zoom</label><input id="theme-zoom" type="range" min="50" max="100" value="100" />
                   <button type="button" id="theme-preview-reload">Reload preview</button>
                 </div>
               </div>
-              <div class="theme-editor-canvas">
-                <div class="theme-editor-frame-wrap">
-                  <iframe
-                    id="theme-preview-frame"
-                    class="theme-editor-frame"
-                    title="Live portfolio preview"
-                    loading="lazy"
-                    referrerpolicy="same-origin"
-                  ></iframe>
-                </div>
-              </div>
+              <div class="theme-editor-canvas"><div class="theme-editor-frame-wrap"><iframe id="theme-preview-frame" class="theme-editor-frame" title="Live portfolio preview" loading="lazy" referrerpolicy="same-origin"></iframe></div></div>
             </section>
-            <aside class="theme-editor-panel theme-editor-inspector-panel">
-              <h2>Inspector</h2>
-              <div id="theme-editor-inspector" class="theme-editor-inspector"></div>
-              <p id="theme-contrast-warning" class="theme-editor-warning" role="status"></p>
-            </aside>
+            <aside class="theme-editor-panel theme-editor-inspector-panel"><h2>Inspector</h2><div id="theme-editor-inspector" class="theme-editor-inspector"></div><p id="theme-contrast-warning" class="theme-editor-warning" role="status"></p></aside>
           </div>
           <p id="theme-editor-status" class="theme-editor-status" role="status"></p>
         </section>
@@ -654,21 +589,15 @@
 
         <fieldset class="work-appearance-fields">
           <legend>Project appearance</legend>
-          <img
-            id="project-edit-appearance-preview"
-            class="work-appearance-preview"
-            alt="Project appearance preview"
-          />
+          <img id="project-edit-appearance-preview" class="work-appearance-preview" alt="Project appearance preview" />
           <div class="admin-two">
-            <label>
-              Image fitting
+            <label>Image fitting
               <select name="design_image_fit">
                 <option value="cover">Fill the frame</option>
                 <option value="contain">Show the full artwork</option>
               </select>
             </label>
-            <label>
-              Image position
+            <label>Image position
               <select name="design_image_position">
                 <option value="center">Center</option>
                 <option value="top">Top</option>
@@ -679,8 +608,7 @@
             </label>
           </div>
           <div class="admin-two">
-            <label>
-              Image proportions
+            <label>Image proportions
               <select name="design_image_aspect_ratio">
                 <option value="auto">Natural / original</option>
                 <option value="1 / 1">Square</option>
@@ -689,19 +617,15 @@
                 <option value="16 / 9">Landscape 16:9</option>
               </select>
             </label>
-            <label>
-              Image background
+            <label>Image background
               <input name="design_image_background" type="color" value="#0b0b0b" />
             </label>
           </div>
-          <label>
-            Artwork scale
+          <label>Artwork scale
             <input name="design_image_scale" type="range" min="80" max="120" step="1" value="100" />
             <output id="project-edit-scale-value">100%</output>
           </label>
-          <small class="admin-muted">
-            These controls affect this project only, not the other work in its category.
-          </small>
+          <small class="admin-muted">These controls affect this project only, not the other work in its category.</small>
         </fieldset>
 
         <label>
@@ -778,9 +702,7 @@
               required
             />
           </label>
-          <p class="upload-hint">
-            JPG, PNG or WebP. Large images are resized and compressed automatically.
-          </p>
+          <p class="upload-hint">JPG, PNG or WebP. Large images are resized and compressed automatically.</p>
           <button class="button button-dark" type="submit" id="asset-group-save">
             Create group and upload images ↑
           </button>
