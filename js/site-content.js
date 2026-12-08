@@ -4,7 +4,7 @@
 // If Supabase is not configured, the built-in HTML content stays unchanged.
 
 import { fetchPublicSiteContent } from './services/site-content-service.js';
-import { setRoles } from './roles.js';
+import { setRoles } from './roles.js?v=20261208-roles';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];

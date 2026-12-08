@@ -1,68 +1,32 @@
-/*
- * Intro preloader styles. Self-contained: every selector starts with "pl-", and nothing here
- * touches an existing rule. Loaded in <head> (render-blocking on purpose) so the overlay is
- * already painted on the very first frame and the site can never flash before it.
- * Remove this file, js/pl-preloader.js and the two tags that load them to remove the preloader.
- */
-
-/* Scroll lock. Its own class, so it never collides with the site's `html.no-scroll`.
-   scrollbar-gutter keeps the scrollbar's space reserved while locked, so unlocking does not
-   make the page jump sideways. The background matches the overlay, so the gutter is invisible. */
-html.pl-lock {
+/* Intro preloader. Every selector starts with "pl-". */
+html.pl-lock,
+html.pl-lock body {
   overflow: hidden;
-  scrollbar-gutter: stable;
-  background: var(--pl-bg, #000);
 }
-
-/* The intro layer. Appended to <html> (outside <body>) so no site script ever sees it. */
 .pl-root {
   position: fixed;
   inset: 0;
   z-index: 2147483647;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--pl-bg, #000);
-  touch-action: none;
-  overscroll-behavior: none;
-  user-select: none;
-  -webkit-user-select: none;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
 }
-
-.pl-canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
+html[data-theme='light'] .pl-root {
+  background: #fff;
+  color: #000;
 }
-
-/* Centered with the standalone `translate` property, so the animated `transform` (scale only)
-   never has to carry the centering. Width is set from JS (--pl-logo-w). */
-.pl-logo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  width: var(--pl-logo-w, 120px);
-  max-width: none;
-  height: auto;
-  margin: 0;
-  opacity: 0;
-  translate: -50% -50%;
-  transform-origin: 50% 50%;
-  will-change: transform, opacity;
-  pointer-events: none;
+.pl-word {
+  font: 500 clamp(2.25rem, 8vw, 4.5rem) / 1.5 'Space Grotesk', 'Noto Sans', system-ui, sans-serif;
+  white-space: nowrap;
 }
-
-/* Circular reveal, drawn by the browser's View Transitions. The old frame is the preloader, the
-   new frame is the live site; JS grows a clip-path: circle() on the new frame. These rules only
-   exist while html.pl-vt is set, so they cannot affect any other transition on the site. */
-html.pl-vt::view-transition-old(root),
-html.pl-vt::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-html.pl-vt::view-transition-new(root) {
-  clip-path: circle(0px at 50% 50%);
+.pl-word::before {
+  content: '';
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-right: 0.3em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
 }
