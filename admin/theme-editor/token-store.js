@@ -18,9 +18,7 @@ export class TokenStore {
   }
 
   updateToken(key, value) {
-    this.commit((tokens) => {
-      tokens[key] = value;
-    });
+    this.commit((tokens) => { tokens[key] = value; });
   }
 
   updateElement(key, property, value) {
@@ -33,9 +31,7 @@ export class TokenStore {
 
   replaceMode(mode, tokens) {
     this.mode = mode;
-    this.commit((_current, themes) => {
-      themes[mode] = structuredClone(tokens);
-    });
+    this.commit((_current, themes) => { themes[mode] = structuredClone(tokens); });
   }
 
   duplicate(from, to) {
@@ -49,9 +45,7 @@ export class TokenStore {
   }
 
   resetMode(defaults) {
-    this.commit((_current, themes) => {
-      themes[this.mode] = structuredClone(defaults);
-    });
+    this.commit((_current, themes) => { themes[this.mode] = structuredClone(defaults); });
   }
 
   resetToken(key, value, opacity = 100) {

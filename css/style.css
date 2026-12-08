@@ -3939,14 +3939,16 @@ html body .hero-roles .role-word.is-red {
   -webkit-text-fill-color: var(--color-brand-red-fixed) !important;
 }
 
+
+
 /* Work appearance settings saved from the admin editor. */
 .cv-grid .cv-item {
   background: var(--category-tile-background, var(--panel-2));
 }
-.cv-grid[style*='--category-tile-ratio'] .cv-item {
+.cv-grid[style*="--category-tile-ratio"] .cv-item {
   aspect-ratio: var(--category-tile-ratio);
 }
-.cv-grid[style*='--category-tile-ratio'] .cv-item img {
+.cv-grid[style*="--category-tile-ratio"] .cv-item img {
   width: 100%;
   height: 100%;
 }
@@ -3964,7 +3966,7 @@ html body .hero-roles .role-word.is-red {
   padding: 0 7px;
   color: var(--blue);
   font: 10px var(--mono);
-  letter-spacing: 0.1em;
+  letter-spacing: .1em;
   text-transform: uppercase;
 }
 .work-appearance-preview {
@@ -3982,6 +3984,7 @@ html body .hero-roles .role-word.is-red {
 .work-category-appearance[hidden] {
   display: none;
 }
+
 
 .work-category-preview {
   display: grid;
@@ -4015,6 +4018,7 @@ html body .hero-roles .role-word.is-red {
   }
 }
 
+
 /* Category details inherit the same Site Contents tokens as the rest of the site.
    Inline values are only added by the Work editor when a category has its own override. */
 .category-view {
@@ -4027,27 +4031,12 @@ html body .hero-roles .role-word.is-red {
   --category-tile-background: var(--theme-work-card, var(--color-surface-raised));
 }
 .category-view .cv-intro h2,
-.category-view .cv-item {
-  color: var(--category-text);
-}
-.category-view .cv-back {
-  border-color: var(--category-accent);
-  color: var(--category-accent);
-}
-.category-view .cv-back:hover {
-  background: var(--category-accent);
-  color: var(--theme-button-text, var(--color-text-inverse));
-}
-.category-view .cv-grid .cv-item {
-  background: var(--category-tile-background);
-  border-color: var(--category-border);
-}
-.category-view .cv-grid .cv-item img {
-  background-color: var(--category-tile-background);
-}
-.category-view::backdrop {
-  background: var(--category-canvas);
-}
+.category-view .cv-item { color: var(--category-text); }
+.category-view .cv-back { border-color: var(--category-accent); color: var(--category-accent); }
+.category-view .cv-back:hover { background: var(--category-accent); color: var(--theme-button-text, var(--color-text-inverse)); }
+.category-view .cv-grid .cv-item { background: var(--category-tile-background); border-color: var(--category-border); }
+.category-view .cv-grid .cv-item img { background-color: var(--category-tile-background); }
+.category-view::backdrop { background: var(--category-canvas); }
 
 /* Capability tool tags — Light Mode */
 html[data-theme='light'] .capability-tool {

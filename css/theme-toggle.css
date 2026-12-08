@@ -430,10 +430,7 @@ html body .category-view .cv-intro h2,
 html body .category-view .cv-header .wordmark,
 html body .category-view .cv-header .wordmark .wm-text {
   color: var(--category-text, var(--theme-heading-text, var(--color-text-primary))) !important;
-  -webkit-text-fill-color: var(
-    --category-text,
-    var(--theme-heading-text, var(--color-text-primary))
-  ) !important;
+  -webkit-text-fill-color: var(--category-text, var(--theme-heading-text, var(--color-text-primary))) !important;
 }
 html body .category-view .cv-intro #cv-blurb,
 html body .category-view .cv-empty {

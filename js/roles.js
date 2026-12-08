@@ -1,6 +1,7 @@
 // "Graphic Designer" stays put in the HTML; only the role after "&" rotates.
 const DEFAULT_ROLES = [
   'Brand Designer',
+  'Design Engineer',
   'Creative Thinker',
   'Visual Storyteller',
   'Product Designer',

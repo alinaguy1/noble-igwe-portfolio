@@ -162,13 +162,7 @@ export async function prepareImageForUpload(file, options = {}) {
 
   // Video (MP4, WebM, MOV…) is never touched, resized or size-checked as an image.
   if (type.startsWith('video/')) {
-    return {
-      file,
-      optimized: false,
-      originalSize,
-      finalSize: file.size,
-      note: 'Video files are uploaded unchanged.',
-    };
+    return { file, optimized: false, originalSize, finalSize: file.size, note: 'Video files are uploaded unchanged.' };
   }
   // Not an image, or an image format that must stay exactly as supplied.
   if (!type.startsWith('image/')) return untouched();

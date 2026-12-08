@@ -4,7 +4,7 @@
 // If Supabase is not configured, the built-in HTML content stays unchanged.
 
 import { fetchPublicSiteContent } from './services/site-content-service.js';
-import { setRoles } from './roles.js?v=20261208-roles';
+import { setRoles } from './roles.js?v=20261208-engineer';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -68,6 +68,9 @@ function setText(selector, settings, key) {
 }
 
 function applyName(name) {
+  // Browser tab titles on every page follow the saved name.
+  document.title = document.title.replace(/Noble Igwe/gi, () => name.trim());
+
   const words = name.trim().split(/\s+/).filter(Boolean);
   const [first = '', ...rest] = words;
 
@@ -166,7 +169,7 @@ function applySettings(s) {
       ? 'home'
       : route === '/about'
         ? 'about'
-        : route === '/work' || route === '/collections'
+        : route === '/work' || route === '/collections' || route.includes('case-study')
           ? 'work'
           : route === '/resources' || route.startsWith('/resources/')
             ? 'library'
@@ -295,9 +298,7 @@ function applySettings(s) {
   if ($('#listing-kicker') && has(s, 'library_kicker') && String(s.library_kicker).trim())
     $('#listing-kicker').textContent = String(s.library_kicker).replace(/Library/gi, 'Resources');
   if ($('#listing-title') && has(s, 'library_title') && String(s.library_title).trim())
-    $('#listing-title').textContent = String(s.library_title)
-      .replace(/The Library/gi, 'Resources')
-      .replace(/Library/gi, 'Resources');
+    $('#listing-title').textContent = String(s.library_title).replace(/The Library/gi, 'Resources').replace(/Library/gi, 'Resources');
   if ($('#listing-intro') && has(s, 'library_intro') && String(s.library_intro).trim())
     $('#listing-intro').textContent = String(s.library_intro).replace(/Library/gi, 'Resources');
   const root = document.documentElement;
