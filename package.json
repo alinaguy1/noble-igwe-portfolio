@@ -9,7 +9,14 @@
   },
   "devDependencies": {
     "eslint": "^9.39.1",
+    "firebase-tools": "^15.38.1",
     "globals": "^16.5.0",
     "prettier": "^3.6.2"
+  },
+  "dependencies": {
+    "@sanity/client": "^8.18.0",
+    "csv-parse": "^7.0.3",
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.6.0"
   }
 }

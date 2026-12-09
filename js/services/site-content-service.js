@@ -1,41 +1,69 @@
-import { supabase } from '../lib/supabase.js';
+
 import { sharedQuery } from '../lib/data-cache.js';
+import { sanityClient } from '../lib/sanity.js';
 
-const CONTENT_TABLES = Object.freeze({
-  settings: 'site_settings',
-  experience: 'experience',
-  skills: 'skills',
-  tools: 'tools',
-});
+const fetchSanity = async (query) => {
+  try {
+    return {
+      data: await sanityClient.fetch(query),
+      error: null,
+    };
+  } catch (error) {
+    return {
+      data: null,
+      error,
+    };
+  }
+};
 
-// Every public script that needs site settings, skills or tools goes through these helpers,
-// so each table is requested once per page load no matter how many scripts need it.
 export const fetchSiteSettings = () =>
-  sharedQuery('site_settings', () => supabase.from(CONTENT_TABLES.settings).select('key,value'));
+  sharedQuery(
+    'site_settings',
+    () => fetchSanity(
+      `*[_type == "siteSetting"]{ "key": key, "value": value }`
+    )
+  );
 
 export const fetchExperience = () =>
-  sharedQuery('experience', () =>
-    supabase
-      .from(CONTENT_TABLES.experience)
-      .select('company,role,period_label,description,tag,sort_order')
-      .order('sort_order', { ascending: true }),
+  sharedQuery(
+    'experience',
+    () => fetchSanity(
+      `*[_type == "experience"] | order(sortOrder asc) {
+        company,
+        role,
+        "period_label": periodLabel,
+        description,
+        tag,
+        "sort_order": sortOrder
+      }`
+    )
   );
 
 export const fetchSkills = () =>
-  sharedQuery('skills', () =>
-    supabase
-      .from(CONTENT_TABLES.skills)
-      .select('kind,title,description,sort_order,is_visible')
-      .order('sort_order', { ascending: true }),
+  sharedQuery(
+    'skills',
+    () => fetchSanity(
+      `*[_type == "skill"] | order(sortOrder asc) {
+        kind,
+        title,
+        description,
+        "sort_order": sortOrder,
+        "is_visible": isVisible
+      }`
+    )
   );
 
 export const fetchVisibleTools = () =>
-  sharedQuery('tools', () =>
-    supabase
-      .from(CONTENT_TABLES.tools)
-      .select('name,skill_category,sort_order,is_visible')
-      .eq('is_visible', true)
-      .order('sort_order', { ascending: true }),
+  sharedQuery(
+    'tools',
+    () => fetchSanity(
+      `*[_type == "tool" && isVisible == true] | order(sortOrder asc) {
+        name,
+        "skill_category": skillCategory,
+        "sort_order": sortOrder,
+        "is_visible": isVisible
+      }`
+    )
   );
 
 export async function fetchPublicSiteContent() {
