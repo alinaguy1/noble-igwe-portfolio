@@ -1,7 +1,3 @@
-// Applies text, images, links, experience and skills saved in the admin dashboard (Supabase).
-
-// Works on every page: anything a page doesn't have is simply skipped.
-// If Supabase is not configured, the built-in HTML content stays unchanged.
 
 import { fetchPublicSiteContent } from './services/site-content-service.js';
 import { setRoles } from './roles.js?v=20261208-engineer';
@@ -11,25 +7,30 @@ const $$ = (selector) => [...document.querySelectorAll(selector)];
 
 const lockBrandPeriod = (element) => {
   if (!element || element.nodeType !== 1) return;
+
   const apply = (period) => {
     period.style.setProperty('color', '#dd052c', 'important');
     period.style.setProperty('-webkit-text-fill-color', '#dd052c', 'important');
   };
+
   if (element.matches('.period')) apply(element);
   element.querySelectorAll('.period').forEach(apply);
 };
 
-// Supabase content can replace headings after initial paint. Keep every
-// existing or newly-created decorative period in the fixed brand red.
 lockBrandPeriod(document);
+
 new MutationObserver((records) => {
-  records.forEach((record) => record.addedNodes.forEach(lockBrandPeriod));
-}).observe(document.documentElement, { childList: true, subtree: true });
+  records.forEach((record) => {
+    record.addedNodes.forEach(lockBrandPeriod);
+  });
+}).observe(document.documentElement, {
+  childList: true,
+  subtree: true,
+});
 
-const has = (settings, key) => Object.prototype.hasOwnProperty.call(settings, key);
+const has = (settings, key) =>
+  Object.prototype.hasOwnProperty.call(settings, key);
 
-// Rich text: *word* highlights a word.
-// A new line becomes a line break.
 function renderRich(element, text, tag) {
   if (!element) return;
 
@@ -38,9 +39,7 @@ function renderRich(element, text, tag) {
   String(text)
     .split('\n')
     .forEach((line, lineIndex) => {
-      if (lineIndex) {
-        element.append(document.createElement('br'));
-      }
+      if (lineIndex) element.append(document.createElement('br'));
 
       line.split(/(\*[^*]+\*)/g).forEach((part) => {
         if (!part) return;
@@ -62,7 +61,6 @@ function setText(selector, settings, key) {
   if (!element || !has(settings, key)) return;
 
   const value = String(settings[key] ?? '');
-
   element.textContent = value;
   element.hidden = !value.trim();
 }
@@ -122,31 +120,55 @@ function applyName(name) {
 function animateAboutCounters() {
   const counters = $$('[data-about-counter]');
   if (!counters.length) return;
+
   const run = (counter) => {
     if (counter.dataset.counted === 'true') return;
+
     counter.dataset.counted = 'true';
-    const target = Math.max(0, Number.parseInt(counter.dataset.target || '0', 10) || 0);
+
+    const target = Math.max(
+      0,
+      Number.parseInt(counter.dataset.target || '0', 10) || 0,
+    );
+
     const suffix = document.createElement('span');
     suffix.textContent = '+';
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
     if (reduced || target === 0) {
-      counter.replaceChildren(document.createTextNode(String(target)), suffix);
+      counter.replaceChildren(
+        document.createTextNode(String(target)),
+        suffix,
+      );
       return;
     }
+
     const duration = 1500;
     const start = performance.now();
+
     const tick = (now) => {
       const progress = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
-      counter.replaceChildren(document.createTextNode(String(Math.round(target * eased))), suffix);
+
+      counter.replaceChildren(
+        document.createTextNode(String(Math.round(target * eased))),
+        suffix,
+      );
+
       if (progress < 1) requestAnimationFrame(tick);
     };
+
     requestAnimationFrame(tick);
   };
+
   if (!('IntersectionObserver' in window)) {
     counters.forEach(run);
     return;
   }
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -158,12 +180,13 @@ function animateAboutCounters() {
     },
     { threshold: 0.35 },
   );
+
   counters.forEach((counter) => observer.observe(counter));
 }
 
 function applySettings(s) {
-  // Give each route its own editable visual settings, including background artwork.
   const route = location.pathname.replace(/\/$/, '') || '/';
+
   const pageKey =
     route === '/'
       ? 'home'
@@ -178,7 +201,9 @@ function applySettings(s) {
               : route === '/contact'
                 ? 'contact'
                 : 'home';
+
   document.body.classList.add('page-' + pageKey);
+
   const pageSettings = {
     bg: s['page_' + pageKey + '_bg'],
     text: s['page_' + pageKey + '_text'],
@@ -188,8 +213,6 @@ function applySettings(s) {
     header: s['page_' + pageKey + '_header'],
     muted: s['page_' + pageKey + '_muted'],
     border: s['page_' + pageKey + '_border'],
-    // Older saved page palettes used blue as the default button fill.
-    // Keep the blue highlight palette, but restore red for primary action buttons.
     buttonBg:
       String(s['page_' + pageKey + '_button_bg'] || '').toLowerCase() === '#0097dc'
         ? '#dd052c'
@@ -198,30 +221,48 @@ function applySettings(s) {
     inputBg: s['page_' + pageKey + '_input_bg'],
     inputText: s['page_' + pageKey + '_input_text'],
   };
-  const useCustomPagePalette = String(s['page_' + pageKey + '_custom_palette']) === 'true';
+
+  const useCustomPagePalette =
+    String(s['page_' + pageKey + '_custom_palette']) === 'true';
+
   Object.entries(pageSettings).forEach(([name, value]) => {
-    const cssName = name.replace(/[A-Z]/g, (letter) => '-' + letter.toLowerCase());
-    if (useCustomPagePalette && /^#[0-9a-f]{6}$/i.test(String(value || ''))) {
+    const cssName = name.replace(
+      /[A-Z]/g,
+      (letter) => '-' + letter.toLowerCase(),
+    );
+
+    if (
+      useCustomPagePalette &&
+      /^#[0-9a-f]{6}$/i.test(String(value || ''))
+    ) {
       document.body.style.setProperty('--page-' + cssName, value);
     } else {
       document.body.style.removeProperty('--page-' + cssName);
     }
   });
-  const pageImage = String(s['page_' + pageKey + '_background_image'] || '').trim();
-  if (pageImage)
+
+  const pageImage = String(
+    s['page_' + pageKey + '_background_image'] || '',
+  ).trim();
+
+  if (pageImage) {
     document.body.style.backgroundImage =
       'linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.24)), url("' +
-      pageImage.replace(/["\\\\]/g, '') +
+      pageImage.replace(/["\\]/g, '') +
       '")';
-  else document.body.style.backgroundImage = '';
+  } else {
+    document.body.style.backgroundImage = '';
+  }
 
-  // The nav order is editable in the Site Content tab. Unknown/duplicate keys are ignored.
+  // Navigation order
   const nav = $('.main-nav');
+
   if (nav) {
     const order = String(s.nav_order || '')
       .split(/[,\r\n]+/)
-      .map((v) => v.trim().toLowerCase())
+      .map((value) => value.trim().toLowerCase())
       .filter(Boolean);
+
     const paths = {
       home: '/',
       about: '/about',
@@ -230,36 +271,49 @@ function applySettings(s) {
       experience: '/experience',
       contact: '/contact',
     };
+
     const links = [...nav.querySelectorAll('a')];
+
     const keyFor = (link) => {
       try {
-        const u = new URL(link.href, location.origin);
-        if (u.origin !== location.origin) return '';
-        if (u.pathname === '/' && u.hash === '#contact') return 'contact';
+        const url = new URL(link.href, location.origin);
+
+        if (url.origin !== location.origin) return '';
+        if (url.pathname === '/' && url.hash === '#contact') return 'contact';
+
         return (
           Object.keys(paths).find(
-            (k) =>
-              paths[k] === u.pathname.replace(/\/$/, '') || (k === 'home' && u.pathname === '/'),
+            (key) =>
+              paths[key] === url.pathname.replace(/\/$/, '') ||
+              (key === 'home' && url.pathname === '/'),
           ) || ''
         );
       } catch {
         return '';
       }
     };
+
     const byKey = new Map();
+
     links.forEach((link) => {
       const key = keyFor(link);
       if (key && !byKey.has(key)) byKey.set(key, link);
     });
-    const sorted = [...new Set(order)].filter((k) => paths[k] && byKey.has(k));
+
+    const sorted = [...new Set(order)].filter(
+      (key) => paths[key] && byKey.has(key),
+    );
+
     if (sorted.length) {
       const ordered = [
-        ...sorted.map((k) => byKey.get(k)),
+        ...sorted.map((key) => byKey.get(key)),
         ...links.filter((link) => !sorted.includes(keyFor(link))),
       ];
+
       ordered.forEach((link) => nav.append(link));
     }
   }
+
   const navLabels = {
     '/': s.nav_home,
     '/about': s.nav_about,
@@ -268,13 +322,16 @@ function applySettings(s) {
     '/experience': s.nav_experience,
     '/contact': s.nav_contact,
   };
+
   Object.entries(navLabels).forEach(([href, label]) => {
     if (!String(label || '').trim()) return;
+
     $$('.main-nav a')
       .filter((link) => {
         try {
           const url = new URL(link.href, location.origin);
           const path = url.pathname.replace(/\/$/, '');
+
           return (
             url.origin === location.origin &&
             ((path === href.replace(/\/$/, '') && !url.hash) ||
@@ -286,26 +343,47 @@ function applySettings(s) {
       })
       .forEach((link) => {
         const arrow = link.querySelector('span');
+
         if (arrow) {
           const value = arrow.textContent;
-          link.textContent = label.trim().replace(/Library/gi, 'Resources') + ' ';
+
+          link.textContent =
+            label.trim().replace(/Library/gi, 'Resources') + ' ';
+
           const next = document.createElement('span');
           next.textContent = value;
           link.append(next);
-        } else link.textContent = label.trim().replace(/Library/gi, 'Resources');
+        } else {
+          link.textContent = label.trim().replace(/Library/gi, 'Resources');
+        }
       });
   });
-  if ($('#listing-kicker') && has(s, 'library_kicker') && String(s.library_kicker).trim())
-    $('#listing-kicker').textContent = String(s.library_kicker).replace(/Library/gi, 'Resources');
-  if ($('#listing-title') && has(s, 'library_title') && String(s.library_title).trim())
-    $('#listing-title').textContent = String(s.library_title).replace(/The Library/gi, 'Resources').replace(/Library/gi, 'Resources');
-  if ($('#listing-intro') && has(s, 'library_intro') && String(s.library_intro).trim())
-    $('#listing-intro').textContent = String(s.library_intro).replace(/Library/gi, 'Resources');
+
+  if ($('#listing-kicker') && has(s, 'library_kicker') && String(s.library_kicker).trim()) {
+    $('#listing-kicker').textContent = String(s.library_kicker).replace(
+      /Library/gi,
+      'Resources',
+    );
+  }
+
+  if ($('#listing-title') && has(s, 'library_title') && String(s.library_title).trim()) {
+    $('#listing-title').textContent = String(s.library_title)
+      .replace(/The Library/gi, 'Resources')
+      .replace(/Library/gi, 'Resources');
+  }
+
+  if ($('#listing-intro') && has(s, 'library_intro') && String(s.library_intro).trim()) {
+    $('#listing-intro').textContent = String(s.library_intro).replace(
+      /Library/gi,
+      'Resources',
+    );
+  }
+
   const root = document.documentElement;
-  // Red is a fixed brand colour. Older dashboard settings sometimes saved
-  // the blue accent into palette_red; do not let that recolour red punctuation.
   const configuredRed = String(s.palette_red || '').toLowerCase();
-  const brandRed = configuredRed === '#0097dc' ? '#dd052c' : s.palette_red || '#dd052c';
+  const brandRed =
+    configuredRed === '#0097dc' ? '#dd052c' : s.palette_red || '#dd052c';
+
   const palette = [
     ['--blue', s.palette_blue],
     ['--red', brandRed],
@@ -313,9 +391,13 @@ function applySettings(s) {
     ['--panel', s.palette_dark_panel],
     ['--ink', s.palette_dark_text],
   ];
+
   palette.forEach(([property, value]) => {
-    if (/^#[0-9a-f]{6}$/i.test(String(value || ''))) root.style.setProperty(property, value);
+    if (/^#[0-9a-f]{6}$/i.test(String(value || ''))) {
+      root.style.setProperty(property, value);
+    }
   });
+
   const isHome = Boolean($('#hero-name'));
 
   // Site name
@@ -382,34 +464,49 @@ function applySettings(s) {
       });
   }
 
-  // About page statistics: values are managed from Admin > Site content.
-  const statDefaults = { about_stat_projects: 200, about_stat_clients: 50, about_stat_years: 5 };
+  // About page statistics
+  const statDefaults = {
+    about_stat_projects: 200,
+    about_stat_clients: 50,
+    about_stat_years: 5,
+  };
+
   $$('[data-about-counter]').forEach((counter) => {
     const key = counter.dataset.aboutCounter;
     const raw = has(s, key) ? s[key] : statDefaults[key];
     const target = Math.max(0, Number.parseInt(raw, 10) || 0);
+
     counter.dataset.target = String(target);
     counter.setAttribute('aria-label', `${target}+`);
+
     const suffix = document.createElement('span');
     suffix.textContent = '+';
+
     counter.replaceChildren(document.createTextNode('0'), suffix);
   });
+
   animateAboutCounters();
 
-  // Keep the CMS-provided signature as the dark asset; the theme controller
-  // selects the black/light-mode artwork before displaying it.
+  // Signature
   const signature = $('#signature');
-  const signatureUrl = String(s.signature_url || '').trim() || '/assets/images/signature.svg';
+  const signatureUrl =
+    String(s.signature_url || '').trim() || '/assets/images/signature.svg';
+
   if (signature) {
     signature.dataset.darkThemeSrc = signatureUrl;
+
     const fallback = $('.signature-fallback');
+
     if (!signatureUrl) {
       signature.hidden = true;
       if (fallback) fallback.hidden = false;
     } else {
       signature.hidden = true;
       if (fallback) fallback.hidden = true;
-      window.dispatchEvent(new CustomEvent('site-theme-assets-refresh'));
+
+      window.dispatchEvent(
+        new CustomEvent('site-theme-assets-refresh'),
+      );
     }
   }
 
@@ -437,13 +534,18 @@ function applySettings(s) {
     $$('a[href^="mailto:"]').forEach((link) => {
       const query = link.getAttribute('href').split('?')[1];
 
-      link.setAttribute('href', `mailto:${email}${query ? '?' + query : ''}`);
+      link.setAttribute(
+        'href',
+        `mailto:${email}${query ? '?' + query : ''}`,
+      );
     });
 
     const label = $('#contact-email-link');
 
     if (label) {
-      label.replaceChildren(document.createTextNode(email.toUpperCase() + ' '));
+      label.replaceChildren(
+        document.createTextNode(email.toUpperCase() + ' '),
+      );
 
       const arrow = document.createElement('span');
       arrow.textContent = '↗';
@@ -453,10 +555,9 @@ function applySettings(s) {
   }
 
   // Footer and social links
-  // A URL saved in the admin wins. With nothing saved, the link already written in the HTML stays;
-  // only an empty or placeholder ("#") link is hidden.
   $$('[data-social]').forEach((link) => {
     const url = String(s[link.dataset.social] || '').trim();
+
     if (url) {
       link.href = url;
       link.target = '_blank';
@@ -464,6 +565,7 @@ function applySettings(s) {
       link.hidden = false;
       return;
     }
+
     const existing = (link.getAttribute('href') || '').trim();
     link.hidden = !existing || existing === '#';
   });
@@ -486,43 +588,37 @@ function applySettings(s) {
     });
   }
 
-  // The website logo saved in the admin is the artwork for DARK backgrounds. Hand it to the
-  // theme runtime, which puts it only into the dark-mode logo slot (a per-mode logo chosen in the
-  // Site Contents editor takes priority). This file never writes to a logo <img> itself, so it
-  // cannot overwrite the light-mode logo with the dark one.
+  // Site logo
   window.NobleTheme?.saveSiteLogo(String(s.logo_url || '').trim());
-  window.dispatchEvent(new CustomEvent('site-theme-assets-refresh'));
+
+  window.dispatchEvent(
+    new CustomEvent('site-theme-assets-refresh'),
+  );
 }
 
-// Creates HTML elements safely.
 function makeEl(tag, className, text) {
   const node = document.createElement(tag);
 
-  if (className) {
-    node.className = className;
-  }
-
-  if (text !== undefined) {
-    node.textContent = text;
-  }
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
 
   return node;
 }
 
-// Render experience from Supabase.
 function renderExperience(rows) {
   const list = $('.experience-list');
-
   if (!list) return;
 
   list.replaceChildren();
 
   rows.forEach((row) => {
     const article = makeEl('article', 'experience-item reveal is-visible');
-
     const body = makeEl('div');
 
-    body.append(makeEl('h3', '', row.company || ''), makeEl('p', 'role', row.role || ''));
+    body.append(
+      makeEl('h3', '', row.company || ''),
+      makeEl('p', 'role', row.role || ''),
+    );
 
     const lines = (row.description || '')
       .split('\n')
@@ -557,23 +653,46 @@ function renderExperience(rows) {
   }
 }
 
-// Render skill categories with their associated tools underneath each category.
 function renderSkills(rows, toolRows = []) {
   const list = $('.capability-list');
   if (!list) return;
 
-  const capabilities = rows.filter((row) => row.kind === 'capability' && row.is_visible !== false);
-  const visibleTools = toolRows.filter((row) => row.is_visible !== false);
+  const capabilities = rows.filter(
+    (row) => row.kind === 'capability' && row.is_visible !== false,
+  );
 
-  // Keep the expertise section useful even when the tools table has not yet
-  // been migrated, is empty, or its public read policy is not configured.
-  // Supabase-managed tools are merged with these starter associations.
+  const visibleTools = toolRows.filter(
+    (row) => row.is_visible !== false,
+  );
+
   const starterTools = {
-    'brand identity & logo design': ['Adobe Illustrator', 'CorelDRAW', 'Figma'],
-    'marketing & advertising': ['Adobe Photoshop', 'Adobe Illustrator', 'Canva'],
-    'social media & digital design': ['Adobe Photoshop', 'Canva', 'Figma'],
-    'typography & print design': ['Adobe InDesign', 'CorelDRAW', 'Adobe Illustrator'],
-    'web development': ['HTML', 'CSS', 'JavaScript', 'React', 'Supabase'],
+    'brand identity & logo design': [
+      'Adobe Illustrator',
+      'Affinity Designer',
+      'Figma',
+    ],
+    'marketing & advertising': [
+      'Adobe Photoshop',
+      'Adobe Illustrator',
+      'Canva',
+    ],
+    'social media & digital design': [
+      'Adobe Photoshop',
+      'Canva',
+      'Figma',
+    ],
+    'typography & print design': [
+      'Adobe InDesign',
+      'Affinity Designer',
+      'Adobe Illustrator',
+    ],
+    'web development': [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'React',
+      'Sanity',
+    ],
   };
 
   list.replaceChildren();
@@ -581,17 +700,20 @@ function renderSkills(rows, toolRows = []) {
   capabilities.forEach((row, index) => {
     const item = makeEl('article', 'capability-item reveal is-visible');
     const heading = makeEl('div', 'capability-row');
+
     heading.append(
       makeEl('span', '', String(index + 1).padStart(2, '0')),
       makeEl('h3', '', row.title || ''),
       makeEl('p', '', row.description || ''),
       makeEl('b', '', '↗'),
     );
+
     item.append(heading);
 
     const categoryKey = String(row.title || '')
       .trim()
       .toLowerCase();
+
     const databaseTools = visibleTools
       .filter(
         (tool) =>
@@ -601,51 +723,95 @@ function renderSkills(rows, toolRows = []) {
       )
       .map((tool) => String(tool.name || '').trim())
       .filter(Boolean);
-    const names = [...new Set([...(starterTools[categoryKey] || []), ...databaseTools])];
+
+    const names = [
+      ...new Set([
+        ...(starterTools[categoryKey] || []),
+        ...databaseTools,
+      ]),
+    ];
 
     if (names.length) {
       const toolLine = makeEl('div', 'capability-tools');
-      toolLine.setAttribute('aria-label', `Tools used for ${row.title || 'this skill'}`);
-      names.forEach((name) => toolLine.append(makeEl('span', 'capability-tool', name)));
+
+      toolLine.setAttribute(
+        'aria-label',
+        `Tools used for ${row.title || 'this skill'}`,
+      );
+
+      names.forEach((name) => {
+        toolLine.append(makeEl('span', 'capability-tool', name));
+      });
+
       item.append(toolLine);
     }
+
     if (index >= 5) item.hidden = true;
+
     list.append(item);
   });
 
+  const existingToggle = list.parentElement?.querySelector(
+    '.skills-expand-toggle',
+  );
+
+  existingToggle?.remove();
+
   if (capabilities.length > 5) {
     let expanded = false;
-    const toggle = makeEl('button', 'skills-expand-toggle', 'See More');
+
+    const toggle = makeEl(
+      'button',
+      'skills-expand-toggle',
+      'See More',
+    );
+
     toggle.type = 'button';
     toggle.setAttribute('aria-expanded', 'false');
+
     toggle.addEventListener('click', () => {
       expanded = !expanded;
-      [...list.querySelectorAll('.capability-item')].forEach((item, index) => {
-        if (index >= 5) item.hidden = !expanded;
-      });
+
+      [...list.querySelectorAll('.capability-item')].forEach(
+        (item, index) => {
+          if (index >= 5) item.hidden = !expanded;
+        },
+      );
+
       toggle.textContent = expanded ? 'See Less' : 'See More';
       toggle.setAttribute('aria-expanded', String(expanded));
     });
+
     list.after(toggle);
   }
 
   list.hidden = capabilities.length === 0;
+
   const section = $('#capabilities');
-  if (section) section.hidden = capabilities.length === 0;
+
+  if (section) {
+    section.hidden = capabilities.length === 0;
+  }
 }
 
-// Load content from the Supabase service layer.
 async function loadSiteContent() {
   try {
-    const { settings, experience, skills, tools } = await fetchPublicSiteContent();
+    const {
+      settings,
+      experience,
+      skills,
+      tools,
+    } = await fetchPublicSiteContent();
 
-    if (settings.error) {
-      throw settings.error;
-    }
+    if (settings.error) throw settings.error;
 
     const savedSettings = Object.fromEntries(
-      (settings.data || []).map((row) => [row.key, row.value ?? '']),
+      (settings.data || []).map((row) => [
+        row.key,
+        row.value ?? '',
+      ]),
     );
+
     applySettings(savedSettings);
 
     if (!experience.error && experience.data) {
@@ -655,8 +821,10 @@ async function loadSiteContent() {
     if (!skills.error && skills.data) {
       renderSkills(skills.data, tools.data || []);
     }
-  } catch {
+  } catch (error) {
+    console.error('Site content could not be loaded:', error);
     applySettings({});
   }
 }
+
 loadSiteContent();

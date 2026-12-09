@@ -1,0 +1,73 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'inoblechibueze@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function validAnalyticsEvent() {
+      return request.resource.data.keys().hasOnly([
+          'path',
+          'session_id',
+          'device',
+          'referrer_host',
+          'event_name',
+          'label',
+          'created_at'
+        ])
+        && request.resource.data.keys().hasAll([
+          'path',
+          'session_id',
+          'device',
+          'referrer_host',
+          'event_name',
+          'label',
+          'created_at'
+        ])
+        && request.resource.data.path is string
+        && request.resource.data.path.size() <= 500
+        && request.resource.data.session_id is string
+        && request.resource.data.session_id.size() <= 100
+        && request.resource.data.device in [
+          'desktop',
+          'mobile',
+          'tablet'
+        ]
+        && request.resource.data.referrer_host is string
+        && request.resource.data.referrer_host.size() <= 255
+        && request.resource.data.event_name in [
+          'page_view',
+          'journal_view',
+          'external_click',
+          'resource_download',
+          'resource_link_click',
+          'inquiry_submit'
+        ]
+        && request.resource.data.label is string
+        && request.resource.data.label.size() <= 200
+        && request.resource.data.created_at == request.time;
+    }
+
+    match /analyticsEvents/{eventId} {
+      allow create: if validAnalyticsEvent();
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /projectInquiries/{inquiryId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if false;
+    }
+
+    match /adminSettings/{settingId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -2596,20 +2596,66 @@ async function loadAll() {
 
 $('#login-form').addEventListener('submit', async (event) => {
   event.preventDefault();
+
   const loginMessage = $('#login-message');
+  const email = $('#login-email').value.trim();
+  const password = $('#login-password').value;
+
   showMessage(loginMessage, 'Signing in…');
+
   const { error } = await supabase.auth.signInWithPassword({
-    email: $('#login-email').value.trim(),
-    password: $('#login-password').value,
+    email,
+    password,
   });
-  if (error) return showMessage(loginMessage, error.message, true);
+
+  if (error) {
+    return showMessage(loginMessage, error.message, true);
+  }
+
+  try {
+    const firebase = await import('../js/lib/firebase.js');
+    const firebaseAuth = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js');
+
+    const credential = await firebaseAuth.signInWithEmailAndPassword(
+      firebase.auth,
+      email,
+      password,
+    );
+
+    if (
+      credential.user.email?.toLowerCase() !== 'inoblechibueze@gmail.com'
+    ) {
+      await firebaseAuth.signOut(firebase.auth);
+      throw new Error('This account is not authorised for the admin dashboard.');
+    }
+
+    if (!credential.user.emailVerified) {
+      await firebaseAuth.signOut(firebase.auth);
+      throw new Error('Verify your Firebase administrator email before signing in.');
+    }
+  } catch (error) {
+    await supabase.auth.signOut();
+    return showMessage(
+      loginMessage,
+      `Firebase sign-in failed: ${error.message}`,
+      true,
+    );
+  }
+
   showMessage(loginMessage, '');
   setSignedIn(true);
   await loadAll();
 });
 
 $('#logout-button').addEventListener('click', async () => {
-  await supabase.auth.signOut();
+  const firebase = await import('../js/lib/firebase.js');
+  const firebaseAuth = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js');
+
+  await Promise.all([
+    supabase.auth.signOut(),
+    firebaseAuth.signOut(firebase.auth),
+  ]);
+
   setSignedIn(false);
 });
 
